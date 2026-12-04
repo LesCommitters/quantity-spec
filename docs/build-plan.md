@@ -15,7 +15,7 @@ By dependency, not by story. Each step's status is as of spec 0.2.1 (spec/versio
    *Status:* the oracle evaluates every capability; its laws are checked on every generated instance, none proven yet.
 4. **The generators and one interpreter**: the groups as data, a fast-check interpreter first; orbits checked
    against their seed, no oracle needed.
-   *Status:* the generator, in Lean, done (`QuantitySpec/Generate.lean`); interpreters live with the libraries, not here.
+   *Status:* the generator, in Lean, done ([`QuantitySpec/Generate.lean`](../QuantitySpec/Generate.lean)); interpreters live with the libraries, not here.
 5. **The checker, extended**: profile cut, alternatives side by side, version diffs, shrinking into the ratchet,
    mutation score.
    *Status:* the profile cut and version locks (suites.lock); version diffs by hand (CHANGELOG.md); mutation score
@@ -32,4 +32,4 @@ through the layered suite, in TypeScript and Lean, under two profiles (`quotient
 a small fraction of the 6,748 flat cases. Extensions then come one at a time, each with its feature, its cases and its
 refusals.
 
-<!-- reviewed at spec 0.2.1, content 014c6767542b8970 -->
+<!-- reviewed at spec 0.2.2, content be6af23c2fdb17f6 -->

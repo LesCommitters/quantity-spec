@@ -2,21 +2,23 @@
 
 Two different kinds of choice, never to be mixed:
 
-- **Precision** is a choice of the *specification*. It changes outcomes, so it is part of the profile, and the
-  generated suite depends on it.
+- **Precision** is a choice of the *specification*. It changes outcomes: the oracle gives the exact one, and an
+  implementation holding less declares the level for it in its profile (`decimal-amounts`, `rational-only`); a
+  case's `levels` gives the outcome accepted under that level, so the suite is the same and the profile names the
+  level.
 - **Representation** (the ADT) is a choice of the *implementation*. It never changes an outcome, only cost and what
   can be observed. It must pass its own groups (its fibres: the writings of one value), and the suite is the same
   whichever is chosen.
 
-A library is a profile (precision and the other choices, operations, extensions) plus a representation per sort that
-is valid for that profile.
+A library is a profile (its operations, the levels it declares, its representations) plus a representation per sort
+that is valid for that profile.
 
-## 1. Precision (in the profile: changes outcomes)
+## 1. Precision (a level in the profile: changes outcomes)
 
 | Precision | Numbers held exactly | `1 m ÷ 3 s` | `√2 m`, `30°` in rad | Approximation | Typical domain |
 | --- | --- | --- | --- | --- | --- |
-| **Decimal** | ℤ[1/10], finite decimals | `non-terminating` (or rounded when asked) | refused | explicit only: a scale and a mode | money, invoices, accounting |
-| **Rational** | ℚ | `1/3 m/s`, exact (the rest in the unit's factor) | refused | explicit only | exact conversions, units engineering |
+| **Decimal** | ℤ[1/10], finite decimals | `non-terminating` (or rounded when asked) | `irrational` (√2); `unsupported` (π, a level) | explicit only: a scale and a mode | money, invoices, accounting |
+| **Rational** | ℚ | `1/3 m/s`, exact (the rest in the unit's factor) | `irrational` (√2); `unsupported` (π, the level `rational-only`) | explicit only | exact conversions, units engineering |
 | **Symbolic** | a field where equality is decidable: ℚ(π) (specified), algebraic numbers (to come) | `1/3 m/s` | `π/6 rad` exact; `√2 m` exact once algebraic numbers are specified, `irrational` until then | on demand, to a stated precision and mode | science, geometry, angles |
 | **Fixed precision** (not yet specified) | p significant digits (or a fixed scale), every result rounded by a stated mode | `0.3333… m/s` (p digits) | `1.414… m` (p digits) | always, as the context says, deterministically | measurement, engineering, IoT |
 | **Binary float** | IEEE 754 doubles | inexact | inexact | implicit, binary | interop only: read as the shortest decimal at the boundary, never a conformant precision |
@@ -47,7 +49,7 @@ The rule that selects a representation for a profile:
 
 Among the representations left, the choice is cost.
 
-## 3. Dimension (also in the profile, with its own representations)
+## 3. Dimension (a level in the profile, with its own representations)
 
 | Choice | Holds | Static (in the types) | Dynamic (a vector or map) |
 | --- | --- | --- | --- |
@@ -58,4 +60,4 @@ Among the representations left, the choice is cost.
 Static and dynamic dimensions must refuse the same operations: the types are one more representation, and their
 refusals are checked against the suite's `refused` cases.
 
-<!-- reviewed at spec 0.2.1, content 12afb96ff261ef16 -->
+<!-- reviewed at spec 0.2.2, content cc088f734d82615f -->

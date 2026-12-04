@@ -29,6 +29,10 @@
       "dimension": "s^-1",
       "factor": "9192631770"
     },
+    "[K_cd]": {
+      "dimension": "cd·kg^-1·m^-2·s^3",
+      "factor": "683"
+    },
     "eV": {
       "dimension": "kg·m^2·s^-2",
       "factor": "801088317/5000000000000000000000000000"

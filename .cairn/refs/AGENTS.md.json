@@ -1,0 +1,52 @@
+{
+  "refs": [
+    {
+      "hash": "7d1e043951dc5b153e67fa767678f07b3c7174ff016cd74e0224b0e7d6778362",
+      "target": "docs/choosing.md"
+    },
+    {
+      "hash": "248e7e4069a4f164074e32cebb77fdb8fa6e62fab77c51e7918023ee0ca9363d",
+      "target": "docs/capabilities.md"
+    },
+    {
+      "hash": "384e0ab505cc06f9d9ad6ddfdd54ba85a9c00bcbfde24b34fdf8405afb96dbe6",
+      "target": "spec/choices.json"
+    },
+    {
+      "hash": "bb4ea2aa866ebe305361d6e0c5532c27d423cc1d703bfd9d6983a57601438188",
+      "target": "docs/persistence.md"
+    },
+    {
+      "hash": "4c9236c62fbe51622f5f8c946b191988bea93a9c958fd9202dd3edc8f5c139eb",
+      "target": "spec/regressions/operations.jsonl"
+    },
+    {
+      "hash": "422d02aa290ff31f7c35cb5f78ba5b057860cb3b36c16d7819be5f7bc1383d05",
+      "target": "docs/failure-classes.md"
+    },
+    {
+      "hash": "37fd287fc99e439972b5c57a88bde67d7de14cfd4c6a9ac45cfd196aa3f06f6d",
+      "target": "tools/check.sh"
+    },
+    {
+      "hash": "0c4d9ba661309d2d4ea5e8913ad6e29f98d943a6476bd4ad6c742443bc9b2976",
+      "target": "spec/groups.json"
+    },
+    {
+      "hash": "6aa2d5d001b959f0511d7ed41ca8fdd2e2847a582b455bc964b20e44775dbae6",
+      "target": "spec/version.json"
+    },
+    {
+      "hash": "5a05577b0423d23b424cea4b2d5bfe96ff77c75906d60cc4bcee11db6d1075dd",
+      "target": "docs/decisions.md"
+    },
+    {
+      "hash": "8b237819fdb9548e372b5d0edaf5b070c75984dc16daa9fb0618b56e58fa41bf",
+      "target": "spec/anchors/sources.json"
+    },
+    {
+      "hash": "110af45d91097cfbfed5b0fd29c8b5881f8dbdcab402066ba0b0ca2bd68491a4",
+      "target": "spec/anchors/operations.jsonl"
+    }
+  ]
+}

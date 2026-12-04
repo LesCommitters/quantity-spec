@@ -1,0 +1,5 @@
+{
+  "roots": ["docs", "."],
+  "ignore": [".lake/**", "out/**", "dist/**", ".cache/**", "node_modules/**"],
+  "checks": { "summaries": false, "links": true }
+}

@@ -1,0 +1,8 @@
+{
+  "refs": [
+    {
+      "hash": "95cc67ce38e8ae3adbea794a6cd6196db2cf0a5e3c9d4e171cb1a5bc8f66368d",
+      "target": "../QuantitySpec/Generate.lean"
+    }
+  ]
+}

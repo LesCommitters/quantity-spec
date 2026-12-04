@@ -1,0 +1,20 @@
+{
+  "refs": [
+    {
+      "hash": "5a05577b0423d23b424cea4b2d5bfe96ff77c75906d60cc4bcee11db6d1075dd",
+      "target": "docs/decisions.md"
+    },
+    {
+      "hash": "248e7e4069a4f164074e32cebb77fdb8fa6e62fab77c51e7918023ee0ca9363d",
+      "target": "docs/capabilities.md"
+    },
+    {
+      "hash": "2b315f1264da4268629320ffdb1f9d829968a0981783b00295b4553d14e30ce4",
+      "target": "schema/case.schema.json"
+    },
+    {
+      "hash": "37fd287fc99e439972b5c57a88bde67d7de14cfd4c6a9ac45cfd196aa3f06f6d",
+      "target": "tools/check.sh"
+    }
+  ]
+}

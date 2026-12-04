@@ -54,4 +54,4 @@ The target design; the status is as of spec 0.2.1 (docs/build-plan.md gives the 
 | Domains (21–25) | brief → capabilities page → profile → the suite's cases of that capability |
 | Implement (26) | capabilities page, built from spec/ and checked current |
 
-<!-- reviewed at spec 0.2.1, content da958fac9ff5cba7 -->
+<!-- reviewed at spec 0.2.2, content da958fac9ff5cba7 -->

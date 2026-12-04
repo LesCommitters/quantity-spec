@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "operation-case.schema.json",
+  "$id": "case.schema.json",
   "title": "Case",
   "description": "One line of a generated suite: an operation (or a sequence of commands) on quantities, and its exact outcome. Validated against every generated suite by tools/check.sh.",
   "type": "object",
@@ -25,12 +25,12 @@
     },
     "unit": {
       "type": "string",
-      "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, pow: a unit to convert the result into (`km/h`). Levels and gains: the logarithmic unit."
+      "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, multiply, pow: a unit to convert the result into (`km/h`); sumAll: the unit of the sum, needed when there are no terms; write: the unit written in. level, levelRounded: the logarithmic unit."
     },
     "scale": {
       "type": "integer",
       "minimum": 0,
-      "description": "convertRounded, divideRounded: decimals of the unit kept."
+      "description": "convertRounded, divideRounded, levelRounded, levelSumRounded, levelDifferenceRounded, levelMeanRounded: decimals of the unit kept."
     },
     "mode": {
       "type": "string",
@@ -45,7 +45,7 @@
           "$ref": "#/$defs/rational"
         }
       ],
-      "description": "pow: the exponent, an integer, or a rational as a reduced fraction (`1/2`: a square root)."
+      "description": "pow: the exponent, an integer, or a rational as a reduced fraction (`1/2`: a square root). plusMonths: the whole number of calendar months added."
     },
     "ratios": {
       "type": "array",
@@ -93,13 +93,6 @@
         }
       }
     },
-    "choice": {
-      "type": "object",
-      "description": "The alternatives this case belongs to, by choice point (spec/choices.json); absent, it belongs to all.",
-      "additionalProperties": {
-        "type": "string"
-      }
-    },
     "levels": {
       "type": "object",
       "additionalProperties": {
@@ -117,7 +110,7 @@
     },
     "kind": {
       "type": "string",
-      "description": "level: power or root-power; otherwise unused."
+      "description": "level, levelRounded, and convertRounded between logarithmic units: power or root-power."
     },
     "policy": {
       "enum": [

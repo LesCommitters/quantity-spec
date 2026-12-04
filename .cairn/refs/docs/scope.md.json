@@ -1,0 +1,12 @@
+{
+  "refs": [
+    {
+      "hash": "248e7e4069a4f164074e32cebb77fdb8fa6e62fab77c51e7918023ee0ca9363d",
+      "target": "capabilities.md"
+    },
+    {
+      "hash": "919130fb337a513ff5cf46b5c11ed431d58c208cee67f77e7a1505c63343827f",
+      "target": "next-specs.md"
+    }
+  ]
+}

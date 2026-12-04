@@ -37,6 +37,9 @@ cmp -s out/suites.lock suites.lock || { echo "suites.lock: the suites changed (d
 lake build docs >/dev/null
 ./.lake/build/bin/docs out/exact.jsonl out/capabilities.md
 cmp -s out/capabilities.md docs/capabilities.md || { echo "docs/capabilities.md is stale: run lake exe docs out/exact.jsonl docs/capabilities.md"; exit 1; }
+# links, heading anchors and what links point at (cairn, pinned); Node is required, never skipped
+command -v npx >/dev/null || { echo "Node (npx) is required: cairn checks the links and what they point at"; exit 1; }
+npx -y @sledorze/cairn@0.14.0 check --refs >out/cairn.log 2>&1 || { cat out/cairn.log; exit 1; }
 # the decisions log is append-only: the committed entries are a prefix of the current file
 if git rev-parse HEAD >/dev/null 2>&1; then
   git show HEAD:docs/decisions.md | sed '/^<!-- dated record/,$d' > out/decisions.head

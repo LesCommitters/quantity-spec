@@ -1,17 +1,30 @@
 # Changelog
 
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
-change are in docs/decisions.md.
+change are in [docs/decisions.md](docs/decisions.md).
+
+## 0.2.2
+
+No outcome of a 0.2.1 case changed (checked case by case); found by an independent review for drift.
+
+- One case per `about`, as the schema says: a case reached twice (a seed that is also a captured test) is one case
+  with its tags joined (42,446 cases became 42,337 in `exact`); two different cases under one name stop the build.
+- The seventh defining constant, `[K_cd]` = 683 lm/W, in spec/vocabulary/constants.json, with its test (C192).
+- The schema: the never-generated `choice` field removed; `$id` is the file's name; `n`, `scale`, `unit` and `kind`
+  name every operation that uses them.
+- Checks: a field's description names every operation the suite uses it with; a bare file name names a file of the
+  repository; links, heading anchors and what links point at are checked by cairn (@sledorze/cairn 0.14.0, Node
+  required).
 
 ## 0.2.1
 
 No outcome of a 0.2 case changed (checked against the v0.2 release assets, case by case).
 
-- Round trips are a generation class: their cases carry `class:round-trips`; one test captured (C232, NIST SP 811
+- Round trips are a generation class: their cases carry `class:round-trips`; one test captured (C191, NIST SP 811
   7.1: a value is independent of its writing).
 - The reasons' precedence published as the oracle applies it: `unsupported` first (a level answers before the
   operation). The schema listed it last.
-- The outcome formats have one source, the schema; docs/capabilities.md renders them from it (its reasons line was
+- The outcome formats have one source, the schema; [docs/capabilities.md](docs/capabilities.md) renders them from it (its reasons line was
   empty).
 
 ## 0.2
@@ -45,7 +58,7 @@ New capabilities and operations:
 Contract:
 
 - Licensed under the Apache License 2.0.
-- schema/case.schema.json describes every generated case (it described 55% of them); tools/check.sh validates every
+- [schema/case.schema.json](schema/case.schema.json) describes every generated case (it described 55% of them); [tools/check.sh](tools/check.sh) validates every
   suite against it.
 - suites.lock records each profile's suite (cases, SHA-256): a change of outcome fails the check until the lock, and
   the version, are updated.
@@ -55,4 +68,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.2.1, content 187e9f5b5c7c654c -->
+<!-- reviewed at spec 0.2.2, content b13a928325cd99d1 -->

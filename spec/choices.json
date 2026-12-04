@@ -1,5 +1,5 @@
 {
-  "about": "Where the mathematics leaves a decision, the specification offers alternatives, each value-normal and each with its trade-off; an implementation selects one per choice point (implementation.json, `choices`) and is checked against that alternative's cases. A case with `choice` belongs to that alternative; a case without it to every one. The first alternative is the default.",
+  "about": "Where the mathematics leaves a decision, the specification offers alternatives, each value-normal and each with its trade-off; the first alternative is the default and the oracle's; another is selected as a level of the profile (`levels`, by the same name), and a case's `levels` gives the outcome accepted under it.",
   "choices": {
     "quotients": {
       "question": "What does a quotient or a negative power return when its value has no finite decimal form?",

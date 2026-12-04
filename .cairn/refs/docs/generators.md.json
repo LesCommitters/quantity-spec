@@ -1,0 +1,20 @@
+{
+  "refs": [
+    {
+      "hash": "500fd741d816c1a74f3b0e0ea910d0faf6f1e16b4a01c61353871d91374aeb22",
+      "target": "../spec/representations.json"
+    },
+    {
+      "hash": "4fc445a280bfb79164238580347b4ae2f3772556aa3b067f68fb45d885c5962d",
+      "target": "../spec/seeds/boundaries.json"
+    },
+    {
+      "hash": "0c4d9ba661309d2d4ea5e8913ad6e29f98d943a6476bd4ad6c742443bc9b2976",
+      "target": "../spec/groups.json"
+    },
+    {
+      "hash": "a9d46c7e72a2824d8f5eeca521bfcbe88dfda6e22d0ddb493187bc4f62d8047f",
+      "target": "spike-mutation.md"
+    }
+  ]
+}

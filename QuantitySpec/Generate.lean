@@ -578,6 +578,30 @@ def main (args : List String) : IO UInt32 := do
     match levelsOf ctx.units c (c.getObjValD "expect") with
     | [] => c
     | ls => withFields c [("levels", Json.mkObj ls)]
+  -- `about` names a case in results: one case per name. A case reached twice (a seed that is also a test, a
+  -- regression or an anchor) is one case with its tags joined; two different cases under one name stop the build
+  let tags := ["finding", "regression", "anchor", "features"]
+  let untagged (c : Json) : Json := match c with
+    | .obj kv => .obj (tags.foldl (fun m k => m.erase k) kv)
+    | j => j
+  let mut index : Std.HashMap String Nat := {}
+  let mut merged : Array Json := #[]
+  for c in out do
+    let about := (str? c "about").getD ""
+    match index.get? about with
+    | none => index := index.insert about merged.size; merged := merged.push c
+    | some i =>
+      let first := merged[i]!
+      if untagged first != untagged c then
+        throw (IO.userError s!"two different cases named {about}: {(untagged first).compress} and {(untagged c).compress}")
+      let fs := (first.getObjValD "features").getArr?.toOption.getD #[]
+      let more := ((c.getObjValD "features").getArr?.toOption.getD #[]).filter (!fs.contains ·)
+      let mut joined := withFields first [("features", Json.arr (fs ++ more))]
+      for k in ["finding", "regression", "anchor"] do
+        if (first.getObjVal? k).toOption.isNone then
+          if let some v := (c.getObjVal? k).toOption then joined := withFields joined [(k, v)]
+      merged := merged.set! i joined
+  out := merged
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
   return 0

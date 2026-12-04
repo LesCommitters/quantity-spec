@@ -1,0 +1,8 @@
+{
+  "refs": [
+    {
+      "hash": "2b315f1264da4268629320ffdb1f9d829968a0981783b00295b4553d14e30ce4",
+      "target": "../schema/case.schema.json"
+    }
+  ]
+}

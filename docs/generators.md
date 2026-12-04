@@ -51,7 +51,7 @@ reduced fraction on large coprime parts; a fixed quantum at one quantum from a w
 
 So the suite for a configuration is a **union of components, each selected by the configuration**: the profile's
 operations, choices and extensions (seeds, families, laws, limits, expectations); the groups of the public writings;
-and the boundary families of each representation the profile names (`spec/representations.json`). A union alone is
+and the boundary families of each representation the profile names ([`spec/representations.json`](../spec/representations.json)). A union alone is
 not enough, since faults arise where components meet (a change of unit on a value at 2^53): every component's seeds
 go through every orbit strategy, so components are crossed, not only joined. Covering arrays will make the crossing
 systematic.
@@ -61,14 +61,14 @@ representation to the catalogue changes no other profile's suite (the `exact` an
 bytes when the catalogue was added).
 
 ## Next steps
-1. ~~Value generators by boundary class~~: done, `spec/seeds/boundaries.json` (classes × operation templates, then orbits).
-2. A covering-array strategy over the factors in `spec/groups.json`: not yet.
+1. ~~Value generators by boundary class~~: done, [`spec/seeds/boundaries.json`](../spec/seeds/boundaries.json) (classes × operation templates, then orbits).
+2. A covering-array strategy over the factors in [`spec/groups.json`](../spec/groups.json): not yet.
 3. Edge bias in the sampled strategy: not yet.
 4. A shrinker for failing orbits; the regression format already records seed and class: not yet.
 5. A mutant generator for the TypeScript and Lean libraries, and the score as the measure: not yet (one spike,
-   docs/spike-mutation.md).
+   [docs/spike-mutation.md](spike-mutation.md)).
 
 Added since: families by class (spec/seeds/families.json), laws with conditions (spec/laws.json), and model-based
 sequences for the state machines (spec/seeds/sequences.json).
 
-<!-- reviewed at spec 0.2.1, content af4be6a2f96605f7 -->
+<!-- reviewed at spec 0.2.2, content 5e6131bd2c187c8c -->

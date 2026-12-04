@@ -288,4 +288,16 @@ checked by nothing. A dispute now states the field's answer (`expect`, from the 
 1 m = 1250/381 ft exactly), which the oracle must give; a dispute naming no anchor, or whose anchor the oracle now
 agrees with, stops the build as stale.
 
+## D32. An independent review for drift; cairn for links and what they point at
+
+A reviewer given the repository and not our conclusions found eleven drifts the checks missed, among them: `about`
+said unique and 108 names repeated; a CHANGELOG test number that does not exist (C232 for C191); seven defining
+constants claimed and six defined; files named without a `/` (operations.json, implementation.json) that do not
+exist; schema fields whose descriptions left out operations using them; a README and brief describing profile keys
+no profile has. Each was fixed against the theory (K_cd added, not the claim cut), and where a rule could see it, a
+rule now does: one case per `about` (the generator), fields against their users and bare file names (`lake exe
+docs`). Links, heading anchors and the content links point at are checked by @sledorze/cairn, pinned at 0.14.0:
+Node is now required by tools/check.sh, never skipped when missing, since a skipped check is invisible. File
+citations in prose became links so that cairn tracks them.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

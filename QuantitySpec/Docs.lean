@@ -219,6 +219,20 @@ def main (args : List String) : IO UInt32 := do
   for part in ((← IO.FS.readFile "docs/next-specs.md").splitOn "(D").drop 1 do
     let n := (part.takeWhile Char.isDigit).toString
     if !n.isEmpty && !(decisions.splitOn s!"## D{n}.").length > 1 then drift := drift.push s!"docs/next-specs.md: no decision D{n}"
+  -- a field whose description opens with an operation names every operation the suite uses it with
+  let opNames := strs ((defs.getObjValD "op").getObjValD "enum")
+  let words (t : String) : List String := (String.ofList (t.toList.map fun c => if c.isAlphanum || c == '-' then c else ' ')).splitOn " "
+  match schema.getObjValD "properties" with
+  | .obj props =>
+    for (field, fdef) in props.toList do
+      let w := words (str fdef "description")
+      -- operation-specific: the description opens with an operation's name
+      if !(w.head?.map opNames.contains).getD false then continue
+      let users := cases.toList.filterMap fun c =>
+        if (c.getObjVal? field).toOption.isSome then (c.getObjValAs? String "op").toOption else none
+      for o in users.eraseDups do
+        if !w.contains o then drift := drift.push s!"schema: the field {field} is used by {o}, which its description does not name"
+  | _ => pure ()
   -- one order of reasons: the oracle's, published by the schema
   let schemaReasons := strs ((defs.getObjValD "reason").getObjValD "enum")
   if schemaReasons != Spec.reasons then
@@ -257,6 +271,16 @@ def main (args : List String) : IO UInt32 := do
     if !k.isEmpty && !codecs.contains k then drift := drift.push s!"case {str c "about"}: no codec {k}"
   -- every repository path the prose, schemas, profiles and tools mention exists (decisions.md is a dated log;
   -- a path followed by "(in units-golden)" is another repository's)
+  let rec walk (dir : System.FilePath) (fuel : Nat) : IO (List String) := do
+    match fuel with
+    | 0 => return []
+    | n + 1 =>
+      let mut acc : List String := []
+      for e in ← dir.readDir do
+        if [".git", ".lake", "out", "dist", ".cache", "node_modules"].contains e.fileName then continue
+        if ← e.path.isDir then acc := acc ++ (← walk e.path n) else acc := e.fileName :: acc
+      return acc
+  let baseNames ← walk "." 8
   let pathChar (c : Char) : Bool := c.isAlphanum || c == '_' || c == '.' || c == '/' || c == '-' || c == '*'
   let mut texts : Array System.FilePath := #["README.md", "AGENTS.md", "CHANGELOG.md", "llms.txt", "docs/capabilities.md"]
   for dir in ["docs", "schema", "spec", "spec/vocabulary", "spec/seeds", "profiles", "tools"] do
@@ -273,7 +297,12 @@ def main (args : List String) : IO UInt32 := do
         if after.length > 0 && (after.front.isAlphanum) then continue
         let stem : String := String.mk (before.toList.reverse.takeWhile pathChar).reverse
         let tok := stem ++ ext
-        if !tok.contains '/' || tok.contains '*' then continue
+        if tok.contains '*' then continue
+        -- a bare file name names some file of the repository
+        if !tok.contains '/' then
+          let lead0 : List Char := (before.toList.reverse.drop stem.length).take 1
+          if tok.front.isAlphanum && lead0 != ['$'] && lead0 != ['{'] && !baseNames.contains tok then drift := drift.push s!"{f}: no file named {tok}"
+          continue
         -- generated (out/, dist/, .cache/), or built from a shell variable
         if tok.startsWith "out/" || tok.startsWith "dist/" || tok.startsWith ".cache/" then continue
         let lead : List Char := (before.toList.reverse.drop stem.length).take 1

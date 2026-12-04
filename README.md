@@ -22,8 +22,8 @@ in which order to build it.
       trade-off.
    5. *Data*: vocabularies with cited factors (BIPM, NIST), currency rates with dates, calendars; versioned.
    6. *Cost model*: bounds in the size of the writing (digits in and out), from complexity theory (D19).
-2. **A profile is what everything selects**: operations, choices, capabilities, vocabulary version, specification
-   version, under a versioned URI. The test suite is cut from the specification by the profile, mechanically.
+2. **A profile is what everything selects**: the operations, the levels declared (partial support of a capability,
+   or the alternative of a choice point), the representations, and the specification version, under a versioned URI. The test suite is cut from the specification by the profile, mechanically.
 3. **Persistence**: a stored value (or an envelope) carries its `profile` and `requires: [features]`, each feature
    `compat`, `ro_compat` or `incompat`; a reader hydrates only what its profile covers and refuses the rest (fail
    closed). Designed (docs/persistence.md), not yet in the suites.
@@ -33,13 +33,13 @@ in which order to build it.
 5. **Tests in layers**: seeds (expected outcomes from the oracle), generators for every group (orbit cases need no
    oracle: same outcome as the seed), one property-testing interpreter per language, and a ratchet of frozen, shrunk
    counterexamples. Adequacy is to be measured by mutation score, starting with the historic bugs (one spike so far,
-   docs/spike-mutation.md).
+   [docs/spike-mutation.md](docs/spike-mutation.md)).
 6. **Representations are free**: any encoding whose map to values is a morphism, whose fibres pass the generators,
    and whose costs meet the model. Users select operations, choices and observers, never groups: the groups are
    fixed by the physics, and a representation only trades cost.
 7. **The specification exposes itself**, not only its tests: the structure, groups, operations, choices, data and
    any selected profile are canonical JSON, and the generators of the test data are part of it. The cases and
-   regressions have JSON Schemas (`schema/`); the other spec files are held by the drift checks of `tools/check.sh`.
+   regressions have JSON Schemas (`schema/`); the other spec files are held by the drift checks of [`tools/check.sh`](tools/check.sh).
    Anyone may write an interpreter, a generator or a library in any language against that JSON, without reading
    another library's code.
 8. **An AI brief** (`AGENTS.md`, `llms.txt`) guides a developer from domain questions to a profile, the suite cut,
@@ -49,13 +49,15 @@ in which order to build it.
 
 A **suite** is a JSON Lines file: one case per line, each valid against
 [schema/case.schema.json](schema/case.schema.json). Get it from a release (`<profile>.jsonl.gz`, built by
-`tools/release.sh`) or generate it (below), and check its SHA-256 against [suites.lock](suites.lock): the same
+[`tools/release.sh`](tools/release.sh)) or generate it (below), and check its SHA-256 against [suites.lock](suites.lock): the same
 specification version and profile give the same bytes.
 
 A runner, in any language:
 
-1. **Selects by features.** Each case lists `features`; a library runs the cases of the capabilities and levels it
-   claims ([docs/capabilities.md](docs/capabilities.md)) and reports the rest as not claimed, never as passed.
+1. **Runs the suite of its profile**, cut by the profile's operations, every case: a capability supported in part is
+   declared as a level (step 3), never by skipping cases ([docs/capabilities.md](docs/capabilities.md)). `features`
+   say where a case comes from (`class:`, `boundary:`, `anchors`, and `capability:` on the literature tests), for
+   reports.
 2. **Evaluates** `op` on `args` (writings such as `1.5 km`, or the argument forms of the schema) with the case's
    parameters (`unit`, `scale`, `mode`, `n`, `ratios`, `parts`, `logic`, …), or runs `steps` on `model` for a
    `sequence`.
@@ -108,14 +110,14 @@ tools/check.sh   # every profile generated twice, byte-identical, valid against 
 tools/release.sh # the release assets: gzipped suites and their SHA-256, matching suites.lock
 ```
 
-The oracle (`QuantitySpec/Oracle.lean`) evaluates any case on values; the generator (`QuantitySpec/Generate.lean`)
+The oracle ([`QuantitySpec/Oracle.lean`](QuantitySpec/Oracle.lean)) evaluates any case on values; the generator ([`QuantitySpec/Generate.lean`](QuantitySpec/Generate.lean))
 expands the seeds, families, laws, limits and regressions of `spec/`, adds orbits by the strategies of
-`spec/groups.json` and seeded samples, takes every expectation from the oracle, and stops if an orbit disagrees with
+[`spec/groups.json`](spec/groups.json) and seeded samples, takes every expectation from the oracle, and stops if an orbit disagrees with
 its seed or a law's sides disagree.
 
 ## Licence
 
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
-Arithmetic testcases are not part of this repository: `tools/fetch-gda.sh` fetches them, under their own terms.
+Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.2.1, content 3722f7b9f25cae49 -->
+<!-- reviewed at spec 0.2.2, content 3ca4c9f36e3696c9 -->
