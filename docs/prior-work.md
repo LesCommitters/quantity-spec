@@ -24,4 +24,4 @@ Search summaries and recollection; to be confirmed against the sources before ci
 - **Profiles and features**: W3C Content Negotiation by Profile; Delta Lake reader and writer features; ext4 feature
   classes; Avro schema resolution; FHIR `meta.profile`; BIPM D-SI.
 
-<!-- reviewed at spec 0.2.3, content 7c9723c71a789326 -->
+<!-- reviewed at spec 0.2.4, content 7c9723c71a789326 -->

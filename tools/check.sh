@@ -37,6 +37,8 @@ cmp -s out/suites.lock suites.lock || { echo "suites.lock: the suites changed (d
 lake build docs >/dev/null
 ./.lake/build/bin/docs out/exact.jsonl out/capabilities.md
 cmp -s out/capabilities.md docs/capabilities.md || { echo "docs/capabilities.md is stale: run lake exe docs out/exact.jsonl docs/capabilities.md"; exit 1; }
+# vendored files are verbatim copies of their pinned origin (spec/vendored.json)
+shasum -a 256 -c spec/vendored.sha256 >/dev/null 2>&1 || { echo "a vendored file was edited: copy it anew from its origin (spec/vendored.json)"; shasum -a 256 -c spec/vendored.sha256; exit 1; }
 # links, heading anchors and what links point at (cairn, pinned); Node is required, never skipped
 command -v npx >/dev/null || { echo "Node (npx) is required: cairn checks the links and what they point at"; exit 1; }
 npx -y @sledorze/cairn@0.14.0 check --refs >out/cairn.log 2>&1 || { cat out/cairn.log; exit 1; }

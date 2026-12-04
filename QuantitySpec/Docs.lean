@@ -235,6 +235,29 @@ def main (args : List String) : IO UInt32 := do
       for o in users.eraseDups do
         if !w.contains o then drift := drift.push s!"schema: the field {field} is used by {o}, which its description does not name"
   | _ => pure ()
+  -- the codecs speak the vocabulary of the files they come with: option keys of the default notation, defined features
+  let codecs ← readJson (spec / "codecs.json")
+  let notationKeys := match ((← readJson (spec / "options.json")).getObjValD "notation") with
+    | .obj kv => kv.toList.map (fun (p : String × Json) => p.1) | _ => []
+  let featureNames := match ← readJson (spec / "features.json") with
+    | .obj kv => kv.toList.map (fun (p : String × Json) => p.1) | _ => []
+  match codecs with
+  | .obj kv =>
+    for (name, cdc) in kv.toList do
+      for ft in strs (cdc.getObjValD "features") do
+        if !featureNames.contains ft then drift := drift.push s!"codec {name}: feature {ft} is not defined in spec/features.json"
+      match cdc.getObjValD "options" with
+      | .obj o => for (k, _) in o.toList do
+          if !notationKeys.contains k then drift := drift.push s!"codec {name}: option {k} is not a key of the notation in spec/options.json"
+      | _ => pure ()
+  | _ => pure ()
+  -- the vendored files: one list, in spec/vendored.json and spec/vendored.sha256 alike
+  let vendored := match ((← readJson (spec / "vendored.json")).getObjValD "files") with
+    | .obj kv => kv.toList.map (fun (p : String × Json) => p.1) | _ => []
+  let hashed := ((← IO.FS.readFile (spec / "vendored.sha256")).splitOn "\n").filterMap fun l =>
+    match l.splitOn "  " with | [_, f] => some f | _ => none
+  if vendored.mergeSort (· < ·) != hashed.mergeSort (· < ·) then
+    drift := drift.push s!"spec/vendored.json lists {vendored}, spec/vendored.sha256 hashes {hashed}"
   -- one order of reasons: the oracle's, published by the schema
   let schemaReasons := strs ((defs.getObjValD "reason").getObjValD "enum")
   if schemaReasons != Spec.reasons then
@@ -333,6 +356,28 @@ def main (args : List String) : IO UInt32 := do
     | .frozen body h => if h != fnv64 body then drift := drift.push s!"{f}: a frozen record, edited"
     | .log => pure ()
     | .none => drift := drift.push s!"{f}: no review stamp: review it, then restamp (lake exe docs --restamp {f})"
+  -- no orphan data: every file of spec/ is read by the code or named by another file
+  let rec specFiles (dir : System.FilePath) (fuel : Nat) : IO (List System.FilePath) := do
+    match fuel with
+    | 0 => return []
+    | n + 1 =>
+      let mut acc : List System.FilePath := []
+      for e in ← dir.readDir do
+        if ← e.path.isDir then acc := acc ++ (← specFiles e.path n) else acc := e.path :: acc
+      return acc
+  let mut corpus : Array (System.FilePath × String) := #[]
+  for dir in ["QuantitySpec", "tools", "docs", "schema", "spec", "spec/vocabulary", "spec/seeds", "spec/findings",
+      "spec/anchors", "spec/regressions", "profiles"] do
+    for e in ← System.FilePath.readDir dir do
+      if !(← e.path.isDir) then corpus := corpus.push (e.path, ← IO.FS.readFile e.path)
+  for top in ["README.md", "AGENTS.md", "llms.txt", "CHANGELOG.md"] do
+    corpus := corpus.push (top, ← IO.FS.readFile top)
+  for f in ← specFiles "spec" 4 do
+    let path := f.toString
+    let base := f.fileName.getD ""
+    let named := corpus.any fun (g, t) => g.toString != path &&
+      ((t.splitOn path).length > 1 || (t.splitOn s!"\"{base}\"").length > 1 || (t.splitOn s!"/ \"{base}\"").length > 1)
+    if !named then drift := drift.push s!"{path}: read by no code and named by no file"
   for d in drift.toList.take 20 do IO.eprintln s!"drift: {d}"
   if drift.size > 20 then IO.eprintln s!"drift: … {drift.size - 20} more"
   return (if drift.isEmpty then 0 else 1)

@@ -3,6 +3,21 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.2.4
+
+No outcome of a 0.2.3 case changed (checked case by case). From a third independent review (the seeds, regressions,
+representations, kinds and calendar) and an inventory of every spec file:
+
+- Representation families that claimed more than they generated now generate it: sums across units whose factors have
+  numerators (`factor-numerators-summed`), sums of fractions with large coprime denominators (`large-coprime-sums`),
+  and allocations of amounts one quantum below, at and above a whole (`quantum-edges-allocated`); the other
+  descriptions say what their values are (exponents far apart or equal; 2^52 + 1/2 beside 2^53; half-quantum ties).
+  The `exponent-edges` cases are renamed (`, exponent edges`).
+- The codec features are defined: spec/features.json, vendored with spec/codecs.json and spec/options.json from
+  units-golden (CC0) at a pinned commit (spec/vendored.json), each checked against spec/vendored.sha256.
+- Checks: vendored files unedited; codec features and option keys defined by the files vendored with them; no spec
+  file read by no code and named by no file (spec/vocabulary/calendar.json is now cited by the oracle it describes).
+
 ## 0.2.3
 
 No outcome of a 0.2.2 case changed (checked case by case); found by a second independent review, of the data against
@@ -86,4 +101,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.2.3, content e5cf624d6a72c13b -->
+<!-- reviewed at spec 0.2.4, content ff62532f2bfc6f7d -->

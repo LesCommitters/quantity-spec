@@ -28,4 +28,4 @@ A stored quantity, or an envelope around many, carries:
 
 No unit standard found records the unit-system version on each stored value: this is new.
 
-<!-- reviewed at spec 0.2.3, content 93187778b66cd493 -->
+<!-- reviewed at spec 0.2.4, content 93187778b66cd493 -->

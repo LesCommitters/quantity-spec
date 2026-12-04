@@ -15,10 +15,18 @@
         },
         {
           "name": "factor-numerators-compared",
-          "covers": "comparisons and sums across units whose factors have numerators other than one",
+          "covers": "comparisons across units whose factors have numerators other than one",
           "op": "compare",
           "template": { "args": [{ "of": "{x}", "in": "{t}" }, "{y}"] },
           "about": "{x} in units of {t} compared with {y}",
+          "vary": { "x": ["1 km", "7 m"], "t": ["2/3", "3/7"], "y": ["1000 m", "7 m", "1 mi"] }
+        },
+        {
+          "name": "factor-numerators-summed",
+          "covers": "sums across units whose factors have numerators other than one",
+          "op": "sum",
+          "template": { "args": [{ "of": "{x}", "in": "{t}" }, "{y}"] },
+          "about": "{x} in units of {t} + {y}",
           "vary": { "x": ["1 km", "7 m"], "t": ["2/3", "3/7"], "y": ["1000 m", "7 m", "1 mi"] }
         }
       ]
@@ -29,10 +37,10 @@
       "families": [
         {
           "name": "exponent-edges",
-          "covers": "amounts whose exponents are far apart, and zero at extreme exponents",
+          "covers": "amounts whose exponents are far apart or equal, and zero at extreme exponents",
           "op": "sum",
           "template": { "args": ["{a}", "{b}"] },
-          "about": "{a} + {b}, exponents far apart",
+          "about": "{a} + {b}, exponent edges",
           "vary": { "a": ["0e-900 m", "0e900 m", "1e-900 m", "1e900 m"], "b": ["1 m", "1e-899 m", "0 m"] }
         }
       ]
@@ -43,7 +51,7 @@
       "families": [
         {
           "name": "safe-integer-edges",
-          "covers": "digits around 2^53, where the digits change representation, in sums and products",
+          "covers": "digits around 2^53, where the digits change representation, and 2^52 + 1/2, where a double's fractional bits run out, in sums",
           "op": "sum",
           "template": { "args": ["{a} m", "{b} m"] },
           "about": "{a} m + {b} m, around 2^53",
@@ -65,10 +73,18 @@
       "families": [
         {
           "name": "large-coprime-parts",
-          "covers": "quotients and sums whose reduced parts are large and coprime (gcd cost, no cancellation)",
+          "covers": "quotients whose reduced parts are large and coprime (gcd cost, no cancellation)",
           "op": "divide",
           "template": { "args": ["{a} m", "{b} s"] },
           "about": "{a} m ÷ {b} s, large coprime parts",
+          "vary": { "a": ["1000000007", "998244353"], "b": ["999999937", "1000000009"] }
+        },
+        {
+          "name": "large-coprime-sums",
+          "covers": "sums of fractions whose denominators are large and coprime (the sum's denominator their product)",
+          "op": "sum",
+          "template": { "args": ["1/{a} m", "1/{b} m"] },
+          "about": "1/{a} m + 1/{b} m, large coprime parts",
           "vary": { "a": ["1000000007", "998244353"], "b": ["999999937", "1000000009"] }
         }
       ]
@@ -79,11 +95,19 @@
       "families": [
         {
           "name": "quantum-edges",
-          "covers": "amounts one quantum below, at, and above a whole, rounded and allocated",
+          "covers": "amounts at, below and above half a quantum, near zero and near a whole, both signs, rounded",
           "op": "round",
           "template": { "args": ["{a} m", "0.01 m"], "mode": "{mode}" },
           "about": "{a} m rounded to 0.01 m, {mode}",
           "vary": { "a": ["0.004", "0.005", "0.006", "-0.005", "0.995"], "mode": ["half-even", "half-from-zero", "floor"] }
+        },
+        {
+          "name": "quantum-edges-allocated",
+          "covers": "amounts one quantum below, at and above a whole and around zero, allocated in halves: an odd count of quanta ties",
+          "op": "allocate",
+          "template": { "args": ["{a} m", "0.01 m"], "ratios": [1, 1] },
+          "about": "{a} m allocated by [1, 1] in quanta of 0.01 m",
+          "vary": { "a": ["0.99", "1.00", "1.01", "-0.01", "0.01"] }
         }
       ]
     }

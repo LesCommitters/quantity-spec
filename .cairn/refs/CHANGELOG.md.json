@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "bfe58c3061d146c81907d8a645b4e1d550c7cd17d399d820b13d245610a740a2",
+      "hash": "370ef919cb7837b72316bc1bb5ca8c869f11a8448d15a483acc6a545361dc2a9",
       "target": "docs/decisions.md"
     },
     {
@@ -13,7 +13,7 @@
       "target": "schema/case.schema.json"
     },
     {
-      "hash": "37fd287fc99e439972b5c57a88bde67d7de14cfd4c6a9ac45cfd196aa3f06f6d",
+      "hash": "5d983b991c8450205f60828a62f1650942834413ef74a38fb9b1b147a23be82d",
       "target": "tools/check.sh"
     }
   ]

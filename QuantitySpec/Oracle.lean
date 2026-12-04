@@ -310,7 +310,7 @@ partial def mentions (p : String → Bool) (a : Json) : Bool :=
   | .str _ => ((symbolWritten a).map p).getD false
   | j => if (str? j "op").isSome then mentions p (j.getObjValD "args") else ((symbolWritten j).map p).getD false
 
-/-! ## The calendar: proleptic Gregorian, days counted from 1970-01-01 (H. Hinnant's algorithms) -/
+/-! ## The calendar: proleptic Gregorian, days counted from 1970-01-01 (H. Hinnant's algorithms), as spec/vocabulary/calendar.json states it -/
 
 def isLeap (y : Int) : Bool := y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
 

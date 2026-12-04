@@ -321,4 +321,15 @@ spec cites, Table 8 "Non-SI units", printed page 140) lists 1 Gal = 1 cm/s² = 1
 Pa, as spec/anchors/sources.json had quoted. The citation is restored. A citation is corrected only against the
 primary source it names.
 
+## D35. An inventory of the spec: every file guarded, vendored files pinned
+
+The reviews had covered the rows with expected values; an inventory of every file of spec/ found what none had: the
+codec catalogue and its options copied from units-golden without the file defining the features they name, nothing
+recording where they came from, a calendar description read by nothing, and representation families described as
+covering sums and allocations they never generated. The definitions are vendored with the rest, all three pinned to
+a commit and hashed; a rule keeps every spec file read or named. The families were made to generate what they claimed;
+the allocation family first written (sub-quantum amounts, all refused) was replaced by whole-quantum amounts, where
+allocation's ties are. R0004 is filed C1 where its note describes a crash (C4): regressions are append-only, so it
+stays as recorded and this entry says so.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

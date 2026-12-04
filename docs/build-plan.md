@@ -32,4 +32,4 @@ through the layered suite, in TypeScript and Lean, under two profiles (`quotient
 a small fraction of the 6,748 flat cases. Extensions then come one at a time, each with its feature, its cases and its
 refusals.
 
-<!-- reviewed at spec 0.2.3, content be6af23c2fdb17f6 -->
+<!-- reviewed at spec 0.2.4, content be6af23c2fdb17f6 -->
