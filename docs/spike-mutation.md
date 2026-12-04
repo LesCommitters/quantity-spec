@@ -118,3 +118,28 @@ The harness had the same flaw: its exact-value printer computed 10^(2^51) for a 
     encoder estimates the written length from the value's size, refusing a 300,000-digit value in 0 ms.
 - **Regressions R0002–R0005** were appended: three TypeScript cases and one Lean case, each the smallest case of its
   class as found. Each library has a guard test, red without its fix and green with it.
+
+## Fourth run: boundary classes as data
+
+`spec/seeds/boundaries.json` names six classes of values, each a reason implementations differ, and 23 operation
+templates; the generator crosses them, then each seed with its orbits. The `exact` suite grows from 8,938 to 20,981
+cases. Both libraries pass every profile.
+
+The first nine mutants do not separate the old and new suites, since they model bugs found before. Five new mutants,
+written against the TypeScript representation (amounts as `number` up to 2^53, `bigint` beyond), do:
+
+| Mutant | Without boundary classes | With |
+| --- | --- | --- |
+| M10 an integer sum kept a `number` past 2^53 | survived | killed, once 2^53 − 1 ± 2 was added to the class |
+| M11 a product keeps −0 | survived | survived: equivalent |
+| M12 negation keeps −0 | survived | survived: equivalent |
+| M13 amounts up to 17 digits read as a `number` | survived | killed |
+| M14 `demote` to a `number` up to 2^64 | survived | killed |
+
+- **M10 first survived the classes too.** The class held integers past 2^53, read as `bigint`, but no sum of two
+  `number`s crossing it: a hole in the class, closed with `9007199254740991 m ± 2 m`.
+- **M11 and M12 are equivalent mutants.** With M11 applied, the internal amount is −0, yet format, hash, equality,
+  JSON, sign and `toString` all show 0. A −0 inside is no bug when no observer shows it. The `signed-zero` class stays:
+  a representation that writes `-0` would fail it.
+- Of the 12 non-equivalent mutants, the generated `exact` suite kills 11; M6 alone survives, likely equivalent since
+  the zero fixes.

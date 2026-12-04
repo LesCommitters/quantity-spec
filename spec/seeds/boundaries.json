@@ -1,0 +1,278 @@
+{
+  "about": "Boundary classes of values, each a reason implementations differ: crossed with every operation template ($v the value), then with every orbit. A class names what it covers; a value is a writing (text, or digits and an exponent). Values whose exact form no implementation can hold (non-zero at exponents near the value bound) are limits, in limits.jsonl, not here.",
+  "classes": [
+    {
+      "name": "zero-far",
+      "covers": "zero is zero at every exponent: no power of ten is computed for it, and its exponent bounds nothing",
+      "values": [
+        {
+          "digits": "0",
+          "exponent": 2000000,
+          "unit": "m"
+        },
+        {
+          "digits": "0",
+          "exponent": -2000000,
+          "unit": "m"
+        },
+        {
+          "digits": "0",
+          "exponent": 2251799813685248,
+          "unit": "m"
+        },
+        {
+          "digits": "0",
+          "exponent": -2251799813685248,
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "name": "signed-zero",
+      "covers": "a written minus on zero is zero: no negative zero survives an operation or a writing; a representation that holds a negative zero inside must show no observer it (TypeScript holds one, unobservably: mutants M11 and M12 are equivalent)",
+      "values": [
+        "-0 m",
+        "-0.000 m",
+        "0.000 m"
+      ]
+    },
+    {
+      "name": "beyond-double",
+      "covers": "magnitudes past a binary double's range and precision: overflow, underflow, subnormals",
+      "values": [
+        "1e400 m",
+        "1e-400 m",
+        "1.7976931348623159e308 m",
+        "5e-324 m",
+        "2.5e-324 m"
+      ]
+    },
+    {
+      "name": "beyond-machine-integer",
+      "covers": "integers at and past 2^53, 2^63 and 2^64: the last a double holds and the first it cannot, the signed and unsigned word edges",
+      "values": [
+        "9007199254740991 m",
+        "-9007199254740991 m",
+        "9007199254740993 m",
+        "-9223372036854775809 m",
+        "18446744073709551617 m"
+      ]
+    },
+    {
+      "name": "binary-inexact",
+      "covers": "decimals with no finite binary form: 0.1 + 0.2 is 0.3 exactly",
+      "values": [
+        "0.1 m",
+        "0.7 m",
+        "1.1 m"
+      ]
+    },
+    {
+      "name": "far-apart",
+      "covers": "a sum or comparison across sixty orders of magnitude keeps both ends",
+      "values": [
+        "1e30 m",
+        "1e-30 m",
+        "-1e-30 m"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "op": "sum",
+      "args": [
+        "$v",
+        "1 m"
+      ],
+      "about": "{v} + 1 m"
+    },
+    {
+      "op": "sum",
+      "args": [
+        "0.2 m",
+        "$v"
+      ],
+      "about": "0.2 m + {v}"
+    },
+    {
+      "op": "subtract",
+      "args": [
+        "1 m",
+        "$v"
+      ],
+      "about": "1 m - {v}"
+    },
+    {
+      "op": "sum",
+      "args": [
+        "$v",
+        "2 m"
+      ],
+      "about": "{v} + 2 m"
+    },
+    {
+      "op": "subtract",
+      "args": [
+        "$v",
+        "2 m"
+      ],
+      "about": "{v} - 2 m"
+    },
+    {
+      "op": "compare",
+      "args": [
+        "$v",
+        "0 m"
+      ],
+      "about": "{v} compared with 0 m"
+    },
+    {
+      "op": "compare",
+      "args": [
+        "$v",
+        "1 m"
+      ],
+      "about": "{v} compared with 1 m"
+    },
+    {
+      "op": "min",
+      "args": [
+        "$v",
+        "-1 m"
+      ],
+      "about": "min of {v} and -1 m"
+    },
+    {
+      "op": "max",
+      "args": [
+        "$v",
+        "0 m"
+      ],
+      "about": "max of {v} and 0 m"
+    },
+    {
+      "op": "multiply",
+      "args": [
+        "$v",
+        "3 s"
+      ],
+      "about": "{v} × 3 s"
+    },
+    {
+      "op": "divide",
+      "args": [
+        "$v",
+        "3 s"
+      ],
+      "about": "{v} ÷ 3 s"
+    },
+    {
+      "op": "divide",
+      "args": [
+        "1 m",
+        "$v"
+      ],
+      "about": "1 m ÷ {v}"
+    },
+    {
+      "op": "ratio",
+      "args": [
+        "$v",
+        "3 m"
+      ],
+      "about": "{v} / 3 m"
+    },
+    {
+      "op": "convert",
+      "args": [
+        "$v"
+      ],
+      "unit": "ft",
+      "about": "{v} in ft"
+    },
+    {
+      "op": "convertRounded",
+      "args": [
+        "$v"
+      ],
+      "unit": "ft",
+      "scale": 2,
+      "mode": "half-even",
+      "about": "{v} in ft to 2 decimals"
+    },
+    {
+      "op": "divideRounded",
+      "args": [
+        "$v",
+        "3 s"
+      ],
+      "unit": "m/s",
+      "scale": 2,
+      "mode": "half-even",
+      "about": "{v} ÷ 3 s to 2 decimals of m/s"
+    },
+    {
+      "op": "round",
+      "args": [
+        "$v",
+        "0.01 m"
+      ],
+      "mode": "half-even",
+      "about": "{v} rounded to 0.01 m"
+    },
+    {
+      "op": "pow",
+      "args": [
+        "$v"
+      ],
+      "n": 2,
+      "about": "{v} to the power 2"
+    },
+    {
+      "op": "pow",
+      "args": [
+        "$v"
+      ],
+      "n": -1,
+      "about": "{v} to the power -1"
+    },
+    {
+      "op": "allocate",
+      "args": [
+        "$v",
+        "1 cm"
+      ],
+      "ratios": [
+        1,
+        2
+      ],
+      "about": "{v} allocated by [1, 2] in quanta of 1 cm"
+    },
+    {
+      "op": "split",
+      "args": [
+        "$v",
+        "1 cm"
+      ],
+      "parts": 3,
+      "about": "{v} split in 3 in quanta of 1 cm"
+    },
+    {
+      "op": "sumAll",
+      "args": [
+        "$v",
+        "1 m",
+        "0 m"
+      ],
+      "about": "sum of {v}, 1 m, 0 m"
+    },
+    {
+      "op": "roundTrip",
+      "args": [
+        "$v"
+      ],
+      "codec": "plain",
+      "about": "{v} written with plain and read back"
+    }
+  ]
+}

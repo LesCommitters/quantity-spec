@@ -69,6 +69,21 @@ def argText : Json → String
     | some t, some f => s!"{t} in units of {f}"
     | _, _ => j.compress
 
+/-- A boundary value as text: a writing, or digits and an exponent. -/
+def valueText : Json → String
+  | .str t => t
+  | j => match str? j "digits", (j.getObjValAs? Int "exponent").toOption, str? j "unit" with
+    | some d, some e, some u => s!"{d}e{e} {u}"
+    | _, _, _ => j.compress
+
+/-- A template with `$v` replaced by a value, whole, and `{v}` in text by its writing. -/
+partial def place (v : Json) : Json → Json
+  | .str "$v" => v
+  | .str s => .str (s.replace "{v}" (valueText v))
+  | .arr xs => .arr (xs.map (place v))
+  | .obj kvs => Json.mkObj (kvs.toList.map fun (k, x) => (k, place v x))
+  | j => j
+
 partial def substitute (vars : List (String × String)) : Json → Json
   | .str s => match vars.find? (fun (k, _) => s == "$" ++ k) with
     | some (_, v) => .str v
@@ -218,6 +233,17 @@ def main (args : List String) : IO UInt32 := do
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
       seeds := seeds.push (withFields t [("about", about), ("op", f.getObjValD "op")])
+  -- boundary classes: each value in each template, a seed of its class
+  let mut boundaryOf : Std.HashMap String String := {}
+  let boundaries ← readJson (spec / "seeds" / "boundaries.json")
+  for cls in ← ok "classes" ((boundaries.getObjValD "classes").getArr?) do
+    let name := (str? cls "name").getD ""
+    for v in ← ok "values" ((cls.getObjValD "values").getArr?) do
+      for t in ← ok "templates" ((boundaries.getObjValD "templates").getArr?) do
+        let c := place v t
+        let about := (str? c "about").getD ""
+        boundaryOf := boundaryOf.insert about name
+        seeds := seeds.push c
   -- each seed with its expectation, then its orbit
   let mut rng : Rng := ⟨ctx.seed⟩
   for s in seeds do
@@ -225,7 +251,8 @@ def main (args : List String) : IO UInt32 := do
     let op := (str? s "op").getD ""
     let about := (str? s "about").getD ""
     let expect ← eval s
-    let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}")
+    let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}") ++
+      (boundaryOf.get? about).toList.map (s!"boundary:{·}")
     -- a round trip: the codec as a morphism; it may refuse (a declared observer), so its orbits form no group
     let codecFields : List (String × Json) := if op == "roundTrip" then [("refusable", Json.bool true)] else []
     let codecFeature := if op == "roundTrip" then ["codecs"] else []

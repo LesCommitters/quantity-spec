@@ -59,7 +59,7 @@ representation to the catalogue changes no other profile's suite (the `exact` an
 bytes when the catalogue was added).
 
 ## Next steps
-1. Value generators by boundary class, data-driven in `spec/seeds/families.json`.
+1. ~~Value generators by boundary class~~: done, `spec/seeds/boundaries.json` (classes × operation templates, then orbits).
 2. A covering-array strategy over the factors in `spec/groups.json`.
 3. Edge bias in the sampled strategy.
 4. A shrinker for failing orbits; the regression format already records seed and class.
