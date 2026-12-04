@@ -1,6 +1,8 @@
 # Decisions
 
-All taken on 2026-12-04.
+All taken on 2026-12-04. A log: each entry states what was true when it was taken (its counts, files and
+status); later entries amend earlier ones, never the reverse. What is current is in the spec, the capabilities page
+and CHANGELOG.md.
 
 **D1. Groups come from the mathematics and the physics, not from the user.** Users select operations, choices and
 observers. A representation's own fibres are tested, but they decide only cost. *Why:* a group is a symmetry of the
@@ -90,7 +92,7 @@ changes. `generate --findings` lists the pending ones; a binding one not met fai
 
 The four planned capabilities (symbolic-factors, rational-exponents, logarithmic-units, currencies-and-calendars)
 and presentation are specified first: theory, literature, levels, outcome formats (spec/capabilities.json), their
-vocabularies (spec/vocabulary/angles, levels, currencies, calendar) and 43 tests from the literature
+vocabularies (spec/vocabulary/angles.json, levels.json, currencies.json, calendar.json) and 43 tests from the literature
 (spec/findings/capabilities.jsonl). The oracle meets them all (QuantitySpec/Reals.lean: ℚ(π) exact and canonical; π,
 logarithms and roots by rational bounds that narrow until an order or a rounding is decided, never a silent
 approximation), and they are binding. Every source was confirmed verbatim (ISO 4217 against the maintenance
@@ -254,3 +256,12 @@ a declared class whose generator names it, every family a generator names exists
 has a case. A suite changed after a release bumps the version: the patch when no outcome of an existing case changed
 (compared case by case with the release), the minor version otherwise. Profiles name only defined representations, and cases only
 defined codecs.
+
+## D28. Every path mentioned exists; the log is dated, the plan has a status
+
+The schema pointed at conformance/groups.json and conformance/choices.json, files moved long before: nothing read
+paths in prose. Every token ending in a file extension and holding a `/`, in the README, the brief, the docs, the
+schemas, the spec files, the profiles and the tools, must now exist (`../` relative to its file; generated paths,
+shell variables and another repository's files excepted). docs/decisions.md is a log: each entry true when taken,
+later ones amending earlier ones. docs/build-plan.md gives each step's status at the current version.
+

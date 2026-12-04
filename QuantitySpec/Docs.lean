@@ -200,6 +200,36 @@ def main (args : List String) : IO UInt32 := do
   for c in cases do
     let k := str c "codec"
     if !k.isEmpty && !codecs.contains k then drift := drift.push s!"case {str c "about"}: no codec {k}"
+  -- every repository path the prose, schemas, profiles and tools mention exists (decisions.md is a dated log;
+  -- a path followed by "(in units-golden)" is another repository's)
+  let pathChar (c : Char) : Bool := c.isAlphanum || c == '_' || c == '.' || c == '/' || c == '-' || c == '*'
+  let mut texts : Array System.FilePath := #["README.md", "AGENTS.md", "CHANGELOG.md", "llms.txt", "docs/capabilities.md"]
+  for dir in ["docs", "schema", "spec", "spec/vocabulary", "spec/seeds", "profiles", "tools"] do
+    for e in ← System.FilePath.readDir dir do
+      let n := e.fileName
+      if (n.endsWith ".md" || n.endsWith ".json" || n.endsWith ".sh") && n != "decisions.md" then
+        texts := texts.push e.path
+  for f in texts do
+    let t ← IO.FS.readFile f
+    -- a path is a token ending in a file extension and holding a `/`; `../` is relative to the file mentioning it
+    for ext in [".json", ".jsonl", ".md", ".lean", ".sh", ".txt", ".toml"] do
+      let parts := t.splitOn ext
+      for (before, after) in parts.zip (parts.drop 1) do
+        if after.length > 0 && (after.front.isAlphanum) then continue
+        let stem : String := String.mk (before.toList.reverse.takeWhile pathChar).reverse
+        let tok := stem ++ ext
+        if !tok.contains '/' || tok.contains '*' then continue
+        -- generated (out/, dist/, .cache/), or built from a shell variable
+        if tok.startsWith "out/" || tok.startsWith "dist/" || tok.startsWith ".cache/" then continue
+        let lead : List Char := (before.toList.reverse.drop stem.length).take 1
+        if lead == ['$'] || lead == ['}'] then continue
+        let pre : String := String.mk ((before.toList.reverse.drop stem.length).take 3).reverse
+        if pre.endsWith ":" || pre.endsWith "//" || (pre.splitOn "://").length > 1 then continue
+        if before.length > stem.length + 2 && (String.mk ((before.toList.reverse.drop stem.length).take 8).reverse).contains ':' then continue
+        let next : String := (after.take 25).toString
+        if (next.splitOn "(in units-golden)").length > 1 then continue
+        let p : System.FilePath := if tok.startsWith "../" || tok.startsWith "./" then (f.parent.getD ".") / tok else tok
+        if !(← p.pathExists) then drift := drift.push s!"{f}: no such path {tok}"
   for d in drift.toList.take 20 do IO.eprintln s!"drift: {d}"
   if drift.size > 20 then IO.eprintln s!"drift: … {drift.size - 20} more"
   return (if drift.isEmpty then 0 else 1)

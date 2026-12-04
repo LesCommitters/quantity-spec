@@ -80,7 +80,7 @@
         "elements"
       ],
       "additionalProperties": false,
-      "description": "How this case's arguments came from its group's: a strategy of conformance/groups.json and the element acting on each argument.",
+      "description": "How this case's arguments came from its group's: a strategy of spec/groups.json and the element acting on each argument.",
       "properties": {
         "strategy": {
           "type": "string"
@@ -95,7 +95,7 @@
     },
     "choice": {
       "type": "object",
-      "description": "The alternatives this case belongs to, by choice point (conformance/choices.json); absent, it belongs to all.",
+      "description": "The alternatives this case belongs to, by choice point (spec/choices.json); absent, it belongs to all.",
       "additionalProperties": {
         "type": "string"
       }
