@@ -11,8 +11,8 @@ library must pass. Read README.md first; the tables to choose from are in docs/c
 2. Map the answers to a profile (`profiles/*.json`): the choices of `spec/choices.json`, the operations, the
    capabilities. Quote each choice's trade-off from `spec/choices.json`. Never invent an alternative the specification
    does not list; if the developer needs one, say so and propose it as a contribution.
-3. Generate the suite: `lake build && ./.lake/build/bin/generate profiles/<name>.json out/<name>.jsonl`. The output
-   is deterministic: the same profile gives the same bytes (`tools/check.sh` verifies it).
+3. Generate the suite: `lake build && ./.lake/build/bin/generate profiles/<name>.json out/<name>.jsonl`, or take it from
+   a release. The output is deterministic: its SHA-256 is in suites.lock. A runner follows README.md, Using the suites.
 4. Recommend a representation from docs/choosing.md, section 2: valid for the profile, then by cost. Say that the
    representation is free as long as the suite passes, and that it must also pass its own groups.
 5. For stored values, explain docs/persistence.md: the profile and required features travel with the data; readers

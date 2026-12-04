@@ -1,0 +1,10 @@
+{
+  "spec": "0.2",
+  "suites": {
+    "decimal-in-base": {"cases": 42445, "sha256": "70bfd9beb7902e913cbc711c59234e0633af2d044ecddf39a72f222060bb1fef"},
+    "exact": {"cases": 42445, "sha256": "70bfd9beb7902e913cbc711c59234e0633af2d044ecddf39a72f222060bb1fef"},
+    "invoices-ts": {"cases": 33128, "sha256": "8b0a913288321e4472cf7618bacea27c4343867f9b348546a73f9c9f0798e4f0"},
+    "ledger": {"cases": 19555, "sha256": "233306b9f7701ee6eb9680088b03fbbe76fae536755260041268ac314ee7157e"},
+    "science-exact": {"cases": 42595, "sha256": "309b6578eab44222fa83c07ce51cf3d9b5f5a5f6ef2de897727e30e701932bb5"}
+  }
+}

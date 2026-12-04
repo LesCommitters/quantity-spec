@@ -1,0 +1,44 @@
+# Changelog
+
+Each version changes outcomes; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
+change are in docs/decisions.md.
+
+## 0.2
+
+Outcomes that changed since 0.1, so a library conformant to 0.1 must be checked again:
+
+- **Unit notation** (D17, D23): a space multiplies unit symbols as the half-high dot does (`1 m s^-1` = `1 m/s`);
+  `/m` is malformed, not `1/m`; a solidus is never repeated; abbreviations (`sec`, `cc`), compound prefixes and lone
+  prefixes are malformed. New symbols: `l`, `dm`, `Gal`, `au`, the defining constants (`[h]`, `[hbar]`, `[e]`, `[k]`,
+  `[N_A]`, `[c]`, `[Δν_Cs]`), `eV`, `N·m`.
+- **Kinds** (D15, D21): a value may declare its kind (`{value, kind}`); a ratio unit names its kind (`1 rad + 1 m/m`
+  refused); `N·m` and `J`, `Hz` and `Bq`, `Gy` and `Sv` are different kinds.
+- **Temperatures** (D16): °F and °R, points converted across scales.
+- **Malformed requests** are an outcome (`"expect": "malformed"`): an unknown mode, unit or logic is never defaulted.
+
+New capabilities and operations:
+
+- `normalise` (D14); writing policies, `write` (D12); `pow` with rational exponents; ℚ(π) values (`1/180·π`).
+- Logarithmic units: `level`, `levelRounded`, `levelSumRounded`, `levelDifferenceRounded`, `levelMeanRounded`.
+- Calendars (`plusMonths`, dates as points) and currencies (`roundMinor`), now two capabilities (D24).
+- Cost (D19): cases carry `cost`; the bound is checked by growth.
+- State machines (D20): `sequence` on a ledger or an accumulator, each step's outcome.
+- Products (`product`, the empty product), complex quantities (`{re, im}`, `parallel`, `abs`, `equal`; no order),
+  statistics (`mean`, `variance`, `sampleVariance`, `stdev`), logic (`less`, `equal`, `and`, `or`, `not` under a
+  declared `logic`) (D22).
+- New reasons: `irrational`, `unsupported` (at a level). New outcome forms: points, complex values, levels, dates,
+  texts, booleans, sequences.
+- Levels a library may declare: `rational-only`, `integer-exponents`, `linear-only`, `no-calendar`, `no-state`,
+  `no-complex`, `dimensions-only`, besides `decimal-amounts`, `decimal-in-base` and `bounded-range`.
+
+Contract:
+
+- schema/case.schema.json describes every generated case (it described 55% of them); tools/check.sh validates every
+  suite against it.
+- suites.lock records each profile's suite (cases, SHA-256): a change of outcome fails the check until the lock, and
+  the version, are updated.
+
+## 0.1
+
+The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
+consumed by the TypeScript and Lean libraries.

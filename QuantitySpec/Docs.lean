@@ -128,8 +128,11 @@ def main (args : List String) : IO UInt32 := do
         kv.toList.flatMap fun (_, v) => opsIn v n
     | _, _ => []
   let exercised := cases.toList.flatMap (opsIn · 6)
+  let version := str (← readJson (spec / "version.json")) "spec"
   for p in ← System.FilePath.readDir "profiles" do
     let prof ← readJson p.path
+    if str prof "spec" != version then drift := drift.push s!"profile {p.fileName}: spec {str prof "spec"}, not {version}"
+    if !(str prof "profile").endsWith s!":{version}" then drift := drift.push s!"profile {p.fileName}: its URN does not end with :{version}"
     for o in strs (prof.getObjValD "operations") do
       if !exercised.contains o then drift := drift.push s!"profile {p.fileName}: the operation {o} has no case"
   -- capabilities named in the docs

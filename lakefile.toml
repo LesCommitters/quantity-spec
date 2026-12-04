@@ -15,3 +15,7 @@ root = "QuantitySpec.Gda"
 [[lean_exe]]
 name = "docs"
 root = "QuantitySpec.Docs"
+
+[[lean_exe]]
+name = "validate"
+root = "QuantitySpec.Schema"

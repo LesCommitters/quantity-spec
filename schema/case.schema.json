@@ -1,13 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "operation-case.schema.json",
-  "title": "Operation case",
-  "description": "One line of cases/operations.jsonl: an operation on quantities read with the plain codec, and its exact outcome.",
+  "title": "Case",
+  "description": "One line of a generated suite: an operation (or a sequence of commands) on quantities, and its exact outcome. Validated against every generated suite by tools/check.sh.",
   "type": "object",
   "required": [
     "about",
     "op",
-    "args",
     "features",
     "expect"
   ],
@@ -18,109 +17,15 @@
       "description": "What the case checks; unique, it names the case in results."
     },
     "op": {
-      "enum": [
-        "sum",
-        "subtract",
-        "multiply",
-        "divide",
-        "convert",
-        "convertRounded",
-        "compare",
-        "min",
-        "max",
-        "ratio",
-        "pow",
-        "round",
-        "allocate",
-        "split",
-        "sumAll",
-        "divideRounded"
-      ]
+      "$ref": "#/$defs/op"
     },
     "args": {
-      "type": "array",
-      "minItems": 1,
-      "description": "Quantities as the plain codec reads them; or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args, n}`: multiply, divide, sum, subtract or pow, applied.",
-      "items": {
-        "oneOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "object",
-            "required": [
-              "of",
-              "in"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "of": {
-                "type": "string"
-              },
-              "in": {
-                "type": "string",
-                "pattern": "^[0-9]+(/[1-9][0-9]*)?$",
-                "description": "A positive rational t: the quantity in the unit t × the base unit of its dimension."
-              }
-            }
-          },
-          {
-            "type": "object",
-            "required": [
-              "digits",
-              "exponent",
-              "unit"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "digits": {
-                "type": "string",
-                "pattern": "^-?[0-9]+$"
-              },
-              "exponent": {
-                "type": "integer"
-              },
-              "unit": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "type": "object",
-            "required": [
-              "op",
-              "args"
-            ],
-            "additionalProperties": false,
-            "description": "An expression: the operation applied to its arguments, each an argument again; its value is the argument.",
-            "properties": {
-              "op": {
-                "enum": [
-                  "multiply",
-                  "divide",
-                  "sum",
-                  "subtract",
-                  "pow"
-                ]
-              },
-              "args": {
-                "type": "array",
-                "minItems": 1,
-                "items": {
-                  "$ref": "#/properties/args/items"
-                }
-              },
-              "n": {
-                "type": "integer"
-              }
-            }
-          }
-        ]
-      }
+      "$ref": "#/$defs/args",
+      "description": "Quantities as the plain codec reads them; or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args, n}`: multiply, divide, sum, subtract or pow, applied. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
     },
     "unit": {
       "type": "string",
-      "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, pow: a unit to convert the result into (`km/h`)."
+      "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, pow: a unit to convert the result into (`km/h`). Levels and gains: the logarithmic unit."
     },
     "scale": {
       "type": "integer",
@@ -128,22 +33,19 @@
       "description": "convertRounded, divideRounded: decimals of the unit kept."
     },
     "mode": {
-      "enum": [
-        "ceil",
-        "floor",
-        "to-zero",
-        "from-zero",
-        "half-ceil",
-        "half-floor",
-        "half-to-zero",
-        "half-from-zero",
-        "half-even",
-        "half-odd"
-      ]
+      "type": "string",
+      "description": "A rounding mode: ceil, floor, to-zero, from-zero, half-ceil, half-floor, half-to-zero, half-from-zero, half-even, half-odd; any other is malformed (a malformed case shows one)."
     },
     "n": {
-      "type": "integer",
-      "description": "pow: the exponent."
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/rational"
+        }
+      ],
+      "description": "pow: the exponent, an integer, or a rational as a reduced fraction (`1/2`: a square root)."
     },
     "ratios": {
       "type": "array",
@@ -155,8 +57,8 @@
     },
     "parts": {
       "type": "integer",
-      "minimum": 1,
-      "description": "split: the number of equal parts."
+      "minimum": 0,
+      "description": "split: the number of equal parts; zero parts is out-of-domain."
     },
     "features": {
       "type": "array",
@@ -197,9 +99,120 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "levels": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/expected"
+      },
+      "description": "The outcome each named level accepts in place of `expect` (spec/capabilities.json, levels)."
+    },
+    "codec": {
+      "type": "string",
+      "description": "roundTrip: the codec (spec/codecs.json)."
+    },
+    "refusable": {
+      "type": "boolean",
+      "description": "roundTrip: an observer codec may refuse instead."
+    },
+    "kind": {
+      "type": "string",
+      "description": "level: power or root-power; otherwise unused."
+    },
+    "policy": {
+      "enum": [
+        "compact",
+        "as-given",
+        "left-operand",
+        "one-unit"
+      ],
+      "description": "write: the writing policy."
+    },
+    "write": {
+      "enum": [
+        "compact",
+        "as-given",
+        "left-operand",
+        "one-unit"
+      ],
+      "description": "Any operation: write its value by this policy."
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "family",
+        "n",
+        "bound"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bound": {
+          "type": "number"
+        },
+        "read": {
+          "type": "number"
+        }
+      },
+      "description": "A cost case: its family, its size n in digits, the exponent bound of the operation and of reading (capability cost)."
+    },
+    "logic": {
+      "type": "string",
+      "description": "and, or, not: strict, kleene or sequential; any other is malformed."
+    },
+    "anchor": {
+      "type": "string",
+      "description": "The anchor's id: a result from the literature."
+    },
+    "finding": {
+      "type": "string",
+      "description": "The captured test's id (spec/findings)."
+    },
+    "regression": {
+      "type": "string",
+      "description": "The regression's id (spec/regressions)."
+    },
+    "model": {
+      "enum": [
+        "ledger",
+        "accumulator"
+      ],
+      "description": "sequence: the model."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "description": "sequence: the commands, in order; `expect` gives each one's outcome."
     }
   },
   "$defs": {
+    "exact": {
+      "type": "string",
+      "format": "exact-value",
+      "anyOf": [
+        {
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+        },
+        {
+          "pattern": "^[-+0-9/·π^() ]*π[-+0-9/·π^() ]*$"
+        }
+      ],
+      "description": "An exact value: an integer or a reduced fraction, or in ℚ(π) the canonical text (1/180·π + 1, 180·π^-1, 180/(π + 180))."
+    },
+    "rational": {
+      "type": "string",
+      "format": "rational",
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+      "description": "An integer or a reduced fraction."
+    },
     "value": {
       "type": "object",
       "required": [
@@ -210,29 +223,152 @@
       "properties": {
         "dimension": {
           "type": "string",
-          "description": "The dimension in normal form."
+          "description": "The dimension in normal form: base symbols sorted, `^` exponents, `·` products; `1` for none."
         },
         "value": {
+          "$ref": "#/$defs/exact"
+        }
+      },
+      "description": "A value: exact, in the base unit of its dimension."
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "point",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "type": "string"
+        },
+        "point": {
+          "const": true
+        },
+        "value": {
+          "$ref": "#/$defs/exact"
+        }
+      },
+      "description": "A point of an affine space (a temperature, a date in seconds): its coordinate in the base unit."
+    },
+    "complex": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "re",
+        "im"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "type": "string"
+        },
+        "re": {
+          "$ref": "#/$defs/rational"
+        },
+        "im": {
+          "$ref": "#/$defs/rational"
+        }
+      },
+      "description": "A complex value re + i·im of one dimension (capability complex-quantities)."
+    },
+    "level": {
+      "type": "object",
+      "required": [
+        "level",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/rational"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "description": "A level, or a gain, in a logarithmic unit (dBm, dB, B, Np)."
+    },
+    "date": {
+      "type": "object",
+      "required": [
+        "date"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "date": {
           "type": "string",
-          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
-          "description": "The exact value in the base unit of the dimension."
+          "description": "An ISO 8601 calendar date, YYYY-MM-DD."
         }
       }
     },
+    "text": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "description": "A writing produced by a writing policy."
+    },
+    "texts": {
+      "type": "object",
+      "required": [
+        "texts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "texts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Writings of a set of values in one unit (policy one-unit)."
+    },
+    "reason": {
+      "enum": [
+        "refused",
+        "out-of-domain",
+        "division-by-zero",
+        "non-terminating",
+        "irrational",
+        "out-of-range",
+        "unsupported"
+      ],
+      "description": "No value, and why; when several apply, the first in this order."
+    },
     "outcome": {
-      "oneOf": [
+      "anyOf": [
         {
           "$ref": "#/$defs/value"
         },
         {
-          "enum": [
-            "refused",
-            "division-by-zero",
-            "non-terminating",
-            "out-of-domain",
-            "out-of-range",
-            "order-dependent"
-          ]
+          "$ref": "#/$defs/point"
+        },
+        {
+          "$ref": "#/$defs/complex"
+        },
+        {
+          "$ref": "#/$defs/level"
+        },
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/texts"
+        },
+        {
+          "$ref": "#/$defs/reason"
         },
         {
           "enum": [
@@ -243,6 +379,10 @@
           "description": "A comparison: less, equal, greater."
         },
         {
+          "type": "boolean",
+          "description": "A predicate or a connective."
+        },
+        {
           "type": "array",
           "items": {
             "$ref": "#/$defs/value"
@@ -251,16 +391,332 @@
         }
       ]
     },
-    "expected": {
-      "oneOf": [
+    "step": {
+      "anyOf": [
         {
           "$ref": "#/$defs/outcome"
+        },
+        {
+          "enum": [
+            "posted",
+            "balanced",
+            "unbalanced",
+            "added",
+            "reset"
+          ]
+        }
+      ],
+      "description": "One step's outcome in a sequence."
+    },
+    "expected": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/outcome"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "description": "A sequence: each step's outcome, in order."
+        },
+        {
+          "const": "malformed",
+          "description": "The request is rejected before any operation."
         },
         {
           "const": "value-or-out-of-range",
           "description": "A limit case: any value (a comparison's sign included), or out-of-range."
         }
       ]
+    },
+    "expression": {
+      "type": "object",
+      "required": [
+        "op",
+        "args"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/op"
+        },
+        "args": {
+          "$ref": "#/$defs/args"
+        },
+        "n": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "$ref": "#/$defs/rational"
+            }
+          ],
+          "description": "pow: the exponent, an integer, or a rational as a reduced fraction (`1/2`: a square root)."
+        },
+        "mode": {
+          "enum": [
+            "ceil",
+            "floor",
+            "to-zero",
+            "from-zero",
+            "half-ceil",
+            "half-floor",
+            "half-to-zero",
+            "half-from-zero",
+            "half-even",
+            "half-odd"
+          ]
+        },
+        "logic": {
+          "enum": [
+            "strict",
+            "kleene",
+            "sequential"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "An operation applied inside another: its outcome is the argument."
+    },
+    "argument": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "A writing: an amount and a unit (`1.5 km`, `1/3 m`, `20 °C`, `2024-01-31`)."
+        },
+        {
+          "type": "object",
+          "required": [
+            "of",
+            "in"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "of": {
+              "type": "string"
+            },
+            "in": {
+              "type": "string",
+              "pattern": "^[0-9]+(/[1-9][0-9]*)?$",
+              "description": "A positive rational t: the quantity in the unit t × the base unit of its dimension."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "digits",
+            "exponent",
+            "unit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "digits": {
+              "type": "string",
+              "pattern": "^-?[0-9]+$"
+            },
+            "exponent": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "re",
+            "im"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "re": {
+              "type": "string"
+            },
+            "im": {
+              "type": "string"
+            }
+          },
+          "description": "A complex value: real and imaginary parts, writings of one dimension."
+        },
+        {
+          "type": "object",
+          "required": [
+            "value",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            }
+          },
+          "description": "A value with its declared kind (VIM 1.2)."
+        },
+        {
+          "$ref": "#/$defs/expression"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/argument"
+      }
+    },
+    "op": {
+      "enum": [
+        "abs",
+        "allocate",
+        "and",
+        "compare",
+        "convert",
+        "convertRounded",
+        "divide",
+        "divideRounded",
+        "equal",
+        "less",
+        "level",
+        "levelDifferenceRounded",
+        "levelMeanRounded",
+        "levelRounded",
+        "levelSumRounded",
+        "max",
+        "mean",
+        "min",
+        "multiply",
+        "normalise",
+        "not",
+        "or",
+        "parallel",
+        "plusMonths",
+        "pow",
+        "product",
+        "ratio",
+        "round",
+        "roundMinor",
+        "roundTrip",
+        "sampleVariance",
+        "sequence",
+        "split",
+        "stdev",
+        "subtract",
+        "sum",
+        "sumAll",
+        "variance",
+        "write"
+      ]
+    },
+    "entry": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      },
+      "description": "An account and an amount."
+    },
+    "command": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "post": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "balance": {
+          "type": "string"
+        },
+        "trial": {
+          "const": true
+        },
+        "allocate": {
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "ratios",
+            "quantum"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ratios": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "quantum": {
+              "type": "string"
+            }
+          }
+        },
+        "round": {
+          "type": "object",
+          "required": [
+            "account",
+            "quantum",
+            "mode",
+            "into"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "account": {
+              "type": "string"
+            },
+            "quantum": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "into": {
+              "type": "string"
+            }
+          }
+        },
+        "add": {
+          "type": "string"
+        },
+        "total": {
+          "const": true
+        },
+        "reset": {
+          "const": true
+        },
+        "pay": {
+          "type": "string"
+        }
+      },
+      "description": "One command of a model: ledger (post, balance, trial, allocate, round), accumulator (add, total, reset)."
     }
   }
 }

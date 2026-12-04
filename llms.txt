@@ -6,10 +6,13 @@
 - [README](README.md): the strategy in one page
 - [AGENTS.md](AGENTS.md): guiding a developer to a profile; contributing breaking cases back
 - [Choosing](docs/choosing.md): precision (profile), representation (implementation), dimension
+- [Capabilities](docs/capabilities.md): every capability by domain (mathematics, physics, economics, computer science), its theory, sources, levels and tests
+- [Using the suites](README.md#using-the-suites): the case format (schema/case.schema.json), suites.lock, how a runner compares
+- [Changelog](CHANGELOG.md)
 
 ## Specification (canonical JSON)
 - [spec/choices.json](spec/choices.json), [spec/groups.json](spec/groups.json), [spec/laws.json](spec/laws.json)
 - [spec/seeds/](spec/seeds/), [spec/regressions/](spec/regressions/), [spec/vocabulary/si.json](spec/vocabulary/si.json)
 
 ## Background
-- [Failure classes](docs/failure-classes.md), [Decisions](docs/decisions.md), [Persistence](docs/persistence.md)
+- [Failure classes](docs/failure-classes.md), [Decisions](docs/decisions.md), [Persistence](docs/persistence.md), [Sources](docs/sources.md), [Next specifications](docs/next-specs.md)

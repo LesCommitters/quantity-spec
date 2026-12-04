@@ -1,0 +1,4 @@
+{
+  "spec": "0.2",
+  "about": "The specification's version: every profile names it, and suites.lock records the suites it generates. A change of any outcome changes the version (CHANGELOG.md)."
+}

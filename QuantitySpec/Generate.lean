@@ -433,10 +433,12 @@ def main (args : List String) : IO UInt32 := do
     for (strategy, ts, vargs) in variants do
       if seen.contains vargs then continue
       seen := seen ++ [vargs]
-      let v := withFields s [
-        ("about", s!"{about}, {strategy}: {" and ".intercalate (vargs.map argText)}"),
-        ("args", Json.arr vargs.toArray), ("group", if op == "roundTrip" then Json.null else Json.str about),
-        ("orbit", Json.mkObj [("strategy", strategy), ("elements", toJson ts)])]
+      let v := withFields s (([
+        ("about", Json.str s!"{about}, {strategy}: {" and ".intercalate (vargs.map argText)}"),
+        ("args", Json.arr vargs.toArray),
+        ("orbit", Json.mkObj [("strategy", strategy), ("elements", toJson ts)])] : List (String × Json)) ++
+        -- a round trip's orbit is no group: its writings differ by construction
+        (if op == "roundTrip" then [] else [("group", Json.str about)]))
       let e ← eval v
       if e != expect then
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")

@@ -21,13 +21,14 @@ in which order to build it.
    4. *Choices*: only where layers 1–3 leave a decision; each alternative well defined on values, each with its
       trade-off.
    5. *Data*: vocabularies with cited factors (BIPM, NIST), currency rates with dates, calendars; versioned.
-   6. *Cost model*: bounds stated on the value-normal size.
+   6. *Cost model*: bounds in the size of the writing (digits in and out), from complexity theory (D19).
 2. **A profile is what everything selects**: operations, choices, capabilities, vocabulary version, specification
    version, under a versioned URI. The test suite is cut from the specification by the profile, mechanically.
 3. **Persistence**: a stored value (or an envelope) carries its `profile` and `requires: [features]`, each feature
    `compat`, `ro_compat` or `incompat`; a reader hydrates only what its profile covers and refuses the rest (fail
    closed).
-4. **The oracle** executes layers 1–3 and nothing else: one Lean module, the laws proven, the factors cited. It is
+4. **The oracle** executes layers 1–3 and nothing else: Lean modules, the factors cited; its laws are checked by
+   generation (every instance), not yet proven. It is
    neither a library nor a spike. No second oracle: the libraries are the independent versions (decisions.md, D5).
 5. **Tests in layers**: seeds (expected outcomes from the oracle), generators for every group (orbit cases need no
    oracle: same outcome as the seed), one property-testing interpreter per language, and a ratchet of frozen, shrunk
@@ -40,9 +41,41 @@ in which order to build it.
    Anyone may write an interpreter, a generator or a library in any language against that JSON, without reading
    another library's code.
 8. **An AI brief** (`AGENTS.md`, `llms.txt`) guides a developer from domain questions to a profile, the suite cut,
-   a representation, the tests and persistence; it is checked against the specification so it cannot drift.
+   a representation, the tests and persistence.
+
+## Using the suites
+
+A **suite** is a JSON Lines file: one case per line, each valid against
+[schema/case.schema.json](schema/case.schema.json). Get it from a release (`<profile>.jsonl.gz`, built by
+`tools/release.sh`) or generate it (below), and check its SHA-256 against [suites.lock](suites.lock): the same
+specification version and profile give the same bytes.
+
+A runner, in any language:
+
+1. **Selects by features.** Each case lists `features`; a library runs the cases of the capabilities and levels it
+   claims ([docs/capabilities.md](docs/capabilities.md)) and reports the rest as not claimed, never as passed.
+2. **Evaluates** `op` on `args` (writings such as `1.5 km`, or the argument forms of the schema) with the case's
+   parameters (`unit`, `scale`, `mode`, `n`, `ratios`, `parts`, `logic`, …), or runs `steps` on `model` for a
+   `sequence`.
+3. **Compares** with `expect`, exactly. A library that declares a level `L` (a profile's `levels` names them) may
+   answer `levels[L]` instead; nothing else. The suite is the same whatever the levels: two profiles differing only in
+   levels have one suite. `"malformed"` means the request must be rejected before any operation; `"value-or-out-of-range"` (a limit
+   case) accepts any value or `out-of-range`; a `roundTrip` with `refusable` may refuse. Cases sharing a `group` must
+   have one outcome.
+4. **Times** the cases carrying `cost`: per `family`, fits the growth exponent in `n` and checks it against
+   `max(bound, read)` (+0.5).
+5. **Reports** a failing case by its `about`; a case that breaks a library becomes a regression (AGENTS.md).
+
+Outcome forms (values, points, complex values, levels, dates, texts, reasons, comparisons, booleans, shares and
+sequences) are defined in the schema and in [docs/capabilities.md](docs/capabilities.md#outcome-formats).
+[CHANGELOG.md](CHANGELOG.md) lists what changed between versions.
 
 ## Documents
+
+- [docs/capabilities.md](docs/capabilities.md): every capability, by domain: its theory, literature, levels and tests
+  (generated; checked current).
+- [docs/sources.md](docs/sources.md): where the theory is taken from, ranked; [docs/next-specs.md](docs/next-specs.md):
+  the capabilities to come.
 
 - [docs/choosing.md](docs/choosing.md): the tables to choose from: precision (in the profile, changes outcomes),
   representation (in the implementation, changes cost only), dimension.
@@ -69,7 +102,9 @@ Lean (toolchain in `lean-toolchain`), no dependencies:
 lake build
 tools/fetch-gda.sh   # once: the decimal arithmetic testcases, pinned by checksum, into .cache/ (never committed)
 ./.lake/build/bin/generate profiles/exact.json out/exact.jsonl
-tools/check.sh   # every profile generated twice, byte-identical; regressions and anchors append-only
+tools/check.sh   # every profile generated twice, byte-identical, valid against the schema and as locked;
+                 # the captured tests met; the capabilities page current, no drift; regressions append-only
+tools/release.sh # the release assets: gzipped suites and their SHA-256, matching suites.lock
 ```
 
 The oracle (`QuantitySpec/Oracle.lean`) evaluates any case on values; the generator (`QuantitySpec/Generate.lean`)

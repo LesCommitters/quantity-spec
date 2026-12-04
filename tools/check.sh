@@ -12,6 +12,23 @@ for p in profiles/*.json; do
   rm "out/$name.again.jsonl"
   echo "$name $(wc -l < "out/$name.jsonl" | tr -d ' ') cases $(shasum -a 256 "out/$name.jsonl" | cut -d' ' -f1)"
 done
+# every suite against the published schema
+lake build validate >/dev/null
+./.lake/build/bin/validate schema/case.schema.json $(for p in profiles/*.json; do echo "out/$(basename "$p" .json).jsonl"; done) >/dev/null
+./.lake/build/bin/validate schema/regression.schema.json spec/regressions/operations.jsonl >/dev/null
+# the suites are locked: a change of outcome is a new version (CHANGELOG.md); `tools/check.sh --update` relocks
+version=$(sed -n 's/.*"spec": "\([^"]*\)".*/\1/p' spec/version.json)
+{ printf '{\n  "spec": "%s",\n  "suites": {\n' "$version"
+  first=1
+  for p in profiles/*.json; do
+    name=$(basename "$p" .json)
+    [ $first = 1 ] || printf ',\n'
+    first=0
+    printf '    "%s": {"cases": %s, "sha256": "%s"}' "$name" "$(wc -l < "out/$name.jsonl" | tr -d ' ')" "$(shasum -a 256 "out/$name.jsonl" | cut -d' ' -f1)"
+  done
+  printf '\n  }\n}\n'; } > out/suites.lock
+if [ "$1" = "--update" ]; then cp out/suites.lock suites.lock; fi
+cmp -s out/suites.lock suites.lock || { echo "suites.lock: the suites changed (diff out/suites.lock suites.lock): record the decision in docs/decisions.md and CHANGELOG.md (a released version is bumped in spec/version.json first), then tools/check.sh --update"; exit 1; }
 # the captured tests (spec/findings): pending ones are listed, a binding one not met fails
 ./.lake/build/bin/generate profiles/exact.json --findings
 # the capabilities page is built from spec/ and the exact suite: the committed one must be current

@@ -231,3 +231,15 @@ next specification names exists, and every decision cited exists. The counts the
 stored (generation.json keeps what a class varies and what generates it). Each rule was checked against a planted
 error, and its first run found 63 drifts: 40 tests citing a source their capability did not list, 18 tests in
 undeclared classes, and checks that missed anchors or misread a name until corrected.
+
+## D26. A consumable contract: the schema validated, the suites locked, one version
+
+The case schema described 55% of the generated cases. It now describes every operation, argument form, parameter
+and outcome, and tools/check.sh validates every suite and the regressions against it with `lake exe validate`, which
+checks values with the oracle's own parsers in their canonical text (`4/2`, `02`, `π + 0` rejected); the schema's
+patterns, for other validators, were checked to accept all 161,137 values. Validation found a generator bug: round
+trips' orbits carried `"group": null`; the field is now omitted. suites.lock records each profile's suite (cases,
+SHA-256) under the version of spec/version.json, which every profile names (a drift check): a change of outcome fails
+the check until a decision records it and the lock is renewed (`tools/check.sh --update`). The version is 0.2,
+CHANGELOG.md lists what changed since 0.1. Releases carry the gzipped suites (`tools/release.sh`), so a consumer needs
+no Lean; README.md says how a runner selects, compares, times and reports.
