@@ -15,11 +15,13 @@ Search summaries and recollection; to be confirmed against the sources before ci
   Sun, Chen, Towey). None found that derives relations from group presentations and composes them.
 - **Kennedy, dimension types** (1994, 2009): dimensions a free abelian group; a scaling theorem: programs
   well typed in units are invariant under changes of unit. Our G₁ tests are its exact, discrete form.
-- **Resource attacks on decimals**: Elixir `decimal` CVE-2026-32686 (an unbounded exponent); HotFuzz on Java
-  BigDecimal; CVE-2019-2602. No literature found on bounds stated on values rather than writings.
+- **Resource attacks on decimals**: Elixir `decimal` CVE-2026-32686 (an unbounded exponent exhausting memory; fixed
+  in 3.0.0 by bounds on the writing; confirmed at https://cna.erlef.org/cves/CVE-2026-32686.html); HotFuzz on Java
+  BigDecimal; CVE-2019-2602 (OpenJDK, a slow BigDecimal to long conversion; confirmed at
+  https://bugzilla.redhat.com/show_bug.cgi?id=1700440). No literature found on bounds stated on values rather than writings.
 - **Knight and Leveson (1986)**: N-version programming; correlated failures (D5).
 - **Richardson (1968)**: undecidability of equality for expressions with π, exp, sin (D3, D5).
 - **Profiles and features**: W3C Content Negotiation by Profile; Delta Lake reader and writer features; ext4 feature
   classes; Avro schema resolution; FHIR `meta.profile`; BIPM D-SI.
 
-<!-- reviewed at spec 0.2.2, content d290ed33487b2a53 -->
+<!-- reviewed at spec 0.2.2, content 7c9723c71a789326 -->
