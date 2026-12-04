@@ -70,3 +70,18 @@ operations whose result is exact (no precision, range or clamping condition), qu
 precision's quantum, in all seven modes with an equivalent. They are fetched and pinned by checksum, never committed
 (all rights reserved), and emitted without orbits. As the suite says it may contain errors, a disagreement stops the
 build until it is adjudicated in `spec/anchors/disputes.jsonl` with the argument: neither side wins alone.
+
+**D11. Capabilities, levels, and an oracle that sticks to the theory.** The specification is organised by capability
+(`spec/capabilities.json`, docs/capabilities.md): each a sound structure of mathematics or physics, defined in full by
+its theory and anchored in its literature. "Extension" is retired for capability. The oracle implements every
+capability in full and never a level. An implementation supports a capability in full or at a named **level**: a
+declared partial support, where an alternative outcome is accepted because the implementation cannot give the
+theory's (`decimal-amounts`, `decimal-in-base`, `bounded-range`, `dimensions-only`, `linear-only`). *Why:* the
+specification must not be restricted by what an implementation can hold; what it cannot hold is actionable as a
+declared level, visible to every user choosing it. `decimal-in-base` was a choice; it only ever refuses more than the
+exact answer, so it is a level. Choices remain where the theory leaves a decision with different values: the rounding
+mode, the allocation tie rule.
+
+**Test first.** Every finding is captured as a test (`spec/findings/review.jsonl`) with the outcome the theory gives,
+its capability, its source when the literature has one, and the levels it admits, before the oracle or a library
+changes. `generate --findings` lists the pending ones; a binding one not met fails the build.

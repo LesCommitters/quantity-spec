@@ -52,6 +52,36 @@
       "sha256": "b70a224cd52e82b7a8150aedac5efa2d0cb3941696fd829bdbe674f9f65c3926",
       "quoted": "2026-12-04",
       "note": "copyright Mike Cowlishaw and IBM, all rights reserved, offered as beta ('may contain errors'): fetched by tools/fetch-gda.sh, converted by QuantitySpec/Gda.lean, never committed; a disagreement is adjudicated in spec/anchors/disputes.jsonl"
+    },
+    "wikipedia-apportionment-paradox": {
+      "title": "Wikipedia, Apportionment paradox: Alabama paradox table (6, 6, 2 at 10 and 11 seats); Balinski-Young theorem",
+      "url": "https://en.wikipedia.org/wiki/Apportionment_paradox",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-quota-rule": {
+      "title": "Wikipedia, Quota rule: seats equal to the entitlement plus or minus one; the largest remainder method satisfies it",
+      "url": "https://en.wikipedia.org/wiki/Quota_rule",
+      "quoted": "2026-12-04"
+    },
+    "zero-power": {
+      "title": "Wikipedia, Zero to the power of zero: in combinatorics and algebra 0^0 is defined as 1, b^0 the empty product; Knuth, Two Notes on Notation, Amer. Math. Monthly 99(5), 1992; IEEE 754 pown(0,0) = 1",
+      "url": "https://en.wikipedia.org/wiki/Zero_to_the_power_of_zero",
+      "quoted": "2026-12-04"
+    },
+    "empty-sum": {
+      "title": "Wikipedia, Empty sum: the empty sum is the additive identity, assuming the domain has a zero element",
+      "url": "https://en.wikipedia.org/wiki/Empty_sum",
+      "quoted": "2026-12-04"
+    },
+    "nist-sp811-ch4": {
+      "title": "NIST SP 811, chapter 4: Hz only for periodic phenomena, Bq only for activity; Gy and Sv rather than J/kg, the unit name not sufficient to define the quantity; rad and sr special names for the number one; Celsius temperature t = T - T0, T0 = 273.15 K, a Celsius difference the same in K",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-affine-space": {
+      "title": "Wikipedia, Affine space: b - a is a vector, a point plus a vector is a point, no adding points; time a one-dimensional affine space",
+      "url": "https://en.wikipedia.org/wiki/Affine_space",
+      "quoted": "2026-12-04"
     }
   }
 }

@@ -9,7 +9,7 @@ library must pass. Read README.md first; the tables to choose from are in docs/c
    logarithmic units; exact results or approximations to a stated precision; whether the user's units must be kept;
    how values are stored; cost limits.
 2. Map the answers to a profile (`profiles/*.json`): the choices of `spec/choices.json`, the operations, the
-   extensions. Quote each choice's trade-off from `spec/choices.json`. Never invent an alternative the specification
+   capabilities. Quote each choice's trade-off from `spec/choices.json`. Never invent an alternative the specification
    does not list; if the developer needs one, say so and propose it as a contribution.
 3. Generate the suite: `lake build && ./.lake/build/bin/generate profiles/<name>.json out/<name>.jsonl`. The output
    is deterministic: the same profile gives the same bytes (`tools/check.sh` verifies it).

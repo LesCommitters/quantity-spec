@@ -1,0 +1,113 @@
+{
+  "about": "The specification organised by capability: each a sound structure of mathematics or physics, defined in full by its theory and anchored in its literature. The oracle implements every capability in full: it sticks to the theory. An implementation supports a capability in full or at a named level, a declared partial support (an alternative outcome accepted where the level cannot give the theory's); a level never changes the specification. Choices remain only where the theory itself leaves a decision with different values.",
+  "capabilities": {
+    "rational-arithmetic": {
+      "domain": "mathematics",
+      "theory": "quantities form a vector space over the rationals graded by the dimension group: sums within a grade, products and quotients across grades, integer powers (0^0 = 1, the empty product), a total order within a grade, the empty sum the zero of its grade",
+      "sources": [
+        "wikipedia-division-by-zero",
+        "wikipedia-repeating-decimal",
+        "gda-dectest",
+        "zero-power",
+        "empty-sum"
+      ],
+      "levels": {
+        "decimal-amounts": "results held as decimal amounts: non-terminating where the exact value has no finite decimal in the unit asked",
+        "decimal-in-base": "quotients held as decimals in the base unit: non-terminating where the exact value has none there (not equivariant under a change of unit)",
+        "bounded-range": "out-of-range beyond the magnitudes the implementation declares"
+      },
+      "oracle": "implemented"
+    },
+    "rounding": {
+      "domain": "mathematics",
+      "theory": "rounding to a multiple of a positive quantum by a named mode: the directed modes, and the half modes differing only at ties; translation by quanta a symmetry (by even multiples for half-even and half-odd), reflection exchanging the mirrored modes",
+      "sources": [
+        "java-roundingmode",
+        "gda-dectest"
+      ],
+      "choices": [
+        "mode, a parameter of every rounding"
+      ],
+      "unsourced": "half-ceil, half-floor and half-odd are defined by the theory's symmetries; no source in hand gives their tables",
+      "oracle": "implemented"
+    },
+    "apportionment": {
+      "domain": "mathematics",
+      "theory": "allocation of whole quanta proportionally by the largest remainder (Hamilton) method: conservation, the quota rule, the Alabama and population paradoxes it admits (Balinski-Young)",
+      "sources": [
+        "wikipedia-largest-remainder",
+        "wikipedia-apportionment-paradox",
+        "wikipedia-quota-rule",
+        "ruby-money-allocate"
+      ],
+      "choices": [
+        "ties: to the first part"
+      ],
+      "oracle": "implemented"
+    },
+    "dimensional-analysis": {
+      "domain": "physics",
+      "theory": "dimensions form a free abelian group on the base quantities; only quantities of one dimension are added, subtracted or compared; dimension one for ratios, with rad and sr special names for the number one",
+      "sources": [
+        "wikipedia-dimensional-analysis",
+        "nist-sp811-ch4"
+      ],
+      "oracle": "implemented"
+    },
+    "units": {
+      "domain": "physics",
+      "theory": "a unit is a dimension and an exact positive factor; a change of unit acts on values as a group, and every operation is equivariant under it",
+      "sources": [
+        "nist-sp811-b8"
+      ],
+      "oracle": "implemented"
+    },
+    "kinds": {
+      "domain": "physics",
+      "theory": "quantities of one dimension may be of different kinds (frequency and activity, absorbed dose and dose equivalent, luminous flux and intensity): only quantities of one kind are added or compared",
+      "sources": [
+        "nist-sp811-ch4"
+      ],
+      "levels": {
+        "dimensions-only": "kinds not told apart: these operations give their dimensional value, a documented false positive"
+      },
+      "oracle": "pending"
+    },
+    "affine-points": {
+      "domain": "physics",
+      "theory": "points of an affine space over a quantity: point - point is a difference, point + difference a point, points are not added; Celsius temperature t = T - 273.15 K, a Celsius difference the same in K",
+      "sources": [
+        "wikipedia-affine-space",
+        "nist-sp811-ch4"
+      ],
+      "levels": {
+        "linear-only": "no points: a point unit is unsupported"
+      },
+      "oracle": "pending"
+    },
+    "symbolic-factors": {
+      "domain": "mathematics",
+      "theory": "factors in a class with decidable equality (Q(pi), algebraic numbers), approximation on demand",
+      "oracle": "planned"
+    },
+    "rational-exponents": {
+      "domain": "mathematics",
+      "theory": "dimensions graded by Q^B, roots typed",
+      "oracle": "planned"
+    },
+    "logarithmic-units": {
+      "domain": "physics",
+      "theory": "levels through a logarithm (dB, Np)",
+      "oracle": "planned"
+    },
+    "currencies-and-calendars": {
+      "domain": "physics",
+      "theory": "currencies as dimensions converted by dated rates; calendar units as points and durations",
+      "oracle": "planned"
+    }
+  },
+  "outside": {
+    "measurement": "quantities are exact values, not measurement results: digits imply no resolution or uncertainty (the GUM is a future capability)",
+    "engineering": "codecs, representations, cost and range are engineering, specified as laws and levels, not as a capability of the theory"
+  }
+}

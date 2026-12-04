@@ -22,7 +22,7 @@ in which order to build it.
       trade-off.
    5. *Data*: vocabularies with cited factors (BIPM, NIST), currency rates with dates, calendars; versioned.
    6. *Cost model*: bounds stated on the value-normal size.
-2. **A profile is what everything selects**: operations, choices, extensions, vocabulary version, specification
+2. **A profile is what everything selects**: operations, choices, capabilities, vocabulary version, specification
    version, under a versioned URI. The test suite is cut from the specification by the profile, mechanically.
 3. **Persistence**: a stored value (or an envelope) carries its `profile` and `requires: [features]`, each feature
    `compat`, `ro_compat` or `incompat`; a reader hydrates only what its profile covers and refuses the rest (fail
@@ -51,7 +51,7 @@ in which order to build it.
 - [docs/user-stories.md](docs/user-stories.md): personas and stories, from discovering a library to contributing one.
 - [docs/failure-classes.md](docs/failure-classes.md): the four classes C1–C4, from first principles, and how
   groups, morphisms and the number ladder find them.
-- [docs/scope.md](docs/scope.md): the refutation of the first scope, and the extensions taken in.
+- [docs/scope.md](docs/scope.md): the refutation of the first scope, and the capabilities taken in.
 - [docs/persistence.md](docs/persistence.md): profiles, required features, precedents.
 - [docs/build-plan.md](docs/build-plan.md): build order by dependency, and the first proof of the system.
 - [docs/spike-mutation.md](docs/spike-mutation.md): the first spike: flat cases against seeds and generators, on

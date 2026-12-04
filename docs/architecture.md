@@ -2,7 +2,7 @@
 
 ```
                  spec/ (the source of truth, versioned)
-   structure · groups · operations · choices · extensions · data (cited) · cost
+   structure · groups · operations · choices · capabilities · data (cited) · cost
         │            │                  │                    │
      ORACLE       PROFILE           GENERATORS          PERSISTENCE FORMAT
    Lean: evaluates schema + URI;    group presentations  envelope: profile URI,
@@ -29,7 +29,7 @@
 
 | Component | Reads | Produces |
 | --- | --- | --- |
-| spec/ | (authored) | structure, groups, operations with equivariance and laws, choices, extensions, data, cost |
+| spec/ | (authored) | structure, groups, operations with equivariance and laws, choices, capabilities, data, cost |
 | Oracle | spec/ structure and operations | the outcome of any case or expression on values |
 | Profile | spec/ | a validated selection; the suite cut; explanations quoting trade-offs |
 | Generators | spec/ groups | orbit cases on demand, seeded and shrinkable, per language |
