@@ -101,9 +101,8 @@ partial def opsOf : Json → List String
   | _ => []
 
 structure Ctx where
-  units : Units
+  units : Voc
   ordered : Array (String × Dim × Rat)
-  choices : Json
   ops : Option (List String)
   generators : List (String × String)
   samples : Nat
@@ -186,25 +185,24 @@ def main (args : List String) : IO UInt32 := do
   let spec : System.FilePath := "spec"
   let profile ← readJson profilePath
   let voc ← readJson (spec / "vocabulary" / "si.json")
-  let units ← ok "vocabulary" (unitsOf voc)
+  let units ← ok "vocabulary" (vocOf voc (← readJson (spec / "vocabulary" / "kinds.json")) (← readJson (spec / "vocabulary" / "points.json")))
   let mut ordered := #[]
   for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do
     let d := Dim.parse ((str? e "dimension").getD "1")
     for u in ← ok "units" ((e.getObjValD "units").getArr?) do
       let pair ← ok "unit" u.getArr?
       let sym ← ok "symbol" pair[0]!.getStr?
-      if let some (_, f) := units.get? sym then ordered := ordered.push (sym, d, f)
+      if let some (_, f) := units.units.get? sym then ordered := ordered.push (sym, d, f)
   let groups ← readJson (spec / "groups.json")
   let gens ← ok "generators" (((groups.getObjValD "groups").getObjValD "split").getObjValD "generators").getArr?
   let generators := gens.toList.map fun g => ((str? g "t").getD "1", (str? g "class").getD "")
   let gen := profile.getObjValD "generation"
   let ctx : Ctx := {
     units, ordered, generators
-    choices := profile.getObjValD "choices"
     ops := (profile.getObjValAs? (List String) "operations").toOption
     samples := (gen.getObjValAs? Nat "samples").toOption.getD 0
     seed := ((gen.getObjValAs? Nat "seed").toOption.getD 0).toUInt64 }
-  let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluate ctx.units ctx.choices c)
+  let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluate ctx.units none c)
   -- `--findings`: the captured tests (spec/findings), test-first: a pending one not met is reported, a binding one
   -- not met fails; a malformed case must be rejected
   if outPath == "--findings" then
@@ -215,9 +213,15 @@ def main (args : List String) : IO UInt32 := do
     for r in tests do
       let c := r.getObjValD "case"
       let id := (str? r "id").getD ""
-      let got := evaluate ctx.units ctx.choices c
+      let got := evaluate ctx.units none c
       let malformed := str? r "kind" == some "malformed"
-      let isMet := if malformed then got.toOption.isNone else got.toOption == some (r.getObjValD "expect")
+      -- the levels a test declares must be exactly those where the oracle's partial outcome differs
+      let wantLevels := match r.getObjValD "levels" with | .obj kv => kv.toList | _ => []
+      let gotLevels := match got with | .ok o => levelsOf ctx.units c o | .error _ => []
+      let levelsMet := wantLevels.all (fun l => gotLevels.contains l) && gotLevels.all (fun l => wantLevels.contains l)
+      let isMet := if malformed then got.toOption.isNone else got.toOption == some (r.getObjValD "expect") && levelsMet
+      if !levelsMet && !malformed then
+        IO.println s!"  levels {id}: declared {(Json.mkObj wantLevels).compress}, oracle {(Json.mkObj gotLevels).compress}"
       if isMet then met := met + 1; continue
       let gotText := match got with | .ok j => j.compress | .error e => s!"rejected ({e})"
       let line := s!"{id} {(str? c "about").getD ""}: oracle {gotText}, want {if malformed then "rejected" else (r.getObjValD "expect").compress}"
@@ -371,6 +375,12 @@ def main (args : List String) : IO UInt32 := do
       | _ => eval c
     out := out.push (withFields c [("expect", e), ("regression", r.getObjValD "id"),
       ("features", toJson ["operations", "regressions"])])
+  -- each case with the levels where another outcome is accepted (a declared partial support)
+  out := out.map fun c =>
+    if c.getObjValD "expect" == Json.str "value-or-out-of-range" then c else
+    match levelsOf ctx.units c (c.getObjValD "expect") with
+    | [] => c
+    | ls => withFields c [("levels", Json.mkObj ls)]
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
   return 0

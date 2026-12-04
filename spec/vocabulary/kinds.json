@@ -1,0 +1,12 @@
+{
+  "about": "Kinds of quantity (capability kinds): symbols whose dimension is shared with another kind. Quantities of different kinds are not added, subtracted or compared (NIST SP 811 chapter 4: the hertz only for periodic phenomena, the becquerel only for activity; the gray and the sievert; the name of the unit is not sufficient to define the quantity measured). A symbol not listed has no kind of its own and is compatible with every kind of its dimension.",
+  "kinds": {
+    "frequency": ["Hz", "kHz", "MHz", "GHz"],
+    "activity": ["Bq"],
+    "absorbed dose": ["Gy"],
+    "dose equivalent": ["Sv"],
+    "luminous flux": ["lm"],
+    "luminous intensity": ["cd"],
+    "illuminance": ["lx"]
+  }
+}

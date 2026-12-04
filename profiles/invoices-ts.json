@@ -20,9 +20,6 @@
     "sumAll",
     "roundTrip"
   ],
-  "choices": {
-    "quotients": "exact"
-  },
   "representations": [
     "amount-unit-factor",
     "js-number-bigint"

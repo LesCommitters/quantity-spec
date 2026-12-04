@@ -14,7 +14,7 @@
       "levels": {
         "decimal-amounts": "results held as decimal amounts: non-terminating where the exact value has no finite decimal in the unit asked",
         "decimal-in-base": "quotients held as decimals in the base unit: non-terminating where the exact value has none there (not equivariant under a change of unit)",
-        "bounded-range": "out-of-range beyond the magnitudes the implementation declares"
+        "bounded-range": "out-of-range beyond the magnitudes the implementation declares, never inside the range every implementation holds exactly: adjusted exponents within ±9999 and up to 10000 digits"
       },
       "oracle": "implemented"
     },
@@ -71,7 +71,7 @@
       "levels": {
         "dimensions-only": "kinds not told apart: these operations give their dimensional value, a documented false positive"
       },
-      "oracle": "pending"
+      "oracle": "implemented"
     },
     "affine-points": {
       "domain": "physics",
@@ -83,7 +83,7 @@
       "levels": {
         "linear-only": "no points: a point unit is unsupported"
       },
-      "oracle": "pending"
+      "oracle": "implemented"
     },
     "symbolic-factors": {
       "domain": "mathematics",

@@ -1,6 +1,8 @@
 {
   "profile": "urn:quantity-spec:profile:exact:0.1",
   "spec": "0.1",
-  "choices": { "quotients": "exact" },
-  "generation": { "seed": 1, "samples": 4 }
+  "generation": {
+    "seed": 1,
+    "samples": 4
+  }
 }
