@@ -1,5 +1,6 @@
 import Lean.Data.Json
 import Std.Data.HashMap
+import QuantitySpec.Reals
 
 /-!
 # The oracle: layers 1–3 of the specification, on values
@@ -13,27 +14,29 @@ open Lean
 
 namespace Spec
 
-/-- Exponents by base dimension: sorted by name, without zeros. -/
-abbrev Dim := List (String × Int)
+/-- Exponents by base dimension, rational (`s^-5/2`, capability rational-exponents): sorted by name, without zeros. -/
+abbrev Dim := List (String × Rat)
 
-def Dim.norm (d : List (String × Int)) : Dim :=
-  let merged := d.foldl (fun (acc : List (String × Int)) (k, v) =>
+def Dim.norm (d : List (String × Rat)) : Dim :=
+  let merged := d.foldl (fun (acc : List (String × Rat)) (k, v) =>
     match acc.find? (·.1 == k) with
     | some _ => acc.map fun (k', v') => if k' == k then (k', v' + v) else (k', v')
     | none => acc ++ [(k, v)]) []
   (merged.filter (·.2 != 0)).mergeSort (fun a b => decide (a.1 ≤ b.1))
 
-def Dim.mul (a b : Dim) (s : Int := 1) : Dim := Dim.norm (a ++ b.map fun (k, v) => (k, s * v))
+def Dim.mul (a b : Dim) (s : Rat := 1) : Dim := Dim.norm (a ++ b.map fun (k, v) => (k, s * v))
 
-def Dim.pow (a : Dim) (n : Int) : Dim := Dim.norm (a.map fun (k, v) => (k, v * n))
+def Dim.pow (a : Dim) (n : Rat) : Dim := Dim.norm (a.map fun (k, v) => (k, v * n))
 
 def Dim.text (d : Dim) : String :=
-  if d.isEmpty then "1" else "·".intercalate (d.map fun (k, v) => if v == 1 then k else s!"{k}^{v}")
+  if d.isEmpty then "1" else "·".intercalate (d.map fun (k, v) => if v == 1 then k else s!"{k}^{Reals.ratText v}")
 
 def Dim.parse (t : String) : Dim :=
   if t == "1" then [] else Dim.norm ((t.splitOn "·").map fun part =>
     match part.splitOn "^" with
-    | [k, e] => (k, e.toInt!)
+    | [k, e] => (k, match e.splitOn "/" with
+      | [p, q] => (p.toInt! : Rat) / (q.toInt! : Rat)
+      | _ => (e.toInt! : Rat))
     | _ => (part, 1))
 
 /-- `10^e` as a rational, for any integer `e`. -/
@@ -106,12 +109,18 @@ def roundMode (x : Rat) (mode : String) : Int :=
 /-- The vocabulary: each symbol's dimension and factor to the base unit. -/
 abbrev Units := Std.HashMap String (Dim × Rat)
 
-/-- The vocabulary with what the capabilities add: each symbol's kind of quantity (`kinds`), and the origin of a
-point unit in its base unit (`affine-points`: °C at 273.15 K). -/
+open Reals in
+/-- The vocabulary with what the capabilities add: kinds of quantity (`kinds`), the origin of a point unit in its base
+unit (`affine-points`), units with a factor in ℚ(π) (`symbolic-factors`), level units with their reference and
+gains (`logarithmic-units`), currencies' minor units (`currencies-and-calendars`). -/
 structure Voc where
   units : Units
   kinds : Std.HashMap String String := {}
   origins : Std.HashMap String Rat := {}
+  symbolic : Std.HashMap String (Dim × Sym) := {}
+  levelUnits : Std.HashMap String (String × Dim × Rat) := {}
+  gains : List String := ["dB", "B", "Np"]
+  minors : Std.HashMap String Nat := {}
 
 def unitsOf (voc : Json) : Except String Units := do
   let entries ← (← voc.getObjVal? "vocabulary").getArr?
@@ -129,24 +138,49 @@ def unitsOf (voc : Json) : Except String Units := do
       us := us.insert sym (dim, f)
   pure us
 
-/-- The vocabulary and its capability files: `kinds` maps a symbol to its kind, `points` a point symbol to its
-dimension, factor and origin. -/
-def vocOf (voc kinds points : Json) : Except String Voc := do
+def str? (j : Json) (k : String) : Option String := (j.getObjValAs? String k).toOption
+
+/-- The vocabulary and the capability files (spec/vocabulary): kinds, points, angles, levels, currencies. -/
+def vocOf (voc kinds points angles levels currencies : Json) : Except String Voc := do
   let mut us ← unitsOf voc
   let mut ks : Std.HashMap String String := {}
   if let .ok (.obj kv) := kinds.getObjVal? "kinds" then
     for (k, v) in kv.toList do
-      let syms ← v.getArr?
-      for sy in syms do ks := ks.insert (← sy.getStr?) k
+      for sy in ← v.getArr? do ks := ks.insert (← sy.getStr?) k
   let mut os : Std.HashMap String Rat := {}
   if let .ok (.obj kv) := points.getObjVal? "points" then
     for (sym, e) in kv.toList do
-      let d := Dim.parse ((e.getObjValAs? String "dimension").toOption.getD "1")
-      let some f := ((e.getObjValAs? String "factor").toOption.getD "1") |> parseRat | throw s!"factor of {sym}"
-      let some o := (e.getObjValAs? String "origin").toOption.bind parseRat | throw s!"origin of {sym}"
+      let d := Dim.parse ((str? e "dimension").getD "1")
+      let some f := ((str? e "factor").getD "1") |> parseRat | throw s!"factor of {sym}"
+      let some o := (str? e "origin").bind parseRat | throw s!"origin of {sym}"
       us := us.insert sym (d, f)
       os := os.insert sym o
-  pure { units := us, kinds := ks, origins := os }
+  let mut sy : Std.HashMap String (Dim × Reals.Sym) := {}
+  if let .ok (.obj kv) := angles.getObjVal? "units" then
+    for (sym, e) in kv.toList do
+      let d := Dim.parse ((str? e "dimension").getD "1")
+      let ft := (str? e "factor").getD "1"
+      match parseRat ft with
+      | some f => us := us.insert sym (d, f)
+      | none =>
+        let some f := Reals.Sym.parse ft parseRat | throw s!"factor of {sym}"
+        sy := sy.insert sym (d, f)
+  let mut ls : Std.HashMap String (String × Dim × Rat) := {}
+  if let .ok (.obj kv) := levels.getObjVal? "levels" then
+    for (sym, e) in kv.toList do
+      let ref := (str? e "reference").getD ""
+      let (amount, rsym) := match ref.splitOn " " with | [a, b] => (a, b) | _ => (ref, "")
+      let some (d, f) := us.get? rsym | throw s!"reference of {sym}"
+      let some a := parseRat amount | throw s!"reference of {sym}"
+      ls := ls.insert sym ((str? e "kind").getD "power", d, a * f)
+  let mut ms : Std.HashMap String Nat := {}
+  if let .ok (.obj kv) := currencies.getObjVal? "currencies" then
+    for (code, e) in kv.toList do
+      us := us.insert code ([(code, 1)], 1)
+      ms := ms.insert code ((e.getObjValAs? Nat "minor").toOption.getD 2)
+  -- the calendar month: a calendar unit, not a multiple of the second
+  us := us.insert "month" ([("month", 1)], 1)
+  pure { units := us, kinds := ks, origins := os, symbolic := sy, levelUnits := ls, minors := ms }
 
 /-- One symbol, or a symbol to an integer power (`m^3`, `s^-2`). -/
 def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
@@ -169,10 +203,10 @@ def valJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("v
 
 def pointJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("point", true), ("value", ratText v)]
 
-def str? (j : Json) (k : String) : Option String := (j.getObjValAs? String k).toOption
-
 /-- The levels: a declared partial support, never the theory's answer (spec/capabilities.json). -/
-def levels : List String := ["decimal-amounts", "decimal-in-base", "dimensions-only", "linear-only"]
+def levels : List String :=
+  ["decimal-amounts", "decimal-in-base", "dimensions-only", "linear-only", "rational-only", "integer-exponents",
+   "no-calendar"]
 
 def converted (us : Units) (level : Option String) (d : Dim) (v : Rat) (u : String) : Except String Json := do
   let (ud, uf) ← unitOf us u
@@ -199,7 +233,7 @@ def largestRemainder (size : Nat) (ws : List Nat) : List Nat :=
   (List.range ws.length).map fun i => floors[i]! + (if order.contains i then 1 else 0)
 
 /-- Reasons in one order: refused (dimensions, kinds, points) > out-of-domain (parameters) > division-by-zero >
-non-terminating > out-of-range. All-zero weights and zero parts are parameters: out-of-domain. -/
+non-terminating > irrational > out-of-range. All-zero weights and zero parts are parameters: out-of-domain. -/
 def allocation (x q : Dim × Rat) (ratios : List Nat) : Json :=
   if x.1 != q.1 then "refused"
   else if q.2 ≤ 0 then "out-of-domain"
@@ -215,6 +249,9 @@ def allocation (x q : Dim × Rat) (ratios : List Nat) : Json :=
 def modes : List String := ["ceil", "floor", "to-zero", "from-zero", "half-ceil", "half-floor", "half-to-zero",
   "half-from-zero", "half-even", "half-odd"]
 
+def roundingOps : List String := ["round", "convertRounded", "divideRounded", "roundMinor", "levelRounded",
+  "levelSumRounded", "levelDifferenceRounded", "levelMeanRounded"]
+
 /-- The unit symbol an argument is written in, when it is written with one. -/
 partial def symbolWritten (a : Json) : Option String :=
   match a with
@@ -223,14 +260,170 @@ partial def symbolWritten (a : Json) : Option String :=
     | some t => symbolWritten (.str t)
     | none => if (str? j "op").isSome then none else str? j "unit"
 
+def contains (s sub : String) : Bool := (s.splitOn sub).length > 1
+
+/-- Whether an argument, or one inside an expression, is written in a symbol satisfying `p`. -/
+partial def mentions (p : String → Bool) (a : Json) : Bool :=
+  match a with
+  | .arr xs => xs.any (mentions p)
+  | .str _ => ((symbolWritten a).map p).getD false
+  | j => if (str? j "op").isSome then mentions p (j.getObjValD "args") else ((symbolWritten j).map p).getD false
+
+/-! ## The calendar: proleptic Gregorian, days counted from 1970-01-01 (H. Hinnant's algorithms) -/
+
+def isLeap (y : Int) : Bool := y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+
+def daysIn (y : Int) (m : Nat) : Nat :=
+  match m with | 2 => if isLeap y then 29 else 28 | 4 | 6 | 9 | 11 => 30 | _ => 31
+
+def daysFromCivil (y : Int) (m d : Nat) : Int :=
+  let y := if m ≤ 2 then y - 1 else y
+  let era := y / 400
+  let yoe := y - era * 400
+  let mp : Int := if m > 2 then (m : Int) - 3 else (m : Int) + 9
+  let doy := (153 * mp + 2) / 5 + (d : Int) - 1
+  let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
+  era * 146097 + doe - 719468
+
+def civilFromDays (z : Int) : Int × Nat × Nat :=
+  let z := z + 719468
+  let era := z / 146097
+  let doe := z - era * 146097
+  let yoe := (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
+  let y := yoe + era * 400
+  let doy := doe - (365 * yoe + yoe / 4 - yoe / 100)
+  let mp := (5 * doy + 2) / 153
+  let d := doy - (153 * mp + 2) / 5 + 1
+  let m := if mp < 10 then mp + 3 else mp - 9
+  (if m ≤ 2 then y + 1 else y, m.toNat, d.toNat)
+
+/-- `YYYY-MM-DD`, a valid date. -/
+def dateOf (t : String) : Option (Int × Nat × Nat) := do
+  let [y, m, d] := t.splitOn "-" | none
+  if y.length != 4 || m.length != 2 || d.length != 2 then none
+  let y ← y.toNat?
+  let m ← m.toNat?
+  let d ← d.toNat?
+  if m < 1 || m > 12 || d < 1 || d > daysIn y m then none
+  pure (y, m, d)
+
+def pad (n : Nat) (w : Nat) : String := let t := toString n; "".pushn '0' (w - t.length) ++ t
+
+def dateText (days : Int) : String :=
+  let (y, m, d) := civilFromDays days
+  s!"{pad y.toNat 4}-{pad m 2}-{pad d 2}"
+
+def dateJson (secs : Rat) : Json :=
+  if (secs / 86400).den == 1 then Json.mkObj [("date", dateText (secs / 86400).num)] else pointJson [("s", 1)] secs
+
+/-! ## Writing a value (capability presentation) -/
+
+def prefixes : List (String × Int) :=
+  [("E", 18), ("P", 15), ("T", 12), ("G", 9), ("M", 6), ("k", 3), ("", 0), ("m", -3), ("µ", -6), ("n", -9),
+   ("p", -12), ("f", -15), ("a", -18)]
+
+/-- A decimal's plain text (`2.703`, `-0.5`, `33`), when it has one. -/
+def decimalText (x : Rat) : Option String := do
+  if !isDecimal x then none
+  let mut s : Nat := 0
+  let mut v := x
+  for _ in [0:x.den.log2 * 2 + 2] do
+    if v.den == 1 then break
+    v := v * 10
+    s := s + 1
+  let neg := v.num < 0
+  let digits := toString v.num.natAbs
+  let digits := "".pushn '0' (s + 1 - digits.length) ++ digits
+  let body := if s == 0 then digits else
+    (digits.take (digits.length - s)).toString ++ "." ++ (digits.drop (digits.length - s)).toString
+  pure ((if neg then "-" else "") ++ body)
+
+/-- `⌊lg x⌋` for `x > 0`. -/
+def floorLg (x : Rat) : Int := Id.run do
+  let mut k : Int := (toString x.num.natAbs).length - (toString x.den).length
+  if pow10 k > x then k := k - 1
+  if pow10 (k + 1) ≤ x then k := k + 1
+  return k
+
+/-- The unprefixed symbol of a prefixed one (`kW` → `W`, `mg` → `g`), checked against the vocabulary's factors. -/
+def rootOf (us : Units) (sym : String) : String × Rat := Id.run do
+  let some (d, f) := us.get? sym | return (sym, 1)
+  for (p, e) in prefixes do
+    if p.isEmpty || !sym.startsWith p then continue
+    let r := (sym.drop p.length).toString
+    if r.isEmpty then continue
+    if let some (rd, rf) := us.get? r then
+      if rd == d && rf * pow10 e == f then return (r, rf)
+  return (sym, f)
+
+/-- A value written under a policy: `compact` (the prefix keeping the number in [1, 1000), by steps of 10^3, of
+the symbol's unprefixed unit: the writing depends on the value only), `as-given` and `left-operand` (that symbol). -/
+def writeText (us : Units) (policy : String) (sym : String) (v : Rat) : Except String Json := do
+  let some (_, f) := us.get? sym | throw s!"unknown unit {sym}"
+  let (num, unit) ← match policy with
+    | "compact" =>
+      let (r, rf) := rootOf us sym
+      let a := v / rf
+      if a == 0 then pure (a, r) else
+      let k := floorLg (if a < 0 then -a else a)
+      let e := 3 * (k / 3)
+      match prefixes.find? (·.2 == e) with
+      | some (p, _) => pure (a / pow10 e, p ++ r)
+      | none => pure (a, r)
+    | "as-given" | "left-operand" => pure (v / f, sym)
+    | _ => throw s!"malformed: no writing policy {policy}"
+  match decimalText num with
+  | some t => pure (Json.mkObj [("text", s!"{t} {unit}")])
+  | none => pure "non-terminating"
+
+/-! ## Logarithmic levels (capability logarithmic-units): levels in dB of a reference; gains in dB, B, Np -/
+
+open Reals in
+/-- A gain in decibels: dB as is, B × 10, Np × 20/ln 10 (1 Np = 20 lg e dB). -/
+def gainDb (unit : String) (g : Rat) : Real :=
+  match unit with
+  | "dB" => Real.ofRat g
+  | "B" => Real.ofRat (10 * g)
+  | _ => if g == 0 then Real.ofRat 0 else Real.div (Real.ofRat (20 * g)) (Reals.ln 10)
+
+open Reals in
+def dbIn (unit : String) (db : Real) : Real :=
+  match unit with
+  | "dB" => db
+  | "B" => Real.div db (Real.ofRat 10)
+  | _ => Real.div (Real.mul db (Reals.ln 10)) (Real.ofRat 20)
+
+open Reals in
+/-- `lg r` for a positive real. -/
+def lgR (r : Real) : Real :=
+  match r.exact with
+  | some x => Reals.lg x
+  | none => ⟨none, fun k => do
+      let b ← r.bounds (k + 3)
+      if b.lo ≤ 0 then none
+      Iv.div ⟨(lnIv b.lo (k + 3)).lo, (lnIv b.hi (k + 3)).hi⟩ (lnIv 10 (k + 3))⟩
+
+def levelJson (l : Rat) (unit : String) : Json := Json.mkObj [("level", ratText l), ("unit", unit)]
+
+/-- A real outcome: exact, or rounded when the operation asks for it, else irrational. -/
+def realOut (r : Reals.Real) (rounded : Bool) (scale : Nat) (mode : String) (out : Rat → Json) : Except String Json := do
+  if rounded then
+    let n ← Reals.round r scale roundMode mode
+    pure (out ((n : Rat) * pow10 (-(scale : Int))))
+  else match r.exact with
+    | some x => pure (out x)
+    | none => pure "irrational"
+
 mutual
-/-- An argument's value: a text `amount symbol`; `{of, in}`, that quantity in another unit (the same value);
-`{digits, exponent, unit}`, built; `{op, args, n}`, an expression, whose reason, when it has no value, is the
-whole case's (thrown as `reason:<r>`). A point unit's value is its thermodynamic coordinate: factor × amount + origin. -/
-partial def value (voc : Voc) (a : Json) : Except String (Dim × Rat) := do
+/-- An argument's value: a text `amount symbol`, or a date `YYYY-MM-DD` (a point, in seconds); `{of, in}`, that
+quantity in another unit (the same value); `{digits, exponent, unit}`, built; `{op, args, n}`, an expression, whose
+reason, when it has no value, is the whole case's (thrown as `reason:<r>`). A point unit's value is its coordinate in
+the base unit: factor × amount + origin. -/
+partial def value (voc : Voc) (level : Option String) (a : Json) : Except String (Dim × Rat) := do
   let us := voc.units
   match a with
   | .str t =>
+    if let some (y, m, d) := dateOf t then return ([("s", 1)], (daysFromCivil y m d : Rat) * 86400)
     let (amount, sym) := match t.splitOn " " with
       | [x] => (x, "")
       | x :: rest => (x, " ".intercalate rest)
@@ -240,14 +433,14 @@ partial def value (voc : Voc) (a : Json) : Except String (Dim × Rat) := do
     pure (d, v * f + (voc.origins.get? sym).getD 0)
   | j =>
     if (str? j "op").isSome then
-      let out ← evaluate voc none j
+      let out ← evaluate voc level j
       if let some r := out.getStr?.toOption then throw s!"reason:{r}"
       let some dt := str? out "dimension" | throw s!"an expression without a value: {out.compress}"
-      let some v := (str? out "value").bind parseRat | throw "a malformed value"
+      let some v := (str? out "value").bind parseRat | throw s!"a value outside ℚ: {out.compress}"
       pure (Dim.parse dt, v)
     else if let some t := str? j "of" then
       -- a writing exists only where the amount in that unit is a decimal
-      let (d, v) ← value voc (.str t)
+      let (d, v) ← value voc level (.str t)
       let some f := (str? j "in").bind parseRat | throw "no unit factor"
       if !isDecimal (v / f) then throw s!"no writing: {t} has no decimal amount in units of {(str? j "in").getD ""}"
       pure (d, v)
@@ -260,25 +453,84 @@ partial def value (voc : Voc) (a : Json) : Except String (Dim × Rat) := do
       if ds.toInt! == 0 then return (d, (voc.origins.get? u).getD 0)
       pure (d, (ds.toInt! : Rat) * pow10 e * f + (voc.origins.get? u).getD 0)
 
-/-- The outcome of a case: the theory's, or with `level`, the outcome at that declared partial support. -/
+/-- An argument's value in ℚ(π). -/
+partial def valueSym (voc : Voc) (level : Option String) (a : Json) : Except String (Dim × Reals.Sym) := do
+  match a with
+  | .str t =>
+    let (amount, sym) := match t.splitOn " " with
+      | [x] => (x, "")
+      | x :: rest => (x, " ".intercalate rest)
+      | [] => ("", "")
+    let some v := Reals.Sym.parse amount parseRat | throw s!"not an amount: {amount}"
+    let (d, f) ← unitSym voc sym
+    pure (d, v.mul f)
+  | j =>
+    if (str? j "op").isSome then
+      let out ← evaluate voc level j
+      if let some r := out.getStr?.toOption then throw s!"reason:{r}"
+      let some dt := str? out "dimension" | throw s!"an expression without a value: {out.compress}"
+      let some v := (str? out "value").bind (Reals.Sym.parse · parseRat) | throw "a malformed value"
+      pure (Dim.parse dt, v)
+    else
+      let (d, v) ← value voc level j
+      pure (d, Reals.Sym.ofRat v)
+
+partial def unitSym (voc : Voc) (u : String) : Except String (Dim × Reals.Sym) :=
+  match voc.symbolic.get? u with
+  | some x => pure x
+  | none => do let (d, f) ← unitOf voc.units u; pure (d, Reals.Sym.ofRat f)
+
+/-- The outcome of a case: the theory's, or with `level`, the outcome at that declared partial support; written
+under the case's `write` policy when it has one. -/
 partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
+  let out ← evaluateCore voc level c
+  let some policy := str? c "write" | return out
+  let some dt := str? out "dimension" | return out
+  let some v := (str? out "value").bind parseRat | return out
+  let args := (c.getObjValD "args").getArr?.toOption.getD #[]
+  let sym := match policy with
+    | "left-operand" => (args[0]?.bind symbolWritten).getD ""
+    | _ => (str? c "unit").getD ""
+  let _ := dt
+  writeText voc.units policy sym v
+
+partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
   let us := voc.units
   let op := (str? c "op").getD ""
   let args ← (← c.getObjVal? "args").getArr?
   let u := str? c "unit"
-  if ["round", "convertRounded", "divideRounded"].contains op then
+  if roundingOps.contains op then
     match str? c "mode" with
     | none => throw "malformed: a rounding with no mode"
     | some m => if !modes.contains m then throw s!"malformed: no rounding mode {m}"
   let mode := (str? c "mode").getD ""
   let scale := (c.getObjValAs? Nat "scale").toOption.getD 0
-  -- points (affine-points) and kinds, from the units written
   let syms := args.toList.map symbolWritten
-  let isPoint := syms.map fun s => match s with | some s => voc.origins.contains s | none => false
+  let text := (Json.arr args).compress ++ (u.getD "")
+  -- the capabilities a case uses, and the levels that do not support them
+  let usesSym := contains text "π" || mentions (fun sym => voc.symbolic.contains sym) (Json.arr args)
+    || (u.map voc.symbolic.contains).getD false
+  let isLevelSym (s : Option String) := match s with
+    | some s => voc.levelUnits.contains s || voc.gains.contains s | none => false
+  let usesLog := op.startsWith "level" || syms.any isLevelSym || (u.map (fun x => isLevelSym (some x))).getD false
+  let isDate (a : Json) := match a with | .str t => (dateOf t).isSome | _ => false
+  let usesCal := op == "plusMonths" || args.any isDate || syms.contains (some "month")
+  if usesSym && level == some "rational-only" then return "unsupported"
+  if usesLog && level == some "linear-only" then return "unsupported"
+  if usesCal && level == some "no-calendar" then return "unsupported"
+  if op == "write" then
+    let some x := args[0]? | throw "no argument"
+    let (_, v) ← value voc level x
+    return ← writeText us ((str? c "policy").getD "") ((symbolWritten x).getD "") v
+  if usesLog then return ← evaluateLog voc level c
+  if usesSym then return ← evaluateSym voc level c
+  -- points (affine-points, dates) and kinds, from the units written
+  let isPoint := (args.toList.zip syms).map fun (a, s) =>
+    isDate a || match s with | some s => voc.origins.contains s | none => false
   if isPoint.any id && level == some "linear-only" then return "unsupported"
   let kinds := if level == some "dimensions-only" then [] else syms.map fun s => s.bind (voc.kinds.get? ·)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
-  let xs ← match args.toList.mapM (value voc) with
+  let xs ← match args.toList.mapM (value voc level) with
     | .ok xs => pure xs
     | .error e => if e.startsWith "reason:" then return Json.str (e.drop 7).toString else throw e
   if op == "sumAll" && xs.isEmpty then
@@ -292,17 +544,28 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
   let py := isPoint[1]?.getD false
   let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll"]
   if kindsDiffer && sameKind.contains op then return "refused"
+  if op == "plusMonths" then
+    let .ok n := c.getObjValAs? Int "n" | throw "no n"
+    if !px || (x.2 / 86400).den != 1 then return "refused"
+    let (yy, mm, dd) := civilFromDays (x.2 / 86400).num
+    let total : Int := yy * 12 + ((mm : Int) - 1) + n
+    let ny := total / 12
+    let nm := (total - ny * 12).toNat + 1
+    let nd := min dd (daysIn ny nm)
+    return Json.mkObj [("date", dateText (daysFromCivil ny nm nd))]
   if isPoint.any id then
+    let anyDate := args.any isDate
+    let pt (d : Dim) (v : Rat) : Json := if anyDate then dateJson v else pointJson d v
     -- an affine space: point - point a difference, point ± difference a point; no other operation on points
     match op with
-    | "sum" => return (if x.1 != y.1 || (px && py) then "refused" else pointJson x.1 (x.2 + y.2))
+    | "sum" => return (if x.1 != y.1 || (px && py) then "refused" else pt x.1 (x.2 + y.2))
     | "subtract" =>
       if x.1 != y.1 || (!px && py) then return "refused"
-      return (if px && py then valJson x.1 (x.2 - y.2) else pointJson x.1 (x.2 - y.2))
+      return (if px && py then valJson x.1 (x.2 - y.2) else pt x.1 (x.2 - y.2))
     | "compare" => return (if x.1 != y.1 || px != py then "refused" else
         toJson (if x.2 > y.2 then (1 : Int) else if x.2 < y.2 then -1 else 0))
-    | "min" => return (if x.1 != y.1 || px != py then "refused" else pointJson x.1 (if x.2 ≤ y.2 then x.2 else y.2))
-    | "max" => return (if x.1 != y.1 || px != py then "refused" else pointJson x.1 (if x.2 ≥ y.2 then x.2 else y.2))
+    | "min" => return (if x.1 != y.1 || px != py then "refused" else pt x.1 (if x.2 ≤ y.2 then x.2 else y.2))
+    | "max" => return (if x.1 != y.1 || px != py then "refused" else pt x.1 (if x.2 ≥ y.2 then x.2 else y.2))
     | _ => return "refused"
   match op with
   | "sum" => pure (if x.1 == y.1 then valJson x.1 (x.2 + y.2) else "refused")
@@ -317,13 +580,25 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
     let v := x.2 / y.2
     match u with | some u => converted us level d v u | none => pure (quotient level d v)
   | "pow" =>
-    let .ok n := c.getObjValAs? Int "n" | throw "no n"
+    let n : Rat ← match c.getObjValAs? Int "n", str? c "n" with
+      | .ok n, _ => pure (n : Rat)
+      | _, some t => match parseRat t with | some r => pure r | none => throw "no n"
+      | _, _ => throw "no n"
     let d := Dim.pow x.1 n
     if let some u := u then
       let (ud, _) ← unitOf us u
       if ud != d then return "refused"
     if x.2 == 0 && n < 0 then return "division-by-zero"
-    let v := ratPow x.2 n
+    if n.den != 1 then
+      -- a rational power: the root of a rational power, rational or not (capability rational-exponents)
+      if level == some "integer-exponents" then return "unsupported"
+      let b := ratPow x.2 n.num
+      if b < 0 && n.den % 2 == 0 then return "out-of-domain"
+      let r := Reals.rootExact (if b < 0 then -b else b) n.den
+      match r with
+      | none => return "irrational"
+      | some r => return valJson d (if b < 0 then -r else r)
+    let v := ratPow x.2 n.num
     match u with
     | some u => converted us level d v u
     | none => pure (if n < 0 then quotient level d v else valJson d v)
@@ -348,6 +623,12 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
     if x.1 != y.1 then return "refused"
     if y.2 ≤ 0 then return "out-of-domain"
     pure (valJson x.1 ((roundMode (x.2 / y.2) mode : Rat) * y.2))
+  | "roundMinor" =>
+    -- to the currency's minor unit (ISO 4217)
+    let some code := syms[0]?.join | return "refused"
+    let some minor := voc.minors.get? code | return "refused"
+    let q := pow10 (-(minor : Int))
+    pure (valJson x.1 ((roundMode (x.2 / q) mode : Rat) * q))
   | "allocate" =>
     let .ok rs := c.getObjValAs? (List Nat) "ratios" | throw "no ratios"
     pure (allocation x y rs)
@@ -361,6 +642,136 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
     if !xs.all (·.1 == x.1) then return "refused"
     pure (valJson x.1 (xs.foldl (fun s z => s + z.2) 0))
   | _ => throw s!"unknown operation {op}"
+
+/-- A case in ℚ(π) (capability symbolic-factors): exact; order decided by narrowing bounds of π. -/
+partial def evaluateSym (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
+  let op := (str? c "op").getD ""
+  let args ← (← c.getObjVal? "args").getArr?
+  let u := str? c "unit"
+  let mode := (str? c "mode").getD ""
+  let scale := (c.getObjValAs? Nat "scale").toOption.getD 0
+  let xs ← match args.toList.mapM (valueSym voc level) with
+    | .ok xs => pure xs
+    | .error e => if e.startsWith "reason:" then return Json.str (e.drop 7).toString else throw e
+  let some x := xs[0]? | throw "no argument"
+  let y := xs[1]?.getD ([], Reals.Sym.ofRat 0)
+  let out (d : Dim) (v : Reals.Sym) : Json := Json.mkObj [("dimension", d.text), ("value", v.text)]
+  let cmp : Except String Int := Reals.sign (x.2.sub y.2).real
+  match op with
+  | "sum" => pure (if x.1 == y.1 then out x.1 (x.2.add y.2) else "refused")
+  | "subtract" => pure (if x.1 == y.1 then out x.1 (x.2.sub y.2) else "refused")
+  | "multiply" => pure (out (Dim.mul x.1 y.1) (x.2.mul y.2))
+  | "compare" => if x.1 != y.1 then pure "refused" else pure (toJson (← cmp))
+  | "min" => if x.1 != y.1 then pure "refused" else pure (out x.1 (if (← cmp) ≤ 0 then x.2 else y.2))
+  | "max" => if x.1 != y.1 then pure "refused" else pure (out x.1 (if (← cmp) ≥ 0 then x.2 else y.2))
+  | "divide" | "ratio" =>
+    if op == "ratio" && x.1 != y.1 then return "refused"
+    let d := Dim.mul x.1 y.1 (-1)
+    if let some u := u then
+      let (ud, _) ← unitSym voc u
+      if ud != d then return "refused"
+    match x.2.div y.2 with
+    | none => pure "division-by-zero"
+    | some v => pure (out d v)
+  | "convert" =>
+    let (ud, _) ← unitSym voc (u.getD "")
+    pure (if ud != x.1 then "refused" else out x.1 x.2)
+  | "convertRounded" =>
+    let (ud, uf) ← unitSym voc (u.getD "")
+    if ud != x.1 then return "refused"
+    let some q := x.2.div uf | throw "a zero unit"
+    let n ← Reals.round q.real scale roundMode mode
+    pure (out x.1 ((Reals.Sym.ofRat ((n : Rat) * pow10 (-(scale : Int)))).mul uf))
+  | _ => throw s!"{op} in ℚ(π) is not specified"
+
+/-- A case with levels or gains (capability logarithmic-units): levels are points referred to a reference, gains
+differences; a level of a ratio that is a power of ten is exact, any other irrational. -/
+partial def evaluateLog (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
+  let op := (str? c "op").getD ""
+  let args ← (← c.getObjVal? "args").getArr?
+  let u := str? c "unit"
+  let mode := (str? c "mode").getD ""
+  let scale := (c.getObjValAs? Nat "scale").toOption.getD 0
+  let rounded := op.endsWith "Rounded"
+  let base := if rounded then (op.dropEnd 7).toString else op
+  -- each argument: a level (unit, dB), a gain (unit, amount), or a quantity
+  let parse (a : Json) : Except String (Option (String × Rat) × Option (String × Rat) × Option (Dim × Rat)) := do
+    match a with
+    | .str t =>
+      match t.splitOn " " with
+      | [amount, sym] =>
+        if voc.levelUnits.contains sym then
+          let some l := parseRat amount | throw s!"not an amount: {amount}"
+          return (some (sym, l), none, none)
+        if voc.gains.contains sym then
+          let some g := parseRat amount | throw s!"not an amount: {amount}"
+          return (none, some (sym, g), none)
+        return (none, none, some (← value voc level a))
+      | _ => return (none, none, some (← value voc level a))
+    | _ => return (none, none, some (← value voc level a))
+  let ps ← args.toList.mapM parse
+  let lvs := ps.filterMap (·.1)
+  let gs := ps.filterMap (·.2.1)
+  let qs := ps.filterMap (·.2.2)
+  let refOf (sym : String) : String × Dim × Rat := (voc.levelUnits.get? sym).getD ("power", [], 1)
+  -- 10 lg (P / P0) for power, 20 lg (F / F0) for root-power, in dB
+  let perBel (kind : String) : Rat := if kind == "root-power" then 20 else 10
+  match base with
+  | "level" =>
+    let [x, r] := qs | throw "level: a quantity and its reference"
+    if x.1 != r.1 then return "refused"
+    if x.2 ≤ 0 || r.2 ≤ 0 then return "out-of-domain"
+    let kind := (str? c "kind").getD "power"
+    let db := Reals.Real.mul (Reals.Real.ofRat (perBel kind)) (Reals.lg (x.2 / r.2))
+    realOut (dbIn (u.getD "dB") db) rounded scale mode (levelJson · (u.getD "dB"))
+  | "sum" | "subtract" =>
+    match lvs, gs, qs with
+    | [a], [g], [] =>
+      let gd := gainDb g.1 g.2
+      let r := if base == "sum" then Reals.Real.add (Reals.Real.ofRat a.2) gd else Reals.Real.sub (Reals.Real.ofRat a.2) gd
+      realOut r rounded scale mode (levelJson · a.1)
+    | [a, b], [], [] =>
+      if base == "sum" then return "refused"
+      let (ka, _, ra) := refOf a.1
+      let (kb, _, rb) := refOf b.1
+      if ka != kb then return "refused"
+      -- b in a's reference: + perBel lg (rb / ra)
+      let bIn := Reals.Real.add (Reals.Real.ofRat b.2) (Reals.Real.mul (Reals.Real.ofRat (perBel ka)) (Reals.lg (rb / ra)))
+      realOut (Reals.Real.sub (Reals.Real.ofRat a.2) bIn) rounded scale mode (levelJson · "dB")
+    | [], [g, h], [] =>
+      let r := if base == "sum" then Reals.Real.add (gainDb g.1 g.2) (gainDb h.1 h.2) else Reals.Real.sub (gainDb g.1 g.2) (gainDb h.1 h.2)
+      realOut (dbIn g.1 r) rounded scale mode (levelJson · g.1)
+    | _, _, _ => pure "refused"
+  | "convert" =>
+    let target := u.getD ""
+    match lvs, gs with
+    | [a], [] =>
+      let (ka, da, ra) := refOf a.1
+      if let some (kt, _, rt) := voc.levelUnits.get? target then
+        if kt != ka then return "refused"
+        let r := Reals.Real.add (Reals.Real.ofRat a.2) (Reals.Real.mul (Reals.Real.ofRat (perBel ka)) (Reals.lg (ra / rt)))
+        return ← realOut r rounded scale mode (levelJson · target)
+      let (td, tf) ← unitOf voc.units target
+      if td != da then return "refused"
+      -- the quantity: reference × 10^(L / perBel)
+      let v := Reals.Real.mul (Reals.Real.ofRat (ra / tf)) (Reals.tenTo (a.2 / perBel ka))
+      realOut v rounded scale mode (fun n => valJson da (n * tf))
+    | [], [g] =>
+      if !voc.gains.contains target then return "refused"
+      realOut (dbIn target (gainDb g.1 g.2)) rounded scale mode (levelJson · target)
+    | _, _ => pure "refused"
+  | "levelSum" | "levelDifference" | "levelMean" =>
+    let [a, b] := lvs | throw s!"{op}: two levels"
+    if a.1 != b.1 then return "refused"
+    let ta := Reals.tenTo (a.2 / 10)
+    let tb := Reals.tenTo (b.2 / 10)
+    let r := match base with
+      | "levelSum" => Reals.Real.add ta tb
+      | "levelDifference" => Reals.Real.sub ta tb
+      | _ => Reals.Real.div (Reals.Real.add ta tb) (Reals.Real.ofRat 2)
+    if base == "levelDifference" && a.2 ≤ b.2 then return "out-of-domain"
+    realOut (Reals.Real.mul (Reals.Real.ofRat 10) (lgR r)) rounded scale mode (levelJson · a.1)
+  | _ => pure "refused"
 end
 
 /-- The levels at which a case's outcome differs from the theory's, with the outcome accepted there. -/

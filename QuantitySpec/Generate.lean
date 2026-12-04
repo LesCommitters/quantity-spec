@@ -123,7 +123,7 @@ def inUnit (ctx : Ctx) (a : Json) (t : String) : Option Json := do
   let .str text := a | none
   if t == "1" then none
   let tv ← parseRat t
-  let (_, v) ← (value ctx.units a).toOption
+  let (_, v) ← (value ctx.units none a).toOption
   if isDecimal (v / tv) then some (Json.mkObj [("of", text), ("in", t)]) else none
 
 def trailingZeros : Json → Option Json
@@ -137,7 +137,7 @@ def trailingZeros : Json → Option Json
 def rewritings (ctx : Ctx) : Json → List Json
   | .str t =>
     let sym := match t.splitOn " " with | _ :: r => " ".intercalate r | [] => ""
-    match value ctx.units (.str t) with
+    match value ctx.units none (.str t) with
     | .error _ => []
     | .ok (d, v) => ctx.ordered.toList.filterMap fun (other, od, f) =>
       if od != d || other == sym || other.isEmpty then none
@@ -185,7 +185,9 @@ def main (args : List String) : IO UInt32 := do
   let spec : System.FilePath := "spec"
   let profile ← readJson profilePath
   let voc ← readJson (spec / "vocabulary" / "si.json")
-  let units ← ok "vocabulary" (vocOf voc (← readJson (spec / "vocabulary" / "kinds.json")) (← readJson (spec / "vocabulary" / "points.json")))
+  let units ← ok "vocabulary" (vocOf voc (← readJson (spec / "vocabulary" / "kinds.json")) (← readJson (spec / "vocabulary" / "points.json"))
+    (← readJson (spec / "vocabulary" / "angles.json")) (← readJson (spec / "vocabulary" / "levels.json"))
+    (← readJson (spec / "vocabulary" / "currencies.json")))
   let mut ordered := #[]
   for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do
     let d := Dim.parse ((str? e "dimension").getD "1")
@@ -254,7 +256,7 @@ def main (args : List String) : IO UInt32 := do
     for combo in combos do
       let t := substitute combo (f.getObjValD "template")
       -- a combination whose arguments have no writing is not a case
-      if ((← ok "args" ((t.getObjValD "args").getArr?)).toList.mapM (value units)).toOption.isNone then continue
+      if ((← ok "args" ((t.getObjValD "args").getArr?)).toList.mapM (value units none)).toOption.isNone then continue
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
       seeds := seeds.push (withFields t [("about", about), ("op", f.getObjValD "op")])
@@ -340,8 +342,8 @@ def main (args : List String) : IO UInt32 := do
       if str? law "requires" == some "x~z" then
         let some x := vars.lookup "x" | continue
         let some z := vars.lookup "z" | continue
-        let some (dx, _) := (value ctx.units (.str x)).toOption | continue
-        let some (dz, _) := (value ctx.units (.str z)).toOption | continue
+        let some (dx, _) := (value ctx.units none (.str x)).toOption | continue
+        let some (dz, _) := (value ctx.units none (.str z)).toOption | continue
         if dx != dz then continue
       let name := (str? (substitute vars (law.getObjValD "about")) "").getD
         ((substitute vars (law.getObjValD "about")).getStr?.toOption.getD "")

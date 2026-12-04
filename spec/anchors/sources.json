@@ -94,10 +94,9 @@
       "quoted": "2026-12-04"
     },
     "wikipedia-decibel": {
-      "title": "Wikipedia, Decibel: 1 dB = 0.1 B, 1 B = (1/2) ln 10 Np, power level 10 log10(P/P0) dB, root-power level 20 log10(F/F0) dB = ln(F/F0) Np; a power ratio of 2 is ±3.0103 dB; 1 Np = 8.68589 dB",
+      "title": "Wikipedia, Decibel: 1 dB = 0.1 B, 1 B = (1/2) ln 10 Np, power level 10 log10(P/P0) dB, root-power level 20 log10(F/F0) dB = ln(F/F0) Np; a power ratio of 2 is ±3.0103 dB; 1 Np = 8.68589 dB; quoting R. J. Peters, Acoustics and Noise Control, p. 13: two machines at 90 dB together 93 dB, certainly not 180 dB; 87 dBA with 83 dBA background leaves 84.8 dBA; the logarithmic average of 70 dB and 90 dB is 87 dB",
       "url": "https://en.wikipedia.org/wiki/Decibel",
-      "quoted": "2026-12-04",
-      "verify": "two 90 dB machines combining to 93 dB came from a summary of the page"
+      "quoted": "2026-12-04"
     },
     "wikipedia-noise-spectral-density": {
       "title": "Wikipedia, Noise spectral density: amplitude spectral density in V/√Hz",
@@ -107,8 +106,7 @@
     "wikipedia-iso-4217": {
       "title": "Wikipedia, ISO 4217: minor unit, the decimal relationship between a currency and its minor unit; BHD 3",
       "url": "https://en.wikipedia.org/wiki/ISO_4217",
-      "quoted": "2026-12-04",
-      "verify": "rows other than BHD came from a summary"
+      "quoted": "2026-12-04"
     },
     "wikipedia-leap-year": {
       "title": "Wikipedia, Leap year: a multiple of 4 except years divisible by 100 but not by 400; 1600, 2000, 2400 leap, 1700, 1800, 1900, 2100 not",
@@ -118,14 +116,12 @@
     "java-localdate-plusmonths": {
       "title": "java.time.LocalDate.plusMonths: 2007-03-31 plus one month is 2007-04-30, the last valid day",
       "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html",
-      "quoted": "2026-12-04",
-      "verify": "read from a summary of the page"
+      "quoted": "2026-12-04"
     },
     "wikipedia-iso-8601": {
       "title": "Wikipedia, ISO 8601: a duration P1M could be 28, 29, 30 or 31 days; from 2003-02-15, P2M ends 2003-04-15, 59 days later",
       "url": "https://en.wikipedia.org/wiki/ISO_8601",
-      "quoted": "2026-12-04",
-      "verify": "read from a summary of the page"
+      "quoted": "2026-12-04"
     },
     "nist-sp811-ch7": {
       "title": "NIST SP 811, chapter 7: A = {A}[A]; quantity equations independent of units; 7.9 prefixes often chosen so that numerical values lie between 0.1 and 1000, multiples of 3, not mandatory: 3.3 × 10^7 Hz = 33 MHz, 0.009 52 g = 9.52 mg, 2703 W = 2.703 kW, 5.8 × 10^-8 m = 58 nm; one prefix in a table",
@@ -135,6 +131,11 @@
     "pint-overview": {
       "title": "Pint: 3 m + 4 cm is 3.04 meter, the left operand's unit; to_compact() for readable prefixes",
       "url": "https://pint.readthedocs.io/en/stable/getting/overview.html",
+      "quoted": "2026-12-04"
+    },
+    "iso-4217-list-one": {
+      "title": "ISO 4217 list one, as published by the maintenance agency (SIX), 2026-09-17: minor units EUR 2, USD 2, JPY 0, KWD 3, BHD 3, CLF 4",
+      "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
       "quoted": "2026-12-04"
     }
   }

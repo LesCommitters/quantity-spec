@@ -21,7 +21,7 @@
     },
     "dBm": {
       "kind": "power",
-      "reference": "1 mW"
+      "reference": "0.001 W"
     },
     "dBV": {
       "kind": "root-power",

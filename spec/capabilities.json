@@ -88,7 +88,7 @@
     "symbolic-factors": {
       "domain": "mathematics",
       "theory": "values and factors in the field Q(π): exact, equality decided on the canonical form (π is transcendental), order decided by refining rational bounds of π; approximation only on demand, at a stated precision and mode (Richardson's theorem bars wider classes)",
-      "oracle": "pending",
+      "oracle": "implemented",
       "sources": [
         "nist-sp811-ch5",
         "nist-sp811-b8-degree"
@@ -100,7 +100,7 @@
     "rational-exponents": {
       "domain": "mathematics",
       "theory": "dimensions graded by Q^B; a rational power of a quantity whose value has that root in Q, else irrational (exact in the algebraic numbers, a further capability)",
-      "oracle": "pending",
+      "oracle": "implemented",
       "sources": [
         "wikipedia-noise-spectral-density"
       ],
@@ -111,7 +111,7 @@
     "logarithmic-units": {
       "domain": "physics",
       "theory": "a level is a point referred to a stated reference, a gain in dB, B or Np a difference: level + gain = level, level - level = gain, level + level refused; levels of incoherent powers combine as 10 lg(Σ 10^(L/10)); exact where the ratio is a power of ten, else irrational, approximated on demand",
-      "oracle": "pending",
+      "oracle": "implemented",
       "sources": [
         "nist-sp811-ch5",
         "wikipedia-decibel"
@@ -123,8 +123,9 @@
     "currencies-and-calendars": {
       "domain": "physics",
       "theory": "currencies are base dimensions, converted by multiplying by a dated rate (a quantity target/source), rounded to the minor unit when asked; dates are points of an affine time line in the proleptic Gregorian calendar, days durations, months and years calendar units added with the day clamped",
-      "oracle": "pending",
+      "oracle": "implemented",
       "sources": [
+        "iso-4217-list-one",
         "wikipedia-iso-4217",
         "wikipedia-leap-year",
         "java-localdate-plusmonths",
@@ -137,7 +138,7 @@
     },
     "presentation": {
       "domain": "physics",
-      "theory": "metrological practice for writing a value: the value is independent of the unit written (A = {A}[A]); a writing policy chooses the unit (as given or the left operand, base units, compact prefixes for numerical values in [0.1, 1000) by steps of 10^3, one unit for a set of values), keeps the value, is idempotent, and compact depends on the value only; digits written imply no significance (values, not measurements)",
+      "theory": "metrological practice for writing a value: the value is independent of the unit written (A = {A}[A]); a writing policy chooses the unit (as given or the left operand, base units, compact prefixes for numerical values in [1, 1000) (within NIST's recommended 0.1 to 1000, the one choice that makes the writing unique) by steps of 10^3, one unit for a set of values), keeps the value, is idempotent, and compact depends on the value only; digits written imply no significance (values, not measurements)",
       "sources": [
         "nist-sp811-ch7",
         "pint-overview"
@@ -145,7 +146,7 @@
       "choices": [
         "policy: as-given, left-operand, base, compact, one-unit"
       ],
-      "oracle": "pending"
+      "oracle": "implemented"
     }
   },
   "outside": {

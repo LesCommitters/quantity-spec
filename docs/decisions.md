@@ -91,9 +91,13 @@ changes. `generate --findings` lists the pending ones; a binding one not met fai
 The four planned capabilities (symbolic-factors, rational-exponents, logarithmic-units, currencies-and-calendars)
 and presentation are specified first: theory, literature, levels, outcome formats (spec/capabilities.json), their
 vocabularies (spec/vocabulary/angles, levels, currencies, calendar) and 43 tests from the literature
-(spec/findings/capabilities.jsonl, all pending). The oracle meets them next, test-first.
+(spec/findings/capabilities.jsonl). The oracle meets them all (QuantitySpec/Reals.lean: ℚ(π) exact and canonical; π,
+logarithms and roots by rational bounds that narrow until an order or a rounding is decided, never a silent
+approximation), and they are binding. Every source was confirmed verbatim (ISO 4217 against the maintenance
+agency's list one), and the expected values involving π, logarithms or dates
+recomputed independently (40-digit decimals, the calendar library of another language).
 
 The unit a value is written in is not a choice of arithmetic: a value is independent of the unit used to express it
 (NIST SP 811 7.1, 7.11). Choosing it is a writing policy (as given, left operand, base, compact, one unit for a set),
 with laws: it keeps the value, is idempotent, and compact depends on the value only. NIST 7.9's examples are its
-anchors. Sources marked `verify` were read from a summary, not verbatim, and are confirmed before a test binds.
+anchors. A source read only from a summary is marked `verify` and confirmed verbatim before a test binds.
