@@ -244,6 +244,18 @@ def main (args : List String) : IO UInt32 := do
         let about := (str? c "about").getD ""
         boundaryOf := boundaryOf.insert about name
         seeds := seeds.push c
+  -- anchors: known results from the field, each checked against the oracle whatever the profile; a disagreement
+  -- stops the build (fix the oracle, or dispute the anchor with its source), then the anchor is a seed like any other
+  let mut anchorOf : Std.HashMap String String := {}
+  for r in ← readLines (spec / "anchors" / "operations.jsonl") do
+    let id := (str? r "id").getD ""
+    let c := r.getObjValD "case"
+    let got ← eval c
+    if got != r.getObjValD "expect" then
+      throw (IO.userError s!"anchor {id} ({(str? r "source").getD ""}) {(str? c "about").getD ""}: oracle {got.compress}, the field {(r.getObjValD "expect").compress}")
+    let about := s!"{id}: {(str? c "about").getD ""}"
+    anchorOf := anchorOf.insert about id
+    seeds := seeds.push (withFields c [("about", Json.str about)])
   -- each seed with its expectation, then its orbit
   let mut rng : Rng := ⟨ctx.seed⟩
   for s in seeds do
@@ -252,7 +264,7 @@ def main (args : List String) : IO UInt32 := do
     let about := (str? s "about").getD ""
     let expect ← eval s
     let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}") ++
-      (boundaryOf.get? about).toList.map (s!"boundary:{·}")
+      (boundaryOf.get? about).toList.map (s!"boundary:{·}") ++ (anchorOf.get? about).toList.map (fun _ => "anchors")
     -- a round trip: the codec as a morphism; it may refuse (a declared observer), so its orbits form no group
     let codecFields : List (String × Json) := if op == "roundTrip" then [("refusable", Json.bool true)] else []
     let codecFeature := if op == "roundTrip" then ["codecs"] else []

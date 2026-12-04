@@ -53,3 +53,13 @@ not enough. A representation adds cases, never changes an expectation, and never
 
 **D7. An AI brief guides configuration.** `AGENTS.md` and `llms.txt`, checked against the specification. *Why:* the
 first user of a profile is often an assistant; it must never invent a choice the specification does not list.
+
+**D10. Anchors: known results from the field, independent of the oracle.** `spec/anchors/operations.jsonl` holds cases
+whose expectation is taken from a published source (`spec/anchors/sources.json`: title, URL, date read), with the
+derivation when the source states a rule rather than the value. The generator checks every anchor against the oracle,
+whatever the profile, and stops on a disagreement; the file is append-only. *Why:* every other check (orbits, laws,
+determinism, regressions) compares the oracle with itself, so a consistently wrong oracle passes them all: seven
+planted oracle bugs, wrong rounding, wrong ties, wrong dimensions, division by zero answering zero, all passed
+`tools/check.sh` before anchors, and all are caught with them. Without anchors, libraries are fixed to follow the oracle
+blindly (P9: both libraries were right, the oracle wrong). A convention with no field source (ties in half-ceil,
+half-floor, half-odd; which reason wins when two apply) is a spec choice, recorded as a decision, never an anchor.

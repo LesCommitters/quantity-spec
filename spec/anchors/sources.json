@@ -1,0 +1,50 @@
+{
+  "about": "Sources of anchors: known results from the field, quoted with their URL and the date read. An anchor's expectation is taken from its source, never from the oracle.",
+  "sources": {
+    "java-roundingmode": {
+      "title": "Java SE 21, java.math.RoundingMode: Summary of Rounding Operations Under Different Rounding Modes",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/RoundingMode.html",
+      "quoted": "2026-12-04",
+      "mapping": {
+        "UP": "from-zero",
+        "DOWN": "to-zero",
+        "CEILING": "ceil",
+        "FLOOR": "floor",
+        "HALF_UP": "half-from-zero",
+        "HALF_DOWN": "half-to-zero",
+        "HALF_EVEN": "half-even"
+      }
+    },
+    "wikipedia-largest-remainder": {
+      "title": "Wikipedia, Largest remainder method: the Hare-quota example (11 seats) and the Alabama paradox (25 and 26 seats)",
+      "url": "https://en.wikipedia.org/wiki/Largest_remainder_method",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-repeating-decimal": {
+      "title": "Wikipedia, Repeating decimal: a fraction in lowest terms repeats if and only if its denominator has a prime factor other than 2 and 5",
+      "url": "https://en.wikipedia.org/wiki/Repeating_decimal",
+      "quoted": "2026-12-04"
+    },
+    "nist-sp811-b8": {
+      "title": "NIST SP 811, Appendix B.8, factors in boldface are exact",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-dimensional-analysis": {
+      "title": "Wikipedia, Dimensional analysis: only commensurable quantities may be compared, equated, added, or subtracted",
+      "url": "https://en.wikipedia.org/wiki/Dimensional_analysis",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-division-by-zero": {
+      "title": "Wikipedia, Division by zero: fields leave division by zero undefined; 0/0 is also left undefined",
+      "url": "https://en.wikipedia.org/wiki/Division_by_zero",
+      "quoted": "2026-12-04"
+    },
+    "ruby-money-allocate": {
+      "title": "RubyMoney money gem, Money#allocate doc comment: documented @example results; left-over pennies distributed round-robin, parts listed first receive more",
+      "url": "https://github.com/RubyMoney/money/blob/main/lib/money/money.rb",
+      "quoted": "2026-12-04",
+      "note": "round-robin from the first part; anchors taken only where every remainder is equal, so it coincides with largest remainder, ties to the first part"
+    }
+  }
+}

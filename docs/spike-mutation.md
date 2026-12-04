@@ -143,3 +143,18 @@ written against the TypeScript representation (amounts as `number` up to 2^53, `
   a representation that writes `-0` would fail it.
 - Of the 12 non-equivalent mutants, the generated `exact` suite kills 11; M6 alone survives, likely equivalent since
   the zero fixes.
+
+## Fifth run: mutating the oracle
+
+| Oracle mutant | `check.sh` before anchors | With anchors |
+| --- | --- | --- |
+| O1 half-even ties to odd | passes | caught (Java RoundingMode table) |
+| O2 allocation ties to the last | passes | caught (RubyMoney allocate example) |
+| O3 every conversion terminates | passes | caught (2^m·5^n theorem, 1 m in ft) |
+| O4 sum across dimensions | passes | caught (dimensional homogeneity) |
+| O5 floor of a negative truncates | passes | caught (Java RoundingMode table) |
+| O6 ties go down in every half mode | passes | caught (Java RoundingMode table) |
+| O7 division by zero answers zero | passes | caught (division by zero in a field) |
+
+Orbits and laws caught none of them: each mutant is consistent with itself. 108 anchors from 7 sources; the oracle
+agreed with all of them, after one gap was fixed (it could not read `m^3` or `km/h` in a written quantity).

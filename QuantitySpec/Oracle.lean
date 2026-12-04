@@ -122,13 +122,22 @@ def unitsOf (voc : Json) : Except String Units := do
       us := us.insert sym (dim, f)
   pure us
 
+/-- One symbol, or a symbol to an integer power (`m^3`, `s^-2`). -/
+def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
+  match t.splitOn "^" with
+  | [n, e] => do
+    let some (d, f) := us.get? n | throw s!"unknown unit {n}"
+    let some k := e.toInt? | throw s!"unknown unit {t}"
+    pure (Dim.pow d k, ratPow f k)
+  | _ => match us.get? t with | some x => pure x | none => throw s!"unknown unit {t}"
+
 def unitOf (us : Units) (u : String) : Except String (Dim × Rat) :=
   match u.splitOn "/" with
   | [n, d] => do
-    let some (nd, nf) := us.get? n | throw s!"unknown unit {n}"
-    let some (dd, df) := us.get? d | throw s!"unknown unit {d}"
+    let (nd, nf) ← symbolOf us n
+    let (dd, df) ← symbolOf us d
     pure (Dim.mul nd dd (-1), nf / df)
-  | _ => match us.get? u with | some x => pure x | none => throw s!"unknown unit {u}"
+  | _ => symbolOf us u
 
 def valJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("value", ratText v)]
 
@@ -179,7 +188,7 @@ partial def value (us : Units) (a : Json) : Except String (Dim × Rat) := do
       | [x] => (x, "")
       | x :: rest => (x, " ".intercalate rest)
       | [] => ("", "")
-    let some (d, f) := us.get? sym | throw s!"unknown unit {sym}"
+    let (d, f) ← unitOf us sym
     let some v := parseRat amount | throw s!"not an amount: {amount}"
     pure (d, v * f)
   | j =>
@@ -198,7 +207,7 @@ partial def value (us : Units) (a : Json) : Except String (Dim × Rat) := do
       let some u := str? j "unit" | throw s!"a malformed argument: {j.compress}"
       let some ds := str? j "digits" | throw "no digits"
       let .ok e := j.getObjValAs? Int "exponent" | throw "no exponent"
-      let some (d, f) := us.get? u | throw s!"unknown unit {u}"
+      let (d, f) ← unitOf us u
       -- zero is zero at every exponent: no power of ten is computed for it
       if ds.toInt! == 0 then return (d, 0)
       pure (d, (ds.toInt! : Rat) * pow10 e * f)

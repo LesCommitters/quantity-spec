@@ -33,5 +33,18 @@ review, or a user's report):
    `spec/groups.json`), propose the seed or the generator too.
 5. Run `tools/check.sh`, then open a pull request that says which implementation broke and how.
 
+## Anchors: known results from the field
+
+The oracle's expectations are only as good as the oracle. Anchors keep it honest (docs/decisions.md, D10).
+
+1. Take an anchor's expectation from a published source: a standard, a reference implementation's documented example,
+   a textbook theorem. Quote it; never run the oracle or a library to get it.
+2. Add the source to `spec/anchors/sources.json` (title, URL, the date you read it) and the case to
+   `spec/anchors/operations.jsonl` as the next `A` number, with `derivation` when the source gives a rule, not the
+   value.
+3. When the oracle disagrees, the build stops: fix the oracle, or show the source does not say what the anchor claims.
+   Never edit an anchor to match the oracle.
+4. A convention no source settles is not an anchor: propose it as a decision.
+
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
