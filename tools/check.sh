@@ -14,6 +14,10 @@ for p in profiles/*.json; do
 done
 # the captured tests (spec/findings): pending ones are listed, a binding one not met fails
 ./.lake/build/bin/generate profiles/exact.json --findings
+# the capabilities page is built from spec/ and the exact suite: the committed one must be current
+lake build docs >/dev/null
+./.lake/build/bin/docs out/exact.jsonl out/capabilities.md
+cmp -s out/capabilities.md docs/capabilities.md || { echo "docs/capabilities.md is stale: run lake exe docs out/exact.jsonl docs/capabilities.md"; exit 1; }
 # regressions and anchors are append-only: none of the committed ones may disappear or change
 if git rev-parse HEAD >/dev/null 2>&1; then
   for f in spec/regressions/operations.jsonl spec/anchors/operations.jsonl; do

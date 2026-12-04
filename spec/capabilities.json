@@ -1,11 +1,13 @@
 {
-  "about": "The specification organised by capability: each a sound structure of mathematics or physics, defined in full by its theory and anchored in its literature. The oracle implements every capability in full: it sticks to the theory. An implementation supports a capability in full or at a named level, a declared partial support (an alternative outcome accepted where the level cannot give the theory's); a level never changes the specification. Choices remain only where the theory itself leaves a decision with different values.",
+  "about": "The specification organised by capability: each a sound structure of mathematics, physics, economics or computer science, defined in full by its theory and anchored in its literature. The oracle implements every capability in full: it sticks to the theory. An implementation supports a capability in full or at a named level, a declared partial support (an alternative outcome accepted where the level cannot give the theory's); a level never changes the specification. Choices remain only where the theory itself leaves a decision with different values.",
   "capabilities": {
     "normalisation": {
       "domain": "mathematics",
       "theory": "the value map: every writing of a quantity (digits, trailing zeros, exponents, fractions, signs, zero, prefixed, compound and powered symbols, π) read to its value, A = {A}[A], and the value given in one canonical form (a reduced fraction or the canonical text of ℚ(π), the dimension's base symbols sorted); tested alone by the operation `normalise`, and inside every operation by the orbits",
       "sources": [
-        "nist-sp811-ch7"
+        "nist-sp811-ch7",
+        "nist-sp811-ch6",
+        "si-brochure-9"
       ],
       "oracle": "implemented"
     },
@@ -17,7 +19,8 @@
         "wikipedia-repeating-decimal",
         "gda-dectest",
         "zero-power",
-        "empty-sum"
+        "empty-sum",
+        "nist-sp811-ch7"
       ],
       "levels": {
         "decimal-amounts": "results held as decimal amounts: non-terminating where the exact value has no finite decimal in the unit asked",
@@ -53,56 +56,14 @@
       ],
       "oracle": "implemented"
     },
-    "dimensional-analysis": {
-      "domain": "physics",
-      "theory": "dimensions form a free abelian group on the base quantities; only quantities of one dimension are added, subtracted or compared; dimension one for ratios, with rad and sr special names for the number one",
-      "sources": [
-        "nist-sp811-ch4",
-        "nist-sp811-ch6",
-        "wikipedia-dimensional-analysis"
-      ],
-      "oracle": "implemented"
-    },
-    "units": {
-      "domain": "physics",
-      "theory": "a unit is a dimension and an exact positive factor; a change of unit acts on values as a group, and every operation is equivariant under it",
-      "sources": [
-        "nist-sp811-b8"
-      ],
-      "oracle": "implemented"
-    },
-    "kinds": {
-      "domain": "physics",
-      "theory": "quantities of one dimension may be of different kinds (frequency and activity, absorbed dose and dose equivalent, luminous flux and intensity): only quantities of one kind are added or compared; kinds from units are partial (J/K is heat capacity and entropy), a kind the unit does not name is not checked, and a coherent unit names none",
-      "sources": [
-        "jcgm-vim-2012",
-        "nist-sp811-ch4",
-        "si-brochure-9"
-      ],
-      "levels": {
-        "dimensions-only": "kinds not told apart: these operations give their dimensional value, a documented false positive"
-      },
-      "oracle": "implemented"
-    },
-    "affine-points": {
-      "domain": "physics",
-      "theory": "points of an affine space over a quantity: point - point is a difference, point + difference a point, points are not added; Celsius temperature t = T - 273.15 K, a Celsius difference the same in K",
-      "sources": [
-        "wikipedia-affine-space",
-        "nist-sp811-ch4"
-      ],
-      "levels": {
-        "linear-only": "no points: a point unit is unsupported"
-      },
-      "oracle": "implemented"
-    },
     "symbolic-factors": {
       "domain": "mathematics",
       "theory": "values and factors in the field Q(π): exact, equality decided on the canonical form (π is transcendental), order decided by refining rational bounds of π; approximation only on demand, at a stated precision and mode (Richardson's theorem bars wider classes)",
       "oracle": "implemented",
       "sources": [
         "nist-sp811-ch5",
-        "nist-sp811-b8-degree"
+        "nist-sp811-b8-degree",
+        "si-brochure-9"
       ],
       "levels": {
         "rational-only": "no π: a unit with a factor in π is unsupported"
@@ -118,78 +79,6 @@
       "levels": {
         "integer-exponents": "rational exponents unsupported"
       }
-    },
-    "logarithmic-units": {
-      "domain": "physics",
-      "theory": "a level is a point referred to a stated reference, a gain in dB, B or Np a difference: level + gain = level, level - level = gain, level + level refused; levels of incoherent powers combine as 10 lg(Σ 10^(L/10)); exact where the ratio is a power of ten, else irrational, approximated on demand",
-      "oracle": "implemented",
-      "sources": [
-        "nist-sp811-ch5",
-        "wikipedia-decibel"
-      ],
-      "levels": {
-        "linear-only": "no levels: a level unit is unsupported"
-      }
-    },
-    "currencies-and-calendars": {
-      "domain": "physics",
-      "theory": "currencies are base dimensions, converted by multiplying by a dated rate (a quantity target/source), rounded to the minor unit when asked; dates are points of an affine time line in the proleptic Gregorian calendar, days durations, months and years calendar units added with the day clamped",
-      "oracle": "implemented",
-      "sources": [
-        "iso-4217-list-one",
-        "wikipedia-iso-4217",
-        "wikipedia-leap-year",
-        "java-localdate-plusmonths",
-        "wikipedia-iso-8601",
-        "wikipedia-affine-space"
-      ],
-      "levels": {
-        "no-calendar": "dates unsupported"
-      }
-    },
-    "presentation": {
-      "domain": "physics",
-      "theory": "metrological practice for writing a value: the value is independent of the unit written (A = {A}[A]); a writing policy chooses the unit (as given or the left operand, base units, compact prefixes for numerical values in [1, 1000) (within NIST's recommended 0.1 to 1000, the one choice that makes the writing unique) by steps of 10^3, one unit for a set of values), keeps the value, is idempotent, and compact depends on the value only; digits written imply no significance (values, not measurements)",
-      "sources": [
-        "nist-sp811-ch7",
-        "pint-overview"
-      ],
-      "choices": [
-        "policy: as-given, left-operand, compact, one-unit"
-      ],
-      "oracle": "implemented"
-    },
-    "defining-constants": {
-      "domain": "physics",
-      "theory": "the SI defined by seven constants fixed exactly (2019): h, e, k, N_A, c, Δν_Cs, K_cd; each a quantity with an exact rational value, ħ = h/2π exact in ℚ(π); the electronvolt e × 1 V exactly; constants named apart from units (the hour h)",
-      "sources": [
-        "nist-si-constants"
-      ],
-      "levels": {
-        "rational-only": "ħ unsupported"
-      },
-      "oracle": "implemented"
-    },
-    "cost": {
-      "domain": "mathematics",
-      "theory": "the cost of each operation in the size n of its writing (the digits of input and output), never in the value's magnitude: compare, sum, subtract O(n); multiply, divide, the gcd that reduces a quotient, round O(n^2) at most (schoolbook; faster allowed, never required); reading an n-digit decimal into another base O(n^2) (a change of base). Cost cases come in families at doubling n; a runner times each family and checks the growth exponent against the larger of the operation's bound and the reading's, +0.5 for constants and caches. The oracle is the first runner (generate --findings)",
-      "sources": [
-        "wikipedia-complexity"
-      ],
-      "oracle": "implemented"
-    },
-    "state-machines": {
-      "domain": "mathematics",
-      "theory": "sequences of commands on a model (a state transition system): a double-entry ledger (postings equal and opposite in each currency, else refused and nothing changes; balances; the trial balance; allocations and roundings at declared points, posted so that nothing is created or lost) and an accumulator (add, total, reset); each step's outcome expected, and conservation a law after every step. Generated by model-based testing: random deterministic sequences, the oracle the model",
-      "sources": [
-        "wikipedia-double-entry",
-        "wikipedia-model-based-testing",
-        "empty-sum"
-      ],
-      "levels": {
-        "no-state": "sequences unsupported"
-      },
-      "oracle": "implemented"
     },
     "products": {
       "domain": "mathematics",
@@ -221,19 +110,151 @@
       "sources": [
         "nist-sematech-spread",
         "wikipedia-standard-deviation",
-        "wikipedia-variance"
+        "wikipedia-variance",
+        "empty-sum"
       ],
       "levels": {},
       "oracle": "implemented"
     },
+    "dimensional-analysis": {
+      "domain": "physics",
+      "theory": "dimensions form a free abelian group on the base quantities; only quantities of one dimension are added, subtracted or compared; dimension one for ratios, with rad and sr special names for the number one",
+      "sources": [
+        "nist-sp811-ch4",
+        "nist-sp811-ch6",
+        "wikipedia-dimensional-analysis",
+        "si-brochure-9"
+      ],
+      "oracle": "implemented"
+    },
+    "units": {
+      "domain": "physics",
+      "theory": "a unit is a dimension and an exact positive factor; a change of unit acts on values as a group, and every operation is equivariant under it",
+      "sources": [
+        "nist-sp811-b8",
+        "si-brochure-9"
+      ],
+      "oracle": "implemented"
+    },
+    "kinds": {
+      "domain": "physics",
+      "theory": "a kind of quantity is the aspect common to mutually comparable quantities (VIM 1.2): quantities of one kind have one dimension, but one dimension may hold several kinds (moment of force and energy, heat capacity and entropy, number of entities and mass fraction, frequency and activity, absorbed dose and dose equivalent, angle and other length ratios); only quantities of one kind are added, subtracted or compared. A kind is declared with a value, named by a unit's symbol (N·m, Bq, Gy, rad), or that of a ratio written as one (m/m); a unit that names no kind (J/K) is compatible with every kind of its dimension",
+      "sources": [
+        "jcgm-vim-2012",
+        "nist-sp811-ch4",
+        "si-brochure-9"
+      ],
+      "levels": {
+        "dimensions-only": "kinds not told apart: these operations give their dimensional value, a documented false positive"
+      },
+      "oracle": "implemented"
+    },
+    "affine-points": {
+      "domain": "physics",
+      "theory": "points of an affine space over a quantity: point - point is a difference, point + difference a point, points are not added; Celsius temperature t = T - 273.15 K, a Celsius difference the same in K",
+      "sources": [
+        "wikipedia-affine-space",
+        "nist-sp811-ch4",
+        "nist-sp811-b8-temperature"
+      ],
+      "levels": {
+        "linear-only": "no points: a point unit is unsupported"
+      },
+      "oracle": "implemented"
+    },
+    "logarithmic-units": {
+      "domain": "physics",
+      "theory": "a level is a point referred to a stated reference, a gain in dB, B or Np a difference: level + gain = level, level - level = gain, level + level refused; levels of incoherent powers combine as 10 lg(Σ 10^(L/10)); exact where the ratio is a power of ten, else irrational, approximated on demand",
+      "oracle": "implemented",
+      "sources": [
+        "nist-sp811-ch5",
+        "wikipedia-decibel",
+        "si-brochure-9"
+      ],
+      "levels": {
+        "linear-only": "no levels: a level unit is unsupported"
+      }
+    },
+    "presentation": {
+      "domain": "physics",
+      "theory": "metrological practice for writing a value: the value is independent of the unit written (A = {A}[A]); a writing policy chooses the unit (as given or the left operand, base units, compact prefixes for numerical values in [1, 1000) (within NIST's recommended 0.1 to 1000, the one choice that makes the writing unique) by steps of 10^3, one unit for a set of values), keeps the value, is idempotent, and compact depends on the value only; digits written imply no significance (values, not measurements)",
+      "sources": [
+        "nist-sp811-ch7",
+        "pint-overview",
+        "nist-sp811-ch6"
+      ],
+      "choices": [
+        "policy: as-given, left-operand, compact, one-unit"
+      ],
+      "oracle": "implemented"
+    },
+    "defining-constants": {
+      "domain": "physics",
+      "theory": "the SI defined by seven constants fixed exactly (2019): h, e, k, N_A, c, Δν_Cs, K_cd; each a quantity with an exact rational value, ħ = h/2π exact in ℚ(π); the electronvolt e × 1 V exactly; constants named apart from units (the hour h)",
+      "sources": [
+        "nist-si-constants",
+        "ucum",
+        "si-brochure-9"
+      ],
+      "levels": {
+        "rational-only": "ħ unsupported"
+      },
+      "oracle": "implemented"
+    },
+    "calendars": {
+      "domain": "physics",
+      "theory": "the civil time scale: dates are points of an affine time line in the proleptic Gregorian calendar (its leap years), days are durations; months and years are calendar units, not durations (a month is not 30 d), added to a date with the day clamped to the month's last; date − date a duration, date + date refused",
+      "sources": [
+        "wikipedia-iso-8601",
+        "wikipedia-leap-year",
+        "java-localdate-plusmonths",
+        "wikipedia-affine-space"
+      ],
+      "levels": {
+        "no-calendar": "dates unsupported"
+      },
+      "oracle": "implemented"
+    },
+    "currencies": {
+      "domain": "economics",
+      "theory": "currencies are base dimensions, never added across; converted only by multiplying by a rate, a quantity of dimension target/source (dated rates are data, not theory); rounded to the currency's minor unit (ISO 4217 list one: 0, 2, 3 or 4 decimals) only when asked, by a named mode",
+      "sources": [
+        "iso-4217-list-one",
+        "wikipedia-iso-4217"
+      ],
+      "levels": {},
+      "oracle": "implemented"
+    },
+    "cost": {
+      "domain": "computer science",
+      "theory": "the cost of each operation in the size n of its writing (the digits of input and output), never in the value's magnitude: compare, sum, subtract O(n); multiply, divide, the gcd that reduces a quotient, round O(n^2) at most (schoolbook; faster allowed, never required); reading an n-digit decimal into another base O(n^2) (a change of base). Cost cases come in families at doubling n; a runner times each family and checks the growth exponent against the larger of the operation's bound and the reading's, +0.5 for constants and caches. The oracle is the first runner (generate --findings)",
+      "sources": [
+        "wikipedia-complexity"
+      ],
+      "oracle": "implemented"
+    },
+    "state-machines": {
+      "domain": "computer science",
+      "theory": "sequences of commands on a model (a state transition system): a double-entry ledger (postings equal and opposite in each currency, else refused and nothing changes; balances; the trial balance; allocations and roundings at declared points, posted so that nothing is created or lost) and an accumulator (add, total, reset); each step's outcome expected, and conservation a law after every step. Generated by model-based testing: random deterministic sequences, the oracle the model",
+      "sources": [
+        "wikipedia-double-entry",
+        "wikipedia-model-based-testing",
+        "empty-sum"
+      ],
+      "levels": {
+        "no-state": "sequences unsupported"
+      },
+      "oracle": "implemented"
+    },
     "logic": {
-      "domain": "mathematics",
+      "domain": "computer science",
       "theory": "predicates on values (less, equal) whose outcome is true, false or a reason; connectives and, or, not in one of three declared logics: strict (Bochvar, weak Kleene: a reason is contagious, the first by precedence), kleene (strong Kleene: false decides and, true decides or, whatever the other operand), sequential (McCarthy, left to right: the first operand that decides, or the first reason); no default, an undeclared logic malformed",
       "sources": [
         "sep-many-valued",
         "ecma-262",
         "wikipedia-three-valued-logic",
-        "wikipedia-short-circuit"
+        "wikipedia-short-circuit",
+        "wikipedia-complex-number"
       ],
       "levels": {},
       "oracle": "implemented"

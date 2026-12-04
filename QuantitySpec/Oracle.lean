@@ -112,7 +112,7 @@ abbrev Units := Std.HashMap String (Dim × Rat)
 open Reals in
 /-- The vocabulary with what the capabilities add: kinds of quantity (`kinds`), the origin of a point unit in its base
 unit (`affine-points`), units with a factor in ℚ(π) (`symbolic-factors`), level units with their reference and
-gains (`logarithmic-units`), currencies' minor units (`currencies-and-calendars`). -/
+gains (`logarithmic-units`), currencies' minor units (`currencies`). -/
 structure Voc where
   units : Units
   kinds : Std.HashMap String String := {}
@@ -223,6 +223,10 @@ def unitOf (us : Units) (u : String) : Except String (Dim × Rat) :=
 def valJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("value", ratText v)]
 
 def pointJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("point", true), ("value", ratText v)]
+
+/-- Levels whose bound each implementation declares (`bounded-range`: out-of-range beyond its declared magnitudes):
+no outcome per case, so not in `levels`. -/
+def parametricLevels : List String := ["bounded-range"]
 
 /-- The levels: a declared partial support, never the theory's answer (spec/capabilities.json). -/
 def levels : List String :=

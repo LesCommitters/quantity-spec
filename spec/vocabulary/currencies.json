@@ -1,5 +1,5 @@
 {
-  "about": "Currencies (capability currencies-and-calendars): each currency its own base dimension; a rate is a quantity of dimension target/source, dated, as data, never a factor of the vocabulary. Minor units from ISO 4217 list one (SIX, published 2026-09-17) (the number of decimals of the minor unit).",
+  "about": "Currencies (capability currencies): each currency its own base dimension; a rate is a quantity of dimension target/source, dated, as data, never a factor of the vocabulary. Minor units from ISO 4217 list one (SIX, published 2026-09-17) (the number of decimals of the minor unit).",
   "currencies": {
     "EUR": {
       "minor": 2

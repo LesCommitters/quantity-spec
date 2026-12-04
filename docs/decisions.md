@@ -211,3 +211,23 @@ A space multiplies unit symbols as the half-high dot does (SI Brochure 5.2: m s^
 still needs parentheses, whichever sign multiplies. The litre is L or l; dm, Gal and au join the vocabulary (Table 8).
 Prefixed units remain an enumerated vocabulary: a compound prefix (mµm) or a lone prefix (k) is no unit. Since 2019
 μ0 is measured, not defined: an exact theory has no unit [mu_0], although UCUM keeps its old exact definition.
+
+## D24. Four domains; currencies and calendars apart; the capabilities page generated and checked
+
+Capabilities are grouped by the sound domain whose theory they follow: mathematics, physics, economics (currencies:
+the theory's goal names economics beside mathematics and physics) and computer science (cost, state machines,
+logic). Currencies and calendars shared a capability but no theory: currencies are base dimensions converted by
+rates; calendars are the civil time scale, an affine time line with calendar units. docs/capabilities.md is built by
+`lake exe docs` from spec/ and the exact suite, and tools/check.sh fails when the committed page differs, so it can no
+longer fall behind the spec.
+
+## D25. Drift checked, not reviewed
+
+What was kept consistent by hand is checked by `lake exe docs`, run by tools/check.sh: a test's capability, source
+and generation class exist, and its source is among its capability's; every capability has a test or an anchor, a
+known domain and levels the oracle knows (or a parametric one, `bounded-range`); every source is used; every class
+has a test; every operation a profile selects has a case in the exact suite; every capability a user story or a done
+next specification names exists, and every decision cited exists. The counts the page shows are computed, never
+stored (generation.json keeps what a class varies and what generates it). Each rule was checked against a planted
+error, and its first run found 63 drifts: 40 tests citing a source their capability did not list, 18 tests in
+undeclared classes, and checks that missed anchors or misread a name until corrected.

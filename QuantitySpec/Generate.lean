@@ -443,7 +443,7 @@ def main (args : List String) : IO UInt32 := do
       out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
   out := out ++ fieldCases ++ malformedCases.filter (selected ctx)
   -- state machines: random command sequences on the model, each with its outcomes; conservation after every step
-  if ctx.ops.isNone then
+  if ctx.ops.isNone || (ctx.ops.getD []).contains "sequence" then
     let machines ← readJson (spec / "seeds" / "sequences.json")
     let mut r : Rng := ⟨ctx.seed + 77⟩
     for m in ← ok "machines" ((machines.getObjValD "machines").getArr?) do

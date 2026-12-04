@@ -18,7 +18,9 @@
     "allocate",
     "split",
     "sumAll",
-    "roundTrip"
+    "roundTrip",
+    "roundMinor",
+    "sequence"
   ],
   "representations": [
     "amount-unit-factor",

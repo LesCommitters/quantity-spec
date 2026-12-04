@@ -128,3 +128,5 @@
 {"about": "6 m allocated by [1, 2, 3] in quanta of 1 m", "op": "allocate", "args": ["6 m", "1 m"], "ratios": [1, 2, 3]}
 {"about": "1 m allocated by [1, 1, 1] in quanta of 1 m", "op": "allocate", "args": ["1 m", "1 m"], "ratios": [1, 1, 1]}
 {"about": "5 m allocated by [2, 2, 1] in quanta of 1 m", "op": "allocate", "args": ["5 m", "1 m"], "ratios": [2, 2, 1]}
+{"about": "100 EUR ÷ 3", "op": "divide", "args": ["100 EUR", "3"]}
+{"about": "100 EUR split in 3 in quanta of 0.01 EUR", "op": "split", "args": ["100 EUR", "0.01 EUR"], "parts": 3}
