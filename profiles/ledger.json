@@ -1,7 +1,7 @@
 {
-  "profile": "urn:quantity-spec:profile:ledger:0.2.4",
-  "spec": "0.2.4",
-  "about": "A double-entry ledger in cents: sums, comparisons, rounding and allocation only; quotients refused unless decimal; stored as a count of a fixed quantum, read and written as a coefficient and exponent.",
+  "profile": "urn:quantity-spec:profile:ledger:0.3.0",
+  "spec": "0.3.0",
+  "about": "A double-entry ledger in cents: sums, comparisons, rounding and allocation only (no quotients); stored as a count of a fixed quantum, read and written as a coefficient and exponent.",
   "operations": [
     "sum",
     "subtract",
@@ -22,8 +22,5 @@
   "generation": {
     "seed": 11,
     "samples": 4
-  },
-  "levels": [
-    "decimal-in-base"
-  ]
+  }
 }

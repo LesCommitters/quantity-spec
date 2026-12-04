@@ -1,6 +1,6 @@
 # Persistence: profiles and required features
 
-*Status at spec 0.2.1:* a design; no persistence cases in the suites yet (docs/build-plan.md, step 6).
+*Status at the current version:* a design; no persistence cases in the suites yet (docs/build-plan.md, step 6).
 
 A stored quantity, or an envelope around many, carries:
 
@@ -10,7 +10,7 @@ A stored quantity, or an envelope around many, carries:
   "values": [ … ] }
 ```
 
-- **Profile**: the selection it was written under (operations, choices, extensions, vocabulary version,
+- **Profile**: the selection it was written under (operations, levels, capabilities, vocabulary version,
   specification version). The W3C and IETF term: a named set of constraints over a base standard, identified by a
   URI. There it is a hint a reader may ignore; here it is enforced through required features.
 - **Required features**, in three classes (as ext4): `compat`, safe to ignore; `ro_compat`, readable, not
@@ -28,4 +28,4 @@ A stored quantity, or an envelope around many, carries:
 
 No unit standard found records the unit-system version on each stored value: this is new.
 
-<!-- reviewed at spec 0.2.4, content 93187778b66cd493 -->
+<!-- reviewed at spec 0.3.0, content cfffb2609bf5d518 -->

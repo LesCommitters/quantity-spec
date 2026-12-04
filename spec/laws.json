@@ -405,6 +405,237 @@
       ]
     },
     {
+      "name": "rounding is idempotent, ceil",
+      "about": "{x} rounded to {z}, ceil, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "ceil"
+            },
+            "$z"
+          ],
+          "mode": "ceil"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, to-zero",
+      "about": "{x} rounded to {z}, to-zero, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "to-zero"
+            },
+            "$z"
+          ],
+          "mode": "to-zero"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, from-zero",
+      "about": "{x} rounded to {z}, from-zero, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "from-zero"
+            },
+            "$z"
+          ],
+          "mode": "from-zero"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, half-ceil",
+      "about": "{x} rounded to {z}, half-ceil, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-ceil"
+            },
+            "$z"
+          ],
+          "mode": "half-ceil"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, half-floor",
+      "about": "{x} rounded to {z}, half-floor, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-floor"
+            },
+            "$z"
+          ],
+          "mode": "half-floor"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, half-to-zero",
+      "about": "{x} rounded to {z}, half-to-zero, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-to-zero"
+            },
+            "$z"
+          ],
+          "mode": "half-to-zero"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, half-odd",
+      "about": "{x} rounded to {z}, half-odd, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-odd"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-odd"
+            },
+            "$z"
+          ],
+          "mode": "half-odd"
+        }
+      ]
+    },
+    {
       "name": "translation by a quantum, floor",
       "about": "({x} + {z}) rounded to {z}, floor = {x} rounded to {z} + {z}",
       "requires": [

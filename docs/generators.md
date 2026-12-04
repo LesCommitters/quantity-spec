@@ -1,6 +1,6 @@
 # What makes a good generator: refuting that we know
 
-A refutation of 2026-12-04; the next steps below carry their status at spec 0.2.1.
+A refutation of 2026-12-04; the next steps below carry their status at the current version (spec/version.json).
 
 Claim tested: "the generator we have is deterministic and good at finding issues." Refuted. It is a reproducible
 random sampler over writings. What it lacks, by the spike's evidence and the testing literature:
@@ -50,7 +50,7 @@ where a `number` becomes a `bigint`; a coefficient and exponent breaks on far ex
 reduced fraction on large coprime parts; a fixed quantum at one quantum from a whole.
 
 So the suite for a configuration is a **union of components, each selected by the configuration**: the profile's
-operations, choices and extensions (seeds, families, laws, limits, expectations); the groups of the public writings;
+operations, levels and capabilities (seeds, families, laws, limits, expectations); the groups of the public writings;
 and the boundary families of each representation the profile names ([`spec/representations.json`](../spec/representations.json)). A union alone is
 not enough, since faults arise where components meet (a change of unit on a value at 2^53): every component's seeds
 go through every orbit strategy, so components are crossed, not only joined. Covering arrays will make the crossing
@@ -71,4 +71,4 @@ bytes when the catalogue was added).
 Added since: families by class (spec/seeds/families.json), laws with conditions (spec/laws.json), and model-based
 sequences for the state machines (spec/seeds/sequences.json).
 
-<!-- reviewed at spec 0.2.4, content 5e6131bd2c187c8c -->
+<!-- reviewed at spec 0.3.0, content 379002613c12c846 -->

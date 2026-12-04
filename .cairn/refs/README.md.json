@@ -5,11 +5,11 @@
       "target": "docs/spike-mutation.md"
     },
     {
-      "hash": "5d983b991c8450205f60828a62f1650942834413ef74a38fb9b1b147a23be82d",
+      "hash": "fbbf7baa26f9dcf0797b99d83576d1ece3baa75922eab2da3fb786fcfb832ad3",
       "target": "tools/check.sh"
     },
     {
-      "hash": "2b315f1264da4268629320ffdb1f9d829968a0981783b00295b4553d14e30ce4",
+      "hash": "080fefcf9120d4054bee2f782b918f551013e618e2017f09305f7269934bcbff",
       "target": "schema/case.schema.json"
     },
     {
@@ -17,80 +17,80 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "ed9455a2ecb5c0bfd07c5144d990dfe7fdc7424b22ad9585be017636a6cb650c",
+      "hash": "a60175dfbe89eb95d3dcce3d7d38a6a9656d8ad11b55f71c9030f22d9608f7b8",
       "target": "suites.lock"
     },
     {
-      "hash": "444901b532f80521717a140c5be248996dc6339bfa7bf0e9f2b87db15a49810c",
+      "hash": "52bd91f4a642770dd0dc620efd3e61ae1a939a837ee19276d1796c14e0c9c59a",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "444901b532f80521717a140c5be248996dc6339bfa7bf0e9f2b87db15a49810c",
+      "hash": "52bd91f4a642770dd0dc620efd3e61ae1a939a837ee19276d1796c14e0c9c59a",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "1447b4f73dba257c1b485ec60d04a5e8b0ccd2eeb9559bfe3925dda2f9949ec4",
+      "hash": "006c56da3b83d84dbd0e747cca1262fac3e9d3c16a2eadf37e621d3b3ca119a1",
       "target": "CHANGELOG.md"
     },
     {
-      "hash": "352cea5b7e67eefdcebe38f71bcc9e490afe30890c8ce78c18f74be8f91041cb",
+      "hash": "18f9ce4c3cdc1d5a4166397591c62c7d10f7d631058b489b8014c850fa13b4de",
       "target": "docs/sources.md"
     },
     {
-      "hash": "66d5469b9e35b06b769998abd6ebb4687e296c82fae293cbf89eef380bd527c9",
+      "hash": "a5dbf0a0fbe1b21a3fceb6015904d6dc2128898acd97207fbeb610879db19dff",
       "target": "docs/next-specs.md"
     },
     {
-      "hash": "eedf48ad439ee987830c7921550d8be7531aa25440751b6c8ce596551d8bd4b9",
+      "hash": "c722c0579d709e1f4b90617703ffd86e3b45141d83d18d5bf0a00a0bf4368a01",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "4eef8afb3ca45c2470fafc2f9aa9cce44019d1ead7cb2766a7a2c38b97c6c44c",
+      "hash": "2888a28d4a130f63e4c1394a190fc03e62937108c7094f2c70d19ffdabedff05",
       "target": "docs/architecture.md"
     },
     {
-      "hash": "9df9f7ada4a40a6eba56bc646ed03675c9a48f3b69382f60fd386c54dfee831f",
+      "hash": "cfd08ffd3706684403822422d767f99159ab13245371d6c05b1af2f6be04983b",
       "target": "docs/user-stories.md"
     },
     {
-      "hash": "a82167cf347aa2adeabe9e428026bfa0def3d63ac576c0943c47fd4ef9d33290",
+      "hash": "202c55863a0159f767f173890b7b1f1c03ffdc99750700adeb608e251fe51098",
       "target": "docs/failure-classes.md"
     },
     {
-      "hash": "492880e96a33404c4666c14eca95b86a8e2c3032cd1b163b1b37400083eb1572",
+      "hash": "aacc5d0b06f3b5f4df651dc50124f562e6885db7c1a964c04a7899ae449b47f5",
       "target": "docs/scope.md"
     },
     {
-      "hash": "8f4d36a80aa3c0ffb8cddc2fe19afd74b0437868f316cbb46a4e7198fa96eef1",
+      "hash": "20f76a8e1c7fa90c3a1217e731627fdb9e3acd7f72584996922778da0af7b1e4",
       "target": "docs/persistence.md"
     },
     {
-      "hash": "f9afae21c90b11af3af4f4fde2fbe67896bff39bd7e96cacb61843269b9b528d",
+      "hash": "39ffa8db7d0448bbd7449d42549a8010b2c6a330fcfb5c1f7b6cb3c3e26dd9d8",
       "target": "docs/build-plan.md"
     },
     {
-      "hash": "20ba908cfeb85c6210385f57d8e94f46708a3429cc23df74f6f7a746356e318a",
+      "hash": "19b4ac5d47e09fab38c53b07f4ca2c1e08760b29cf52e196f9640d27d0c12ca4",
       "target": "docs/generators.md"
     },
     {
-      "hash": "370ef919cb7837b72316bc1bb5ca8c869f11a8448d15a483acc6a545361dc2a9",
+      "hash": "8b1ab4686cc88893db03737d8340cebe1ca5fa03e73b75ec5a26c1b022ad71cb",
       "target": "docs/decisions.md"
     },
     {
-      "hash": "0c085a96a2efff93f79c2d6b3d56cd960a25dde842329c6166ac57bb942dfa36",
+      "hash": "d88ef0342d9b9ffc257f3c5aeedcbb9d11b67ae8e01dd9d219b2d4d24e5ea782",
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "a41871d57c05494cdee9c5e0d2e8c72b8b9b8444f0bc948ab6ef54917a2974d8",
+      "hash": "df4de4cbc75822928c6c49bf9895418778c252c82096d991339cbc5b4a7b5e5e",
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "083151ffe5e828169169ecd22e2f56778c256745e6883ad33c1cb0e8c34aa366",
+      "hash": "31bc6155a0b00098cb418a05b49eebc37f48192fbb8d0ab6511507e9b8d1d574",
       "target": "QuantitySpec/Generate.lean"
     },
     {
-      "hash": "0c4d9ba661309d2d4ea5e8913ad6e29f98d943a6476bd4ad6c742443bc9b2976",
+      "hash": "5fb59b04303ac56f540e9a0a848468e5554228980ead39115a8a21ebf3cb6eab",
       "target": "spec/groups.json"
     },
     {

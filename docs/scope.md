@@ -1,7 +1,7 @@
 # Scope
 
 The first scope (ℚ graded by ℤ^B, three global groups, operations only) was refuted on 2026-12-04. What was taken
-in is below, as it stands at spec 0.2.1; the full list of capabilities, with their theory, levels and tests, is
+in is below, as it stands at the current version (spec/version.json); the full list of capabilities, with their theory, levels and tests, is
 [docs/capabilities.md](capabilities.md), and what is to come [docs/next-specs.md](next-specs.md).
 
 ## Mathematics
@@ -33,4 +33,4 @@ in is below, as it stands at spec 0.2.1; the full list of capabilities, with the
 - **Versions**: specification, vocabulary, profile.
 - **Adequacy**: mutation score and generator coverage.
 
-<!-- reviewed at spec 0.2.4, content 74167e35faaccb51 -->
+<!-- reviewed at spec 0.3.0, content 74178d98f561feaa -->

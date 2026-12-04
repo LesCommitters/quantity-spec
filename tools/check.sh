@@ -1,5 +1,7 @@
 #!/bin/sh
-# Builds the generator, generates every profile twice and requires byte-identical output; prints each suite's hash.
+# Every check, as the pre-push hook runs it: each profile generated twice, byte-identical, valid against the schema and
+# as locked (suites.lock); the captured tests met; the capabilities page current and the drift rules (lake exe docs);
+# vendored files unedited; links and what they point at (cairn); the decisions log, regressions and anchors append-only.
 set -e
 cd "$(dirname "$0")/.."
 lake build generate >/dev/null

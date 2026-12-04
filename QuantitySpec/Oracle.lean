@@ -6,8 +6,8 @@ import QuantitySpec.Reals
 # The oracle: layers 1–3 of the specification, on values
 
 A value is a dimension (exponents by base dimension, sorted, no zeros) and an exact rational in the base unit.
-`evaluate` gives the outcome the specification assigns to a case under a profile's choices: a value, a reason, a sign,
-shares, or `refused`. Nothing here depends on any library or representation, and nothing is random.
+`evaluateCase` gives the outcome the specification assigns to a case, in full or at a level: a value, a reason (the
+order of `reasons`), a sign, shares, a boolean, a date, a text or a sequence's outcomes. Nothing here depends on any library or representation, and nothing is random.
 -/
 
 open Lean
@@ -257,8 +257,8 @@ def largestRemainder (size : Nat) (ws : List Nat) : List Nat :=
     decide (rests[i]! > rests[j]! ∨ (rests[i]! == rests[j]! ∧ i ≤ j))).take left
   (List.range ws.length).map fun i => floors[i]! + (if order.contains i then 1 else 0)
 
-/-- Reasons in one order: refused (dimensions, kinds, points) > out-of-domain (parameters) > division-by-zero >
-non-terminating > irrational > out-of-range. All-zero weights and zero parts are parameters: out-of-domain. -/
+/-- An allocation by the largest remainder. All-zero weights and zero parts are parameters: out-of-domain (the order of
+reasons is `reasons`). -/
 def allocation (x q : Dim × Rat) (ratios : List Nat) : Json :=
   if x.1 != q.1 then "refused"
   else if q.2 ≤ 0 then "out-of-domain"
@@ -690,7 +690,8 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     if x.1 != y.1 then return "refused"
     if y.2 == 0 then return "division-by-zero"
     let r := x.2 / y.2
-    pure (if level == some "decimal-amounts" && !isDecimal r then "non-terminating" else valJson [] r)
+    -- a ratio is a quotient: at decimal-in-base as at divide, a value with no finite decimal is refused
+    pure (if level == some "decimal-amounts" && !isDecimal r then "non-terminating" else quotient level [] r)
   | "round" =>
     if x.1 != y.1 then return "refused"
     if y.2 ≤ 0 then return "out-of-domain"

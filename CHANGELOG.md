@@ -3,6 +3,26 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.3.0
+
+A minor version: one accepted outcome changed. A ratio is a quotient, so at the level `decimal-in-base` a ratio with
+no finite decimal is `non-terminating`, as a division always was (`1 m / 3 m` now lists that level, like `1 m ÷ 3 m`).
+No expected outcome changed. From a fourth independent review, over the whole repository:
+
+- Claims made true: the month ends of every month (30-day months, common-year February); round trips through every
+  valid codec (28); currencies mixed in every binary operation; kind pairs in subtract, min, max and ratio; rounding
+  idempotent for all ten modes (spec/laws.json).
+- Features: every `normalise`, `roundTrip` and `sequence` case carries `normalisation`, `codecs` and `state-machines`
+  whatever produced it; an anchor's case carries its `anchor` id.
+- Corrected: the strategies of spec/groups.json (`products` as generated, `sampled` described, `extremes` as the limits);
+  the capabilities page counts review tests; the rounding mode, the writing policy and the tie rule are parameters
+  and rules, not choices; calendars declare `linear-only`; the ledger profile no longer declares a level none of its
+  operations reaches; C177 is the sample variance; C020, C026 and C079 in their classes; class texts that said
+  "every" where they generate a part; the README and the brief fetch the decimal testcases before generating.
+- Checks: a profile's levels apply to some case; a capability's choices are choice points; every generated orbit
+  strategy is described; every operation nested in arguments is named by the schema; current prose names no other
+  version of the specification.
+
 ## 0.2.4
 
 No outcome of a 0.2.3 case changed (checked case by case). From a third independent review (the seeds, regressions,
@@ -101,4 +121,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.2.4, content ff62532f2bfc6f7d -->
+<!-- reviewed at spec 0.3.0, content e2a4a913fcd6c8bd -->

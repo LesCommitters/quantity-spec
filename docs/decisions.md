@@ -332,4 +332,14 @@ the allocation family first written (sub-quantum amounts, all refused) was repla
 allocation's ties are. R0004 is filed C1 where its note describes a crash (C4): regressions are append-only, so it
 stays as recorded and this entry says so.
 
+## D36. A fourth review, and what it says about the review stamps
+
+A fourth independent review, of the whole repository, found sixteen drifts, more than the third: each round looked
+wider, so the counts do not converge. One was in the oracle (a ratio escaping `decimal-in-base`, fixed test first);
+the rest were claims of "every" generating a part, tags given by one path and not another, descriptions of strategies
+and expressions the generator does not match, retired words (extension), and four prose files naming spec 0.2.1 while
+stamped as reviewed at 0.2.4: the restamps at each version had not been rereadings. A rule now refuses current prose
+naming another version. D10's "ten operations" are nine (add, subtract, multiply, divide, compare, max, min, quantize,
+power).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

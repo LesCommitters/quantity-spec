@@ -122,12 +122,33 @@
         ],
         "codec": [
           "plain",
+          "en",
+          "fr",
+          "de",
+          "ch",
+          "si",
+          "in",
+          "before",
+          "beforeParentheses",
+          "parentheses",
+          "tight",
           "fractions",
           "frFractions",
           "deFractionsBefore",
+          "base",
+          "compact",
+          "preferredKmh",
+          "cents",
           "strict",
+          "frStrict",
+          "compound",
+          "spaceProduct",
+          "compoundSpaceProduct",
           "beforeFractionsSpaceProduct",
-          "strictMinuteFractions"
+          "rejectExcess",
+          "short",
+          "strictMinuteFractions",
+          "compactWhole"
         ]
       },
       "class": "round-trips"
@@ -185,6 +206,130 @@
           "Hz",
           "Bq",
           "s^-1"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-subtract",
+      "class": "kind-pairs",
+      "covers": "symbols sharing a dimension but not a kind, in subtract",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} - 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-min",
+      "class": "kind-pairs",
+      "covers": "symbols sharing a dimension but not a kind, in min",
+      "op": "min",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "the min of 1 {a} and 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-max",
+      "class": "kind-pairs",
+      "covers": "symbols sharing a dimension but not a kind, in max",
+      "op": "max",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "the max of 1 {a} and 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-ratio",
+      "class": "kind-pairs",
+      "covers": "symbols sharing a dimension but not a kind, in ratio",
+      "op": "ratio",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} / 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
         ]
       }
     },
@@ -316,7 +461,7 @@
     {
       "name": "calendar-month-ends",
       "class": "calendar-month-ends",
-      "covers": "the last days of months plus months, leap and common years (java.time plusMonths)",
+      "covers": "the last day of every month, leap and common Februaries, centuries, plus and minus months",
       "op": "plusMonths",
       "template": {
         "args": [
@@ -329,13 +474,20 @@
         "d": [
           "2024-01-31",
           "2023-01-31",
+          "2024-02-29",
+          "2023-02-28",
           "2024-03-31",
+          "2024-04-30",
           "2024-05-31",
+          "2024-06-30",
+          "2024-07-31",
           "2024-08-31",
+          "2024-09-30",
+          "2024-10-31",
+          "2024-11-30",
           "2024-12-31",
           "1900-01-31",
-          "2000-01-31",
-          "2024-02-29"
+          "2000-01-31"
         ],
         "n": [
           "1",
@@ -492,7 +644,7 @@
     {
       "name": "currency-dimensions",
       "class": "currency-dimensions",
-      "covers": "currencies mixed in sums and products; a rate a quantity",
+      "covers": "currencies mixed in sums",
       "op": "sum",
       "template": {
         "args": [
@@ -501,6 +653,131 @@
         ]
       },
       "about": "1 {a} + 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions-subtract",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in subtract",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} - 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions-compare",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in compare",
+      "op": "compare",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} compared with 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions-ratio",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in ratio",
+      "op": "ratio",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} / 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions-multiply",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in multiply",
+      "op": "multiply",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} × 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions-divide",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in divide",
+      "op": "divide",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} ÷ 1 {b}",
       "vary": {
         "a": [
           "EUR",

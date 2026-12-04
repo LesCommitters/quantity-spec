@@ -21,7 +21,7 @@
     },
     "args": {
       "$ref": "#/$defs/args",
-      "description": "Quantities as the plain codec reads them; or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args, n}`: multiply, divide, sum, subtract or pow, applied. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
+      "description": "Quantities as the plain codec reads them; or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
     },
     "unit": {
       "type": "string",
@@ -711,7 +711,7 @@
           "type": "string"
         }
       },
-      "description": "One command of a model: ledger (post, balance, trial, allocate, round), accumulator (add, total, reset)."
+      "description": "One command of a model: ledger (post, balance, trial, allocate, round), accumulator (add, total, reset). `pay` belongs to no model: it is admitted so that a malformed command can be written (C101), whose outcome is `malformed`."
     }
   }
 }

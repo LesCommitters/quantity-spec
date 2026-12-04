@@ -2,7 +2,7 @@
   "about": "The generation classes of the captured tests (spec/findings): each the systematic variation a generator would make to produce the test and its neighbours. `generator` names what produces the class today; every class has one; malformed cases carry the outcome `malformed`. A test's `generation.generated` says whether the generated suites already contain its exact case. Regenerate the tally with the findings.",
   "classes": {
     "reason-pairs": {
-      "varies": "every pair of reasons an operation can give, both made to apply at once (a dimension mismatch with a zero divisor, a zero parameter with a fractional size): the outcome is the first in the order",
+      "varies": "pairs of reasons made to apply at once, the outcome the first in the order: a dimension mismatch with a zero divisor (generated), a zero parameter with another (captured as tests)",
       "generator": "families reason-pairs, reason-pairs-rounded"
     },
     "zero-parameters": {
@@ -46,8 +46,8 @@
       "generator": "spec/laws.json (zero, tie and crossing instances)"
     },
     "kind-pairs": {
-      "varies": "every pair of symbols sharing a dimension but not a kind, under every same-kind operation",
-      "generator": "families kind-pairs, kind-pairs-compared"
+      "varies": "pairs of symbols sharing a dimension but not a kind (Gy and Sv, Hz and Bq, lm and cd), under the binary same-kind operations: sum, subtract, compare, min, max, ratio",
+      "generator": "families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio"
     },
     "affine-combinations": {
       "varies": "point and difference in every position of every operation (point+difference, point-point, point+point, difference-point)",
@@ -62,7 +62,7 @@
       "generator": "families symbolic-equality"
     },
     "symbolic-order": {
-      "varies": "values of ℚ(π) compared with rationals ever closer to them (convergents of 180/π)",
+      "varies": "values of ℚ(π) compared with decimal approximations ever closer to them (180/π to growing digits, either side)",
       "generator": "families symbolic-order"
     },
     "symbolic-arithmetic": {
@@ -90,15 +90,15 @@
       "generator": "families level-combination, level-difference, level-mean"
     },
     "currency-dimensions": {
-      "varies": "currencies mixed in every operation; rates as quantities",
-      "generator": "families currency-dimensions"
+      "varies": "currencies mixed in every binary operation (sum, subtract, compare, ratio, multiply, divide); rates as quantities",
+      "generator": "families currency-dimensions, currency-dimensions-subtract, currency-dimensions-compare, currency-dimensions-ratio, currency-dimensions-multiply, currency-dimensions-divide"
     },
     "minor-units": {
       "varies": "every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties included",
       "generator": "families minor-units"
     },
     "calendar-month-ends": {
-      "varies": "the last days of every month plus months, across leap and common years",
+      "varies": "the last day of every month plus months, across leap and common years and centuries",
       "generator": "families calendar-month-ends"
     },
     "calendar-leap-years": {
@@ -110,7 +110,7 @@
       "generator": "families calendar-points-sum, calendar-points-subtract, calendar-points-compare"
     },
     "writing-compact": {
-      "varies": "values across every prefix boundary, given in every prefixed unit (the writing depends on the value only)",
+      "varies": "values across prefix boundaries (1, 999, 1000, 0.001 and beyond), given in several prefixed units (the writing depends on the value only)",
       "generator": "families writing-compact"
     },
     "writing-as-given": {
@@ -170,7 +170,7 @@
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
     },
     "round-trips": {
-      "varies": "every codec writing a value and reading it back, the value unchanged; an observer codec may refuse",
+      "varies": "every valid codec writing a value and reading it back, the value unchanged; an observer codec may refuse",
       "generator": "family round-trips"
     }
   }

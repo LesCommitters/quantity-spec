@@ -118,9 +118,12 @@ def main (args : List String) : IO UInt32 := do
         | .obj ls => "; ".intercalate (ls.toList.map fun (p : String × Json) => s!"`{p.1}`")
         | _ => ""
       let notes := (match strs (v.getObjValD "choices") with | [] => "" | cs => s!" *Choices:* {"; ".intercalate cs}.")
+        ++ (match strs (v.getObjValD "parameters") with | [] => "" | cs => s!" *Parameters:* {"; ".intercalate cs}.")
+        ++ (match strs (v.getObjValD "rules") with | [] => "" | cs => s!" *Rules:* {"; ".intercalate cs}.")
         ++ (match str v "unsourced" with | "" => "" | u => s!" *Unsourced:* {u}.")
       let nAnchors := anchors.toList.filter (fun a => srcs.contains (str a "source")) |>.length
-      let mine := tests.toList.filter fun t => str t "capability" == k
+      -- the captured tests of the capability, from the literature and from review alike
+      let mine := (review ++ tests).toList.filter fun t => str t "capability" == k
       let pend := mine.filter fun t => str t "status" == "pending"
       md := md ++ s!"| `{k}` | {cell (str v "theory")}{cell notes} | {lit} | {levels} | {str v "oracle"} | {nAnchors} | {mine.length} ({pend.length}) |\n"
   -- the outcome forms, from the schema: one source
@@ -258,6 +261,24 @@ def main (args : List String) : IO UInt32 := do
     match l.splitOn "  " with | [_, f] => some f | _ => none
   if vendored.mergeSort (· < ·) != hashed.mergeSort (· < ·) then
     drift := drift.push s!"spec/vendored.json lists {vendored}, spec/vendored.sha256 hashes {hashed}"
+  let choicePoints := match ((← readJson (spec / "choices.json")).getObjValD "choices") with
+    | .obj kv => kv.toList.map (fun (p : String × Json) => p.1) | _ => []
+  for (k, v) in capMap.toList do
+    for ch in strs (v.getObjValD "choices") do
+      if !choicePoints.contains ch then drift := drift.push s!"capability {k}: choice {ch} is no choice point of spec/choices.json"
+  let strategyNames := (((← readJson (spec / "groups.json")).getObjValD "strategies").getArr?.toOption.getD #[]).toList.map (str · "name")
+  for st in (cases.toList.filterMap fun c => (((c.getObjValD "orbit").getObjValAs? String "strategy").toOption)).eraseDups do
+    if !strategyNames.contains st then drift := drift.push s!"orbit strategy {st}: generated, not described in spec/groups.json"
+  -- every operation nested in an argument is one the description of `args` names
+  let argWords := words (str ((schema.getObjValD "properties").getObjValD "args") "description")
+  let rec nested (j : Json) (fuel : Nat) : List String := match fuel, j with
+    | 0, _ => []
+    | n + 1, .arr xs => xs.toList.flatMap fun x => match x with
+      | .obj _ => ((x.getObjValAs? String "op").toOption.toList) ++ nested (x.getObjValD "args") n
+      | _ => []
+    | _, _ => []
+  for o in (cases.toList.flatMap fun c => nested (c.getObjValD "args") 6).eraseDups do
+    if !argWords.contains o then drift := drift.push s!"schema: {o} is nested in arguments, which the description of args does not name"
   -- one order of reasons: the oracle's, published by the schema
   let schemaReasons := strs ((defs.getObjValD "reason").getObjValD "enum")
   if schemaReasons != Spec.reasons then
@@ -351,6 +372,11 @@ def main (args : List String) : IO UInt32 := do
     let t ← IO.FS.readFile f
     match stampOf t with
     | .reviewed body v h =>
+      -- current prose names no other version of the specification
+      for (_, after) in ((body.splitOn "spec 0.").zip ((body.splitOn "spec 0.").drop 1)) do
+        let named := "0." ++ (after.takeWhile (fun c => c.isDigit || c == '.')).toString
+        let named := String.ofList (named.toList.reverse.dropWhile (· == '.')).reverse
+        if named != version then drift := drift.push s!"{f}: names spec {named}, the spec is {version}"
       if v != version then drift := drift.push s!"{f}: reviewed at spec {v}, the spec is {version}: review it, then restamp"
       else if h != fnv64 body then drift := drift.push s!"{f}: edited since its review: review it, then restamp"
     | .frozen body h => if h != fnv64 body then drift := drift.push s!"{f}: a frozen record, edited"

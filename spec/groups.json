@@ -68,7 +68,7 @@
     },
     {
       "name": "products",
-      "elements": "products of two generators of different classes (1000 × 1/3, 2 × 1/7), on every argument"
+      "elements": "the first four products of the first generator with one of another class (1000 × 2, 1000 × 5, 1000 × 1/3, 1000 × 1/7), on every argument"
     },
     {
       "name": "off-diagonal",
@@ -88,7 +88,11 @@
     },
     {
       "name": "extremes",
-      "elements": "powers of ten past the bounds, on the exponent or on the unit: the limits level, where a value or out-of-range is accepted, alike in the group"
+      "elements": "powers of ten past the bounds, on the exponent or on the unit, where a value or out-of-range is accepted, alike in the group: written out in spec/seeds/limits.jsonl (their cases carry `group`, not `orbit`)"
+    },
+    {
+      "name": "sampled",
+      "elements": "each argument acted on by a product of the generators, exponents −2 to 2, drawn per seed (splitmix64 seeded by the profile's seed and the seed's name), as many as the profile's generation samples"
     }
   ],
   "morphisms": {

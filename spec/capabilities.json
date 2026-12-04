@@ -36,7 +36,7 @@
         "java-roundingmode",
         "gda-dectest"
       ],
-      "choices": [
+      "parameters": [
         "mode, a parameter of every rounding"
       ],
       "unsourced": "half-ceil, half-floor and half-odd are defined by the theory's symmetries; no source in hand gives their tables",
@@ -51,7 +51,7 @@
         "wikipedia-quota-rule",
         "ruby-money-allocate"
       ],
-      "choices": [
+      "rules": [
         "ties: to the first part"
       ],
       "oracle": "implemented"
@@ -183,7 +183,7 @@
         "pint-overview",
         "nist-sp811-ch6"
       ],
-      "choices": [
+      "parameters": [
         "policy: as-given, left-operand, compact, one-unit"
       ],
       "oracle": "implemented"
@@ -211,7 +211,8 @@
         "wikipedia-affine-space"
       ],
       "levels": {
-        "no-calendar": "dates unsupported"
+        "no-calendar": "dates unsupported",
+        "linear-only": "no points, so no dates: dates are points of an affine line (affine-points)"
       },
       "oracle": "implemented"
     },

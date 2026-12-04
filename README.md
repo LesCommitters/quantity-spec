@@ -100,10 +100,12 @@ sequences) are defined in the schema and in [docs/capabilities.md](docs/capabili
 
 ## Running
 
-Lean (toolchain in `lean-toolchain`), no dependencies:
+Lean (toolchain in `lean-toolchain`); curl and unzip to fetch the decimal testcases the generator checks; Node for
+cairn in tools/check.sh:
 
 ```sh
 lake build
+tools/fetch-gda.sh  # once: the decimal arithmetic testcases, pinned by checksum, into .cache/ (never committed)
 ./.lake/build/bin/generate profiles/exact.json out/exact.jsonl
 tools/check.sh   # every profile generated twice, byte-identical, valid against the schema and as locked;
                  # the captured tests met; the capabilities page current, no drift; regressions append-only
@@ -121,4 +123,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.2.4, content f29625b70934ee23 -->
+<!-- reviewed at spec 0.3.0, content fda3ac6c4003b8be -->

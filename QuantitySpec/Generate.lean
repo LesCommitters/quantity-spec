@@ -5,7 +5,7 @@ import QuantitySpec.Oracle
 
 `generate <profile.json> <out.jsonl>` reads `spec/` and a profile and writes the suite the profile selects, one case
 per line. The same inputs give the same bytes: the order is the order of the files and of the strategies, and every
-sampled element comes from a splitmix64 generator seeded by the profile.
+sampled element comes from a splitmix64 generator seeded by the profile's seed and the seed's name.
 
 Every expectation comes from the oracle. The generator also checks the specification against itself: an orbit case
 must have its seed's outcome, and the sides of a law must have one outcome; otherwise it stops and names the case.
@@ -112,8 +112,12 @@ structure Ctx where
 
 def rationalOps : List String := ["divide", "pow", "ratio", "convert", "divideRounded"]
 
+/-- A case's features: the operations, the extras of where it comes from, and those its operation implies (every
+`normalise` is normalisation, every `roundTrip` codecs, every `sequence` state machines), each once. -/
 def features (op : String) (extra : List String) : Json :=
-  toJson (["operations"] ++ (if rationalOps.contains op then ["rational"] else []) ++ extra)
+  let implied := match op with
+    | "normalise" => ["normalisation"] | "roundTrip" => ["codecs"] | "sequence" => ["state-machines"] | _ => []
+  toJson ((["operations"] ++ (if rationalOps.contains op then ["rational"] else []) ++ extra ++ implied).eraseDups)
 
 def selected (ctx : Ctx) (c : Json) : Bool :=
   match ctx.ops with
@@ -359,7 +363,7 @@ def main (args : List String) : IO UInt32 := do
         if (evaluateCase units none tc).toOption.isSome then
           throw (IO.userError s!"family {(str? f "name").getD ""}: a malformed case has an outcome: {tc.compress}")
         malformedCases := malformedCases.push (withFields tc [("about", substitute combo (f.getObjValD "about")),
-          ("expect", "malformed"), ("features", toJson ["operations", "malformed", s!"class:{(str? f "class").getD ""}"])])
+          ("expect", "malformed"), ("features", features ((str? tc "op").getD "") ["malformed", s!"class:{(str? f "class").getD ""}"])])
         continue
       if (evaluateCase units none tc).toOption.isNone then continue
       let about := substitute combo (f.getObjValD "about")
@@ -416,7 +420,7 @@ def main (args : List String) : IO UInt32 := do
         seeds := seeds.push (withFields c [("about", Json.str about)])
       else if selected ctx c then
         fieldCases := fieldCases.push (withFields c [("expect", got), ("anchor", Json.str id),
-          ("features", toJson ["operations", "anchors", s!"anchors:{(str? r "source").getD ""}"])])
+          ("features", features ((str? c "op").getD "") ["anchors", s!"anchors:{(str? r "source").getD ""}"])])
   -- each seed with its expectation, then its orbit
   for s in seeds do
     if !selected ctx s then continue
@@ -429,7 +433,8 @@ def main (args : List String) : IO UInt32 := do
     -- a round trip: the codec as a morphism; it may refuse (a declared observer), so its orbits form no group
     let codecFields : List (String × Json) := if op == "roundTrip" then [("refusable", Json.bool true)] else []
     let codecFeature := if op == "roundTrip" then ["codecs"] else []
-    out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields))
+    let anchorField : List (String × Json) := (anchorOf.get? about).toList.map (fun id => ("anchor", Json.str id))
+    out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields ++ anchorField))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
     let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" &&
@@ -510,7 +515,7 @@ def main (args : List String) : IO UInt32 := do
             if (st.getObjVal? "trial").isOk && o != Json.str "balanced" then
               throw (IO.userError s!"conservation fails: {model} sequence {i + 1}")
         out := out.push (withFields c [("expect", got), ("levels", Json.mkObj [("no-state", "unsupported")]),
-          ("features", toJson ["operations", "state-machines", "class:sequences", s!"model:{model}"])])
+          ("features", features "sequence" ["state-machines", "class:sequences", s!"model:{model}"])])
   -- the binding tests (spec/findings): each a case of the suites, with its generation class
   for f in ["review.jsonl", "capabilities.jsonl"] do
     for r in ← readLines (spec / "findings" / f) do
@@ -520,11 +525,11 @@ def main (args : List String) : IO UInt32 := do
       let cls := (str? (r.getObjValD "generation") "class").getD ""
       if str? r "kind" == some "malformed" then
         out := out.push (withFields c [("expect", "malformed"), ("finding", r.getObjValD "id"),
-          ("features", toJson ["operations", "malformed", "findings", s!"class:{cls}"])])
+          ("features", features ((str? c "op").getD "") ["malformed", "findings", s!"class:{cls}"])])
         continue
       let got ← eval c
       out := out.push (withFields c [("expect", got), ("finding", r.getObjValD "id"),
-        ("features", toJson ["operations", "findings", s!"class:{cls}", s!"capability:{(str? r "capability").getD ""}"])])
+        ("features", features ((str? c "op").getD "") ["findings", s!"class:{cls}", s!"capability:{(str? r "capability").getD ""}"])])
   -- laws: each instance, each law, its sides one group with one outcome
   let laws ← readJson (spec / "laws.json")
   for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do
@@ -556,7 +561,7 @@ def main (args : List String) : IO UInt32 := do
         if let some f := first then
           if e != f then throw (IO.userError s!"law fails: {name}, side {i + 1}: {e.compress}, side 1 {f.compress}")
         else first := some e
-        out := out.push (withFields c [("expect", e), ("features", toJson ["operations", "composition"])])
+        out := out.push (withFields c [("expect", e), ("features", features "sumAll" ["composition"])])
   -- limits: a value or out-of-range, alike in each group of writings
   for g in ← readLines (spec / "seeds" / "limits.jsonl") do
     let about := (str? g "about").getD ""
@@ -565,7 +570,7 @@ def main (args : List String) : IO UInt32 := do
         ("op", g.getObjValD "op"), ("args", w)]) ((if (g.getObjVal? "n").isOk then [("n", g.getObjValD "n")] else []) ++
         (if i == 0 then [] else [("group", Json.str about)]))
       if !selected ctx c then continue
-      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("features", toJson ["operations", "limits"])])
+      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("features", features ((str? c "op").getD "") ["limits"])])
   -- regressions: every breaking sample ever found, never removed
   for r in ← readLines (spec / "regressions" / "operations.jsonl") do
     let c := r.getObjValD "case"
@@ -574,7 +579,7 @@ def main (args : List String) : IO UInt32 := do
       | some "value-or-out-of-range" => pure (Json.str "value-or-out-of-range")
       | _ => eval c
     out := out.push (withFields c [("expect", e), ("regression", r.getObjValD "id"),
-      ("features", toJson ["operations", "regressions"])])
+      ("features", features ((str? c "op").getD "") ["regressions"])])
   -- each case with the levels where another outcome is accepted (a declared partial support)
   out := out.map fun c =>
     if c.getObjValD "expect" == Json.str "value-or-out-of-range" then c else
@@ -628,6 +633,10 @@ def main (args : List String) : IO UInt32 := do
           if let some v := (c.getObjVal? k).toOption then joined := withFields joined [(k, v)]
       merged := merged.set! i joined
   out := merged
+  -- a level the profile declares applies to some case of its suite, or the profile claims a support it never uses
+  for l in (profile.getObjValAs? (List String) "levels").toOption.getD [] do
+    unless out.any (fun c => ((c.getObjValD "levels").getObjVal? l).toOption.isSome) do
+      throw (IO.userError s!"the profile declares the level {l}, which no case of its suite has")
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
   return 0

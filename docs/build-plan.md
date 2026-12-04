@@ -1,9 +1,9 @@
 # Build plan
 
-By dependency, not by story. Each step's status is as of spec 0.2.1 (spec/version.json).
+By dependency, not by story. Each step's status is at the current version (spec/version.json).
 
 1. **The specification as data** (`spec/`): structure, groups, operations with equivariance and laws, choices,
-   extensions, with schemas. units-golden's `groups.json`, `choices.json` and features are drafts of it.
+   capabilities, with schemas. units-golden's `groups.json`, `choices.json` and features are drafts of it.
    Canonical JSON with JSON Schema is the only form; interpreters read it directly.
    *Status:* in `spec/`; schemas for the cases and the regressions; the spec files themselves have none, held instead
    by the drift checks (D25, D27).
@@ -28,8 +28,8 @@ By dependency, not by story. Each step's status is as of spec 0.2.1 (spec/versio
 ## First proof of the system
 
 Steps 1–5 on today's operations, with the historic bugs (failure-classes.md) reintroduced as mutants: all killed
-through the layered suite, in TypeScript and Lean, under two profiles (`quotients: exact`, `decimal-in-base`), with
-a small fraction of the 6,748 flat cases. Extensions then come one at a time, each with its feature, its cases and its
-refusals.
+through the layered suite, in TypeScript and Lean, under two profiles (`exact`, `decimal-in-base`), with
+a small fraction of the 6,748 flat cases. Capabilities then come one at a time, each with its tests, its cases and its
+levels.
 
-<!-- reviewed at spec 0.2.4, content be6af23c2fdb17f6 -->
+<!-- reviewed at spec 0.3.0, content 136eef766a7769f3 -->

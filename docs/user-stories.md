@@ -10,7 +10,7 @@ engineer**, an **accountant**, an **analyst**.
    outcome, nothing rounded unless asked, refusals named), with worked examples (1 km ÷ 3 min, 100 € ÷ 3,
    20 °C + 5 K). *Acceptance:* every example is a seed case that runs.
 2. As an app developer, I want to know whether my domain is covered (currencies, temperatures, angles, dB), and what
-   is refused when it is not. *Served by:* the extensions, each out-of-scope item with a stated refusal.
+   is refused when it is not. *Served by:* the capabilities, each out-of-scope item with a stated refusal.
 3. As an AI assistant asked "which units library for invoices?", I want a short authoritative entry point.
    *Served by:* `llms.txt`, `AGENTS.md`.
 
@@ -50,10 +50,10 @@ engineer**, an **accountant**, an **analyst**.
 ## Implement and contribute
 17. As a library implementer, I want to start from the specification, not from another library's code:
     representation catalogue, seeds, an interpreter template.
-18. As a library implementer, I want to grow one level and one extension at a time, and claim exactly what passes.
+18. As a library implementer, I want to grow one level and one capability at a time, and claim exactly what passes.
 19. As a library implementer, I want my private representation choices (`number` or `bigint` digits, caches) tested
     by the same interpreter, through generators I declare.
-20. As a contributor, I want to add a choice or an extension without changing the meaning of existing profiles.
+20. As a contributor, I want to add a choice or a capability without changing the meaning of existing profiles.
 
 ## Domains added with the capabilities
 21. As an electrical engineer, I want impedances as complex quantities, combined in series and in parallel, and an
@@ -71,4 +71,4 @@ engineer**, an **accountant**, an **analyst**.
 26. As a library implementer, I want each capability's tests, sources and levels on one page, current with the spec.
     *Served by:* docs/capabilities.md, built by `lake exe docs` and checked by tools/check.sh.
 
-<!-- reviewed at spec 0.2.4, content 600a0f296a6bf6c8 -->
+<!-- reviewed at spec 0.3.0, content ae633a8bc5ac6f90 -->
