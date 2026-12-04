@@ -54,5 +54,7 @@ in which order to build it.
 - [docs/scope.md](docs/scope.md): the refutation of the first scope, and the extensions taken in.
 - [docs/persistence.md](docs/persistence.md): profiles, required features, precedents.
 - [docs/build-plan.md](docs/build-plan.md): build order by dependency, and the first proof of the system.
+- [docs/spike-mutation.md](docs/spike-mutation.md): the first spike: flat cases against seeds and generators, on
+  reintroduced bugs.
 - [docs/decisions.md](docs/decisions.md): decisions taken, with their reasons.
 - [docs/prior-work.md](docs/prior-work.md): related work and what to adopt.
