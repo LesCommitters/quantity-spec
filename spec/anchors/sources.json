@@ -74,7 +74,7 @@
       "quoted": "2026-12-04"
     },
     "nist-sp811-ch4": {
-      "title": "NIST SP 811, chapter 4: Hz only for periodic phenomena, Bq only for activity; Gy and Sv rather than J/kg, the unit name not sufficient to define the quantity; rad and sr special names for the number one; Celsius temperature t = T - T0, T0 = 273.15 K, a Celsius difference the same in K",
+      "title": "NIST SP 811, chapter 4: the hertz only for periodic phenomena, the becquerel only for activity; gray and sievert rather than J/kg; N·m for moment of force rather than J; J/K for heat capacity as well as entropy, so the name of the unit is not sufficient to define the quantity measured; the radian and steradian special names for the number one; lm = cd·sr",
       "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
       "quoted": "2026-12-04"
     },
@@ -124,7 +124,7 @@
       "quoted": "2026-12-04"
     },
     "nist-sp811-ch7": {
-      "title": "NIST SP 811, chapter 7: A = {A}[A]; quantity equations independent of units; 7.9 prefixes often chosen so that numerical values lie between 0.1 and 1000, multiples of 3, not mandatory: 3.3 × 10^7 Hz = 33 MHz, 0.009 52 g = 9.52 mg, 2703 W = 2.703 kW, 5.8 × 10^-8 m = 58 nm; one prefix in a table",
+      "title": "NIST SP 811, chapter 7: A = {A}[A]; quantity equations independent of units; 7.9 prefixes often chosen so that numerical values lie between 0.1 and 1000, multiples of 3, not mandatory: 3.3 × 10^7 Hz = 33 MHz, 0.009 52 g = 9.52 mg, 2703 W = 2.703 kW, 5.8 × 10^-8 m = 58 nm; one prefix in a table; 7.10.2: the symbol % represents simply the number 0.01, R1 = R2 (1 + 0.05 %)",
       "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-7-rules-and-style-conventions-expressing-values",
       "quoted": "2026-12-04"
     },

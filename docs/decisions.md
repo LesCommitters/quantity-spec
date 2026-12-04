@@ -126,3 +126,14 @@ The generators found a defect at once: compact writing depended on the symbol gi
 written `1 m`), because only the multiples-of-3 prefixes were recognised; every SI prefix is now recognised and only
 multiples of 3 are written. Orbits act only on plain quantities: points, dates, levels, gains, kinds, calendar months
 and π have groups of their own, or none.
+
+## D15. Kinds from NIST SP 811 chapter 4; malformed requests an outcome of the suites
+
+Kinds added from the text: N·m (moment of force) and J (energy); the radian and the steradian (plane and solid
+angle, both special names for the number one). Kinds from units are partial: J/K is the unit of heat capacity and of
+entropy, so `1 J/K + 1 J/K` is the theory's sum; a coherent unit (s^-1) names no kind. Orbits rewrite a value only
+into a symbol of its kind (J → kJ, never J → N·m), so kinded values keep their orbits. % is the number 0.01 (7.10.2).
+
+A malformed request (a mode, unit, amount or parameter outside the specification) has the outcome `malformed` in
+the suites, from families of misspellings and other conventions; a family whose case gets an outcome stops the build.
+It found the oracle reading `/m` as one per metre (an empty numerator read as one): now malformed.

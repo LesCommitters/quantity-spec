@@ -1,40 +1,40 @@
 {
-  "about": "The generation classes of the captured tests (spec/findings): each the systematic variation a generator would make to produce the test and its neighbours. `generator` names what produces the class today; every class has one but malformed-input, checked in the findings mode only. A test's `generation.generated` says whether the generated suites already contain its exact case. Regenerate the tally with the findings.",
+  "about": "The generation classes of the captured tests (spec/findings): each the systematic variation a generator would make to produce the test and its neighbours. `generator` names what produces the class today; every class has one; malformed cases carry the outcome `malformed`. A test's `generation.generated` says whether the generated suites already contain its exact case. Regenerate the tally with the findings.",
   "classes": {
     "reason-pairs": {
       "varies": "every pair of reasons an operation can give, both made to apply at once (a dimension mismatch with a zero divisor, a zero parameter with a fractional size): the outcome is the first in the order",
       "generator": "families reason-pairs, reason-pairs-rounded",
       "tests": 5,
-      "generated": 0,
-      "generated cases (exact)": 616
+      "generated": 2,
+      "generated cases (exact)": 614
     },
     "zero-parameters": {
       "varies": "each operation's parameters at zero and empty (quanta, ratios, parts, modes)",
       "generator": "families zero-parameters, zero-parameters-split",
       "tests": 4,
-      "generated": 2,
-      "generated cases (exact)": 319
+      "generated": 3,
+      "generated cases (exact)": 320
     },
     "malformed-input": {
       "varies": "each parameter misspelled, missing, of the wrong type",
-      "generator": "none in the suites (no rejected outcome yet): the findings mode only",
+      "generator": "families malformed-modes, malformed-units, malformed-amounts",
       "tests": 2,
-      "generated": 0,
-      "generated cases (exact)": 0
+      "generated": 1,
+      "generated cases (exact)": 23
     },
     "non-decimal-quotients": {
       "varies": "quotients, ratios and conversions whose exact value has a prime factor coprime to 10 in its denominator (the coprime class of split), under every level",
       "generator": "families denominator-classes, denominator-classes-converted",
       "tests": 6,
       "generated": 3,
-      "generated cases (exact)": 517
+      "generated cases (exact)": 515
     },
     "rounding-ties": {
       "varies": "values exactly on a half quantum, at even and odd neighbours, both signs, under every mode",
       "generator": "families rounding-branches",
       "tests": 3,
       "generated": 0,
-      "generated cases (exact)": 2905
+      "generated cases (exact)": 2917
     },
     "rounding-symmetries": {
       "varies": "the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json)",
@@ -55,7 +55,7 @@
       "generator": "families powers-at-zero",
       "tests": 2,
       "generated": 1,
-      "generated cases (exact)": 331
+      "generated cases (exact)": 332
     },
     "range": {
       "varies": "magnitudes at and beyond the range every implementation holds exactly (spec/seeds/boundaries.json)",
@@ -68,7 +68,7 @@
       "varies": "sums of nothing, of zeros of different dimensions, with and without a unit",
       "generator": "families degenerate-sums",
       "tests": 3,
-      "generated": 0,
+      "generated": 1,
       "generated cases (exact)": 7
     },
     "laws-at-zero": {
@@ -81,135 +81,135 @@
     "kind-pairs": {
       "varies": "every pair of symbols sharing a dimension but not a kind, under every same-kind operation",
       "generator": "families kind-pairs, kind-pairs-compared",
-      "tests": 3,
-      "generated": 0,
-      "generated cases (exact)": 75
+      "tests": 9,
+      "generated": 2,
+      "generated cases (exact)": 1192
     },
     "affine-combinations": {
       "varies": "point and difference in every position of every operation (point+difference, point-point, point+point, difference-point)",
       "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply",
       "tests": 3,
-      "generated": 0,
-      "generated cases (exact)": 323
+      "generated": 2,
+      "generated cases (exact)": 319
     },
     "notation-not-precision": {
       "varies": "the same value written with trailing zeros and other digit counts",
       "generator": "families notation-not-precision",
-      "tests": 2,
-      "generated": 0,
-      "generated cases (exact)": 326
+      "tests": 3,
+      "generated": 1,
+      "generated cases (exact)": 327
     },
     "symbolic-equality": {
       "varies": "values of ℚ(π) equal by different writings (degrees, radians, fractions of π)",
       "generator": "families symbolic-equality",
       "tests": 3,
-      "generated": 0,
+      "generated": 1,
       "generated cases (exact)": 28
     },
     "symbolic-order": {
       "varies": "values of ℚ(π) compared with rationals ever closer to them (convergents of 180/π)",
       "generator": "families symbolic-order",
       "tests": 3,
-      "generated": 0,
+      "generated": 3,
       "generated cases (exact)": 13
     },
     "symbolic-arithmetic": {
       "varies": "sums, quotients and rational functions in π; cancellations of π",
       "generator": "families symbolic-arithmetic-sum, symbolic-arithmetic-subtract, symbolic-arithmetic-divide, symbolic-arithmetic-multiply",
       "tests": 5,
-      "generated": 0,
-      "generated cases (exact)": 292
+      "generated": 2,
+      "generated cases (exact)": 276
     },
     "symbolic-rounding": {
       "varies": "values of ℚ(π) rounded at growing scales",
       "generator": "families symbolic-rounding",
       "tests": 1,
-      "generated": 0,
-      "generated cases (exact)": 259
+      "generated": 1,
+      "generated cases (exact)": 232
     },
     "rational-roots": {
       "varies": "rational powers of perfect powers, of non-powers (irrational), of negatives with even roots, with rational dimensions",
       "generator": "families rational-roots",
       "tests": 4,
-      "generated": 0,
-      "generated cases (exact)": 421
+      "generated": 1,
+      "generated cases (exact)": 418
     },
     "level-exactness": {
       "varies": "levels of ratios that are powers of ten (exact) and not (irrational), power and root-power",
       "generator": "families level-exactness",
       "tests": 3,
-      "generated": 0,
+      "generated": 2,
       "generated cases (exact)": 45
     },
     "level-algebra": {
       "varies": "level and gain in every position of sum, subtract and convert; references changed",
       "generator": "families level-algebra, level-algebra-subtract",
       "tests": 4,
-      "generated": 0,
-      "generated cases (exact)": 53
+      "generated": 1,
+      "generated cases (exact)": 54
     },
     "level-combination": {
       "varies": "incoherent sums, differences and means of levels, rounded at growing scales",
       "generator": "families level-combination",
       "tests": 5,
-      "generated": 0,
+      "generated": 1,
       "generated cases (exact)": 41
     },
     "currency-dimensions": {
       "varies": "currencies mixed in every operation; rates as quantities",
       "generator": "families currency-dimensions",
       "tests": 2,
-      "generated": 0,
-      "generated cases (exact)": 222
+      "generated": 1,
+      "generated cases (exact)": 232
     },
     "minor-units": {
       "varies": "every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties included",
       "generator": "families minor-units",
       "tests": 2,
-      "generated": 0,
-      "generated cases (exact)": 1550
+      "generated": 2,
+      "generated cases (exact)": 1542
     },
     "calendar-month-ends": {
       "varies": "the last days of every month plus months, across leap and common years",
       "generator": "families calendar-month-ends",
       "tests": 2,
-      "generated": 0,
+      "generated": 1,
       "generated cases (exact)": 56
     },
     "calendar-leap-years": {
       "varies": "the end of February in years divisible by 4, 100 and 400",
       "generator": "families calendar-leap-years",
       "tests": 2,
-      "generated": 0,
+      "generated": 2,
       "generated cases (exact)": 11
     },
     "calendar-points": {
       "varies": "dates as points: date-date, date+duration, date+date, months against durations",
       "generator": "families calendar-points-sum, calendar-points-subtract, calendar-points-compare",
       "tests": 3,
-      "generated": 0,
-      "generated cases (exact)": 198
+      "generated": 2,
+      "generated cases (exact)": 195
     },
     "writing-compact": {
       "varies": "values across every prefix boundary, given in every prefixed unit (the writing depends on the value only)",
       "generator": "families writing-compact",
       "tests": 5,
       "generated": 0,
-      "generated cases (exact)": 741
+      "generated cases (exact)": 738
     },
     "writing-as-given": {
       "varies": "results written in an operand's unit, decimal and not",
       "generator": "families writing-as-given",
       "tests": 1,
-      "generated": 0,
+      "generated": 1,
       "generated cases (exact)": 10
     },
     "normalisation": {
       "varies": "every class of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from every operation, so a broken reader is diagnosed once",
       "generator": "families normalisation, normalisation-symbolic",
-      "tests": 0,
+      "tests": 2,
       "generated": 0,
-      "generated cases (exact)": 2115
+      "generated cases (exact)": 2120
     }
   }
 }

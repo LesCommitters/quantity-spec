@@ -194,6 +194,7 @@ def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
 def unitOf (us : Units) (u : String) : Except String (Dim × Rat) :=
   match u.splitOn "/" with
   | [n, d] => do
+    if n.isEmpty || d.isEmpty then throw s!"unknown unit {u}"
     let (nd, nf) ← symbolOf us n
     let (dd, df) ← symbolOf us d
     pure (Dim.mul nd dd (-1), nf / df)
@@ -523,14 +524,17 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     let some x := args[0]? | throw "no argument"
     let (_, v) ← value voc level x
     return ← writeText us ((str? c "policy").getD "") ((symbolWritten x).getD "") v
+  -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
+  let kinds := if level == some "dimensions-only" then [] else syms.map fun s => s.bind (voc.kinds.get? ·)
+  let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
+  let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll"]
+  if kindsDiffer && sameKind.contains op then return "refused"
   if usesLog then return ← evaluateLog voc level c
   if usesSym then return ← evaluateSym voc level c
   -- points (affine-points, dates) and kinds, from the units written
   let isPoint := (args.toList.zip syms).map fun (a, s) =>
     isDate a || match s with | some s => voc.origins.contains s | none => false
   if isPoint.any id && level == some "linear-only" then return "unsupported"
-  let kinds := if level == some "dimensions-only" then [] else syms.map fun s => s.bind (voc.kinds.get? ·)
-  let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
   let xs ← match args.toList.mapM (value voc level) with
     | .ok xs => pure xs
     | .error e => if e.startsWith "reason:" then return Json.str (e.drop 7).toString else throw e
@@ -543,8 +547,6 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   let y := xs[1]?.getD ([], 0)
   let px := isPoint[0]?.getD false
   let py := isPoint[1]?.getD false
-  let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll"]
-  if kindsDiffer && sameKind.contains op then return "refused"
   if op == "plusMonths" then
     let .ok n := c.getObjValAs? Int "n" | throw "no n"
     if !px || (x.2 / 86400).den != 1 then return "refused"

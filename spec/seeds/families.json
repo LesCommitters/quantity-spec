@@ -1151,6 +1151,81 @@
           "0 rad"
         ]
       }
+    },
+    {
+      "name": "malformed-modes",
+      "class": "malformed-input",
+      "malformed": true,
+      "covers": "rounding modes misspelled, in another convention, or empty: rejected, never a default",
+      "op": "round",
+      "template": {
+        "args": [
+          "2.5 m",
+          "1 m"
+        ],
+        "mode": "{m}"
+      },
+      "about": "2.5 m rounded to 1 m, mode {m}",
+      "vary": {
+        "m": [
+          "half-evn",
+          "HALF_EVEN",
+          "half_even",
+          "ROUND_HALF_EVEN",
+          "",
+          "even",
+          "banker"
+        ]
+      }
+    },
+    {
+      "name": "malformed-units",
+      "class": "malformed-input",
+      "malformed": true,
+      "covers": "symbols outside the vocabulary, powers not integers, a unit for a value: rejected",
+      "op": "sum",
+      "template": {
+        "args": [
+          "1 {u}",
+          "1 m"
+        ]
+      },
+      "about": "1 {u} + 1 m",
+      "vary": {
+        "u": [
+          "xyz",
+          "m^x",
+          "m^",
+          "/m",
+          "m//s",
+          "M"
+        ]
+      }
+    },
+    {
+      "name": "malformed-amounts",
+      "class": "malformed-input",
+      "malformed": true,
+      "covers": "amounts not numbers: rejected",
+      "op": "normalise",
+      "template": {
+        "args": [
+          "{x} m"
+        ]
+      },
+      "about": "{x} m normalised",
+      "vary": {
+        "x": [
+          "1,5",
+          "1.2.3",
+          "--1",
+          "1e",
+          "e3",
+          "1/0",
+          "abc",
+          "½"
+        ]
+      }
     }
   ]
 }

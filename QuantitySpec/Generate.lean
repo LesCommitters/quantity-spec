@@ -142,7 +142,8 @@ def rewritings (ctx : Ctx) : Json → List Json
     match value ctx.units none (.str t) with
     | .error _ => []
     | .ok (d, v) => ctx.ordered.toList.filterMap fun (other, od, f) =>
-      if od != d || other == sym || other.isEmpty then none
+      -- another symbol of the same dimension and the same kind (or none): J → kJ, never J → N·m
+      if od != d || other == sym || other.isEmpty || ctx.units.kinds.get? other != ctx.units.kinds.get? sym then none
       else (decimalText (v / f)).map fun a => .str s!"{a} {other}"
   | _ => []
 
@@ -156,10 +157,10 @@ partial def hasDate : Json → Bool
   | _ => false
 
 /-- An argument whose value a change of unit or of symbol keeps, with its meaning: no point, date, level, gain,
-kind, calendar month or π (those have their own groups, or none). -/
+calendar month or π (a kind is kept by rewriting within it) (those have their own groups, or none). -/
 def plainArg (u : Voc) (a : Json) : Bool :=
   let special (s : String) := u.origins.contains s || u.levelUnits.contains s || u.gains.contains s ||
-    u.symbolic.contains s || u.kinds.contains s || s == "month"
+    u.symbolic.contains s || s == "month"
   !mentions special a && !contains a.compress "π" && !hasDate a
 
 def product (t u : String) : String := factorText (ratOf t * ratOf u)
@@ -264,6 +265,7 @@ def main (args : List String) : IO UInt32 := do
     for f in ← ok "families" ((entry.getObjValD "families").getArr?) do allFamilies := allFamilies.push (f, some r)
   let mut fromRep : Std.HashMap String String := {}
   let mut classOf : Std.HashMap String String := {}
+  let mut malformedCases : Array Json := #[]
   for (f, rep?) in allFamilies do
     let .obj vary := f.getObjValD "vary" | throw (IO.userError "a family without vary")
     let mut combos : List (List (String × String)) := [[]]
@@ -273,7 +275,15 @@ def main (args : List String) : IO UInt32 := do
     for combo in combos do
       let t := substitute combo (f.getObjValD "template")
       -- a combination whose arguments have no writing is not a case
-      if (evaluate units none (withFields t [("op", f.getObjValD "op")])).toOption.isNone then continue
+      let tc := withFields t [("op", f.getObjValD "op")]
+      if f.getObjValD "malformed" == Json.bool true then
+        -- a malformed family: every combination must be rejected; a case of its own, with no orbit
+        if (evaluate units none tc).toOption.isSome then
+          throw (IO.userError s!"family {(str? f "name").getD ""}: a malformed case has an outcome: {tc.compress}")
+        malformedCases := malformedCases.push (withFields tc [("about", substitute combo (f.getObjValD "about")),
+          ("expect", "malformed"), ("features", toJson ["operations", "malformed", s!"class:{(str? f "class").getD ""}"])])
+        continue
+      if (evaluate units none tc).toOption.isNone then continue
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
       if let some cl := str? f "class" then classOf := classOf.insert ((about.getStr?.toOption).getD "") cl
@@ -355,15 +365,19 @@ def main (args : List String) : IO UInt32 := do
       if e != expect then
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
       out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
-  out := out ++ fieldCases
+  out := out ++ fieldCases ++ malformedCases.filter (selected ctx)
   -- the binding tests (spec/findings): each a case of the suites, with its generation class
   for f in ["review.jsonl", "capabilities.jsonl"] do
     for r in ← readLines (spec / "findings" / f) do
-      if str? r "status" != some "binding" || str? r "kind" == some "malformed" then continue
+      if str? r "status" != some "binding" then continue
       let c := r.getObjValD "case"
       if !selected ctx c then continue
-      let got ← eval c
       let cls := (str? (r.getObjValD "generation") "class").getD ""
+      if str? r "kind" == some "malformed" then
+        out := out.push (withFields c [("expect", "malformed"), ("finding", r.getObjValD "id"),
+          ("features", toJson ["operations", "malformed", "findings", s!"class:{cls}"])])
+        continue
+      let got ← eval c
       out := out.push (withFields c [("expect", got), ("finding", r.getObjValD "id"),
         ("features", toJson ["operations", "findings", s!"class:{cls}", s!"capability:{(str? r "capability").getD ""}"])])
   -- laws: each instance, each law, its sides one group with one outcome
