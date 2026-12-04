@@ -95,3 +95,26 @@ The harness had the same flaw: its exact-value printer computed 10^(2^51) for a 
 - M6 now survives because its guard is no longer reachable: every path that could shift a zero is now guarded
   upstream (sums check zero first, rounded division returns zero first, far zeros are collapsed at construction).
   It is likely an equivalent mutant after the fixes; not yet proven.
+
+## Both libraries on every generated suite
+
+| Profile | Cases | TypeScript | Lean |
+| --- | --- | --- | --- |
+| `exact` | 8,938 | passes | passes |
+| `science-exact` | 9,031 | passes | passes |
+| `ledger` | 3,225 | passes | passes |
+| `invoices-ts` | 9,461 | passes | not its profile |
+| `decimal-in-base` | 8,938 | fails 317, exactly the cases where it differs from `exact` | not its profile |
+
+- **The choice is told apart without noise.** TypeScript implements `exact` quotients. On `decimal-in-base` it fails
+  exactly the 317 cases whose expectation differs between the two profiles, no more.
+- **Lean had the zero class too, as a live bug** (R0005): `Decimal.make 0 (2^51)` panicked, computing `10^(2^51)`
+  before multiplying by zero. Fixed in the library, with a `val_make` lemma so the three proofs that unfolded
+  `make` keep their statements.
+- **Two runner costs, not library bugs**:
+  - Lean's `toString` and `String.toInt!` on Nat are digit-at-a-time, quadratic on million-digit values. The runner
+    now prints by halves; a full suite went from 193 s to 1 s.
+  - The library bounds both directions: input text over 1,000 characters is refused before parsing, and the
+    encoder estimates the written length from the value's size, refusing a 300,000-digit value in 0 ms.
+- **Regressions R0002–R0005** were appended: three TypeScript cases and one Lean case, each the smallest case of its
+  class as found. Each library has a guard test, red without its fix and green with it.
