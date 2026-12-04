@@ -33,6 +33,7 @@ New capabilities and operations:
 
 Contract:
 
+- Licensed under the Apache License 2.0.
 - schema/case.schema.json describes every generated case (it described 55% of them); tools/check.sh validates every
   suite against it.
 - suites.lock records each profile's suite (cases, SHA-256): a change of outcome fails the check until the lock, and

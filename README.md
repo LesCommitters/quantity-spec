@@ -111,3 +111,8 @@ The oracle (`QuantitySpec/Oracle.lean`) evaluates any case on values; the genera
 expands the seeds, families, laws, limits and regressions of `spec/`, adds orbits by the strategies of
 `spec/groups.json` and seeded samples, takes every expectation from the oracle, and stops if an orbit disagrees with
 its seed or a law's sides disagree.
+
+## Licence
+
+Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
+Arithmetic testcases are not part of this repository: `tools/fetch-gda.sh` fetches them, under their own terms.
