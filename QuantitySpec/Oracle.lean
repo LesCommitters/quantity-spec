@@ -539,7 +539,9 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
   let sym := match policy with
     | "left-operand" => (args[0]?.bind symbolWritten).getD ""
     | _ => (str? c "unit").getD ""
-  let _ := dt
+  -- a value is written only in a unit of its own dimension
+  let (ud, _) ← unitOf voc.units sym
+  if ud.text != dt then return "refused"
   writeText voc.units policy sym v
 
 partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
@@ -1043,7 +1045,9 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
         | [(d, v)] => pure (valJson d v)
         | _ => pure "refused"
       | "ledger", "trial" =>
-        pure (if (totals (books.flatMap (·.2))).all (·.2 == 0) then "balanced" else "unbalanced")
+        -- an invariant, not an outcome: every posting that would unbalance the books was refused
+        if (totals (books.flatMap (·.2))).all (·.2 == 0) then pure "balanced"
+        else throw "the trial balance is unbalanced: a posting escaped the balance check"
       | "ledger", "allocate" => do
         let src ← (← arg.getObjVal? "from").getStr?
         let tos ← (← arg.getObjVal? "to").getArr?

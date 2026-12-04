@@ -350,4 +350,12 @@ unless the cases show every member. The check found one claim false at once (law
 described), fixed by tagging, not by rewording. What it cannot see: a claim of every in free prose (README, docs/),
 and a set chosen too small for its text; those remain for review.
 
+## D38. Specified means tested
+
+The fifth review, asked only for drift the checks let pass, found eight; one was an oracle defect (a result written in
+a unit of another dimension), two were values the schema allows that no case showed (`as-given`, `unbalanced`), one a
+count in the changelog written by hand and wrong. Rule: every enumerated value of the schema is shown by a case, or it
+is removed (`unbalanced`, unreachable by the theory). A number in prose is written from a computation, never from
+memory. A mistake of method too: `lake build` does not rebuild the docs tool; a rule is tested after `lake build docs`.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

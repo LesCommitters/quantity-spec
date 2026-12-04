@@ -185,8 +185,8 @@
       "generator": "families level-combination, level-difference, level-mean"
     },
     "currency-dimensions": {
-      "varies": "currencies mixed in every binary operation (sum, subtract, compare, ratio, multiply, divide); rates as quantities",
-      "generator": "families currency-dimensions, currency-dimensions-subtract, currency-dimensions-compare, currency-dimensions-ratio, currency-dimensions-multiply, currency-dimensions-divide",
+      "varies": "currencies mixed in every binary operation of values: sum, subtract, compare, min, max, ratio, multiply, divide; rates as quantities",
+      "generator": "families currency-dimensions, currency-dimensions-subtract, currency-dimensions-compare, currency-dimensions-min, currency-dimensions-max, currency-dimensions-ratio, currency-dimensions-multiply, currency-dimensions-divide",
       "every": [
         {
           "of": "op",
@@ -194,6 +194,8 @@
             "sum",
             "subtract",
             "compare",
+            "min",
+            "max",
             "ratio",
             "multiply",
             "divide"
@@ -247,21 +249,32 @@
       "generator": "families writing-compact"
     },
     "writing-as-given": {
-      "varies": "results written in an operand's unit, decimal and not",
-      "generator": "families writing-as-given"
+      "varies": "results written in an operand's unit (left-operand) or in a unit given (as-given), for the write operation and for results of sums and quotients; a unit of another dimension refused",
+      "generator": "families writing-as-given, writing-as-given-policy, writing-as-given-results",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sum",
+            "divide",
+            "write"
+          ]
+        }
+      ]
     },
     "normalisation": {
       "varies": "the classes of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from the operations, so a broken reader is diagnosed once",
       "generator": "families normalisation, normalisation-symbolic, unit-notation"
     },
     "cost": {
-      "varies": "each of sum, compare, normalise, multiply, divide and round at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent",
-      "generator": "families cost-sum, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round",
+      "varies": "each of sum, subtract, compare, normalise, multiply, divide and round at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent",
+      "generator": "families cost-sum, cost-subtract, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round",
       "every": [
         {
           "of": "op",
           "includes": [
             "sum",
+            "subtract",
             "compare",
             "normalise",
             "multiply",

@@ -54,7 +54,7 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 
 1. Take an anchor's expectation from a published source: a standard, a reference implementation's documented example,
    a textbook theorem. Quote it; never run the oracle or a library to get it.
-2. Add the source to [`spec/anchors/sources.json`](spec/anchors/sources.json) (title, URL, the date you read it) and the case to
+2. Add the source to [`spec/anchors/sources.json`](spec/anchors/sources.json) (`title`, `url`, and `quoted`: the date you read it) and the case to
    [`spec/anchors/operations.jsonl`](spec/anchors/operations.jsonl) as the next `A` number, with `derivation` when the source gives a rule, not the
    value.
 3. When the oracle disagrees, the build stops: fix the oracle, or show the source does not say what the anchor claims.
@@ -64,4 +64,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.3.1, content 1b0513f6e32fa515 -->
+<!-- reviewed at spec 0.3.2, content 0d1a7f897aced958 -->

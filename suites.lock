@@ -1,10 +1,10 @@
 {
-  "spec": "0.3.1",
+  "spec": "0.3.2",
   "suites": {
-    "decimal-in-base": {"cases": 53796, "sha256": "713fe308565f95f44ee2a41ebcac85204ed43afee212fd5344b82ae1d39bb489"},
-    "exact": {"cases": 53796, "sha256": "713fe308565f95f44ee2a41ebcac85204ed43afee212fd5344b82ae1d39bb489"},
-    "invoices-ts": {"cases": 44487, "sha256": "16ca24c17fbe63b8e16827c0f6ec74e17231e994202dce375f56c2510f69cce4"},
-    "ledger": {"cases": 25343, "sha256": "94538698b11444f7842ba4d64717b17952cf2d756e3e1c10ffc224207e4daab1"},
-    "science-exact": {"cases": 54002, "sha256": "007cf78b749dc6d2d330d2ff26411f172505d2aa7951576641b87b07ffbe023d"}
+    "decimal-in-base": {"cases": 54274, "sha256": "8094a117b467466434b1d120c339ebb5457356e4f23265176129193c732900e4"},
+    "exact": {"cases": 54274, "sha256": "8094a117b467466434b1d120c339ebb5457356e4f23265176129193c732900e4"},
+    "invoices-ts": {"cases": 44969, "sha256": "41e7d5a9f7398a728f1508daf803e25c127ac2dd126fcdecf4c06d3f7e23d53a"},
+    "ledger": {"cases": 25807, "sha256": "b8a687610cb0bb459b871aeaddd62acd6d71812bd8453c2f6ff6bc542761a36e"},
+    "science-exact": {"cases": 54489, "sha256": "8fc3dd1833e5eb3b78d6270d60422bfab2337d60f0426fee448206115a62ae2f"}
   }
 }

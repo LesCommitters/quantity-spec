@@ -128,7 +128,7 @@
         "left-operand",
         "one-unit"
       ],
-      "description": "Any operation: write its value by this policy."
+      "description": "Any operation with a value: write the value by this policy, in the unit `unit` (as-given, one-unit) or the left operand's (left-operand); a unit of another dimension is refused."
     },
     "cost": {
       "type": "object",
@@ -394,11 +394,10 @@
           "enum": [
             "posted",
             "balanced",
-            "unbalanced",
             "added",
             "reset"
           ],
-          "description": "A command's own outcome: posted, balanced, unbalanced (the trial balance), added, reset."
+          "description": "A command's own outcome: posted, balanced (the trial balance: always balanced, since an unbalanced posting is refused and changes nothing), added, reset."
         }
       ],
       "description": "One step's outcome in a sequence."
@@ -500,7 +499,7 @@
             },
             "in": {
               "type": "string",
-              "pattern": "^[0-9]+(/[1-9][0-9]*)?$",
+              "pattern": "^0*[1-9][0-9]*(/[1-9][0-9]*)?$",
               "description": "A positive rational t: the quantity in the unit t × the base unit of its dimension."
             }
           }

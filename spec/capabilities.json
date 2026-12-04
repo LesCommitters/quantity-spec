@@ -228,7 +228,7 @@
     },
     "cost": {
       "domain": "computer science",
-      "theory": "the cost of each operation in the size n of its writing (the digits of input and output), never in the value's magnitude: compare, sum, subtract O(n); multiply, divide, the gcd that reduces a quotient, round O(n^2) at most (schoolbook; faster allowed, never required); reading an n-digit decimal into another base O(n^2) (a change of base). Cost cases come in families at doubling n; a runner times each family and checks the growth exponent against the larger of the operation's bound and the reading's, +0.5 for constants and caches. The oracle is the first runner (generate --findings)",
+      "theory": "the cost of each operation in the size n of its writing (the digits of input and output), never in the value's magnitude: compare, sum, subtract, normalise O(n); multiply, divide, the gcd that reduces a quotient, round O(n^2) at most (schoolbook; faster allowed, never required); reading an n-digit decimal into another base O(n^2) (a change of base). Cost cases come in families at doubling n; a runner times each family and checks the growth exponent against the larger of the operation's bound and the reading's, +0.5 for constants and caches. The oracle is the first runner (generate --findings)",
       "sources": [
         "wikipedia-complexity"
       ],

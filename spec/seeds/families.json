@@ -835,6 +835,56 @@
       }
     },
     {
+      "name": "currency-dimensions-max",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in max",
+      "op": "max",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "the max of 1 {a} and 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions-min",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in min",
+      "op": "min",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "the min of 1 {a} and 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
       "name": "currency-dimensions-ratio",
       "class": "currency-dimensions",
       "covers": "currencies mixed in ratio",
@@ -1293,6 +1343,59 @@
           "4 cm",
           "1/3 m",
           "1 m"
+        ]
+      }
+    },
+    {
+      "name": "writing-as-given-policy",
+      "class": "writing-as-given",
+      "covers": "a value written as given: in the unit it was written in, decimal and not",
+      "op": "write",
+      "template": {
+        "args": [
+          "{x}"
+        ],
+        "policy": "as-given"
+      },
+      "about": "{x} written as given",
+      "vary": {
+        "x": [
+          "1 km",
+          "1500 m",
+          "0.25 kW",
+          "2 h",
+          "1/3 m",
+          "-40 °C"
+        ]
+      }
+    },
+    {
+      "name": "writing-as-given-results",
+      "class": "writing-as-given",
+      "covers": "results of products and quotients written as given, in the unit the case names",
+      "op": "divide",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ],
+        "write": "as-given",
+        "unit": "{u}"
+      },
+      "about": "{a} ÷ {b} written as given in {u}",
+      "vary": {
+        "a": [
+          "1 km",
+          "90 km"
+        ],
+        "b": [
+          "4 h",
+          "1 h"
+        ],
+        "u": [
+          "km/h",
+          "m/s",
+          "kg"
         ]
       }
     },
@@ -1846,6 +1949,33 @@
       "about": "two {n}-digit lengths summed",
       "cost": {
         "family": "cost-sum",
+        "n": "#n",
+        "bound": 1,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
+    },
+    {
+      "name": "cost-subtract",
+      "class": "cost",
+      "covers": "the cost of subtract at doubling digit counts: O(n^1) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "@d{n} m",
+          "@d{n}.1 m"
+        ]
+      },
+      "about": "two {n}-digit lengths subtracted",
+      "cost": {
+        "family": "cost-subtract",
         "n": "#n",
         "bound": 1,
         "read": 2

@@ -1,5 +1,5 @@
 name = "quantityspec"
-defaultTargets = ["generate"]
+defaultTargets = ["generate", "gda", "docs", "validate"]
 
 [[lean_lib]]
 name = "QuantitySpec"

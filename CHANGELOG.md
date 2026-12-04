@@ -3,6 +3,22 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.3.2
+
+A patch: cases added, no expected outcome changed. From a fifth review, which looked only for drift past the checks:
+
+- Oracle: a result written under a policy in a unit of another dimension is refused (`1 m + 1 m written as given in
+  s` gave `2 s`); test first (F042), with F043 for the positive case.
+- Specified, never tested, now tested: the writing policy `as-given` (the `write` operation, and results of quotients);
+  currencies mixed in min and max; the cost of subtract. The cost theory names normalise, which it measured.
+- Schema: `unbalanced` is no step outcome: a trial balance is always balanced, every unbalancing posting refused (the
+  oracle now treats an unbalanced trial as a broken invariant); `in` is positive, as described.
+- Checks: every value a schema enumeration allows is shown by some case (a combined outcome such as
+  `value-or-out-of-range` shows both parts). The four rules of 0.3.0 confirmed by planted errors.
+- `lake build` builds every tool (generate, gda, docs, validate), so no check runs a stale binary.
+- AGENTS names the `quoted` field (the date read); docs/sources.md says its table is where the theory comes from,
+  the cited sources a subset.
+
 ## 0.3.1
 
 A patch: no outcome, level or case changed; law cases gained a class tag.
@@ -10,7 +26,7 @@ A patch: no outcome, level or case changed; law cases gained a class tag.
 - Claims of a whole set are propositions, checked. A class or family text saying every, each or all states, in
   `every`, the axes it covers (operation, mode, codec, exponent, month, date, arguments, unit, minor unit, levels) and
   the set on each (a list, or `modes`, `codecs.valid`, `minor-units`, `months`, read from the specification); the
-  class's cases, or the family's varied values, must show every member. 26 propositions now hold; texts that could not
+  class's cases, or the family's varied values, must show every member. 39 propositions in 27 texts now hold (corrected in 0.3.2: this line first said 26); texts that could not
   be stated so were made exact instead (factor-exactness, normalisation, range, writing-compact, reason-pairs).
 - CI: tools/check.sh on every push and pull request, and weekly (.github/workflows/check.yml); the append-only
   checks compare with the state before the push (CHECK_BASE), not with the pushed commit itself.
@@ -135,4 +151,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.3.1, content 5eea9ecbcaf60698 -->
+<!-- reviewed at spec 0.3.2, content 1b4d20b9d7093e98 -->

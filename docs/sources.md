@@ -3,6 +3,9 @@
 A source is cited only for what it says verbatim, and enters with its worked examples as tests (D18). The order
 below is the order of authority: a primary source wins over a guide derived from it, a guide over an encyclopedia.
 
+The table names where each topic's theory comes from; the sources a test or an anchor cites, with the text quoted, are
+those of spec/anchors/sources.json, a subset (docs/capabilities.md shows which per capability).
+
 | Topic | Primary (free) | Primary (paywalled, cited through a free derivative) | Secondary used |
 | --- | --- | --- | --- |
 | Quantities, kinds, dimension one | JCGM 200:2012 (VIM) | ISO 80000-1 | NIST SP 811 ch. 4 and 7 |
@@ -35,4 +38,4 @@ Not usable: OpenStax textbooks forbid ingestion by language models in their term
 Electropedia and the Feynman Lectures refuse automated requests; impedance in series and parallel rests on
 Steinmetz, who introduced the complex method, and its algebra on DLMF §1.9.
 
-<!-- reviewed at spec 0.3.1, content 82b1f7f4e80ba5fc -->
+<!-- reviewed at spec 0.3.2, content 641df6f2ed72fa72 -->

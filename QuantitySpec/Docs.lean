@@ -4,6 +4,7 @@ suite, so that it never falls behind them; tools/check.sh compares it with the c
 -/
 import Lean.Data.Json
 import QuantitySpec.Oracle
+import Std.Data.HashSet
 
 open Lean
 
@@ -308,6 +309,27 @@ def main (args : List String) : IO UInt32 := do
     | _, _ => []
   for o in (cases.toList.flatMap fun c => nested (c.getObjValD "args") 6).eraseDups do
     if !argWords.contains o then drift := drift.push s!"schema: {o} is nested in arguments, which the description of args does not name"
+  -- every value a schema enumeration allows is shown by some case: a value no case shows is specified and never tested
+  let rec leaves (j : Json) (fuel : Nat) : List String := match fuel, j with
+    | 0, _ => []
+    -- a combined outcome (`value-or-out-of-range`) accepts, so shows, each of its parts
+    | n + 1, .str t => let _ := n; t :: (if (t.splitOn "-or-").length > 1 then t.splitOn "-or-" else [])
+    | n + 1, .arr xs => xs.toList.flatMap (leaves · n)
+    | n + 1, .obj kv => kv.toList.flatMap fun (p : String × Json) => p.1 :: leaves p.2 n
+    | _, _ => []
+  let shown : Std.HashSet String := cases.foldl (fun acc c => (leaves c 12).foldl (·.insert ·) acc) {}
+  let rec enums (j : Json) (path : String) (fuel : Nat) : List (String × List String) := match fuel, j with
+    | 0, _ => []
+    | n + 1, .obj kv =>
+      let here := match j.getObjValD "enum" with
+        | .arr vs => [(path, vs.toList.filterMap (·.getStr?.toOption))] | _ => []
+      here ++ kv.toList.flatMap fun (p : String × Json) => enums p.2 (path ++ "/" ++ p.1) n
+    | n + 1, .arr xs => xs.toList.flatMap (enums · path n)
+    | _, _ => []
+  for (path, vs) in enums schema "" 12 do
+    if path == "/$defs/op" then continue
+    for v in vs do
+      if !shown.contains v then drift := drift.push s!"schema {path}: {v} is allowed and no case shows it"
   -- one order of reasons: the oracle's, published by the schema
   let schemaReasons := strs ((defs.getObjValD "reason").getObjValD "enum")
   if schemaReasons != Spec.reasons then
