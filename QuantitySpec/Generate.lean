@@ -226,7 +226,10 @@ def main (args : List String) : IO UInt32 := do
     let about := (str? s "about").getD ""
     let expect ← eval s
     let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}")
-    out := out.push (withFields s [("expect", expect), ("features", features op repFeature)])
+    -- a round trip: the codec as a morphism; it may refuse (a declared observer), so its orbits form no group
+    let codecFields : List (String × Json) := if op == "roundTrip" then [("refusable", Json.bool true)] else []
+    let codecFeature := if op == "roundTrip" then ["codecs"] else []
+    out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     let mut seen : List (List Json) := [args]
     let (els, rng') := elements ctx args.length rng
@@ -244,12 +247,12 @@ def main (args : List String) : IO UInt32 := do
       seen := seen ++ [vargs]
       let v := withFields s [
         ("about", s!"{about}, {strategy}: {" and ".intercalate (vargs.map argText)}"),
-        ("args", Json.arr vargs.toArray), ("group", about),
+        ("args", Json.arr vargs.toArray), ("group", if op == "roundTrip" then Json.null else Json.str about),
         ("orbit", Json.mkObj [("strategy", strategy), ("elements", toJson ts)])]
       let e ← eval v
       if e != expect then
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
-      out := out.push (withFields v [("expect", e), ("features", features op (["value-normal"] ++ repFeature))])
+      out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
   -- laws: each instance, each law, its sides one group with one outcome
   let laws ← readJson (spec / "laws.json")
   for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do

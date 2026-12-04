@@ -199,6 +199,8 @@ partial def value (us : Units) (a : Json) : Except String (Dim × Rat) := do
       let some ds := str? j "digits" | throw "no digits"
       let .ok e := j.getObjValAs? Int "exponent" | throw "no exponent"
       let some (d, f) := us.get? u | throw s!"unknown unit {u}"
+      -- zero is zero at every exponent: no power of ten is computed for it
+      if ds.toInt! == 0 then return (d, 0)
       pure (d, (ds.toInt! : Rat) * pow10 e * f)
 
 /-- The outcome of a case under a profile's choices. -/
@@ -250,6 +252,9 @@ partial def evaluate (us : Units) (choices : Json) (c : Json) : Except String Js
   | "split" =>
     let .ok n := c.getObjValAs? Nat "parts" | throw "no parts"
     pure (allocation x y (List.replicate n 1))
+  | "roundTrip" =>
+    -- written with a codec and read back: the same value (an observer codec may refuse instead: `refusable`)
+    pure (valJson x.1 x.2)
   | "sumAll" =>
     if !xs.all (·.1 == x.1) then return "refused"
     pure (valJson x.1 (xs.foldl (fun s z => s + z.2) 0))

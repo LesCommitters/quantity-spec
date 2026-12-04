@@ -5,29 +5,128 @@
       "name": "rounding-branches",
       "covers": "every branch of every rounding mode: the fractional part below, at and above one half, the parity of the whole part, the sign",
       "op": "convertRounded",
-      "template": { "args": ["{sign}{x} m"], "unit": "m", "scale": 0, "mode": "{mode}" },
+      "template": {
+        "args": [
+          "{sign}{x} m"
+        ],
+        "unit": "m",
+        "scale": 0,
+        "mode": "{mode}"
+      },
       "about": "{sign}{x} m rounded to whole metres, {mode}",
       "vary": {
-        "mode": ["ceil", "floor", "to-zero", "from-zero", "half-ceil", "half-floor", "half-to-zero", "half-from-zero", "half-even", "half-odd"],
-        "x": ["2", "2.25", "2.5", "2.75", "3", "3.25", "3.5", "3.75"],
-        "sign": ["", "-"]
+        "mode": [
+          "ceil",
+          "floor",
+          "to-zero",
+          "from-zero",
+          "half-ceil",
+          "half-floor",
+          "half-to-zero",
+          "half-from-zero",
+          "half-even",
+          "half-odd"
+        ],
+        "x": [
+          "2",
+          "2.25",
+          "2.5",
+          "2.75",
+          "3",
+          "3.25",
+          "3.5",
+          "3.75"
+        ],
+        "sign": [
+          "",
+          "-"
+        ]
       }
     },
     {
       "name": "denominator-classes",
       "covers": "the classes of a quotient's denominator: 1, 2^a, 5^b, 2^a·5^b, coprime to 10, mixed; exact, and converted into a unit where only 2^a·5^b terminates",
       "op": "divide",
-      "template": { "args": ["1 m", "{d} s"] },
+      "template": {
+        "args": [
+          "1 m",
+          "{d} s"
+        ]
+      },
       "about": "1 m ÷ {d} s, a denominator class",
-      "vary": { "d": ["1", "4", "25", "20", "3", "7", "6", "15", "21"] }
+      "vary": {
+        "d": [
+          "1",
+          "4",
+          "25",
+          "20",
+          "3",
+          "7",
+          "6",
+          "15",
+          "21"
+        ]
+      }
     },
     {
       "name": "denominator-classes-converted",
       "covers": "as denominator-classes, the quotient converted into m/s",
       "op": "divide",
-      "template": { "args": ["1 m", "{d} s"], "unit": "m/s" },
+      "template": {
+        "args": [
+          "1 m",
+          "{d} s"
+        ],
+        "unit": "m/s"
+      },
       "about": "1 m ÷ {d} s in m/s, a denominator class",
-      "vary": { "d": ["1", "4", "25", "20", "3", "7", "6", "15", "21"] }
+      "vary": {
+        "d": [
+          "1",
+          "4",
+          "25",
+          "20",
+          "3",
+          "7",
+          "6",
+          "15",
+          "21"
+        ]
+      }
+    },
+    {
+      "name": "round-trips",
+      "covers": "each codec as a morphism: a value written, then read back, keeps its value; codecs that write the unit as given are declared observers and may refuse instead, never change the value; crossed with codecs that change the unit (strictMinuteFractions writes seconds in minutes) and values with no decimal there (7 s is 7/60 min), so a fraction is written",
+      "op": "roundTrip",
+      "template": {
+        "args": [
+          "{x}"
+        ],
+        "codec": "{codec}"
+      },
+      "about": "{x} written with {codec} and read back",
+      "vary": {
+        "x": [
+          "1 km",
+          "-2.5 ft",
+          "0.001 mi",
+          "90 min",
+          "1 kg",
+          "7 m",
+          "7 s",
+          "1 s",
+          "0.1 s"
+        ],
+        "codec": [
+          "plain",
+          "fractions",
+          "frFractions",
+          "deFractionsBefore",
+          "strict",
+          "beforeFractionsSpaceProduct",
+          "strictMinuteFractions"
+        ]
+      }
     }
   ]
 }

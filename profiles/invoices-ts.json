@@ -2,8 +2,33 @@
   "profile": "urn:quantity-spec:profile:invoices-ts:0.1",
   "spec": "0.1",
   "about": "An example: invoices in a TypeScript library storing an amount and a unit factor, digits a JS number while safe, else a bigint.",
-  "operations": ["sum", "subtract", "multiply", "divide", "divideRounded", "convert", "convertRounded", "compare", "min", "max", "ratio", "round", "allocate", "split", "sumAll"],
-  "choices": { "quotients": "exact" },
-  "representations": ["amount-unit-factor", "js-number-bigint"],
-  "generation": { "seed": 7, "samples": 4 }
+  "operations": [
+    "sum",
+    "subtract",
+    "multiply",
+    "divide",
+    "divideRounded",
+    "convert",
+    "convertRounded",
+    "compare",
+    "min",
+    "max",
+    "ratio",
+    "round",
+    "allocate",
+    "split",
+    "sumAll",
+    "roundTrip"
+  ],
+  "choices": {
+    "quotients": "exact"
+  },
+  "representations": [
+    "amount-unit-factor",
+    "js-number-bigint"
+  ],
+  "generation": {
+    "seed": 7,
+    "samples": 4
+  }
 }

@@ -61,3 +61,37 @@ The same mutants against suites generated in Lean by this repository, determinis
 - M6 is still a seed gap: zero at an extreme exponent.
 - The run also found a data bug in the generator: a writing with no decimal amount (1 km in units of 7/5) was
   accepted. The oracle now refuses it and families skip such combinations.
+
+## Third run: M6 and M9 generated from principles
+
+Two new components, each from a principle rather than an ad hoc case:
+
+- **Zero is zero at every exponent** (a value boundary class): seeds with a zero amount at exponents ±2·10^6 and
+  ±2^51, crossed with every operation, then with every orbit strategy.
+- **A codec is a morphism** (decode ∘ encode keeps the value): `roundTrip` cases over the codecs, crossed with a codec
+  that changes the unit (`strictMinuteFractions`) and values with no decimal there (7 s is 7/60 min), so a fraction is
+  written. Codecs that write the unit as given are declared observers: they may refuse, never change the value.
+
+They found three live bugs in the TypeScript library, each fixed locally:
+
+1. `0e(2^51) m × (3 s in units of 1000)` threw while `0e(2^51) m × 3 s` gave zero: the product added a zero's
+   exponent (C1, C4).
+2. A zero at exponent −2·10^6 rounded (`convertRounded`, `divideRounded`) threw: the rounding division shifted the
+   divisor by two million digits (C4). The fix also decides a quotient smaller than a tenth by its sign alone.
+3. Zero at ±2^51 in conversions and quotients threw: fixed where zeros are made, collapsing a far zero's exponent to 0.
+   Collapsing every zero was tried first and refuted by the library's own tests: a zero rounded to cents must stay
+   `0.00`, a writing the library promises. Near zeros keep their exponent; far ones lose a meaningless one.
+
+The harness had the same flaw: its exact-value printer computed 10^(2^51) for a zero.
+
+| Mutant | Flat | Generated `exact` | Generated `invoices-ts` |
+| --- | --- | --- | --- |
+| M1–M4, M7, M8 | as before | killed | killed (M2, M4: pow not in the profile) |
+| M5 | survived | killed | killed |
+| M6 zero shifted like any amount | survived | survived | survived |
+| M9 factor numerator in a fraction written | survived | **killed** | **killed** |
+
+- Generated: 8 of 9, flat 6 of 9.
+- M6 now survives because its guard is no longer reachable: every path that could shift a zero is now guarded
+  upstream (sums check zero first, rounded division returns zero first, far zeros are collapsed at construction).
+  It is likely an equivalent mutant after the fixes; not yet proven.
