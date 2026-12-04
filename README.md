@@ -44,6 +44,8 @@ in which order to build it.
 
 ## Documents
 
+- [docs/choosing.md](docs/choosing.md): the tables to choose from: precision (in the profile, changes outcomes),
+  representation (in the implementation, changes cost only), dimension.
 - [docs/architecture.md](docs/architecture.md): the components derived from the specification, and each user story
   as a route through them.
 - [docs/user-stories.md](docs/user-stories.md): personas and stories, from discovering a library to contributing one.

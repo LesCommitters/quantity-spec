@@ -1,0 +1,33 @@
+{
+  "about": "Seed families: boundary representatives derived from the mathematics, expanded by the generator in the order written. Each family names the classes it covers.",
+  "families": [
+    {
+      "name": "rounding-branches",
+      "covers": "every branch of every rounding mode: the fractional part below, at and above one half, the parity of the whole part, the sign",
+      "op": "convertRounded",
+      "template": { "args": ["{sign}{x} m"], "unit": "m", "scale": 0, "mode": "{mode}" },
+      "about": "{sign}{x} m rounded to whole metres, {mode}",
+      "vary": {
+        "mode": ["ceil", "floor", "to-zero", "from-zero", "half-ceil", "half-floor", "half-to-zero", "half-from-zero", "half-even", "half-odd"],
+        "x": ["2", "2.25", "2.5", "2.75", "3", "3.25", "3.5", "3.75"],
+        "sign": ["", "-"]
+      }
+    },
+    {
+      "name": "denominator-classes",
+      "covers": "the classes of a quotient's denominator: 1, 2^a, 5^b, 2^a·5^b, coprime to 10, mixed; exact, and converted into a unit where only 2^a·5^b terminates",
+      "op": "divide",
+      "template": { "args": ["1 m", "{d} s"] },
+      "about": "1 m ÷ {d} s, a denominator class",
+      "vary": { "d": ["1", "4", "25", "20", "3", "7", "6", "15", "21"] }
+    },
+    {
+      "name": "denominator-classes-converted",
+      "covers": "as denominator-classes, the quotient converted into m/s",
+      "op": "divide",
+      "template": { "args": ["1 m", "{d} s"], "unit": "m/s" },
+      "about": "1 m ÷ {d} s in m/s, a denominator class",
+      "vary": { "d": ["1", "4", "25", "20", "3", "7", "6", "15", "21"] }
+    }
+  ]
+}

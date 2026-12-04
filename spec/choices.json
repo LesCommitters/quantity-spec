@@ -1,0 +1,12 @@
+{
+  "about": "Where the mathematics leaves a decision, the specification offers alternatives, each value-normal and each with its trade-off; an implementation selects one per choice point (implementation.json, `choices`) and is checked against that alternative's cases. A case with `choice` belongs to that alternative; a case without it to every one. The first alternative is the default.",
+  "choices": {
+    "quotients": {
+      "question": "What does a quotient or a negative power return when its value has no finite decimal form?",
+      "alternatives": {
+        "exact": "The exact value, the part no decimal holds carried in the result unit's factor (1 m ÷ 3 s = 1 m/s×1/3). Total but for a zero divisor; the cost is factors beyond powers of ten, and rounding moves to where a decimal is asked for (a conversion, a writer, divideRounded).",
+        "decimal-in-base": "`non-terminating` unless the value in the base unit of its dimension has a finite decimal form (1 km ÷ 4 h = 5/72 m/s is refused). Amounts stay decimals in units of powers of ten; the cost is refusing quotients a unit of the vocabulary would show as decimals (0.25 km/h)."
+      }
+    }
+  }
+}

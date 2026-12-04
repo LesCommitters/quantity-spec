@@ -1,0 +1,314 @@
+{
+  "about": "The laws of the value structure, each a group of expressions of one value: every side must have the same outcome. Variables are instantiated in the order of `instances`; a law whose `requires` fails for an instance is skipped for it.",
+  "laws": [
+    {
+      "name": "inverse of a product",
+      "about": "{x} = ({x} × {y}) ÷ {y}",
+      "sides": [
+        "$x",
+        {
+          "op": "divide",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "$y"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inverse of a quotient",
+      "about": "{x} = ({x} ÷ {y}) × {y}",
+      "sides": [
+        "$x",
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "$y"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "additive inverse",
+      "about": "{x} = ({x} + {z}) - {z}",
+      "requires": "x~z",
+      "sides": [
+        "$x",
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "$z"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "powers distribute",
+      "about": "({x} × {y})^-2 = {x}^-2 × {y}^-2",
+      "sides": [
+        {
+          "op": "pow",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            }
+          ],
+          "n": -2
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "pow",
+              "args": [
+                "$x"
+              ],
+              "n": -2
+            },
+            {
+              "op": "pow",
+              "args": [
+                "$y"
+              ],
+              "n": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "powers compose",
+      "about": "({x}^3)^-2 = {x}^-6 = ({x}^-2)^3",
+      "sides": [
+        {
+          "op": "pow",
+          "args": [
+            "$x"
+          ],
+          "n": -6
+        },
+        {
+          "op": "pow",
+          "args": [
+            {
+              "op": "pow",
+              "args": [
+                "$x"
+              ],
+              "n": 3
+            }
+          ],
+          "n": -2
+        },
+        {
+          "op": "pow",
+          "args": [
+            {
+              "op": "pow",
+              "args": [
+                "$x"
+              ],
+              "n": -2
+            }
+          ],
+          "n": 3
+        }
+      ]
+    },
+    {
+      "name": "the unit",
+      "about": "{x} × ({y} ÷ {y}) = {x}",
+      "sides": [
+        "$x",
+        {
+          "op": "multiply",
+          "args": [
+            "$x",
+            {
+              "op": "divide",
+              "args": [
+                "$y",
+                "$y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quotients compose",
+      "about": "({x} ÷ {y}) ÷ {y} = {x} ÷ ({y} × {y})",
+      "sides": [
+        {
+          "op": "divide",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "$y"
+          ]
+        },
+        {
+          "op": "divide",
+          "args": [
+            "$x",
+            {
+              "op": "multiply",
+              "args": [
+                "$y",
+                "$y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "products distribute",
+      "about": "{y} × ({x} + {z}) = {y} × {x} + {y} × {z}",
+      "requires": "x~z",
+      "sides": [
+        {
+          "op": "multiply",
+          "args": [
+            "$y",
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$y",
+                "$x"
+              ]
+            },
+            {
+              "op": "multiply",
+              "args": [
+                "$y",
+                "$z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quotients distribute",
+      "about": "({x} + {z}) ÷ {y} = {x} ÷ {y} + {z} ÷ {y}",
+      "requires": "x~z",
+      "sides": [
+        {
+          "op": "divide",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "$y"
+          ]
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            {
+              "op": "divide",
+              "args": [
+                "$z",
+                "$y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a change of unit is a morphism",
+      "about": "{x} = {x} in units of 1/3 = ({x} ÷ 3) × 3",
+      "sides": [
+        "$x",
+        {
+          "of": "$x",
+          "in": "1/3"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "3"
+              ]
+            },
+            "3"
+          ]
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "x": "1 km",
+      "y": "3 h",
+      "z": "250 m"
+    },
+    {
+      "x": "2.5 m",
+      "y": "7 s",
+      "z": "0.4 m"
+    },
+    {
+      "x": "12 EUR",
+      "y": "3",
+      "z": "0.01 EUR"
+    }
+  ]
+}
