@@ -137,6 +137,11 @@
       "title": "ISO 4217 list one, as published by the maintenance agency (SIX), 2026-09-17: minor units EUR 2, USD 2, JPY 0, KWD 3, BHD 3, CLF 4",
       "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
       "quoted": "2026-12-04"
+    },
+    "nist-sp811-b8-temperature": {
+      "title": "NIST SP 811, Appendix B.8: t/°C = (t/°F − 32)/1.8 and T/K = (t/°F + 459.67)/1.8 and T/K = t/°C + 273.15, exact (bold); T/K = (T/°R)/1.8; a °F interval to K 5.555 556 E-01, not bold (5/9 has no decimal); 4.2.1.1: t = T − T0, T0 = 273.15 K, an interval in K or °C",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "quoted": "2026-12-04"
     }
   }
 }

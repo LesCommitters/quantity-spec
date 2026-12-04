@@ -569,6 +569,16 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
         toJson (if x.2 > y.2 then (1 : Int) else if x.2 < y.2 then -1 else 0))
     | "min" => return (if x.1 != y.1 || px != py then "refused" else pt x.1 (if x.2 ≤ y.2 then x.2 else y.2))
     | "max" => return (if x.1 != y.1 || px != py then "refused" else pt x.1 (if x.2 ≥ y.2 then x.2 else y.2))
+    | "convert" | "convertRounded" =>
+      -- a point in another scale: the same point; rounded, its coordinate in that scale rounded
+      if !px then return "refused"
+      let target := u.getD ""
+      let (td, tf) ← unitOf us target
+      if td != x.1 then return "refused"
+      let origin := (voc.origins.get? target).getD 0
+      if op == "convert" then return pt x.1 x.2
+      let n := roundMode ((x.2 - origin) / tf * pow10 scale) mode
+      return pt x.1 ((n : Rat) * pow10 (-(scale : Int)) * tf + origin)
     | _ => return "refused"
   match op with
   | "sum" => pure (if x.1 == y.1 then valJson x.1 (x.2 + y.2) else "refused")

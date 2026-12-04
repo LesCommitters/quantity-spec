@@ -137,3 +137,10 @@ into a symbol of its kind (J → kJ, never J → N·m), so kinded values keep th
 A malformed request (a mode, unit, amount or parameter outside the specification) has the outcome `malformed` in
 the suites, from families of misspellings and other conventions; a family whose case gets an outcome stops the build.
 It found the oracle reading `/m` as one per metre (an empty numerator read as one): now malformed.
+
+## D16. Temperature points converted between scales
+
+A point converts into another scale as the same point, and rounded, by its coordinate in that scale
+(NIST SP 811 B.8: T/K = (t/°F + 459.67)/1.8, T/K = (T/°R)/1.8, exact). The oracle refused it before: the
+most common temperature case, found by auditing the thinnest capability. A °F interval is 5/9 K exactly, where NIST
+prints 5.555 556 E-01 (not bold). K writes a difference here, so a point compares with points only.

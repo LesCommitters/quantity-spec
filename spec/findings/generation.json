@@ -83,21 +83,21 @@
       "generator": "families kind-pairs, kind-pairs-compared",
       "tests": 9,
       "generated": 2,
-      "generated cases (exact)": 1192
+      "generated cases (exact)": 1198
     },
     "affine-combinations": {
       "varies": "point and difference in every position of every operation (point+difference, point-point, point+point, difference-point)",
-      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply",
-      "tests": 3,
+      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply, temperature-scales",
+      "tests": 12,
       "generated": 2,
-      "generated cases (exact)": 319
+      "generated cases (exact)": 409
     },
     "notation-not-precision": {
       "varies": "the same value written with trailing zeros and other digit counts",
       "generator": "families notation-not-precision",
       "tests": 3,
       "generated": 1,
-      "generated cases (exact)": 327
+      "generated cases (exact)": 328
     },
     "symbolic-equality": {
       "varies": "values of ℚ(π) equal by different writings (degrees, radians, fractions of π)",
@@ -209,7 +209,7 @@
       "generator": "families normalisation, normalisation-symbolic",
       "tests": 2,
       "generated": 0,
-      "generated cases (exact)": 2120
+      "generated cases (exact)": 2122
     }
   }
 }

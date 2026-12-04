@@ -1226,6 +1226,44 @@
           "½"
         ]
       }
+    },
+    {
+      "name": "temperature-scales",
+      "class": "affine-combinations",
+      "covers": "temperature points between every pair of scales, at the scales' notable points (NIST SP 811 B.8)",
+      "op": "convertRounded",
+      "template": {
+        "args": [
+          "{x} {a}"
+        ],
+        "unit": "{b}",
+        "scale": 2,
+        "mode": "half-even"
+      },
+      "about": "{x} {a} in {b} to 2 decimals",
+      "vary": {
+        "x": [
+          "-459.67",
+          "-273.15",
+          "-40",
+          "0",
+          "32",
+          "37",
+          "98.6",
+          "100",
+          "212"
+        ],
+        "a": [
+          "°C",
+          "°F",
+          "°R"
+        ],
+        "b": [
+          "°C",
+          "°F",
+          "°R"
+        ]
+      }
     }
   ]
 }
