@@ -15,7 +15,7 @@ in which order to build it.
       a number ladder (decimal, rational, symbolic), symbols approximated only on demand, to a stated precision.
    2. *Symmetry groups* (physics), in the mathematical sense: G₁ change of unit, (ℚ>0)^B acting by the character
       λ^d; G₂ change of origin, on points; G₃ permutations of symmetric operations; and each operation's own
-      symmetries (sign reflection, translation by whole quanta, scaling of ratios, permutation of ratios).
+      symmetries (sign reflection (the mirrored mode: floor and ceil, half-floor and half-ceil exchange; the others are their own mirror), translation by whole quanta (floor, ceil, half-floor, half-ceil; half-even and half-odd by an even number of quanta only; the sign-defined modes to-zero, from-zero, half-to-zero, half-from-zero by none), scaling and permutation of allocation ratios).
    3. *Operations* as equivariant morphisms of the structure, with their laws and an order of precedence for refusal
       reasons.
    4. *Choices*: only where layers 1–3 leave a decision; each alternative well defined on values, each with its

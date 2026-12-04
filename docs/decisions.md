@@ -101,3 +101,16 @@ The unit a value is written in is not a choice of arithmetic: a value is indepen
 (NIST SP 811 7.1, 7.11). Choosing it is a writing policy (as given, left operand, base, compact, one unit for a set),
 with laws: it keeps the value, is idempotent, and compact depends on the value only. NIST 7.9's examples are its
 anchors. A source read only from a summary is marked `verify` and confirmed verbatim before a test binds.
+
+## D13. Laws stated as narrowly as they hold, and each test classed by how it would be generated
+
+The rounding laws are by mode (Knuth TAOCP vol. 2 §4.2.2; IEEE 754 §4.3): floor, ceil, half-floor and half-ceil
+commute with translation by whole quanta; half-even and half-odd only by an even number of quanta; the modes defined
+by the sign (to-zero, from-zero, half-to-zero, half-from-zero) commute with reflection, not translation; reflection
+exchanges floor and ceil, half-floor and half-ceil. A law with a divisor holds for a non-zero divisor only. The law
+instances include a zero, a tie and a value crossing zero, and each was shown to discriminate: the same law stated
+too widely (by one quantum for half-even, by translation for each sign mode, without `y≠0`) fails generation.
+
+Every captured test has a generation class (spec/findings/generation.json): the variation a generator would make
+to produce it and its neighbours. Today 4 of 29 classes have a generator; the others are produced only by their
+captured tests, and are the work list for generators.

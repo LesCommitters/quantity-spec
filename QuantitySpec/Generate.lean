@@ -339,12 +339,18 @@ def main (args : List String) : IO UInt32 := do
     let .obj kv := inst | throw (IO.userError "an instance is not an object")
     let vars := kv.toList.map fun (k, v) => (k, (v.getStr?.toOption).getD "")
     for law in ← ok "laws" ((laws.getObjValD "laws").getArr?) do
-      if str? law "requires" == some "x~z" then
-        let some x := vars.lookup "x" | continue
-        let some z := vars.lookup "z" | continue
-        let some (dx, _) := (value ctx.units none (.str x)).toOption | continue
-        let some (dz, _) := (value ctx.units none (.str z)).toOption | continue
-        if dx != dz then continue
+      -- conditions: `x~z` the same dimension, `v≠0` non-zero, `v>0` positive
+      let conds : List String := match law.getObjValD "requires" with
+        | .str r => [r]
+        | .arr rs => rs.toList.filterMap (·.getStr?.toOption)
+        | _ => []
+      let val (k : String) : Option (Dim × Rat) := (vars.lookup k).bind fun t => (value ctx.units none (.str t)).toOption
+      let holds (r : String) : Bool := match r.splitOn "~", r.splitOn "≠0", r.splitOn ">0" with
+        | [a, b], _, _ => match val a, val b with | some x, some z => x.1 == z.1 | _, _ => false
+        | _, [a, ""], _ => match val a with | some x => x.2 != 0 | none => false
+        | _, _, [a, ""] => match val a with | some x => x.2 > 0 | none => false
+        | _, _, _ => false
+      if !conds.all holds then continue
       let name := (str? (substitute vars (law.getObjValD "about")) "").getD
         ((substitute vars (law.getObjValD "about")).getStr?.toOption.getD "")
       let sides ← ok "sides" ((substitute vars (law.getObjValD "sides")).getArr?)

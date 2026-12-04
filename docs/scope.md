@@ -12,7 +12,7 @@ The first scope (ℚ graded by ℤ^B, three global groups, operations only) was 
 - **Currencies**: separate base dimensions; conversion by a rate with a date, as data, never a group element.
 - **Calendars and points**: dates and times as affine points; months and years as calendar units, not fixed
   multiples of a second.
-- **Per-operation groups**: reflection, translation by quanta, scaling and permutation of ratios (a tie rule is a
+- **Per-operation groups**: sign reflection (the mirrored mode: floor and ceil, half-floor and half-ceil exchange; the others are their own mirror), translation by whole quanta (floor, ceil, half-floor, half-ceil; half-even and half-odd by an even number of quanta only; the sign-defined modes to-zero, from-zero, half-to-zero, half-from-zero by none), scaling and permutation of allocation ratios (a tie rule is a
   choice).
 - **Precedence of refusal reasons** when several apply.
 

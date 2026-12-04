@@ -23,8 +23,7 @@ does not return (C4). The algebraic laws follow from C1 and C2 failing nowhere.
 - **Active change of unit** (G₁, dimensional homogeneity): scaling base unit i by λᵢ scales a value of dimension d
   by λ^d; every operation must be equivariant: `op(λ·x, λ·y) = λ·op(x, y)`. An operation with a hidden absolute
   scale fails it: a quantum or a rounding scale not expressed in a unit, a limit stated on raw digits.
-- **Change of origin** (G₂) on points; **permutations** (G₃); and each operation's own group: sign reflection with
-  the mirrored rounding mode, translation by whole quanta, scaling and permutation of allocation ratios.
+- **Change of origin** (G₂) on points; **permutations** (G₃); and each operation's own group: sign reflection (the mirrored mode: floor and ceil, half-floor and half-ceil exchange; the others are their own mirror), translation by whole quanta (floor, ceil, half-floor, half-ceil; half-even and half-odd by an even number of quanta only; the sign-defined modes to-zero, from-zero, half-to-zero, half-from-zero by none), scaling and permutation of allocation ratios.
 - **Strategies**: each generator alone, its inverse, products across kinds (two broken steps that could cancel),
   elements off the diagonal (the same element on every argument of a quotient cancels), the extremes.
 
@@ -34,7 +33,9 @@ An operation descends to values when it commutes with π: one obligation per arg
 Operations given a unit to write in are equivariant: the unit changes the writing, never the value. Observers of the
 writing (encode as written, compact) are declared and exempt. Morphisms compose, so composites add no obligation,
 but they meet the laws of the structure, checked as groups of expressions of one value: inverses, the unit, powers
-composing and distributing, quotients composing, distributivity, a change of unit as `(x ÷ 3) × 3`.
+composing and distributing, quotients composing, distributivity, a change of unit as `(x ÷ 3) × 3`. A law with a
+divisor holds for a non-zero divisor only (at zero one side is a value, the other division-by-zero), and the
+instances include a zero, a tie and a value crossing zero, so that a law stated too widely fails (spec/laws.json).
 
 ## The number ladder
 

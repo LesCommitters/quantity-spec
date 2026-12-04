@@ -1,5 +1,5 @@
 {
-  "about": "The laws of the value structure, each a group of expressions of one value: every side must have the same outcome. Variables are instantiated in the order of `instances`; a law whose `requires` fails for an instance is skipped for it.",
+  "about": "The laws of the value structure, each a group of expressions of one value: every side must have the same outcome. Variables are instantiated in the order of `instances`; a law whose `requires` fails for an instance is skipped for it. Conditions: `x~z` the same dimension, `x≠0`, `y≠0` non-zero (a law with a divisor holds only for a non-zero one: at zero its sides differ, a value and division-by-zero), `z>0` a positive quantum. Rounding laws (Knuth TAOCP vol. 2 §4.2.2; IEEE 754 §4.3): floor, ceil, half-floor, half-ceil commute with translation by whole quanta; half-even and half-odd only by an even number of quanta; the modes defined by the sign (to-zero, from-zero, half-to-zero, half-from-zero) commute with reflection, not translation; reflection exchanges floor and ceil, half-floor and half-ceil.",
   "laws": [
     {
       "name": "inverse of a product",
@@ -19,7 +19,8 @@
             "$y"
           ]
         }
-      ]
+      ],
+      "requires": "y≠0"
     },
     {
       "name": "inverse of a quotient",
@@ -39,7 +40,8 @@
             "$y"
           ]
         }
-      ]
+      ],
+      "requires": "y≠0"
     },
     {
       "name": "additive inverse",
@@ -98,6 +100,10 @@
             }
           ]
         }
+      ],
+      "requires": [
+        "x≠0",
+        "y≠0"
       ]
     },
     {
@@ -137,7 +143,8 @@
           ],
           "n": 3
         }
-      ]
+      ],
+      "requires": "x≠0"
     },
     {
       "name": "the unit",
@@ -157,7 +164,8 @@
             }
           ]
         }
-      ]
+      ],
+      "requires": "y≠0"
     },
     {
       "name": "quotients compose",
@@ -189,7 +197,8 @@
             }
           ]
         }
-      ]
+      ],
+      "requires": "y≠0"
     },
     {
       "name": "products distribute",
@@ -233,7 +242,10 @@
     {
       "name": "quotients distribute",
       "about": "({x} + {z}) ÷ {y} = {x} ÷ {y} + {z} ÷ {y}",
-      "requires": "x~z",
+      "requires": [
+        "x~z",
+        "y≠0"
+      ],
       "sides": [
         {
           "op": "divide",
@@ -292,6 +304,661 @@
           ]
         }
       ]
+    },
+    {
+      "name": "rounding is idempotent, half-even",
+      "about": "{x} rounded to {z}, half-even, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-even"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-even"
+            },
+            "$z"
+          ],
+          "mode": "half-even"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, floor",
+      "about": "{x} rounded to {z}, floor, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "floor"
+            },
+            "$z"
+          ],
+          "mode": "floor"
+        }
+      ]
+    },
+    {
+      "name": "rounding is idempotent, half-from-zero",
+      "about": "{x} rounded to {z}, half-from-zero, twice = once",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-from-zero"
+            },
+            "$z"
+          ],
+          "mode": "half-from-zero"
+        }
+      ]
+    },
+    {
+      "name": "translation by a quantum, floor",
+      "about": "({x} + {z}) rounded to {z}, floor = {x} rounded to {z} + {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "floor"
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "floor"
+            },
+            "$z"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translation by a quantum, ceil",
+      "about": "({x} + {z}) rounded to {z}, ceil = {x} rounded to {z} + {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "ceil"
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "ceil"
+            },
+            "$z"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translation by a quantum, half-floor",
+      "about": "({x} + {z}) rounded to {z}, half-floor = {x} rounded to {z} + {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-floor"
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-floor"
+            },
+            "$z"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translation by a quantum, half-ceil",
+      "about": "({x} + {z}) rounded to {z}, half-ceil = {x} rounded to {z} + {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-ceil"
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-ceil"
+            },
+            "$z"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translation by two quanta, half-even",
+      "about": "({x} + 2·{z}) rounded to {z}, half-even = {x} rounded to {z} + 2·{z} (by one quantum, not: the parity of the tie's neighbours changes)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                {
+                  "op": "sum",
+                  "args": [
+                    "$z",
+                    "$z"
+                  ]
+                }
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-even"
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-even"
+            },
+            {
+              "op": "sum",
+              "args": [
+                "$z",
+                "$z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "translation by two quanta, half-odd",
+      "about": "({x} + 2·{z}) rounded to {z}, half-odd = {x} rounded to {z} + 2·{z} (by one quantum, not: the parity of the tie's neighbours changes)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                "$x",
+                {
+                  "op": "sum",
+                  "args": [
+                    "$z",
+                    "$z"
+                  ]
+                }
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-odd"
+        },
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-odd"
+            },
+            {
+              "op": "sum",
+              "args": [
+                "$z",
+                "$z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection, to-zero",
+      "about": "(-{x}) rounded to {z}, to-zero = -({x} rounded to {z}, to-zero)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "to-zero"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "to-zero"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection, from-zero",
+      "about": "(-{x}) rounded to {z}, from-zero = -({x} rounded to {z}, from-zero)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "from-zero"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "from-zero"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection, half-to-zero",
+      "about": "(-{x}) rounded to {z}, half-to-zero = -({x} rounded to {z}, half-to-zero)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-to-zero"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-to-zero"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection, half-from-zero",
+      "about": "(-{x}) rounded to {z}, half-from-zero = -({x} rounded to {z}, half-from-zero)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-from-zero"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-from-zero"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection, half-even",
+      "about": "(-{x}) rounded to {z}, half-even = -({x} rounded to {z}, half-even)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-even"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-even"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection, half-odd",
+      "about": "(-{x}) rounded to {z}, half-odd = -({x} rounded to {z}, half-odd)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-odd"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-odd"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection mirrors floor and ceil",
+      "about": "(-{x}) rounded to {z}, floor = -({x} rounded to {z}, ceil)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "floor"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "ceil"
+            },
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection mirrors half-floor and half-ceil",
+      "about": "(-{x}) rounded to {z}, half-floor = -({x} rounded to {z}, half-ceil)",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                "$x",
+                "-1"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "half-floor"
+        },
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-ceil"
+            },
+            "-1"
+          ]
+        }
+      ]
     }
   ],
   "instances": [
@@ -309,6 +976,21 @@
       "x": "12 kg",
       "y": "3",
       "z": "0.01 kg"
+    },
+    {
+      "x": "2.5 m",
+      "y": "0 s",
+      "z": "1 m"
+    },
+    {
+      "x": "-3.5 m",
+      "y": "2 s",
+      "z": "1 m"
+    },
+    {
+      "x": "-0.5 m",
+      "y": "3 s",
+      "z": "1 m"
     }
   ]
 }

@@ -1,0 +1,179 @@
+{
+  "about": "The generation classes of the captured tests (spec/findings): each the systematic variation a generator would make to produce the test and its neighbours. `generator` names what produces the class today; a class without one is produced only by its captured tests. A test's `generation.generated` says whether the generated suites already contain its exact case. Regenerate the tally with the findings.",
+  "classes": {
+    "reason-pairs": {
+      "varies": "every pair of reasons an operation can give, both made to apply at once (a dimension mismatch with a zero divisor, a zero parameter with a fractional size): the outcome is the first in the order",
+      "generator": null,
+      "tests": 5,
+      "generated": 0
+    },
+    "zero-parameters": {
+      "varies": "each operation's parameters at zero and empty (quanta, ratios, parts, modes)",
+      "generator": null,
+      "tests": 4,
+      "generated": 2
+    },
+    "malformed-input": {
+      "varies": "each parameter misspelled, missing, of the wrong type",
+      "generator": null,
+      "tests": 2,
+      "generated": 0
+    },
+    "non-decimal-quotients": {
+      "varies": "quotients, ratios and conversions whose exact value has a prime factor coprime to 10 in its denominator (the coprime class of split), under every level",
+      "generator": null,
+      "tests": 6,
+      "generated": 3
+    },
+    "rounding-ties": {
+      "varies": "values exactly on a half quantum, at even and odd neighbours, both signs, under every mode",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "rounding-symmetries": {
+      "varies": "the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json)",
+      "generator": "spec/laws.json (rounding laws)",
+      "tests": 1,
+      "generated": 0
+    },
+    "allocation-ties": {
+      "varies": "allocations whose remainders tie, ratios permuted, and the apportionment paradoxes (Alabama, quota rule)",
+      "generator": "anchors (Alabama, Hare quota)",
+      "tests": 4,
+      "generated": 2
+    },
+    "powers-at-zero": {
+      "varies": "zero to every exponent, and expressions where a zero factor meets an inverse",
+      "generator": null,
+      "tests": 2,
+      "generated": 1
+    },
+    "range": {
+      "varies": "magnitudes at and beyond the range every implementation holds exactly (spec/seeds/boundaries.json)",
+      "generator": "spec/seeds/boundaries.json and the limits",
+      "tests": 2,
+      "generated": 0
+    },
+    "degenerate-sums": {
+      "varies": "sums of nothing, of zeros of different dimensions, with and without a unit",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "laws-at-zero": {
+      "varies": "each law instantiated at a zero, a tie and a value crossing zero (spec/laws.json)",
+      "generator": "spec/laws.json (zero, tie and crossing instances)",
+      "tests": 1,
+      "generated": 0
+    },
+    "kind-pairs": {
+      "varies": "every pair of symbols sharing a dimension but not a kind, under every same-kind operation",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "affine-combinations": {
+      "varies": "point and difference in every position of every operation (point+difference, point-point, point+point, difference-point)",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "notation-not-precision": {
+      "varies": "the same value written with trailing zeros and other digit counts",
+      "generator": null,
+      "tests": 2,
+      "generated": 0
+    },
+    "symbolic-equality": {
+      "varies": "values of ℚ(π) equal by different writings (degrees, radians, fractions of π)",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "symbolic-order": {
+      "varies": "values of ℚ(π) compared with rationals ever closer to them (convergents of 180/π)",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "symbolic-arithmetic": {
+      "varies": "sums, quotients and rational functions in π; cancellations of π",
+      "generator": null,
+      "tests": 5,
+      "generated": 0
+    },
+    "symbolic-rounding": {
+      "varies": "values of ℚ(π) rounded at growing scales",
+      "generator": null,
+      "tests": 1,
+      "generated": 0
+    },
+    "rational-roots": {
+      "varies": "rational powers of perfect powers, of non-powers (irrational), of negatives with even roots, with rational dimensions",
+      "generator": null,
+      "tests": 4,
+      "generated": 0
+    },
+    "level-exactness": {
+      "varies": "levels of ratios that are powers of ten (exact) and not (irrational), power and root-power",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "level-algebra": {
+      "varies": "level and gain in every position of sum, subtract and convert; references changed",
+      "generator": null,
+      "tests": 4,
+      "generated": 0
+    },
+    "level-combination": {
+      "varies": "incoherent sums, differences and means of levels, rounded at growing scales",
+      "generator": null,
+      "tests": 5,
+      "generated": 0
+    },
+    "currency-dimensions": {
+      "varies": "currencies mixed in every operation; rates as quantities",
+      "generator": null,
+      "tests": 2,
+      "generated": 0
+    },
+    "minor-units": {
+      "varies": "every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties included",
+      "generator": null,
+      "tests": 2,
+      "generated": 0
+    },
+    "calendar-month-ends": {
+      "varies": "the last days of every month plus months, across leap and common years",
+      "generator": null,
+      "tests": 2,
+      "generated": 0
+    },
+    "calendar-leap-years": {
+      "varies": "the end of February in years divisible by 4, 100 and 400",
+      "generator": null,
+      "tests": 2,
+      "generated": 0
+    },
+    "calendar-points": {
+      "varies": "dates as points: date-date, date+duration, date+date, months against durations",
+      "generator": null,
+      "tests": 3,
+      "generated": 0
+    },
+    "writing-compact": {
+      "varies": "values across every prefix boundary, given in every prefixed unit (the writing depends on the value only)",
+      "generator": null,
+      "tests": 5,
+      "generated": 0
+    },
+    "writing-as-given": {
+      "varies": "results written in an operand's unit, decimal and not",
+      "generator": null,
+      "tests": 1,
+      "generated": 0
+    }
+  }
+}
