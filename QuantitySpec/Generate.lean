@@ -149,6 +149,29 @@ def rewritings (ctx : Ctx) : Json → List Json
 
 def ratOf (t : String) : Rat := (parseRat t).getD 1
 
+/-- `@dN`: N digits, deterministic (the first nonzero), for the cost families; `@dN.k`: another stream `k`. Any
+other text as is. -/
+def sizedDigits (t : String) : String := Id.run do
+  if !t.startsWith "@d" then return t
+  let (n, k) := match (t.drop 2).toString.splitOn "." with
+    | [n, k] => (n.toNat!, k.toNat!)
+    | [n] => (n.toNat!, 0)
+    | _ => (0, 0)
+  let mut x : Nat := 1234567 + 7919 * k
+  let mut out := ""
+  for i in [0:n] do
+    x := (x * 1103515245 + 12345) % 2147483648
+    let d := (x / 65536) % 10
+    out := out.push (Char.ofNat (48 + (if i == 0 && d == 0 then 7 else d)))
+  return out
+
+/-- Every word `@dN` of every text of a case, expanded (`@d1000 m` → a 1000-digit amount in m). -/
+partial def expandSized : Json → Json
+  | .str t => if contains t "@d" then .str (" ".intercalate ((t.splitOn " ").map sizedDigits)) else .str t
+  | .arr xs => .arr (xs.map expandSized)
+  | .obj kv => Json.mkObj (kv.toList.map fun (k, v) => (k, expandSized v))
+  | j => j
+
 /-- Two files of units with factors in ℚ(π), as one. -/
 def mergeUnits (a b : Json) : Json :=
   match a.getObjValD "units", b.getObjValD "units" with
@@ -264,7 +287,42 @@ def main (args : List String) : IO UInt32 := do
     for k in uncaptured do IO.println s!"  uncaptured {k}"
     for l in pending do IO.println s!"  pending {l}"
     for l in broken do IO.println s!"  BROKEN {l}"
-    return (if broken.isEmpty && uncaptured.isEmpty then 0 else 1)
+    -- the cost families, timed on the oracle itself: the growth exponent between the smallest and the largest size,
+    -- each timing repeated until it takes 50 ms, against the bound (+0.5 for constants and caches)
+    let mut slow : Array String := #[]
+    for f in ← ok "families" (((← readJson (spec / "seeds" / "families.json")).getObjValD "families").getArr?) do
+      let .ok cost := f.getObjVal? "cost" | continue
+      -- the operation's bound and the reading's (a change of base): a whole case is bounded by the larger
+      let opBound := (cost.getObjValAs? Float "bound").toOption.getD 2
+      let read := (cost.getObjValAs? Float "read").toOption.getD 0
+      let bound := if read > opBound then read else opBound
+      let sizes := ((f.getObjValD "vary").getObjValD "n").getArr?.toOption.getD #[]
+      let mut times : Array (Float × Float) := #[]
+      for n in sizes do
+        let nt := (n.getStr?.toOption).getD "0"
+        let c := withFields (expandSized (substitute [("n", nt)] (f.getObjValD "template"))) [("op", f.getObjValD "op")]
+        let mut reps : Nat := 1
+        let mut dt : Float := 0
+        repeat
+          let t0 ← IO.monoNanosNow
+          let mut used : Nat := 0
+          for i in [0:reps] do
+            -- each repetition a distinct case (an ignored field), its result used: nothing hoisted or dropped
+            match evaluate ctx.units none (withFields c [("rep", toJson i)]) with
+            | .ok j => used := used + j.compress.length
+            | .error e => used := used + e.length
+          let t1 ← IO.monoNanosNow
+          if used == 0 then IO.println "  (no result)"
+          dt := (t1 - t0).toFloat / reps.toFloat
+          if (t1 - t0) > 50000000 || reps > 100000 then break
+          reps := reps * 4
+        times := times.push (nt.toNat!.toFloat, dt)
+      if let (some a, some b) := (times[0]?, times.back?) then
+        let k := Float.log (b.2 / a.2) / Float.log (b.1 / a.1)
+        IO.println s!"cost {(str? f "name").getD ""}: n^{(k * 100).round / 100} (bound n^{bound})"
+        if k > bound + 0.5 then slow := slow.push ((str? f "name").getD "")
+    if !slow.isEmpty then IO.println s!"  beyond the bound: {slow}"
+    return (if broken.isEmpty && uncaptured.isEmpty && slow.isEmpty then 0 else 1)
   let mut out : Array Json := #[]
   -- seeds: explicit, then the families expanded
   let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")
@@ -287,11 +345,12 @@ def main (args : List String) : IO UInt32 := do
     let mut combos : List (List (String × String)) := [[]]
     for (k, vs) in vary.toList do
       let vs ← ok "vary" (vs.getArrVal? 0 *> vs.getArr?)
-      combos := combos.flatMap fun combo => vs.toList.map fun v => combo ++ [(k, (v.getStr?.toOption).getD "")]
+      combos := combos.flatMap fun combo => vs.toList.map fun v => combo ++ [(k, sizedDigits ((v.getStr?.toOption).getD ""))]
     for combo in combos do
-      let t := substitute combo (f.getObjValD "template")
+      let t := expandSized (substitute combo (f.getObjValD "template"))
       -- a combination whose arguments have no writing is not a case
-      let tc := withFields t [("op", f.getObjValD "op")]
+      let tc := withFields t ([("op", f.getObjValD "op")] ++
+        (match f.getObjVal? "cost" with | .ok j => [("cost", substitute combo j)] | .error _ => []))
       if f.getObjValD "malformed" == Json.bool true then
         -- a malformed family: every combination must be rejected; a case of its own, with no orbit
         if (evaluate units none tc).toOption.isSome then
@@ -303,7 +362,7 @@ def main (args : List String) : IO UInt32 := do
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
       if let some cl := str? f "class" then classOf := classOf.insert ((about.getStr?.toOption).getD "") cl
-      seeds := seeds.push (withFields t [("about", about), ("op", f.getObjValD "op")])
+      seeds := seeds.push (withFields tc [("about", about)])
   -- boundary classes: each value in each template, a seed of its class
   let mut boundaryOf : Std.HashMap String String := {}
   let boundaries ← readJson (spec / "seeds" / "boundaries.json")
@@ -357,7 +416,8 @@ def main (args : List String) : IO UInt32 := do
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
     let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" &&
-      (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact")
+      (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact") &&
+      (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue
     let mut seen : List (List Json) := [args]
     let (els, rng') := elements ctx args.length rng

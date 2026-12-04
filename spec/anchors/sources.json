@@ -152,6 +152,11 @@
       "title": "NIST, Meet the constants: h exactly 6.626 070 15 × 10^-34 J s, e = 1.602176634 × 10^-19 C, k = 1.380649 × 10^-23 J/K, N_A = 6.02214076 × 10^23 per mole, c = 299,792,458 m/s, Δν_Cs = 9,192,631,770 Hz; CODATA: 1 eV = 1.602 176 634 × 10^-19 J (exact), ħ = 1.054 571 817... × 10^-34 J s (exact)",
       "url": "https://www.nist.gov/si-redefinition/meet-constants",
       "quoted": "2026-12-04"
+    },
+    "wikipedia-complexity": {
+      "title": "Wikipedia, Computational complexity of mathematical operations (on n-digit integers): addition and subtraction O(n) schoolbook; multiplication O(n^2) schoolbook, O(n^1.585) Karatsuba, O(n log n) Harvey–van der Hoeven; division O(n^2) schoolbook, O(M(n)) Newton–Raphson; greatest common divisor O(n^2) Euclidean",
+      "url": "https://en.wikipedia.org/wiki/Computational_complexity_of_mathematical_operations",
+      "quoted": "2026-12-04"
     }
   }
 }

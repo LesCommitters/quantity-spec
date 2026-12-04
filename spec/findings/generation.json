@@ -210,6 +210,13 @@
       "tests": 8,
       "generated": 0,
       "generated cases (exact)": 2511
+    },
+    "cost": {
+      "varies": "each operation at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent",
+      "generator": "families cost-sum, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round",
+      "tests": 3,
+      "generated": 0,
+      "generated cases (exact)": 24
     }
   }
 }

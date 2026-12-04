@@ -162,3 +162,14 @@ still only cited: NIST's 1.745 329 E-02 for the degree, a rounding of π/180, no
 1 dB = 0.1 B and 1 B = ½ ln 10 Np; one prefix in a table (`one-unit`, NIST 7.9); 10 kV/mm written 10 MV/m (NIST
 6.2.5: one prefix, in the numerator); and 1200 m written 1.2 km, where NIST's 1.200 km marks significant zeros a
 value does not have. A new source enters with its examples as tests, test-first, or not at all.
+
+## D19. Cost as a capability: bounds from complexity theory, checked by growth
+
+Each operation has a bound in the size n of its writing (never the value's magnitude): compare, sum, subtract O(n);
+multiply, divide, the gcd that reduces a quotient, round O(n^2) at most, the schoolbook bounds (Wikipedia,
+Computational complexity of mathematical operations); faster algorithms allowed, never required. Reading an n-digit
+decimal into another base is a change of base, O(n^2) schoolbook, so a whole case is bounded by the larger of the
+operation's bound and the reading's; only a representation keeping decimal digits reads in O(n). Cost cases come in
+families at doubling n (`cost: {family, n, bound, read}`); a runner fits the growth exponent of each family and
+checks it against the bound, +0.5 for constants and caches. The oracle is the first runner: `generate --findings`
+times its own families (a first attempt measured nothing: a pure evaluation hoisted out of the timing loop).

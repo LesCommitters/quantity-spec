@@ -1304,6 +1304,168 @@
           "km^2"
         ]
       }
+    },
+    {
+      "name": "cost-sum",
+      "class": "cost",
+      "covers": "the cost of sum at doubling digit counts: O(n^1) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "sum",
+      "template": {
+        "args": [
+          "@d{n} m",
+          "@d{n}.1 m"
+        ]
+      },
+      "about": "two {n}-digit lengths summed",
+      "cost": {
+        "family": "cost-sum",
+        "n": "#n",
+        "bound": 1,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
+    },
+    {
+      "name": "cost-compare",
+      "class": "cost",
+      "covers": "the cost of compare at doubling digit counts: O(n^1) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "compare",
+      "template": {
+        "args": [
+          "@d{n} m",
+          "@d{n}.1 m"
+        ]
+      },
+      "about": "two {n}-digit lengths compared",
+      "cost": {
+        "family": "cost-compare",
+        "n": "#n",
+        "bound": 1,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
+    },
+    {
+      "name": "cost-normalise",
+      "class": "cost",
+      "covers": "the cost of normalise at doubling digit counts: O(n^1) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "normalise",
+      "template": {
+        "args": [
+          "@d{n} m"
+        ]
+      },
+      "about": "an {n}-digit length normalised",
+      "cost": {
+        "family": "cost-normalise",
+        "n": "#n",
+        "bound": 1,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
+    },
+    {
+      "name": "cost-multiply",
+      "class": "cost",
+      "covers": "the cost of multiply at doubling digit counts: O(n^2) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "multiply",
+      "template": {
+        "args": [
+          "@d{n} m",
+          "@d{n}.1 s"
+        ]
+      },
+      "about": "two {n}-digit quantities multiplied",
+      "cost": {
+        "family": "cost-multiply",
+        "n": "#n",
+        "bound": 2,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
+    },
+    {
+      "name": "cost-divide",
+      "class": "cost",
+      "covers": "the cost of divide at doubling digit counts: O(n^2) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "divide",
+      "template": {
+        "args": [
+          "@d{n} m",
+          "@d{n}.1 s"
+        ]
+      },
+      "about": "two {n}-digit quantities divided, the quotient reduced",
+      "cost": {
+        "family": "cost-divide",
+        "n": "#n",
+        "bound": 2,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
+    },
+    {
+      "name": "cost-round",
+      "class": "cost",
+      "covers": "the cost of round at doubling digit counts: O(n^2) at most, schoolbook (Wikipedia, Computational complexity of mathematical operations); reading the n-digit decimal text a change of base, O(n^2) schoolbook (a decimal representation reads in O(n)): a whole case is bounded by the larger",
+      "op": "round",
+      "template": {
+        "args": [
+          "@d{n} m",
+          "@d{n}.1 mm"
+        ],
+        "mode": "half-even"
+      },
+      "about": "an {n}-digit length rounded to an {n}-digit quantum",
+      "cost": {
+        "family": "cost-round",
+        "n": "#n",
+        "bound": 2,
+        "read": 2
+      },
+      "vary": {
+        "n": [
+          "1000",
+          "2000",
+          "4000",
+          "8000"
+        ]
+      }
     }
   ]
 }
