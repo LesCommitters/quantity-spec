@@ -149,6 +149,12 @@ def rewritings (ctx : Ctx) : Json → List Json
 
 def ratOf (t : String) : Rat := (parseRat t).getD 1
 
+/-- Two files of units with factors in ℚ(π), as one. -/
+def mergeUnits (a b : Json) : Json :=
+  match a.getObjValD "units", b.getObjValD "units" with
+  | .obj x, .obj y => Json.mkObj [("units", Json.mkObj (x.toList ++ y.toList))]
+  | _, _ => a
+
 /-- A date written anywhere in an argument. -/
 partial def hasDate : Json → Bool
   | .str t => (dateOf t).isSome
@@ -203,7 +209,7 @@ def main (args : List String) : IO UInt32 := do
   let profile ← readJson profilePath
   let voc ← readJson (spec / "vocabulary" / "si.json")
   let units ← ok "vocabulary" (vocOf voc (← readJson (spec / "vocabulary" / "kinds.json")) (← readJson (spec / "vocabulary" / "points.json"))
-    (← readJson (spec / "vocabulary" / "angles.json")) (← readJson (spec / "vocabulary" / "levels.json"))
+    (mergeUnits (← readJson (spec / "vocabulary" / "angles.json")) (← readJson (spec / "vocabulary" / "constants.json"))) (← readJson (spec / "vocabulary" / "levels.json"))
     (← readJson (spec / "vocabulary" / "currencies.json")))
   let mut ordered := #[]
   for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do

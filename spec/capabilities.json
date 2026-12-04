@@ -156,6 +156,17 @@
         "policy: as-given, left-operand, compact, one-unit"
       ],
       "oracle": "implemented"
+    },
+    "defining-constants": {
+      "domain": "physics",
+      "theory": "the SI defined by seven constants fixed exactly (2019): h, e, k, N_A, c, Δν_Cs, K_cd; each a quantity with an exact rational value, ħ = h/2π exact in ℚ(π); the electronvolt e × 1 V exactly; constants named apart from units (the hour h)",
+      "sources": [
+        "nist-si-constants"
+      ],
+      "levels": {
+        "rational-only": "ħ unsupported"
+      },
+      "oracle": "implemented"
     }
   },
   "outside": {

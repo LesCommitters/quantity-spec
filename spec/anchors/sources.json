@@ -147,6 +147,11 @@
       "title": "NIST SP 811, chapter 6: products by a centered dot or a space (N · m); division by a solidus, not repeated unless parentheses are used (m/s^2 or m · s^-2 but not m/s/s; m · kg/(s^3 · A) but not m · kg/s^3/A); a prefix and its unit an inseparable symbol raised to powers (2.3 cm^3 = 2.3 × 10^-6 m^3, 1 cm^-1 = 10^2 m^-1); compound prefixes not permitted (nm, not mμm)",
       "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-6-rules-and-style-conventions-printing-and-using",
       "quoted": "2026-12-04"
+    },
+    "nist-si-constants": {
+      "title": "NIST, Meet the constants: h exactly 6.626 070 15 × 10^-34 J s, e = 1.602176634 × 10^-19 C, k = 1.380649 × 10^-23 J/K, N_A = 6.02214076 × 10^23 per mole, c = 299,792,458 m/s, Δν_Cs = 9,192,631,770 Hz; CODATA: 1 eV = 1.602 176 634 × 10^-19 J (exact), ħ = 1.054 571 817... × 10^-34 J s (exact)",
+      "url": "https://www.nist.gov/si-redefinition/meet-constants",
+      "quoted": "2026-12-04"
     }
   }
 }
