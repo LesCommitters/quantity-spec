@@ -658,7 +658,7 @@
     },
     {
       "name": "reflection, to-zero",
-      "about": "(-{x}) rounded to {z}, to-zero = -({x} rounded to {z}, to-zero)",
+      "about": "-({x}) rounded to {z}, to-zero = -({x} rounded to {z}, to-zero)",
       "requires": [
         "x~z",
         "z>0"
@@ -696,7 +696,7 @@
     },
     {
       "name": "reflection, from-zero",
-      "about": "(-{x}) rounded to {z}, from-zero = -({x} rounded to {z}, from-zero)",
+      "about": "-({x}) rounded to {z}, from-zero = -({x} rounded to {z}, from-zero)",
       "requires": [
         "x~z",
         "z>0"
@@ -734,7 +734,7 @@
     },
     {
       "name": "reflection, half-to-zero",
-      "about": "(-{x}) rounded to {z}, half-to-zero = -({x} rounded to {z}, half-to-zero)",
+      "about": "-({x}) rounded to {z}, half-to-zero = -({x} rounded to {z}, half-to-zero)",
       "requires": [
         "x~z",
         "z>0"
@@ -772,7 +772,7 @@
     },
     {
       "name": "reflection, half-from-zero",
-      "about": "(-{x}) rounded to {z}, half-from-zero = -({x} rounded to {z}, half-from-zero)",
+      "about": "-({x}) rounded to {z}, half-from-zero = -({x} rounded to {z}, half-from-zero)",
       "requires": [
         "x~z",
         "z>0"
@@ -810,7 +810,7 @@
     },
     {
       "name": "reflection, half-even",
-      "about": "(-{x}) rounded to {z}, half-even = -({x} rounded to {z}, half-even)",
+      "about": "-({x}) rounded to {z}, half-even = -({x} rounded to {z}, half-even)",
       "requires": [
         "x~z",
         "z>0"
@@ -848,7 +848,7 @@
     },
     {
       "name": "reflection, half-odd",
-      "about": "(-{x}) rounded to {z}, half-odd = -({x} rounded to {z}, half-odd)",
+      "about": "-({x}) rounded to {z}, half-odd = -({x} rounded to {z}, half-odd)",
       "requires": [
         "x~z",
         "z>0"
@@ -886,7 +886,7 @@
     },
     {
       "name": "reflection mirrors floor and ceil",
-      "about": "(-{x}) rounded to {z}, floor = -({x} rounded to {z}, ceil)",
+      "about": "-({x}) rounded to {z}, floor = -({x} rounded to {z}, ceil)",
       "requires": [
         "x~z",
         "z>0"
@@ -924,7 +924,7 @@
     },
     {
       "name": "reflection mirrors half-floor and half-ceil",
-      "about": "(-{x}) rounded to {z}, half-floor = -({x} rounded to {z}, half-ceil)",
+      "about": "-({x}) rounded to {z}, half-floor = -({x} rounded to {z}, half-ceil)",
       "requires": [
         "x~z",
         "z>0"

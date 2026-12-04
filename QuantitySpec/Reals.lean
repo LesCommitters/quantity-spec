@@ -39,7 +39,10 @@ def Real.lift2 (f : Rat → Rat → Option Rat) (g : Iv → Iv → Option Iv) (a
 
 def Real.add := Real.lift2 (fun x y => some (x + y)) (fun a b => some (a.add b))
 def Real.sub := Real.lift2 (fun x y => some (x - y)) (fun a b => some (a.sub b))
-def Real.mul := Real.lift2 (fun x y => some (x * y)) (fun a b => some (a.mul b))
+/-- A product: exact when both are, and exactly zero when either is (0 × ln 10 = 0). -/
+def Real.mul (a b : Real) : Real :=
+  if a.exact == some 0 || b.exact == some 0 then Real.ofRat 0
+  else Real.lift2 (fun x y => some (x * y)) (fun a b => some (a.mul b)) a b
 def Real.div := Real.lift2 (fun x y => if y == 0 then none else some (x / y)) Iv.div
 
 def pow10 (e : Int) : Rat :=

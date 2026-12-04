@@ -1,6 +1,14 @@
 {
   "about": "The specification organised by capability: each a sound structure of mathematics or physics, defined in full by its theory and anchored in its literature. The oracle implements every capability in full: it sticks to the theory. An implementation supports a capability in full or at a named level, a declared partial support (an alternative outcome accepted where the level cannot give the theory's); a level never changes the specification. Choices remain only where the theory itself leaves a decision with different values.",
   "capabilities": {
+    "normalisation": {
+      "domain": "mathematics",
+      "theory": "the value map: every writing of a quantity (digits, trailing zeros, exponents, fractions, signs, zero, prefixed, compound and powered symbols, π) read to its value, A = {A}[A], and the value given in one canonical form (a reduced fraction or the canonical text of ℚ(π), the dimension's base symbols sorted); tested alone by the operation `normalise`, and inside every operation by the orbits",
+      "sources": [
+        "nist-sp811-ch7"
+      ],
+      "oracle": "implemented"
+    },
     "rational-arithmetic": {
       "domain": "mathematics",
       "theory": "quantities form a vector space over the rationals graded by the dimension group: sums within a grade, products and quotients across grades, integer powers (0^0 = 1, the empty product), a total order within a grade, the empty sum the zero of its grade",

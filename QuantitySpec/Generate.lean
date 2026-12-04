@@ -85,9 +85,11 @@ partial def place (v : Json) : Json → Json
   | j => j
 
 partial def substitute (vars : List (String × String)) : Json → Json
-  | .str s => match vars.find? (fun (k, _) => s == "$" ++ k) with
-    | some (_, v) => .str v
-    | none => .str (vars.foldl (fun acc (k, v) => acc.replace ("{" ++ k ++ "}") v) s)
+  | .str s => match vars.find? (fun (k, _) => s == "$" ++ k), vars.find? (fun (k, _) => s == "#" ++ k) with
+    | some (_, v), _ => .str v
+    -- `#k`: the value as a number when it is an integer (a scale, an exponent), else as text (`1/2`)
+    | none, some (_, v) => match v.toInt? with | some i => toJson i | none => .str v
+    | none, none => .str (vars.foldl (fun acc (k, v) => acc.replace ("{" ++ k ++ "}") v) s)
   | .arr xs => .arr (xs.map (substitute vars))
   | .obj kvs => Json.mkObj (kvs.toList.map fun (k, v) => (k, substitute vars v))
   | j => j
@@ -145,6 +147,20 @@ def rewritings (ctx : Ctx) : Json → List Json
   | _ => []
 
 def ratOf (t : String) : Rat := (parseRat t).getD 1
+
+/-- A date written anywhere in an argument. -/
+partial def hasDate : Json → Bool
+  | .str t => (dateOf t).isSome
+  | .arr xs => xs.any hasDate
+  | .obj kv => kv.toList.any fun (_, v) => hasDate v
+  | _ => false
+
+/-- An argument whose value a change of unit or of symbol keeps, with its meaning: no point, date, level, gain,
+kind, calendar month or π (those have their own groups, or none). -/
+def plainArg (u : Voc) (a : Json) : Bool :=
+  let special (s : String) := u.origins.contains s || u.levelUnits.contains s || u.gains.contains s ||
+    u.symbolic.contains s || u.kinds.contains s || s == "month"
+  !mentions special a && !contains a.compress "π" && !hasDate a
 
 def product (t u : String) : String := factorText (ratOf t * ratOf u)
 
@@ -247,6 +263,7 @@ def main (args : List String) : IO UInt32 := do
     if entry == .null then throw (IO.userError s!"unknown representation {r}")
     for f in ← ok "families" ((entry.getObjValD "families").getArr?) do allFamilies := allFamilies.push (f, some r)
   let mut fromRep : Std.HashMap String String := {}
+  let mut classOf : Std.HashMap String String := {}
   for (f, rep?) in allFamilies do
     let .obj vary := f.getObjValD "vary" | throw (IO.userError "a family without vary")
     let mut combos : List (List (String × String)) := [[]]
@@ -256,9 +273,10 @@ def main (args : List String) : IO UInt32 := do
     for combo in combos do
       let t := substitute combo (f.getObjValD "template")
       -- a combination whose arguments have no writing is not a case
-      if ((← ok "args" ((t.getObjValD "args").getArr?)).toList.mapM (value units none)).toOption.isNone then continue
+      if (evaluate units none (withFields t [("op", f.getObjValD "op")])).toOption.isNone then continue
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
+      if let some cl := str? f "class" then classOf := classOf.insert ((about.getStr?.toOption).getD "") cl
       seeds := seeds.push (withFields t [("about", about), ("op", f.getObjValD "op")])
   -- boundary classes: each value in each template, a seed of its class
   let mut boundaryOf : Std.HashMap String String := {}
@@ -304,12 +322,17 @@ def main (args : List String) : IO UInt32 := do
     let about := (str? s "about").getD ""
     let expect ← eval s
     let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}") ++
-      (boundaryOf.get? about).toList.map (s!"boundary:{·}") ++ (anchorOf.get? about).toList.map (fun _ => "anchors")
+      (boundaryOf.get? about).toList.map (s!"boundary:{·}") ++ (anchorOf.get? about).toList.map (fun _ => "anchors") ++
+      (classOf.get? about).toList.map (s!"class:{·}") ++ (if op == "normalise" then ["normalisation"] else [])
     -- a round trip: the codec as a morphism; it may refuse (a declared observer), so its orbits form no group
     let codecFields : List (String × Json) := if op == "roundTrip" then [("refusable", Json.bool true)] else []
     let codecFeature := if op == "roundTrip" then ["codecs"] else []
     out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
+    -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
+    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" &&
+      (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact")
+    if !orbitable then continue
     let mut seen : List (List Json) := [args]
     let (els, rng') := elements ctx args.length rng
     rng := rng'
@@ -333,6 +356,16 @@ def main (args : List String) : IO UInt32 := do
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
       out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
   out := out ++ fieldCases
+  -- the binding tests (spec/findings): each a case of the suites, with its generation class
+  for f in ["review.jsonl", "capabilities.jsonl"] do
+    for r in ← readLines (spec / "findings" / f) do
+      if str? r "status" != some "binding" || str? r "kind" == some "malformed" then continue
+      let c := r.getObjValD "case"
+      if !selected ctx c then continue
+      let got ← eval c
+      let cls := (str? (r.getObjValD "generation") "class").getD ""
+      out := out.push (withFields c [("expect", got), ("finding", r.getObjValD "id"),
+        ("features", toJson ["operations", "findings", s!"class:{cls}", s!"capability:{(str? r "capability").getD ""}"])])
   -- laws: each instance, each law, its sides one group with one outcome
   let laws ← readJson (spec / "laws.json")
   for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do

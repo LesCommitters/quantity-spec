@@ -112,5 +112,17 @@ instances include a zero, a tie and a value crossing zero, and each was shown to
 too widely (by one quantum for half-even, by translation for each sign mode, without `y≠0`) fails generation.
 
 Every captured test has a generation class (spec/findings/generation.json): the variation a generator would make
-to produce it and its neighbours. Today 4 of 29 classes have a generator; the others are produced only by their
-captured tests, and are the work list for generators.
+to produce it and its neighbours. Every class now has a generator (seed families with a `class`, the laws, the boundaries, the anchors), but
+malformed-input, checked in the findings mode only; the binding tests themselves are cases of every suite they apply to.
+
+## D14. Normalisation tested apart from the operations
+
+The value map (a writing read to its value, the value given in one canonical form) is a capability of its own,
+tested alone by the operation `normalise` over every class of writing (feature `normalisation`), before and apart
+from the operations, which test it again through their orbits. *Why:* a broken reader otherwise appears as failures
+of every operation at once; tested alone, it is diagnosed once, and a runner can check it first.
+
+The generators found a defect at once: compact writing depended on the symbol given (`100 cm` written `100 cm`, `1 m`
+written `1 m`), because only the multiples-of-3 prefixes were recognised; every SI prefix is now recognised and only
+multiples of 3 are written. Orbits act only on plain quantities: points, dates, levels, gains, kinds, calendar months
+and π have groups of their own, or none.

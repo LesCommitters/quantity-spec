@@ -348,7 +348,8 @@ def floorLg (x : Rat) : Int := Id.run do
 /-- The unprefixed symbol of a prefixed one (`kW` → `W`, `mg` → `g`), checked against the vocabulary's factors. -/
 def rootOf (us : Units) (sym : String) : String × Rat := Id.run do
   let some (d, f) := us.get? sym | return (sym, 1)
-  for (p, e) in prefixes do
+  -- every SI prefix is recognised (centi, deci, deca, hecto too); only multiples of 3 are written
+  for (p, e) in prefixes ++ [("da", 1), ("h", 2), ("d", -1), ("c", -2)] do
     if p.isEmpty || !sym.startsWith p then continue
     let r := (sym.drop p.length).toString
     if r.isEmpty then continue
@@ -635,6 +636,9 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   | "split" =>
     let .ok n := c.getObjValAs? Nat "parts" | throw "no parts"
     pure (allocation x y (List.replicate n 1))
+  | "normalise" =>
+    -- the value map alone: a writing read, its value in the one canonical form
+    pure (valJson x.1 x.2)
   | "roundTrip" =>
     -- written with a codec and read back: the same value (an observer codec may refuse instead: `refusable`)
     pure (valJson x.1 x.2)
@@ -673,6 +677,7 @@ partial def evaluateSym (voc : Voc) (level : Option String) (c : Json) : Except 
     match x.2.div y.2 with
     | none => pure "division-by-zero"
     | some v => pure (out d v)
+  | "normalise" => pure (out x.1 x.2)
   | "convert" =>
     let (ud, _) ← unitSym voc (u.getD "")
     pure (if ud != x.1 then "refused" else out x.1 x.2)

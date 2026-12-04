@@ -41,7 +41,8 @@
           "",
           "-"
         ]
-      }
+      },
+      "class": "rounding-ties"
     },
     {
       "name": "denominator-classes",
@@ -66,7 +67,8 @@
           "15",
           "21"
         ]
-      }
+      },
+      "class": "non-decimal-quotients"
     },
     {
       "name": "denominator-classes-converted",
@@ -92,7 +94,8 @@
           "15",
           "21"
         ]
-      }
+      },
+      "class": "non-decimal-quotients"
     },
     {
       "name": "round-trips",
@@ -125,6 +128,1027 @@
           "strict",
           "beforeFractionsSpaceProduct",
           "strictMinuteFractions"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs",
+      "class": "kind-pairs",
+      "covers": "pairs of symbols sharing a dimension, of different kinds or none (NIST SP 811 ch. 4)",
+      "op": "sum",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} + 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "Hz",
+          "Bq",
+          "lm",
+          "cd"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-compared",
+      "class": "kind-pairs",
+      "covers": "as kind-pairs, compared",
+      "op": "compare",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} compared with 1 {b}",
+      "vary": {
+        "a": [
+          "Hz",
+          "Bq",
+          "s^-1"
+        ],
+        "b": [
+          "Hz",
+          "Bq",
+          "s^-1"
+        ]
+      }
+    },
+    {
+      "name": "affine-sum",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space)",
+      "op": "sum",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} + {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K"
+        ]
+      }
+    },
+    {
+      "name": "affine-subtract",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space)",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} - {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K"
+        ]
+      }
+    },
+    {
+      "name": "affine-compare",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space)",
+      "op": "compare",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} compared with {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K"
+        ]
+      }
+    },
+    {
+      "name": "affine-min",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space)",
+      "op": "min",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} min {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K"
+        ]
+      }
+    },
+    {
+      "name": "affine-multiply",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space)",
+      "op": "multiply",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} × {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K"
+        ]
+      }
+    },
+    {
+      "name": "calendar-month-ends",
+      "class": "calendar-month-ends",
+      "covers": "the last days of months plus months, leap and common years (java.time plusMonths)",
+      "op": "plusMonths",
+      "template": {
+        "args": [
+          "{d}"
+        ],
+        "n": "#n"
+      },
+      "about": "{d} plus {n} months",
+      "vary": {
+        "d": [
+          "2024-01-31",
+          "2023-01-31",
+          "2024-03-31",
+          "2024-05-31",
+          "2024-08-31",
+          "2024-12-31",
+          "1900-01-31",
+          "2000-01-31",
+          "2024-02-29"
+        ],
+        "n": [
+          "1",
+          "-1",
+          "12",
+          "13",
+          "-13",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "calendar-leap-years",
+      "class": "calendar-leap-years",
+      "covers": "the end of February in years divisible by 4, 100, 400 and none (Gregorian rule)",
+      "op": "sum",
+      "template": {
+        "args": [
+          "{y}-02-28",
+          "1 d"
+        ]
+      },
+      "about": "{y}-02-28 + 1 d",
+      "vary": {
+        "y": [
+          "1600",
+          "1700",
+          "1800",
+          "1900",
+          "2000",
+          "2023",
+          "2024",
+          "2100",
+          "2400"
+        ]
+      }
+    },
+    {
+      "name": "calendar-points-sum",
+      "class": "calendar-points",
+      "covers": "dates as points against durations and calendar units",
+      "op": "sum",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} sum {b}",
+      "vary": {
+        "a": [
+          "2003-04-15",
+          "1 d"
+        ],
+        "b": [
+          "2003-02-15",
+          "1 d",
+          "1 month",
+          "86400 s"
+        ]
+      }
+    },
+    {
+      "name": "calendar-points-subtract",
+      "class": "calendar-points",
+      "covers": "dates as points against durations and calendar units",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} subtract {b}",
+      "vary": {
+        "a": [
+          "2003-04-15",
+          "1 d"
+        ],
+        "b": [
+          "2003-02-15",
+          "1 d",
+          "1 month",
+          "86400 s"
+        ]
+      }
+    },
+    {
+      "name": "calendar-points-compare",
+      "class": "calendar-points",
+      "covers": "dates as points against durations and calendar units",
+      "op": "compare",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} compare {b}",
+      "vary": {
+        "a": [
+          "2003-04-15",
+          "1 d"
+        ],
+        "b": [
+          "2003-02-15",
+          "1 d",
+          "1 month",
+          "86400 s"
+        ]
+      }
+    },
+    {
+      "name": "minor-units",
+      "class": "minor-units",
+      "covers": "every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties of both signs",
+      "op": "roundMinor",
+      "template": {
+        "args": [
+          "{x} {c}"
+        ],
+        "mode": "{mode}"
+      },
+      "about": "{x} {c} to its minor unit, {mode}",
+      "vary": {
+        "c": [
+          "JPY",
+          "EUR",
+          "BHD",
+          "CLF"
+        ],
+        "x": [
+          "1234.5",
+          "-1234.5",
+          "1.2345",
+          "0.00005",
+          "-0.125",
+          "2.675"
+        ],
+        "mode": [
+          "half-even",
+          "half-from-zero",
+          "to-zero",
+          "floor"
+        ]
+      }
+    },
+    {
+      "name": "currency-dimensions",
+      "class": "currency-dimensions",
+      "covers": "currencies mixed in sums and products; a rate a quantity",
+      "op": "sum",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} + 1 {b}",
+      "vary": {
+        "a": [
+          "EUR",
+          "USD",
+          "JPY"
+        ],
+        "b": [
+          "EUR",
+          "USD",
+          "JPY"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-order",
+      "class": "symbolic-order",
+      "covers": "1 rad against degrees ever closer to 180/π = 57.295779513082320876…",
+      "op": "compare",
+      "template": {
+        "args": [
+          "1 rad",
+          "{x} °"
+        ]
+      },
+      "about": "1 rad compared with {x} °",
+      "vary": {
+        "x": [
+          "57",
+          "58",
+          "57.3",
+          "57.29",
+          "57.2957795",
+          "57.2957796",
+          "57.29577951308232",
+          "57.29577951308233",
+          "57.2957795130823208767",
+          "57.2957795130823208768"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-equality",
+      "class": "symbolic-equality",
+      "covers": "angles equal by different writings",
+      "op": "compare",
+      "template": {
+        "args": [
+          "{a} °",
+          "{b} rad"
+        ]
+      },
+      "about": "{a} ° compared with {b} rad",
+      "vary": {
+        "a": [
+          "30",
+          "45",
+          "90",
+          "180",
+          "360"
+        ],
+        "b": [
+          "π/6",
+          "π/4",
+          "π/2",
+          "π",
+          "2·π"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-rounding",
+      "class": "symbolic-rounding",
+      "covers": "1 rad in degrees at growing scales, every mode",
+      "op": "convertRounded",
+      "template": {
+        "args": [
+          "1 rad"
+        ],
+        "unit": "°",
+        "scale": "#s",
+        "mode": "{mode}"
+      },
+      "about": "1 rad in ° to {s} decimals, {mode}",
+      "vary": {
+        "s": [
+          "0",
+          "1",
+          "2",
+          "6",
+          "12"
+        ],
+        "mode": [
+          "half-even",
+          "floor",
+          "ceil"
+        ]
+      }
+    },
+    {
+      "name": "rational-roots",
+      "class": "rational-roots",
+      "covers": "rational powers of perfect powers, non-powers, negatives",
+      "op": "pow",
+      "template": {
+        "args": [
+          "{x} m^2"
+        ],
+        "n": "#n"
+      },
+      "about": "{x} m^2 to the power {n}",
+      "vary": {
+        "x": [
+          "4",
+          "2",
+          "0.25",
+          "0",
+          "-4",
+          "9/4"
+        ],
+        "n": [
+          "1/2",
+          "-1/2",
+          "3/2",
+          "1/3"
+        ]
+      }
+    },
+    {
+      "name": "level-exactness",
+      "class": "level-exactness",
+      "covers": "levels of powers of ten (exact) and other ratios (irrational), power and root-power",
+      "op": "level",
+      "template": {
+        "args": [
+          "{x} W",
+          "1 W"
+        ],
+        "kind": "{k}",
+        "unit": "{u}"
+      },
+      "about": "the level of {x} W re 1 W, {k}, in {u}",
+      "vary": {
+        "x": [
+          "1",
+          "10",
+          "100",
+          "0.01",
+          "2",
+          "3",
+          "0"
+        ],
+        "k": [
+          "power",
+          "root-power"
+        ],
+        "u": [
+          "dB",
+          "B",
+          "Np"
+        ]
+      }
+    },
+    {
+      "name": "level-algebra",
+      "class": "level-algebra",
+      "covers": "level and gain in every position of a sum and a difference",
+      "op": "sum",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} + {b}",
+      "vary": {
+        "a": [
+          "30 dBm",
+          "3 dB",
+          "1 B",
+          "1 W"
+        ],
+        "b": [
+          "30 dBm",
+          "0 dBW",
+          "3 dB",
+          "1 W"
+        ]
+      }
+    },
+    {
+      "name": "level-algebra-subtract",
+      "class": "level-algebra",
+      "covers": "as level-algebra, subtracted",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} - {b}",
+      "vary": {
+        "a": [
+          "30 dBm",
+          "3 dB"
+        ],
+        "b": [
+          "30 dBm",
+          "0 dBW",
+          "3 dB",
+          "10 dBV"
+        ]
+      }
+    },
+    {
+      "name": "level-combination",
+      "class": "level-combination",
+      "covers": "incoherent sums of levels at growing scales (Peters)",
+      "op": "levelSumRounded",
+      "template": {
+        "args": [
+          "{a} dBW",
+          "{b} dBW"
+        ],
+        "scale": "#s",
+        "mode": "half-even"
+      },
+      "about": "{a} dBW combined with {b} dBW to {s} decimals",
+      "vary": {
+        "a": [
+          "90",
+          "87",
+          "70",
+          "0"
+        ],
+        "b": [
+          "90",
+          "83",
+          "0"
+        ],
+        "s": [
+          "0",
+          "1",
+          "4"
+        ]
+      }
+    },
+    {
+      "name": "writing-compact",
+      "class": "writing-compact",
+      "covers": "values across every prefix boundary, given in several prefixed units (NIST SP 811 7.9)",
+      "op": "write",
+      "template": {
+        "args": [
+          "{x} {u}"
+        ],
+        "policy": "compact"
+      },
+      "about": "{x} {u} written compact",
+      "vary": {
+        "x": [
+          "1",
+          "999",
+          "1000",
+          "0.001",
+          "0.000999",
+          "123456789",
+          "0.5",
+          "-2703"
+        ],
+        "u": [
+          "m",
+          "km",
+          "mm",
+          "W",
+          "kW"
+        ]
+      }
+    },
+    {
+      "name": "writing-as-given",
+      "class": "writing-as-given",
+      "covers": "results written in the left operand's unit, decimal and not",
+      "op": "sum",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ],
+        "write": "left-operand"
+      },
+      "about": "{a} + {b} written in the left operand's unit",
+      "vary": {
+        "a": [
+          "3 m",
+          "1 km",
+          "0.001 mm"
+        ],
+        "b": [
+          "4 cm",
+          "1/3 m",
+          "1 m"
+        ]
+      }
+    },
+    {
+      "name": "degenerate-sums",
+      "class": "degenerate-sums",
+      "covers": "the sum of nothing, with and without a unit",
+      "op": "sumAll",
+      "template": {
+        "args": [],
+        "unit": "{u}"
+      },
+      "about": "the sum of nothing in {u}",
+      "vary": {
+        "u": [
+          "m",
+          "s",
+          "1",
+          "W"
+        ]
+      }
+    },
+    {
+      "name": "notation-not-precision",
+      "class": "notation-not-precision",
+      "covers": "one value in several digit counts: values, not measurements",
+      "op": "compare",
+      "template": {
+        "args": [
+          "{a} m",
+          "{b} m"
+        ]
+      },
+      "about": "{a} m compared with {b} m",
+      "vary": {
+        "a": [
+          "1",
+          "1.0",
+          "1.000",
+          "10e-1"
+        ],
+        "b": [
+          "1",
+          "1.00",
+          "0.1e1"
+        ]
+      }
+    },
+    {
+      "name": "normalisation",
+      "class": "normalisation",
+      "covers": "every class of writing of a value, read alone: digits and trailing zeros, exponents, fractions, signs and zero, prefixed and compound symbols, powers; the value in its one canonical form (a reduced fraction, the dimension sorted)",
+      "op": "normalise",
+      "template": {
+        "args": [
+          "{x} {u}"
+        ]
+      },
+      "about": "{x} {u} normalised",
+      "vary": {
+        "x": [
+          "1",
+          "1.0",
+          "1.000",
+          "10e-1",
+          "0.1e1",
+          "100e-2",
+          "-0",
+          "+2.50",
+          "-0.0",
+          "9/4",
+          "18/8",
+          "-3/6",
+          "0e-2000",
+          "1e3"
+        ],
+        "u": [
+          "m",
+          "mm",
+          "km",
+          "m/s",
+          "km/h",
+          "m^3",
+          "s^-2",
+          "1",
+          "%"
+        ]
+      }
+    },
+    {
+      "name": "normalisation-symbolic",
+      "class": "normalisation",
+      "covers": "values of ℚ(π) read alone, in their canonical form",
+      "op": "normalise",
+      "template": {
+        "args": [
+          "{x} {u}"
+        ]
+      },
+      "about": "{x} {u} normalised",
+      "vary": {
+        "x": [
+          "1",
+          "π",
+          "π/2",
+          "2·π",
+          "180"
+        ],
+        "u": [
+          "rad",
+          "°",
+          "′"
+        ]
+      }
+    },
+    {
+      "name": "reason-pairs",
+      "class": "reason-pairs",
+      "covers": "two reasons at once: a unit of another dimension with a zero divisor, and each alone (one order of reasons)",
+      "op": "divide",
+      "template": {
+        "args": [
+          "{x} m",
+          "{z} s"
+        ],
+        "unit": "{u}"
+      },
+      "about": "{x} m ÷ {z} s in {u}",
+      "vary": {
+        "x": [
+          "1",
+          "0"
+        ],
+        "z": [
+          "0",
+          "3"
+        ],
+        "u": [
+          "kg",
+          "m/s",
+          "km/h"
+        ]
+      }
+    },
+    {
+      "name": "reason-pairs-rounded",
+      "class": "reason-pairs",
+      "covers": "as reason-pairs, rounded",
+      "op": "divideRounded",
+      "template": {
+        "args": [
+          "{x} m",
+          "{z} s"
+        ],
+        "unit": "{u}",
+        "scale": 2,
+        "mode": "half-even"
+      },
+      "about": "{x} m ÷ {z} s to 2 decimals of {u}",
+      "vary": {
+        "x": [
+          "1",
+          "0"
+        ],
+        "z": [
+          "0",
+          "3"
+        ],
+        "u": [
+          "kg",
+          "m/s"
+        ]
+      }
+    },
+    {
+      "name": "powers-at-zero",
+      "class": "powers-at-zero",
+      "covers": "zero and one to every small exponent, 0^0 = 1",
+      "op": "pow",
+      "template": {
+        "args": [
+          "{x} m"
+        ],
+        "n": "#n"
+      },
+      "about": "{x} m to the power {n}",
+      "vary": {
+        "x": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "n": [
+          "-2",
+          "-1",
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "name": "zero-parameters",
+      "class": "zero-parameters",
+      "covers": "quanta zero, negative and positive; zero parts",
+      "op": "round",
+      "template": {
+        "args": [
+          "1 m",
+          "{q} m"
+        ],
+        "mode": "half-even"
+      },
+      "about": "1 m rounded to {q} m",
+      "vary": {
+        "q": [
+          "0",
+          "-1",
+          "1",
+          "0.3"
+        ]
+      }
+    },
+    {
+      "name": "zero-parameters-split",
+      "class": "zero-parameters",
+      "covers": "parts zero and more",
+      "op": "split",
+      "template": {
+        "args": [
+          "{x} m",
+          "1 mm"
+        ],
+        "parts": "#p"
+      },
+      "about": "{x} m split in {p} parts in quanta of 1 mm",
+      "vary": {
+        "x": [
+          "1",
+          "0"
+        ],
+        "p": [
+          "0",
+          "1",
+          "3"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-arithmetic-sum",
+      "class": "symbolic-arithmetic",
+      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "op": "sum",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} + {b}",
+      "vary": {
+        "a": [
+          "1 rad",
+          "1 °",
+          "π rad",
+          "1 ′"
+        ],
+        "b": [
+          "1 rad",
+          "1 °",
+          "π/2 rad",
+          "0 rad"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-arithmetic-subtract",
+      "class": "symbolic-arithmetic",
+      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "op": "subtract",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} - {b}",
+      "vary": {
+        "a": [
+          "1 rad",
+          "1 °",
+          "π rad",
+          "1 ′"
+        ],
+        "b": [
+          "1 rad",
+          "1 °",
+          "π/2 rad",
+          "0 rad"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-arithmetic-divide",
+      "class": "symbolic-arithmetic",
+      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "op": "divide",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} ÷ {b}",
+      "vary": {
+        "a": [
+          "1 rad",
+          "1 °",
+          "π rad",
+          "1 ′"
+        ],
+        "b": [
+          "1 rad",
+          "1 °",
+          "π/2 rad",
+          "0 rad"
+        ]
+      }
+    },
+    {
+      "name": "symbolic-arithmetic-multiply",
+      "class": "symbolic-arithmetic",
+      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "op": "multiply",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} × {b}",
+      "vary": {
+        "a": [
+          "1 rad",
+          "1 °",
+          "π rad",
+          "1 ′"
+        ],
+        "b": [
+          "1 rad",
+          "1 °",
+          "π/2 rad",
+          "0 rad"
         ]
       }
     }
