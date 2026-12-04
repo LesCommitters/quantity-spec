@@ -194,7 +194,18 @@ def main (args : List String) : IO UInt32 := do
   -- seeds: explicit, then the families expanded
   let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")
   let families ← readJson (spec / "seeds" / "families.json")
-  for f in ← ok "families" ((families.getObjValD "families").getArr?) do
+  -- the components the profile selects: the specification's families, then those of each representation it names
+  -- (spec/representations.json); a representation's seeds carry its name as a feature and go through every orbit
+  let reps := (profile.getObjValAs? (List String) "representations").toOption.getD []
+  let catalogue ← readJson (spec / "representations.json")
+  let mut allFamilies : Array (Json × Option String) :=
+    (← ok "families" ((families.getObjValD "families").getArr?)).map (·, none)
+  for r in reps do
+    let entry := (catalogue.getObjValD "representations").getObjValD r
+    if entry == .null then throw (IO.userError s!"unknown representation {r}")
+    for f in ← ok "families" ((entry.getObjValD "families").getArr?) do allFamilies := allFamilies.push (f, some r)
+  let mut fromRep : Std.HashMap String String := {}
+  for (f, rep?) in allFamilies do
     let .obj vary := f.getObjValD "vary" | throw (IO.userError "a family without vary")
     let mut combos : List (List (String × String)) := [[]]
     for (k, vs) in vary.toList do
@@ -202,7 +213,9 @@ def main (args : List String) : IO UInt32 := do
       combos := combos.flatMap fun combo => vs.toList.map fun v => combo ++ [(k, (v.getStr?.toOption).getD "")]
     for combo in combos do
       let t := substitute combo (f.getObjValD "template")
-      seeds := seeds.push (withFields t [("about", substitute combo (f.getObjValD "about")), ("op", f.getObjValD "op")])
+      let about := substitute combo (f.getObjValD "about")
+      if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
+      seeds := seeds.push (withFields t [("about", about), ("op", f.getObjValD "op")])
   -- each seed with its expectation, then its orbit
   let mut rng : Rng := ⟨ctx.seed⟩
   for s in seeds do
@@ -210,7 +223,8 @@ def main (args : List String) : IO UInt32 := do
     let op := (str? s "op").getD ""
     let about := (str? s "about").getD ""
     let expect ← eval s
-    out := out.push (withFields s [("expect", expect), ("features", features op [])])
+    let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}")
+    out := out.push (withFields s [("expect", expect), ("features", features op repFeature)])
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     let mut seen : List (List Json) := [args]
     let (els, rng') := elements ctx args.length rng
@@ -233,7 +247,7 @@ def main (args : List String) : IO UInt32 := do
       let e ← eval v
       if e != expect then
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
-      out := out.push (withFields v [("expect", e), ("features", features op ["value-normal"])])
+      out := out.push (withFields v [("expect", e), ("features", features op (["value-normal"] ++ repFeature))])
   -- laws: each instance, each law, its sides one group with one outcome
   let laws ← readJson (spec / "laws.json")
   for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do

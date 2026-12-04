@@ -1,0 +1,91 @@
+{
+  "about": "The representation catalogue (docs/choosing.md, section 2). A representation never changes an expected outcome; it changes where faults are likely. Each entry lists the precisions it can hold, and the boundary families a suite adds when a profile names it: seeds at that representation's own edges, which then go through every orbit strategy like any seed (components crossed, not only joined).",
+  "representations": {
+    "amount-unit-factor": {
+      "holds": ["decimal", "rational"],
+      "fibres": "the passive groups of groups.json in full: factors act on (amount, factor), trailing zeros",
+      "families": [
+        {
+          "name": "factor-numerators",
+          "covers": "conversions from and to units whose factor has a numerator and a denominator other than one",
+          "op": "convert",
+          "template": { "args": [{ "of": "{x}", "in": "{t}" }], "unit": "{u}" },
+          "about": "{x} in units of {t}, converted to {u}",
+          "vary": { "x": ["1 km", "7 m", "-0.3 m"], "t": ["2/3", "7/5", "3/7"], "u": ["m", "ft", "mi"] }
+        },
+        {
+          "name": "factor-numerators-compared",
+          "covers": "comparisons and sums across units whose factors have numerators other than one",
+          "op": "compare",
+          "template": { "args": [{ "of": "{x}", "in": "{t}" }, "{y}"] },
+          "about": "{x} in units of {t} compared with {y}",
+          "vary": { "x": ["1 km", "7 m"], "t": ["2/3", "3/7"], "y": ["1000 m", "7 m", "1 mi"] }
+        }
+      ]
+    },
+    "coefficient-exponent": {
+      "holds": ["decimal"],
+      "fibres": "trailing zeros only",
+      "families": [
+        {
+          "name": "exponent-edges",
+          "covers": "amounts whose exponents are far apart, and zero at extreme exponents",
+          "op": "sum",
+          "template": { "args": ["{a}", "{b}"] },
+          "about": "{a} + {b}, exponents far apart",
+          "vary": { "a": ["0e-900 m", "0e900 m", "1e-900 m", "1e900 m"], "b": ["1 m", "1e-899 m", "0 m"] }
+        }
+      ]
+    },
+    "js-number-bigint": {
+      "holds": ["decimal", "rational"],
+      "fibres": "an internal switch of the digits between a float-safe integer and a big integer: one value, two writings",
+      "families": [
+        {
+          "name": "safe-integer-edges",
+          "covers": "digits around 2^53, where the digits change representation, in sums and products",
+          "op": "sum",
+          "template": { "args": ["{a} m", "{b} m"] },
+          "about": "{a} m + {b} m, around 2^53",
+          "vary": { "a": ["9007199254740991", "9007199254740992", "-9007199254740993", "4503599627370496.5"], "b": ["1", "-1", "0.5", "9007199254740993"] }
+        },
+        {
+          "name": "safe-integer-products",
+          "covers": "products crossing 2^53",
+          "op": "multiply",
+          "template": { "args": ["{a} m", "{b} s"] },
+          "about": "{a} m × {b} s, around 2^53",
+          "vary": { "a": ["94906265", "94906266", "-9007199254740991"], "b": ["94906265", "94906267", "2"] }
+        }
+      ]
+    },
+    "reduced-fraction": {
+      "holds": ["rational"],
+      "fibres": "none: one value, one writing",
+      "families": [
+        {
+          "name": "large-coprime-parts",
+          "covers": "quotients and sums whose reduced parts are large and coprime (gcd cost, no cancellation)",
+          "op": "divide",
+          "template": { "args": ["{a} m", "{b} s"] },
+          "about": "{a} m ÷ {b} s, large coprime parts",
+          "vary": { "a": ["1000000007", "998244353"], "b": ["999999937", "1000000009"] }
+        }
+      ]
+    },
+    "fixed-quantum": {
+      "holds": ["decimal"],
+      "fibres": "none for one fixed quantum",
+      "families": [
+        {
+          "name": "quantum-edges",
+          "covers": "amounts one quantum below, at, and above a whole, rounded and allocated",
+          "op": "round",
+          "template": { "args": ["{a} m", "0.01 m"], "mode": "{mode}" },
+          "about": "{a} m rounded to 0.01 m, {mode}",
+          "vary": { "a": ["0.004", "0.005", "0.006", "-0.005", "0.995"], "mode": ["half-even", "half-from-zero", "floor"] }
+        }
+      ]
+    }
+  }
+}

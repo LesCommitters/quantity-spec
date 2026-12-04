@@ -45,5 +45,11 @@ presentations, both shipped as tools, not only as their output. *Why:* interpret
 checkers, code generators, whole libraries) must be free to exist in any language, from the specification alone;
 flat data is only one of its products.
 
+**D9. The suite is a union of components selected by the configuration, crossed by the orbits.** A profile names its
+operations, choices, extensions and representations; the suite is the union of their seeds and families, every seed
+then acted on by every strategy. *Why:* faults sit at a representation's own boundaries, so a generator blind to it
+spends its budget where that representation cannot break; and faults arise where components meet, so joining them is
+not enough. A representation adds cases, never changes an expectation, and never changes another profile's suite.
+
 **D7. An AI brief guides configuration.** `AGENTS.md` and `llms.txt`, checked against the specification. *Why:* the
 first user of a profile is often an assistant; it must never invent a choice the specification does not list.

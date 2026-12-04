@@ -39,6 +39,25 @@ Two parts with different duties:
 "Good" is then measurable: mutation score per class (C1–C4) at a fixed case budget, generator against generator,
 with systematically generated mutants and the historic ones.
 
+## The generator depends on the configuration, as a union crossed
+
+Refuted: "a good generator does not depend on the chosen groups and representation". Expected outcomes never depend
+on the representation (they are the oracle's, on values), but where faults are does: an amount with a unit factor
+breaks on factors with numerators other than one (the mutant the spike missed); JavaScript digits break around 2^53
+where a `number` becomes a `bigint`; a coefficient and exponent breaks on far exponents and zero at extremes; a
+reduced fraction on large coprime parts; a fixed quantum at one quantum from a whole.
+
+So the suite for a configuration is a **union of components, each selected by the configuration**: the profile's
+operations, choices and extensions (seeds, families, laws, limits, expectations); the groups of the public writings;
+and the boundary families of each representation the profile names (`spec/representations.json`). A union alone is
+not enough, since faults arise where components meet (a change of unit on a value at 2^53): every component's seeds
+go through every orbit strategy, so components are crossed, not only joined. Covering arrays will make the crossing
+systematic.
+
+Two guarantees keep this fair: a representation adds cases but never changes an expectation, and adding a
+representation to the catalogue changes no other profile's suite (the `exact` and `decimal-in-base` suites kept their
+bytes when the catalogue was added).
+
 ## Next steps
 1. Value generators by boundary class, data-driven in `spec/seeds/families.json`.
 2. A covering-array strategy over the factors in `spec/groups.json`.
