@@ -205,6 +205,27 @@ def main (args : List String) : IO UInt32 := do
     samples := (gen.getObjValAs? Nat "samples").toOption.getD 0
     seed := ((gen.getObjValAs? Nat "seed").toOption.getD 0).toUInt64 }
   let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluate ctx.units ctx.choices c)
+  -- `--findings`: the captured tests (spec/findings), test-first: a pending one not met is reported, a binding one
+  -- not met fails; a malformed case must be rejected
+  if outPath == "--findings" then
+    let mut met := 0
+    let mut pending : Array String := #[]
+    let mut broken : Array String := #[]
+    let tests ← readLines (spec / "findings" / "review.jsonl")
+    for r in tests do
+      let c := r.getObjValD "case"
+      let id := (str? r "id").getD ""
+      let got := evaluate ctx.units ctx.choices c
+      let malformed := str? r "kind" == some "malformed"
+      let isMet := if malformed then got.toOption.isNone else got.toOption == some (r.getObjValD "expect")
+      if isMet then met := met + 1; continue
+      let gotText := match got with | .ok j => j.compress | .error e => s!"rejected ({e})"
+      let line := s!"{id} {(str? c "about").getD ""}: oracle {gotText}, want {if malformed then "rejected" else (r.getObjValD "expect").compress}"
+      if str? r "status" == some "binding" then broken := broken.push line else pending := pending.push line
+    IO.println s!"findings: {met} of {tests.size} met, {pending.size} pending, {broken.size} binding broken"
+    for l in pending do IO.println s!"  pending {l}"
+    for l in broken do IO.println s!"  BROKEN {l}"
+    return (if broken.isEmpty then 0 else 1)
   let mut out : Array Json := #[]
   -- seeds: explicit, then the families expanded
   let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")

@@ -12,6 +12,8 @@ for p in profiles/*.json; do
   rm "out/$name.again.jsonl"
   echo "$name $(wc -l < "out/$name.jsonl" | tr -d ' ') cases $(shasum -a 256 "out/$name.jsonl" | cut -d' ' -f1)"
 done
+# the captured tests (spec/findings): pending ones are listed, a binding one not met fails
+./.lake/build/bin/generate profiles/exact.json --findings
 # regressions and anchors are append-only: none of the committed ones may disappear or change
 if git rev-parse HEAD >/dev/null 2>&1; then
   for f in spec/regressions/operations.jsonl spec/anchors/operations.jsonl; do
