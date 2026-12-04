@@ -36,9 +36,9 @@ in which order to build it.
    and whose costs meet the model. Users select operations, choices and observers, never groups: the groups are
    fixed by the physics, and a representation only trades cost.
 7. **The specification exposes itself**, not only its tests: the structure, groups, operations, choices, data and
-   any selected profile are canonical data (JSON, with JSON Schema), with bindings generated in several languages
-   (TypeScript, Lean, Python, …), and the generators of the test data are part of it. Anyone may write an
-   interpreter, a generator or a library against the specification without reading another library's code.
+   any selected profile are canonical JSON (with JSON Schema), and the generators of the test data are part of it.
+   Anyone may write an interpreter, a generator or a library in any language against that JSON, without reading
+   another library's code.
 8. **An AI brief** (`AGENTS.md`, `llms.txt`) guides a developer from domain questions to a profile, the suite cut,
    a representation, the tests and persistence; it is checked against the specification so it cannot drift.
 

@@ -30,7 +30,6 @@
 | Component | Reads | Produces |
 | --- | --- | --- |
 | spec/ | (authored) | structure, groups, operations with equivariance and laws, choices, extensions, data, cost |
-| Bindings | spec/, a profile | the specification and the chosen profile as typed values in TypeScript, Lean, Python, …, round-tripped to JSON |
 | Oracle | spec/ structure and operations | the outcome of any case or expression on values |
 | Profile | spec/ | a validated selection; the suite cut; explanations quoting trade-offs |
 | Generators | spec/ groups | orbit cases on demand, seeded and shrinkable, per language |
