@@ -276,11 +276,27 @@ def roundingOps : List String := ["round", "convertRounded", "divideRounded", "r
 partial def symbolWritten (a : Json) : Option String :=
   match a with
   | .str t => match t.splitOn " " with | _ :: rest => if rest.isEmpty then none else some (" ".intercalate rest) | [] => none
-  | j => match str? j "of" with
-    | some t => symbolWritten (.str t)
-    | none => if (str? j "op").isSome then none else str? j "unit"
+  | j => match str? j "of", str? j "value" with
+    | some t, _ => symbolWritten (.str t)
+    | none, some t => symbolWritten (.str t)
+    | none, none => if (str? j "op").isSome then none else str? j "unit"
 
 def contains (s sub : String) : Bool := (s.splitOn sub).length > 1
+
+/-- An argument's kind (VIM 1.2): declared (`{value, kind}`), named by its symbol (spec/vocabulary/kinds.json), or,
+for a unit written as a ratio of one dimension (`m/m`, `µm/m`), that dimension's ratio (SI Brochure, Table 4: angle
+is not the same kind as other length ratios); none otherwise, compatible with every kind of its dimension. -/
+def kindOf (voc : Voc) (a : Json) : Option String :=
+  match str? a "kind" with
+  | some k => some k
+  | none => (symbolWritten a).bind fun s =>
+    match voc.kinds.get? s with
+    | some k => some k
+    | none => match s.splitOn "/" with
+      | [n, d] => match unitOf voc.units n, unitOf voc.units d with
+        | .ok (nd, _), .ok (dd, _) => if nd == dd && !nd.isEmpty then some s!"ratio of {nd.text}" else none
+        | _, _ => none
+      | _ => none
 
 /-- Whether an argument, or one inside an expression, is written in a symbol satisfying `p`. -/
 partial def mentions (p : String → Bool) (a : Json) : Bool :=
@@ -462,6 +478,9 @@ partial def value (voc : Voc) (level : Option String) (a : Json) : Except String
       let some dt := str? out "dimension" | throw s!"an expression without a value: {out.compress}"
       let some v := (str? out "value").bind parseRat | throw s!"a value outside ℚ: {out.compress}"
       pure (Dim.parse dt, v)
+    else if let some t := str? j "value" then
+      -- a value with a declared kind (VIM 1.2): its value is the text's
+      value voc level (.str t)
     else if let some t := str? j "of" then
       -- a writing exists only where the amount in that unit is a decimal
       let (d, v) ← value voc level (.str t)
@@ -560,7 +579,7 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     let (_, v) ← value voc level x
     return ← writeText us policy ((symbolWritten x).getD "") v
   -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
-  let kinds := if level == some "dimensions-only" then [] else syms.map fun s => s.bind (voc.kinds.get? ·)
+  let kinds := if level == some "dimensions-only" then [] else args.toList.map (kindOf voc)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
   let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll"]
   if kindsDiffer && sameKind.contains op then return "refused"

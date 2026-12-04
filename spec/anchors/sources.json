@@ -167,6 +167,16 @@
       "title": "Wikipedia, Model-based testing: the model interpreted as a finite-state automaton or a state transition system; an execution path a test case",
       "url": "https://en.wikipedia.org/wiki/Model-based_testing",
       "quoted": "2026-12-04"
+    },
+    "jcgm-vim-2012": {
+      "title": "JCGM 200:2012, International vocabulary of metrology (VIM), 1.2 kind of quantity: aspect common to mutually comparable quantities; quantities of the same kind have the same dimension, but quantities of the same dimension are not necessarily of the same kind: moment of force and energy, by convention not of the same kind; similarly heat capacity and entropy, as well as number of entities, relative permeability, and mass fraction",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "quoted": "2026-12-04"
+    },
+    "si-brochure-9": {
+      "title": "BIPM, The International System of Units (SI Brochure), 9th edition 2019: Table 4 notes: rad = m/m not intrinsic and may be misleading since angle is not the same kind of quantity as other length ratios; a right angle is π/2 rad; solid angle not the same kind as other area ratios, a complete sphere subtends 4π sr; the hertz only for periodic phenomena, the becquerel only for stochastic processes; 5.4.6: (20 m)/(5 s) = 4 m/s, (a/b)/c but not a/b/c; 5.4.7: ratios of quantities of the same kind may be expressed with units (m/m, mol/mol), with SI prefixes (µm/m, nmol/mol); numbers of entities do not have this option",
+      "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
+      "quoted": "2026-12-04"
     }
   }
 }

@@ -75,7 +75,9 @@
       "domain": "physics",
       "theory": "quantities of one dimension may be of different kinds (frequency and activity, absorbed dose and dose equivalent, luminous flux and intensity): only quantities of one kind are added or compared; kinds from units are partial (J/K is heat capacity and entropy), a kind the unit does not name is not checked, and a coherent unit names none",
       "sources": [
-        "nist-sp811-ch4"
+        "jcgm-vim-2012",
+        "nist-sp811-ch4",
+        "si-brochure-9"
       ],
       "levels": {
         "dimensions-only": "kinds not told apart: these operations give their dimensional value, a documented false positive"
