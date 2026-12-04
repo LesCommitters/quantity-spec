@@ -191,14 +191,33 @@ def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
     pure (Dim.pow d k, ratPow f k)
   | _ => match us.get? t with | some x => pure x | none => throw s!"unknown unit {t}"
 
+/-- A product of symbols with a centred dot (`m·kg·s^-2`, NIST SP 811 6.1.5); a symbol of the vocabulary first
+(`N·m`). -/
+def productOf (us : Units) (t : String) : Except String (Dim × Rat) := do
+  if let some x := us.get? t then return x
+  let mut d : Dim := []
+  let mut f : Rat := 1
+  for part in t.splitOn "·" do
+    if part.isEmpty then throw s!"unknown unit {t}"
+    let (pd, pf) ← symbolOf us part
+    d := Dim.mul d pd
+    f := f * pf
+  pure (d, f)
+
+/-- A unit: a product, over at most one solidus a product, parenthesised when it has more than one symbol
+(`m·kg/(s^3·A)`); the solidus never repeated (`m/s/s` malformed, NIST SP 811 6.1.6). -/
 def unitOf (us : Units) (u : String) : Except String (Dim × Rat) :=
   match u.splitOn "/" with
   | [n, d] => do
     if n.isEmpty || d.isEmpty then throw s!"unknown unit {u}"
-    let (nd, nf) ← symbolOf us n
-    let (dd, df) ← symbolOf us d
+    let d ← if d.startsWith "(" && d.endsWith ")" then pure ((d.drop 1).dropEnd 1).toString
+      else if d.contains '·' then throw s!"unknown unit {u}: a product after a solidus needs parentheses"
+      else pure d
+    let (nd, nf) ← productOf us n
+    let (dd, df) ← productOf us d
     pure (Dim.mul nd dd (-1), nf / df)
-  | _ => symbolOf us u
+  | [_] => productOf us u
+  | _ => throw s!"unknown unit {u}: the solidus repeated"
 
 def valJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("value", ratText v)]
 

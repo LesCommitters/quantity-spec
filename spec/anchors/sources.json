@@ -31,7 +31,7 @@
       "quoted": "2026-12-04"
     },
     "wikipedia-dimensional-analysis": {
-      "title": "Wikipedia, Dimensional analysis: only commensurable quantities may be compared, equated, added, or subtracted",
+      "title": "Wikipedia, Dimensional analysis: only commensurable quantities may be compared, equated, added, or subtracted; only commensurable quantities may be compared, equated, added, or subtracted; scalar arguments to transcendental functions (exponential, trigonometric, logarithmic) must be dimensionless: the logarithm of 3 kg is undefined",
       "url": "https://en.wikipedia.org/wiki/Dimensional_analysis",
       "quoted": "2026-12-04"
     },
@@ -141,6 +141,11 @@
     "nist-sp811-b8-temperature": {
       "title": "NIST SP 811, Appendix B.8: t/°C = (t/°F − 32)/1.8 and T/K = (t/°F + 459.67)/1.8 and T/K = t/°C + 273.15, exact (bold); T/K = (T/°R)/1.8; a °F interval to K 5.555 556 E-01, not bold (5/9 has no decimal); 4.2.1.1: t = T − T0, T0 = 273.15 K, an interval in K or °C",
       "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "quoted": "2026-12-04"
+    },
+    "nist-sp811-ch6": {
+      "title": "NIST SP 811, chapter 6: products by a centered dot or a space (N · m); division by a solidus, not repeated unless parentheses are used (m/s^2 or m · s^-2 but not m/s/s; m · kg/(s^3 · A) but not m · kg/s^3/A); a prefix and its unit an inseparable symbol raised to powers (2.3 cm^3 = 2.3 × 10^-6 m^3, 1 cm^-1 = 10^2 m^-1); compound prefixes not permitted (nm, not mμm)",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-6-rules-and-style-conventions-printing-and-using",
       "quoted": "2026-12-04"
     }
   }

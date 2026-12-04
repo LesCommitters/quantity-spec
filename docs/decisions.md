@@ -144,3 +144,11 @@ A point converts into another scale as the same point, and rounded, by its coord
 (NIST SP 811 B.8: T/K = (t/°F + 459.67)/1.8, T/K = (T/°R)/1.8, exact). The oracle refused it before: the
 most common temperature case, found by auditing the thinnest capability. A °F interval is 5/9 K exactly, where NIST
 prints 5.555 556 E-01 (not bold). K writes a difference here, so a point compares with points only.
+
+## D17. Unit notation as NIST writes it; dimensional homogeneity at the logarithm
+
+Units are read as NIST SP 811 chapter 6 writes them: products with a centred dot, one solidus at most, a product after
+it in parentheses (m·kg/(s^3·A)), negative exponents; a prefix and its unit one symbol raised to powers
+(2.3 cm^3 = 2.3 × 10^-6 m^3); m/s/s, m·kg/s^3/A and compound prefixes (mμm) malformed. The oracle read no product of
+symbols before: kg·m^2/s^2 was unknown. Dimensional homogeneity reaches the logarithm: a level is of a dimensionless
+ratio (the logarithm of 3 kg is undefined, Wikipedia, Dimensional analysis).

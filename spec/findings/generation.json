@@ -4,9 +4,9 @@
     "reason-pairs": {
       "varies": "every pair of reasons an operation can give, both made to apply at once (a dimension mismatch with a zero divisor, a zero parameter with a fractional size): the outcome is the first in the order",
       "generator": "families reason-pairs, reason-pairs-rounded",
-      "tests": 5,
+      "tests": 7,
       "generated": 2,
-      "generated cases (exact)": 614
+      "generated cases (exact)": 616
     },
     "zero-parameters": {
       "varies": "each operation's parameters at zero and empty (quanta, ratios, parts, modes)",
@@ -18,16 +18,16 @@
     "malformed-input": {
       "varies": "each parameter misspelled, missing, of the wrong type",
       "generator": "families malformed-modes, malformed-units, malformed-amounts",
-      "tests": 2,
+      "tests": 5,
       "generated": 1,
-      "generated cases (exact)": 23
+      "generated cases (exact)": 33
     },
     "non-decimal-quotients": {
       "varies": "quotients, ratios and conversions whose exact value has a prime factor coprime to 10 in its denominator (the coprime class of split), under every level",
       "generator": "families denominator-classes, denominator-classes-converted",
-      "tests": 6,
+      "tests": 7,
       "generated": 3,
-      "generated cases (exact)": 515
+      "generated cases (exact)": 516
     },
     "rounding-ties": {
       "varies": "values exactly on a half quantum, at even and odd neighbours, both signs, under every mode",
@@ -69,7 +69,7 @@
       "generator": "families degenerate-sums",
       "tests": 3,
       "generated": 1,
-      "generated cases (exact)": 7
+      "generated cases (exact)": 8
     },
     "laws-at-zero": {
       "varies": "each law instantiated at a zero, a tie and a value crossing zero (spec/laws.json)",
@@ -206,10 +206,10 @@
     },
     "normalisation": {
       "varies": "every class of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from every operation, so a broken reader is diagnosed once",
-      "generator": "families normalisation, normalisation-symbolic",
-      "tests": 2,
+      "generator": "families normalisation, normalisation-symbolic, unit-notation",
+      "tests": 8,
       "generated": 0,
-      "generated cases (exact)": 2122
+      "generated cases (exact)": 2511
     }
   }
 }

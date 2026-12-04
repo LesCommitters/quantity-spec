@@ -814,7 +814,8 @@
           "m",
           "s",
           "1",
-          "W"
+          "W",
+          "kg·m^2"
         ]
       }
     },
@@ -1182,7 +1183,7 @@
       "name": "malformed-units",
       "class": "malformed-input",
       "malformed": true,
-      "covers": "symbols outside the vocabulary, powers not integers, a unit for a value: rejected",
+      "covers": "symbols outside the vocabulary, powers not integers, a unit for a value: rejected; NIST SP 811 6.1.6 and 6.2.4: the solidus repeated, a product after it without parentheses, compound prefixes",
       "op": "sum",
       "template": {
         "args": [
@@ -1198,7 +1199,14 @@
           "m^",
           "/m",
           "m//s",
-          "M"
+          "M",
+          "m/s/s",
+          "m·kg/s^3/A",
+          "m/s·s",
+          "mµm",
+          "m·",
+          "·m",
+          "kg/(m"
         ]
       }
     },
@@ -1262,6 +1270,38 @@
           "°C",
           "°F",
           "°R"
+        ]
+      }
+    },
+    {
+      "name": "unit-notation",
+      "class": "normalisation",
+      "covers": "compound units by product and solidus, with parentheses and negative exponents (NIST SP 811 6.1.5, 6.1.6), the same value however written",
+      "op": "normalise",
+      "template": {
+        "args": [
+          "{x} {u}"
+        ]
+      },
+      "about": "{x} {u} normalised",
+      "vary": {
+        "x": [
+          "1",
+          "2.5"
+        ],
+        "u": [
+          "m·s^-2",
+          "m/s^2",
+          "kg·m^2/s^2",
+          "kg·m^2·s^-2",
+          "m·kg/(s^3·A)",
+          "m·kg·s^-3·A^-1",
+          "W/(m^2·K)",
+          "N·m",
+          "J",
+          "cm^3",
+          "cm^-1",
+          "km^2"
         ]
       }
     }

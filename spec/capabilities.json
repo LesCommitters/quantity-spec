@@ -57,8 +57,9 @@
       "domain": "physics",
       "theory": "dimensions form a free abelian group on the base quantities; only quantities of one dimension are added, subtracted or compared; dimension one for ratios, with rad and sr special names for the number one",
       "sources": [
-        "wikipedia-dimensional-analysis",
-        "nist-sp811-ch4"
+        "nist-sp811-ch4",
+        "nist-sp811-ch6",
+        "wikipedia-dimensional-analysis"
       ],
       "oracle": "implemented"
     },
