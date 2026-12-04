@@ -63,3 +63,10 @@ planted oracle bugs, wrong rounding, wrong ties, wrong dimensions, division by z
 `tools/check.sh` before anchors, and all are caught with them. Without anchors, libraries are fixed to follow the oracle
 blindly (P9: both libraries were right, the oracle wrong). A convention with no field source (ties in half-ceil,
 half-floor, half-odd; which reason wins when two apply) is a spec choice, recorded as a decision, never an anchor.
+
+*D10, the decimal arithmetic testcases.* Mike Cowlishaw's decTest suite adds 3,593 anchors: every line of ten
+operations whose result is exact (no precision, range or clamping condition), quantize as rounding to a quantum, and
+`rounding.decTest`'s `add` and `multiply` at precisions 1 to 10 recast as rounding the exact result to the
+precision's quantum, in all seven modes with an equivalent. They are fetched and pinned by checksum, never committed
+(all rights reserved), and emitted without orbits. As the suite says it may contain errors, a disagreement stops the
+build until it is adjudicated in `spec/anchors/disputes.jsonl` with the argument: neither side wins alone.

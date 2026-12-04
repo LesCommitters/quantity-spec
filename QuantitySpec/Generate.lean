@@ -247,15 +247,28 @@ def main (args : List String) : IO UInt32 := do
   -- anchors: known results from the field, each checked against the oracle whatever the profile; a disagreement
   -- stops the build (fix the oracle, or dispute the anchor with its source), then the anchor is a seed like any other
   let mut anchorOf : Std.HashMap String String := {}
-  for r in ← readLines (spec / "anchors" / "operations.jsonl") do
-    let id := (str? r "id").getD ""
-    let c := r.getObjValD "case"
-    let got ← eval c
-    if got != r.getObjValD "expect" then
-      throw (IO.userError s!"anchor {id} ({(str? r "source").getD ""}) {(str? c "about").getD ""}: oracle {got.compress}, the field {(r.getObjValD "expect").compress}")
-    let about := s!"{id}: {(str? c "about").getD ""}"
-    anchorOf := anchorOf.insert about id
-    seeds := seeds.push (withFields c [("about", Json.str about)])
+  -- the decTest anchors are fetched, never committed (tools/fetch-gda.sh); disputed ones are skipped, with the
+  -- argument in spec/anchors/disputes.jsonl
+  let gdaPath : System.FilePath := ".cache" / "gda" / "anchors.jsonl"
+  unless ← gdaPath.pathExists do
+    throw (IO.userError s!"{gdaPath} is missing: run tools/fetch-gda.sh")
+  let disputed := (← readLines (spec / "anchors" / "disputes.jsonl")).toList.filterMap (str? · "id")
+  let mut fieldCases : Array Json := #[]
+  for (path, expand) in [(spec / "anchors" / "operations.jsonl", true), (gdaPath, false)] do
+    for r in ← readLines path do
+      let id := (str? r "id").getD ""
+      if disputed.contains id then continue
+      let c := r.getObjValD "case"
+      let got ← eval c
+      if got != r.getObjValD "expect" then
+        throw (IO.userError s!"anchor {id} ({(str? r "source").getD ""}) {(str? c "about").getD ""}: oracle {got.compress}, the field {(r.getObjValD "expect").compress}")
+      if expand then
+        let about := s!"{id}: {(str? c "about").getD ""}"
+        anchorOf := anchorOf.insert about id
+        seeds := seeds.push (withFields c [("about", Json.str about)])
+      else if selected ctx c then
+        fieldCases := fieldCases.push (withFields c [("expect", got), ("anchor", Json.str id),
+          ("features", toJson ["operations", "anchors", s!"anchors:{(str? r "source").getD ""}"])])
   -- each seed with its expectation, then its orbit
   let mut rng : Rng := ⟨ctx.seed⟩
   for s in seeds do
@@ -292,6 +305,7 @@ def main (args : List String) : IO UInt32 := do
       if e != expect then
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
       out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
+  out := out ++ fieldCases
   -- laws: each instance, each law, its sides one group with one outcome
   let laws ← readJson (spec / "laws.json")
   for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do

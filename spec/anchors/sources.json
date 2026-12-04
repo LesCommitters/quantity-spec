@@ -45,6 +45,13 @@
       "url": "https://github.com/RubyMoney/money/blob/main/lib/money/money.rb",
       "quoted": "2026-12-04",
       "note": "round-robin from the first part; anchors taken only where every remainder is equal, so it coincides with largest remainder, ties to the first part"
+    },
+    "gda-dectest": {
+      "title": "Mike Cowlishaw, General Decimal Arithmetic testcases (decTest 2.62): add, subtract, multiply, divide, compare, max, min, quantize, power and rounding, the lines whose result is exact or whose rounding is the operation",
+      "url": "https://speleotrove.com/decimal/dectest.zip",
+      "sha256": "b70a224cd52e82b7a8150aedac5efa2d0cb3941696fd829bdbe674f9f65c3926",
+      "quoted": "2026-12-04",
+      "note": "copyright Mike Cowlishaw and IBM, all rights reserved, offered as beta ('may contain errors'): fetched by tools/fetch-gda.sh, converted by QuantitySpec/Gda.lean, never committed; a disagreement is adjudicated in spec/anchors/disputes.jsonl"
     }
   }
 }

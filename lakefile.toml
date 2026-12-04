@@ -7,3 +7,7 @@ name = "QuantitySpec"
 [[lean_exe]]
 name = "generate"
 root = "QuantitySpec.Generate"
+
+[[lean_exe]]
+name = "gda"
+root = "QuantitySpec.Gda"

@@ -67,8 +67,9 @@ Lean (toolchain in `lean-toolchain`), no dependencies:
 
 ```sh
 lake build
+tools/fetch-gda.sh   # once: the decimal arithmetic testcases, pinned by checksum, into .cache/ (never committed)
 ./.lake/build/bin/generate profiles/exact.json out/exact.jsonl
-tools/check.sh   # every profile generated twice, byte-identical; regressions append-only
+tools/check.sh   # every profile generated twice, byte-identical; regressions and anchors append-only
 ```
 
 The oracle (`QuantitySpec/Oracle.lean`) evaluates any case on values; the generator (`QuantitySpec/Generate.lean`)
