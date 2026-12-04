@@ -246,9 +246,19 @@ def main (args : List String) : IO UInt32 := do
       let line := s!"{id} {(str? c "about").getD ""}: oracle {gotText}, want {if malformed then "rejected" else (r.getObjValD "expect").compress}"
       if str? r "status" == some "binding" then broken := broken.push line else pending := pending.push line
     IO.println s!"findings: {met} of {tests.size} met, {pending.size} pending, {broken.size} binding broken"
+    -- every cited source has a test or an anchor of its own: its worked examples are captured, not only cited
+    let sources ← readJson (spec / "anchors" / "sources.json")
+    let gda : System.FilePath := ".cache" / "gda" / "anchors.jsonl"
+    let mut anchors ← readLines (spec / "anchors" / "operations.jsonl")
+    if ← gda.pathExists then anchors := anchors ++ (← readLines gda)
+    let cited := (anchors ++ tests).toList.filterMap (str? · "source")
+    let .obj kv := sources.getObjValD "sources" | throw (IO.userError "sources.json: no sources")
+    let uncaptured := kv.toList.filterMap fun (k, _) => if cited.contains k then none else some k
+    IO.println s!"sources: {kv.size - uncaptured.length} of {kv.size} with a test or an anchor"
+    for k in uncaptured do IO.println s!"  uncaptured {k}"
     for l in pending do IO.println s!"  pending {l}"
     for l in broken do IO.println s!"  BROKEN {l}"
-    return (if broken.isEmpty then 0 else 1)
+    return (if broken.isEmpty && uncaptured.isEmpty then 0 else 1)
   let mut out : Array Json := #[]
   -- seeds: explicit, then the families expanded
   let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")

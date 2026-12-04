@@ -153,7 +153,7 @@
         "pint-overview"
       ],
       "choices": [
-        "policy: as-given, left-operand, base, compact, one-unit"
+        "policy: as-given, left-operand, compact, one-unit"
       ],
       "oracle": "implemented"
     }

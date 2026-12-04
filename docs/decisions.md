@@ -152,3 +152,13 @@ it in parentheses (m·kg/(s^3·A)), negative exponents; a prefix and its unit on
 (2.3 cm^3 = 2.3 × 10^-6 m^3); m/s/s, m·kg/s^3/A and compound prefixes (mμm) malformed. The oracle read no product of
 symbols before: kg·m^2/s^2 was unknown. Dimensional homogeneity reaches the logarithm: a level is of a dimensionless
 ratio (the logarithm of 3 kg is undefined, Wikipedia, Dimensional analysis).
+
+## D18. When the spec is correct against the literature: every cited example captured
+
+"Every corner case in the literature" has no end, so the criterion is the one that can be checked: every worked
+example quoted from a cited source is a test or an anchor, with the source's own outcome; a source with none stops
+the build (`generate --findings`: `sources: n of n with a test or an anchor`). The last audit captured what was
+still only cited: NIST's 1.745 329 E-02 for the degree, a rounding of π/180, not a factor; 1″ = π/648 000 rad;
+1 dB = 0.1 B and 1 B = ½ ln 10 Np; one prefix in a table (`one-unit`, NIST 7.9); 10 kV/mm written 10 MV/m (NIST
+6.2.5: one prefix, in the numerator); and 1200 m written 1.2 km, where NIST's 1.200 km marks significant zeros a
+value does not have. A new source enters with its examples as tests, test-first, or not at all.

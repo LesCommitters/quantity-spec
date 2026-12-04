@@ -378,20 +378,23 @@ def rootOf (us : Units) (sym : String) : String × Rat := Id.run do
   return (sym, f)
 
 /-- A value written under a policy: `compact` (the prefix keeping the number in [1, 1000), by steps of 10^3, of
-the symbol's unprefixed unit: the writing depends on the value only), `as-given` and `left-operand` (that symbol). -/
+the symbol's unprefixed unit; for a quotient, both unprefixed and the one prefix in the numerator, NIST SP 811 6.2.5:
+the writing depends on the value only), `as-given`, `left-operand` and `one-unit` (that symbol). -/
 def writeText (us : Units) (policy : String) (sym : String) (v : Rat) : Except String Json := do
-  let some (_, f) := us.get? sym | throw s!"unknown unit {sym}"
+  let (_, f) ← unitOf us sym
   let (num, unit) ← match policy with
     | "compact" =>
-      let (r, rf) := rootOf us sym
-      let a := v / rf
-      if a == 0 then pure (a, r) else
+      let (top, bottom) := match sym.splitOn "/" with | [n, d] => (n, some d) | _ => (sym, none)
+      let (r, rf) := rootOf us top
+      let (dr, df) := match bottom with | some d => let (dr, df) := rootOf us d; ("/" ++ dr, df) | none => ("", 1)
+      let a := v / (rf / df)
+      if a == 0 then pure (a, r ++ dr) else
       let k := floorLg (if a < 0 then -a else a)
       let e := 3 * (k / 3)
       match prefixes.find? (·.2 == e) with
-      | some (p, _) => pure (a / pow10 e, p ++ r)
-      | none => pure (a, r)
-    | "as-given" | "left-operand" => pure (v / f, sym)
+      | some (p, _) => pure (a / pow10 e, p ++ r ++ dr)
+      | none => pure (a, r ++ dr)
+    | "as-given" | "left-operand" | "one-unit" => pure (v / f, sym)
     | _ => throw s!"malformed: no writing policy {policy}"
   match decimalText num with
   | some t => pure (Json.mkObj [("text", s!"{t} {unit}")])
@@ -540,9 +543,22 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   if usesLog && level == some "linear-only" then return "unsupported"
   if usesCal && level == some "no-calendar" then return "unsupported"
   if op == "write" then
+    let policy := (str? c "policy").getD ""
+    if policy == "one-unit" then
+      -- a set of values written in one unit (NIST SP 811 7.9: one prefix in a table)
+      let some unit := u | throw "malformed: one-unit with no unit"
+      let (ud, _) ← unitOf us unit
+      let mut texts : Array Json := #[]
+      for a in args do
+        let (d, v) ← value voc level a
+        if d != ud then return "refused"
+        match ← writeText us policy unit v with
+        | .str r => return Json.str r
+        | j => texts := texts.push (j.getObjValD "text")
+      return Json.mkObj [("texts", Json.arr texts)]
     let some x := args[0]? | throw "no argument"
     let (_, v) ← value voc level x
-    return ← writeText us ((str? c "policy").getD "") ((symbolWritten x).getD "") v
+    return ← writeText us policy ((symbolWritten x).getD "") v
   -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
   let kinds := if level == some "dimensions-only" then [] else syms.map fun s => s.bind (voc.kinds.get? ·)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
