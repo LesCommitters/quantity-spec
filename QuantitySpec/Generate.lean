@@ -382,7 +382,22 @@ def main (args : List String) : IO UInt32 := do
   let gdaPath : System.FilePath := ".cache" / "gda" / "anchors.jsonl"
   unless ← gdaPath.pathExists do
     throw (IO.userError s!"{gdaPath} is missing: run tools/fetch-gda.sh")
-  let disputed := (← readLines (spec / "anchors" / "disputes.jsonl")).toList.filterMap (str? · "id")
+  -- a dispute is checked too: it names an anchor that exists, states the field's answer (expect), which the oracle
+  -- must give, and which the anchor's own expectation is not (else the dispute is stale)
+  let disputes := (← readLines (spec / "anchors" / "disputes.jsonl")).toList
+  let disputed := disputes.filterMap (str? · "id")
+  let fieldAnchors := (← readLines (spec / "anchors" / "operations.jsonl")) ++ (← readLines gdaPath)
+  for dsp in disputes do
+    let id := (str? dsp "id").getD ""
+    let some r := fieldAnchors.find? (str? · "id" == some id)
+      | throw (IO.userError s!"dispute {id}: no such anchor")
+    let some answer := (dsp.getObjVal? "expect").toOption
+      | throw (IO.userError s!"dispute {id}: no expect, the field's answer it argues for")
+    let got ← eval (r.getObjValD "case")
+    if got != answer then
+      throw (IO.userError s!"dispute {id}: oracle {got.compress}, the dispute's answer {answer.compress}")
+    if got == r.getObjValD "expect" then
+      throw (IO.userError s!"dispute {id}: the oracle now agrees with the anchor; the dispute is stale, withdraw it")
   let mut fieldCases : Array Json := #[]
   for (path, expand) in [(spec / "anchors" / "operations.jsonl", true), (gdaPath, false)] do
     for r in ← readLines path do

@@ -281,4 +281,11 @@ reviewed (FNV-1a, 64 bits), so any edit is drift until the file is reread and re
 requires its committed entries to be a prefix of the current file. A stamp is a file's last line: a quotation of one
 in the text is not read as one.
 
+## D31. A dispute is checked, never only skipped
+
+The four disputed anchors (A0078–A0080, A0094: an exact quotient or conversion expected to refuse) were skipped and
+checked by nothing. A dispute now states the field's answer (`expect`, from the mathematics: 1/3, 1/7, 1/6, and
+1 m = 1250/381 ft exactly), which the oracle must give; a dispute naming no anchor, or whose anchor the oracle now
+agrees with, stops the build as stale.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
