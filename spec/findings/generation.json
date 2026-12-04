@@ -168,6 +168,10 @@
     "factor-exactness": {
       "varies": "each exact factor of a non-SI unit (SI Brochure Table 8, UCUM) normalised and compared with its SI value",
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
+    },
+    "round-trips": {
+      "varies": "every codec writing a value and reading it back, the value unchanged; an observer codec may refuse",
+      "generator": "family round-trips"
     }
   }
 }

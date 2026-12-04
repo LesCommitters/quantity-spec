@@ -263,25 +263,5 @@
   "outside": {
     "measurement": "quantities are exact values, not measurement results: digits imply no resolution or uncertainty (the GUM is a future capability)",
     "engineering": "codecs, representations and range are engineering, specified as laws and levels; cost is a capability (the bounds of complexity theory), its constants engineering"
-  },
-  "outcomes": {
-    "value": "{dimension, value}: value an integer or a reduced fraction; in Q(π), the terms c·π^k by decreasing k joined by ' + ' or ' - ' (1/180·π + 1), a rational function as (numerator)/(denominator) with the denominator's leading coefficient 1",
-    "point": "{dimension, point: true, value}: a point's coordinate in its base unit",
-    "level": "{level, unit}: a level referred to the unit's reference (33 dBm), the level an exact rational",
-    "date": "{date}: an ISO 8601 calendar date",
-    "text": "{text}: a writing produced by a writing policy",
-    "reasons": [
-      "refused",
-      "out-of-domain",
-      "division-by-zero",
-      "non-terminating",
-      "irrational",
-      "out-of-range",
-      "unsupported"
-    ],
-    "malformed": "the request is rejected before any operation: a mode, unit, amount or parameter outside the specification, never read as a default",
-    "sequence": "the array of each step's outcome: posted, refused, balanced, added, reset, a value, shares, or a reason",
-    "truth": "true or false: a predicate's or a connective's outcome",
-    "complex": "{dimension, re, im}: a complex value"
   }
 }

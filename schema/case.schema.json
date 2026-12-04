@@ -229,7 +229,7 @@
           "$ref": "#/$defs/exact"
         }
       },
-      "description": "A value: exact, in the base unit of its dimension."
+      "description": "A value: exact, in the base unit of its dimension; an integer or a reduced fraction, or in ℚ(π) the terms c·π^k by decreasing k joined by ' + ' or ' - ' (1/180·π + 1), a rational function as (numerator)/(denominator) with the denominator's leading coefficient 1."
     },
     "point": {
       "type": "object",
@@ -301,7 +301,8 @@
           "type": "string",
           "description": "An ISO 8601 calendar date, YYYY-MM-DD."
         }
-      }
+      },
+      "description": "A date: ISO 8601, YYYY-MM-DD, in the proleptic Gregorian calendar."
     },
     "text": {
       "type": "object",
@@ -334,15 +335,15 @@
     },
     "reason": {
       "enum": [
+        "unsupported",
         "refused",
         "out-of-domain",
         "division-by-zero",
         "non-terminating",
         "irrational",
-        "out-of-range",
-        "unsupported"
+        "out-of-range"
       ],
-      "description": "No value, and why; when several apply, the first in this order."
+      "description": "No value, and why; when several apply, the first in this order: unsupported (a declared level cannot answer), refused (dimensions, kinds, order), out-of-domain (a parameter or argument outside the operation's domain), division-by-zero, non-terminating (no finite decimal at a decimal level), irrational (no rational value), out-of-range."
     },
     "outcome": {
       "anyOf": [
@@ -403,7 +404,8 @@
             "unbalanced",
             "added",
             "reset"
-          ]
+          ],
+          "description": "A command's own outcome: posted, balanced, unbalanced (the trial balance), added, reset."
         }
       ],
       "description": "One step's outcome in a sequence."

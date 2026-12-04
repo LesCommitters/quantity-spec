@@ -129,7 +129,8 @@
           "beforeFractionsSpaceProduct",
           "strictMinuteFractions"
         ]
-      }
+      },
+      "class": "round-trips"
     },
     {
       "name": "kind-pairs",

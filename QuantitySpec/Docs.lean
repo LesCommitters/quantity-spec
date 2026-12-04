@@ -68,9 +68,24 @@ def main (args : List String) : IO UInt32 := do
       let mine := tests.toList.filter fun t => str t "capability" == k
       let pend := mine.filter fun t => str t "status" == "pending"
       md := md ++ s!"| `{k}` | {cell (str v "theory")}{cell notes} | {lit} | {levels} | {str v "oracle"} | {nAnchors} | {mine.length} ({pend.length}) |\n"
-  md := md ++ "\n## Outcome formats\n\n"
-  if let .obj os := caps.getObjValD "outcomes" then
-    for (k, v) in os.toList do md := md ++ s!"- **{k}**: {v.getStr?.toOption.getD ""}\n"
+  -- the outcome forms, from the schema: one source
+  let schema ← readJson "schema/case.schema.json"
+  let defs := schema.getObjValD "$defs"
+  md := md ++ "\n## Outcome formats\n\nFrom [schema/case.schema.json](../schema/case.schema.json), the contract.\n\n"
+  let alternatives (j : Json) : List Json := ((j.getObjValD "anyOf").getArr?.toOption.getD #[]).toList
+  for alt in alternatives (defs.getObjValD "outcome") ++ (alternatives (defs.getObjValD "expected")).drop 1
+      ++ (alternatives (defs.getObjValD "step")).drop 1 do
+    let (name, body) := match str alt "$ref" with
+      | "" => ("", alt)
+      | r => let n := (r.drop "#/$defs/".length).toString; (n, defs.getObjValD n)
+    let shape := match body.getObjValD "enum", body.getObjValD "const" with
+      | .arr vs, _ => ", ".intercalate (vs.toList.map (·.compress))
+      | _, .null => match (body.getObjValAs? (List String) "required").toOption with
+        | some ks => "{" ++ ", ".intercalate ks ++ "}"
+        | none => str body "type"
+      | _, c => c.compress
+    let label := if name.isEmpty then shape else s!"{name}: {shape}"
+    md := md ++ s!"- **{label}**: {str body "description"}\n"
   md := md ++ "\n## Generation classes\n\nFrom `spec/findings/generation.json`: what each class varies and what generates it; "
     ++ "its tests counted in `spec/findings`, its cases in the exact suite.\n\n"
     ++ "| Class | Varies | Generator | Tests | Cases |\n| --- | --- | --- | --- | --- |\n"
@@ -149,6 +164,32 @@ def main (args : List String) : IO UInt32 := do
   for part in ((← IO.FS.readFile "docs/next-specs.md").splitOn "(D").drop 1 do
     let n := (part.takeWhile Char.isDigit).toString
     if !n.isEmpty && !(decisions.splitOn s!"## D{n}.").length > 1 then drift := drift.push s!"docs/next-specs.md: no decision D{n}"
+  -- one order of reasons: the oracle's, published by the schema
+  let schemaReasons := strs ((defs.getObjValD "reason").getObjValD "enum")
+  if schemaReasons != Spec.reasons then
+    drift := drift.push s!"schema reasons {schemaReasons} are not the oracle's order {Spec.reasons}"
+  -- every operation the schema lists has a case; every family is classed and named by its class's generator
+  for o in strs ((defs.getObjValD "op").getObjValD "enum") do
+    if !exercised.contains o then drift := drift.push s!"schema: the operation {o} has no case"
+  let families := ((← readJson (spec / "seeds" / "families.json")).getObjValD "families").getArr?.toOption.getD #[]
+  let famNames := families.toList.map (str · "name")
+  for f in families do
+    let cl := str f "class"
+    if cl.isEmpty then drift := drift.push s!"family {str f "name"}: no class"
+    else if !classNames.contains cl then drift := drift.push s!"family {str f "name"}: no generation class {cl}"
+    else
+      let gtext := str ((gen.getObjValD "classes").getObjValD cl) "generator"
+      let words := ((gtext.replace "," " ").splitOn " ").map fun w => (w.replace "(" "").replace ")" ""
+      if !words.contains (str f "name") then drift := drift.push s!"family {str f "name"}: its class {cl} does not name it as its generator"
+  if let .obj cls := gen.getObjValD "classes" then
+    for (k, v) in cls.toList do
+      let gtext := str v "generator"
+      if gtext.startsWith "famil" then
+        let beforeParen := (gtext.splitOn "(").headD ""
+        let body := (beforeParen.splitOn ";").headD ""
+        let ws := ((body.replace "," " ").splitOn " ").drop 1
+        for w in ws.filter (fun w => !w.isEmpty && w != "and") do
+          if !famNames.contains w then drift := drift.push s!"class {k}: its generator names no family {w}"
   for d in drift do IO.eprintln s!"drift: {d}"
   return (if drift.isEmpty then 0 else 1)
 

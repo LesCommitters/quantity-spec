@@ -868,11 +868,12 @@ def Cx.inv (a : Cx) : Option Cx :=
   let n := a.re * a.re + a.im * a.im
   if n == 0 then none else some ⟨Dim.pow a.d (-1), a.re / n, -a.im / n⟩
 
-/-- The reasons in their precedence order (capabilities.json, outcomes): the first wins. -/
-def reasonRank (r : String) : Nat :=
-  match r with
-  | "unsupported" => 0 | "refused" => 1 | "out-of-domain" => 2 | "division-by-zero" => 3
-  | "non-terminating" => 4 | "irrational" => 5 | "out-of-range" => 6 | _ => 7
+/-- The reasons in their precedence order, the first wins: `unsupported` (a level answers before the operation),
+then the theory's. schema/case.schema.json lists them in this order (a drift check). -/
+def reasons : List String :=
+  ["unsupported", "refused", "out-of-domain", "division-by-zero", "non-terminating", "irrational", "out-of-range"]
+
+def reasonRank (r : String) : Nat := (reasons.idxOf? r).getD reasons.length
 
 def firstReason (rs : List String) : String :=
   rs.foldl (fun acc r => if reasonRank r < reasonRank acc then r else acc) (rs.headD "refused")

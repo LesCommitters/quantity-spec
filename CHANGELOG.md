@@ -1,7 +1,18 @@
 # Changelog
 
-Each version changes outcomes; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
+A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in docs/decisions.md.
+
+## 0.2.1
+
+No outcome of a 0.2 case changed (checked against the v0.2 release assets, case by case).
+
+- Round trips are a generation class: their cases carry `class:round-trips`; one test captured (C232, NIST SP 811
+  7.1: a value is independent of its writing).
+- The reasons' precedence published as the oracle applies it: `unsupported` first (a level answers before the
+  operation). The schema listed it last.
+- The outcome formats have one source, the schema; docs/capabilities.md renders them from it (its reasons line was
+  empty).
 
 ## 0.2
 

@@ -243,3 +243,13 @@ SHA-256) under the version of spec/version.json, which every profile names (a dr
 the check until a decision records it and the lock is renewed (`tools/check.sh --update`). The version is 0.2,
 CHANGELOG.md lists what changed since 0.1. Releases carry the gzipped suites (`tools/release.sh`), so a consumer needs
 no Lean; README.md says how a runner selects, compares, times and reports.
+
+## D27. One source per fact
+
+A fact stated in two places drifts: the reasons' order was stated by the oracle, the schema and capabilities.json,
+and the published order was wrong; the outcome forms by capabilities.json and the schema, and they differed. Each
+fact now has one source and the others are derived or checked: the reasons' order is the oracle's (`Spec.reasons`),
+the schema must list it so; the outcome forms are the schema's, the capabilities page renders them; every family has
+a declared class whose generator names it, every family a generator names exists, every operation the schema lists
+has a case. A suite changed after a release bumps the version: the patch when no outcome of an existing case changed
+(compared case by case with the release), the minor version otherwise.
