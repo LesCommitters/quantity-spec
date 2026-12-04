@@ -250,7 +250,7 @@ def main (args : List String) : IO UInt32 := do
     ops := (profile.getObjValAs? (List String) "operations").toOption
     samples := (gen.getObjValAs? Nat "samples").toOption.getD 0
     seed := ((gen.getObjValAs? Nat "seed").toOption.getD 0).toUInt64 }
-  let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluate ctx.units none c)
+  let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluateCase ctx.units none c)
   -- `--findings`: the captured tests (spec/findings), test-first: a pending one not met is reported, a binding one
   -- not met fails; a malformed case must be rejected
   if outPath == "--findings" then
@@ -261,7 +261,7 @@ def main (args : List String) : IO UInt32 := do
     for r in tests do
       let c := r.getObjValD "case"
       let id := (str? r "id").getD ""
-      let got := evaluate ctx.units none c
+      let got := evaluateCase ctx.units none c
       let malformed := str? r "kind" == some "malformed"
       -- the levels a test declares must be exactly those where the oracle's partial outcome differs
       let wantLevels := match r.getObjValD "levels" with | .obj kv => kv.toList | _ => []
@@ -308,7 +308,7 @@ def main (args : List String) : IO UInt32 := do
           let mut used : Nat := 0
           for i in [0:reps] do
             -- each repetition a distinct case (an ignored field), its result used: nothing hoisted or dropped
-            match evaluate ctx.units none (withFields c [("rep", toJson i)]) with
+            match evaluateCase ctx.units none (withFields c [("rep", toJson i)]) with
             | .ok j => used := used + j.compress.length
             | .error e => used := used + e.length
           let t1 ← IO.monoNanosNow
@@ -353,12 +353,12 @@ def main (args : List String) : IO UInt32 := do
         (match f.getObjVal? "cost" with | .ok j => [("cost", substitute combo j)] | .error _ => []))
       if f.getObjValD "malformed" == Json.bool true then
         -- a malformed family: every combination must be rejected; a case of its own, with no orbit
-        if (evaluate units none tc).toOption.isSome then
+        if (evaluateCase units none tc).toOption.isSome then
           throw (IO.userError s!"family {(str? f "name").getD ""}: a malformed case has an outcome: {tc.compress}")
         malformedCases := malformedCases.push (withFields tc [("about", substitute combo (f.getObjValD "about")),
           ("expect", "malformed"), ("features", toJson ["operations", "malformed", s!"class:{(str? f "class").getD ""}"])])
         continue
-      if (evaluate units none tc).toOption.isNone then continue
+      if (evaluateCase units none tc).toOption.isNone then continue
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
       if let some cl := str? f "class" then classOf := classOf.insert ((about.getStr?.toOption).getD "") cl
@@ -442,6 +442,55 @@ def main (args : List String) : IO UInt32 := do
         throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
       out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
   out := out ++ fieldCases ++ malformedCases.filter (selected ctx)
+  -- state machines: random command sequences on the model, each with its outcomes; conservation after every step
+  if ctx.ops.isNone then
+    let machines ← readJson (spec / "seeds" / "sequences.json")
+    let mut r : Rng := ⟨ctx.seed + 77⟩
+    for m in ← ok "machines" ((machines.getObjValD "machines").getArr?) do
+      let model := (str? m "model").getD ""
+      let strs (k : String) : Array String := ((m.getObjValD k).getArr?.toOption.getD #[]).filterMap (·.getStr?.toOption)
+      let accounts := strs "accounts"
+      let amounts := strs "amounts"
+      let quanta := strs "quanta"
+      let modesM := strs "modes"
+      let count := (m.getObjValAs? Nat "count").toOption.getD 0
+      let length := (m.getObjValAs? Nat "length").toOption.getD 0
+      for i in [0:count] do
+        let mut steps : Array Json := #[]
+        for _ in [0:length] do
+          let (w, r1) := r.next
+          r := r1
+          let pick (xs : Array String) (k : Nat) : String := xs[(w.toNat / k) % (max xs.size 1)]!
+          let step : Json := match model with
+            | "ledger" => match w.toNat % 5 with
+              | 0 | 1 =>
+                -- a posting, balanced unless the draw says otherwise
+                let a := pick accounts 7
+                let b := pick accounts 11
+                let x := pick amounts 13
+                let y := if w.toNat % 7 == 0 then pick amounts 17 else (if x.startsWith "-" then (x.drop 1).toString else "-" ++ x)
+                Json.mkObj [("post", Json.arr #[Json.arr #[Json.str a, Json.str x], Json.arr #[Json.str b, Json.str y]])]
+              | 2 => Json.mkObj [("balance", Json.str (pick accounts 19))]
+              | 3 => Json.mkObj [("allocate", Json.mkObj [("from", Json.str (pick accounts 23)),
+                  ("to", Json.arr #[Json.str (pick accounts 29), Json.str (pick accounts 31)]),
+                  ("ratios", toJson [1 + (w.toNat / 37) % 3, 1 + (w.toNat / 41) % 3]), ("quantum", Json.str (pick quanta 43))])]
+              | _ => Json.mkObj [("round", Json.mkObj [("account", Json.str (pick accounts 47)), ("quantum", Json.str (pick quanta 53)),
+                  ("mode", Json.str (pick modesM 59)), ("into", "rounding")])]
+            | _ => match w.toNat % 4 with
+              | 0 | 1 => Json.mkObj [("add", Json.str (pick amounts 7))]
+              | 2 => Json.mkObj [("total", true)]
+              | _ => Json.mkObj [("reset", true)]
+          steps := steps.push step
+          if model == "ledger" then steps := steps.push (Json.mkObj [("trial", true)])
+        let c := Json.mkObj [("about", Json.str s!"{model} sequence {i + 1}"), ("op", "sequence"), ("model", Json.str model),
+          ("steps", Json.arr steps)]
+        let got ← eval c
+        if let .arr outs := got then
+          for (st, o) in steps.toList.zip outs.toList do
+            if (st.getObjVal? "trial").isOk && o != Json.str "balanced" then
+              throw (IO.userError s!"conservation fails: {model} sequence {i + 1}")
+        out := out.push (withFields c [("expect", got), ("levels", Json.mkObj [("no-state", "unsupported")]),
+          ("features", toJson ["operations", "state-machines", "class:sequences", s!"model:{model}"])])
   -- the binding tests (spec/findings): each a case of the suites, with its generation class
   for f in ["review.jsonl", "capabilities.jsonl"] do
     for r in ← readLines (spec / "findings" / f) do

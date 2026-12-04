@@ -217,6 +217,13 @@
       "tests": 3,
       "generated": 0,
       "generated cases (exact)": 24
+    },
+    "sequences": {
+      "varies": "random command sequences on each model, balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step",
+      "generator": "spec/seeds/sequences.json (model-based testing)",
+      "tests": 6,
+      "generated": 0,
+      "generated cases (exact)": 60
     }
   }
 }

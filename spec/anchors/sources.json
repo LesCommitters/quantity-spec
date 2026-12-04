@@ -157,6 +157,16 @@
       "title": "Wikipedia, Computational complexity of mathematical operations (on n-digit integers): addition and subtraction O(n) schoolbook; multiplication O(n^2) schoolbook, O(n^1.585) Karatsuba, O(n log n) Harvey–van der Hoeven; division O(n^2) schoolbook, O(M(n)) Newton–Raphson; greatest common divisor O(n^2) Euclidean",
       "url": "https://en.wikipedia.org/wiki/Computational_complexity_of_mathematical_operations",
       "quoted": "2026-12-04"
+    },
+    "wikipedia-double-entry": {
+      "title": "Wikipedia, Double-entry bookkeeping: every financial transaction recorded with equal and opposite entries; total debits equal total credits; the transaction example: inventory $10,000 bought on credit, sold for $15,000 cash, the vendor paid: net activity equity $5,000 credit, cash $5,000 debit, inventory and liabilities $0",
+      "url": "https://en.wikipedia.org/wiki/Double-entry_bookkeeping",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-model-based-testing": {
+      "title": "Wikipedia, Model-based testing: the model interpreted as a finite-state automaton or a state transition system; an execution path a test case",
+      "url": "https://en.wikipedia.org/wiki/Model-based_testing",
+      "quoted": "2026-12-04"
     }
   }
 }

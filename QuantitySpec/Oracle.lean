@@ -226,7 +226,7 @@ def pointJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), (
 /-- The levels: a declared partial support, never the theory's answer (spec/capabilities.json). -/
 def levels : List String :=
   ["decimal-amounts", "decimal-in-base", "dimensions-only", "linear-only", "rational-only", "integer-exponents",
-   "no-calendar"]
+   "no-calendar", "no-state"]
 
 def converted (us : Units) (level : Option String) (d : Dim) (v : Rat) (u : String) : Except String Json := do
   let (ud, uf) ← unitOf us u
@@ -826,9 +826,113 @@ partial def evaluateLog (voc : Voc) (level : Option String) (c : Json) : Except 
   | _ => pure "refused"
 end
 
+/-! ## State machines (capability state-machines): sequences of commands on a model, each step's outcome -/
+
+/-- An account's balances, by dimension (currency), zeros kept. -/
+abbrev Books := List (String × List (Dim × Rat))
+
+def Books.add (b : Books) (acct : String) (d : Dim) (v : Rat) : Books :=
+  let cur := (b.lookup acct).getD []
+  let cur := if cur.any (·.1 == d) then cur.map fun (d', x) => if d' == d then (d', x + v) else (d', x) else cur ++ [(d, v)]
+  if b.any (·.1 == acct) then b.map fun (a, c) => if a == acct then (a, cur) else (a, c) else b ++ [(acct, cur)]
+
+/-- Totals by dimension of a list of entries. -/
+def totals (es : List (Dim × Rat)) : List (Dim × Rat) :=
+  es.foldl (fun acc (d, v) => if acc.any (·.1 == d) then acc.map fun (d', x) => if d' == d then (d', x + v) else (d', x)
+    else acc ++ [(d, v)]) []
+
+/-- A ledger (double entry): `post` entries equal and opposite in each dimension, else refused and nothing changes;
+`balance` an account's (one dimension, else refused; none posted, the empty sum: out-of-domain); `trial` whether
+debits equal credits in every dimension; `allocate` an account's balance to others by ratios in a quantum; `round`
+an account at a declared point, the difference posted to another. An accumulator: `add`, `total`, `reset`. -/
+def runSequence (voc : Voc) (c : Json) : Except String Json := do
+  let model := (str? c "model").getD ""
+  let steps ← (← c.getObjVal? "steps").getArr?
+  let mut books : Books := []
+  let mut acc : Option (Dim × Rat) := none
+  let mut out : Array Json := #[]
+  for st in steps do
+    let .obj kv := st | throw "malformed: a step is not an object"
+    let some (cmd, arg) := kv.toList.head? | throw "malformed: an empty step"
+    let res : Json ← match model, cmd with
+      | "ledger", "post" => do
+        let es ← arg.getArr?
+        let mut entries : List (String × Dim × Rat) := []
+        for e in es do
+          let pair ← e.getArr?
+          let some a := pair[0]? | throw "malformed: an entry"
+          let some amt := pair[1]? | throw "malformed: an entry"
+          let (d, v) ← value voc none amt
+          entries := entries ++ [(← a.getStr?, d, v)]
+        if (totals (entries.map (·.2))).any (·.2 != 0) then pure "refused"
+        else
+          for (a, d, v) in entries do books := books.add a d v
+          pure "posted"
+      | "ledger", "balance" => do
+        let a ← arg.getStr?
+        match (books.lookup a).getD [] with
+        | [] => pure "out-of-domain"
+        | [(d, v)] => pure (valJson d v)
+        | _ => pure "refused"
+      | "ledger", "trial" =>
+        pure (if (totals (books.flatMap (·.2))).all (·.2 == 0) then "balanced" else "unbalanced")
+      | "ledger", "allocate" => do
+        let src ← (← arg.getObjVal? "from").getStr?
+        let tos ← (← arg.getObjVal? "to").getArr?
+        let .ok rs := arg.getObjValAs? (List Nat) "ratios" | throw "malformed: no ratios"
+        let some qt := str? arg "quantum" | throw "malformed: no quantum"
+        let q ← value voc none (.str qt)
+        match (books.lookup src).getD [] with
+        | [x] =>
+          if tos.size != rs.length then throw "malformed: as many ratios as accounts"
+          let shares := allocation x q rs
+          match shares with
+          | .arr parts =>
+            for (t, p) in tos.toList.zip parts.toList do
+              let some v := (str? p "value").bind parseRat | throw "a share"
+              books := books.add (← t.getStr?) x.1 v
+            books := books.add src x.1 (-x.2)
+            pure shares
+          | r => pure r
+        | [] => pure "out-of-domain"
+        | _ => pure "refused"
+      | "ledger", "round" => do
+        let a ← (← arg.getObjVal? "account").getStr?
+        let into ← (← arg.getObjVal? "into").getStr?
+        let some qt := str? arg "quantum" | throw "malformed: no quantum"
+        let some m := str? arg "mode" | throw "malformed: a rounding with no mode"
+        if !modes.contains m then throw s!"malformed: no rounding mode {m}"
+        let q ← value voc none (.str qt)
+        match (books.lookup a).getD [] with
+        | [x] =>
+          if x.1 != q.1 then pure "refused"
+          else if q.2 ≤ 0 then pure "out-of-domain"
+          else
+            let r := (roundMode (x.2 / q.2) m : Rat) * q.2
+            books := (books.add a x.1 (r - x.2)).add into x.1 (x.2 - r)
+            pure (valJson x.1 r)
+        | [] => pure "out-of-domain"
+        | _ => pure "refused"
+      | "accumulator", "add" => do
+        let (d, v) ← value voc none arg
+        match acc with
+        | none => acc := some (d, v); pure "added"
+        | some (d0, t) => if d0 != d then pure "refused" else acc := some (d0, t + v); pure "added"
+      | "accumulator", "total" => pure (match acc with | some (d, t) => valJson d t | none => "out-of-domain")
+      | "accumulator", "reset" => acc := none; pure "reset"
+      | _, _ => throw s!"malformed: no command {cmd} in the model {model}"
+    out := out.push res
+  pure (Json.arr out)
+
+/-- Any case: a sequence on its model, or an operation. -/
+def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
+  if str? c "op" == some "sequence" then
+    if level == some "no-state" then pure "unsupported" else runSequence voc c
+  else evaluate voc level c
+
 /-- The levels at which a case's outcome differs from the theory's, with the outcome accepted there. -/
 def levelsOf (voc : Voc) (c : Json) (theory : Json) : List (String × Json) :=
-  levels.filterMap fun l => match evaluate voc (some l) c with
+  levels.filterMap fun l => match evaluateCase voc (some l) c with
     | .ok o => if o != theory then some (l, o) else none
     | .error _ => none
 
