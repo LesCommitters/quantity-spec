@@ -1,5 +1,7 @@
 # What makes a good generator: refuting that we know
 
+A refutation of 2026-12-04; the next steps below carry their status at spec 0.2.1.
+
 Claim tested: "the generator we have is deterministic and good at finding issues." Refuted. It is a reproducible
 random sampler over writings. What it lacks, by the spike's evidence and the testing literature:
 
@@ -60,7 +62,11 @@ bytes when the catalogue was added).
 
 ## Next steps
 1. ~~Value generators by boundary class~~: done, `spec/seeds/boundaries.json` (classes × operation templates, then orbits).
-2. A covering-array strategy over the factors in `spec/groups.json`.
-3. Edge bias in the sampled strategy.
-4. A shrinker for failing orbits; the regression format already records seed and class.
-5. A mutant generator for the TypeScript and Lean libraries, and the score as the measure.
+2. A covering-array strategy over the factors in `spec/groups.json`: not yet.
+3. Edge bias in the sampled strategy: not yet.
+4. A shrinker for failing orbits; the regression format already records seed and class: not yet.
+5. A mutant generator for the TypeScript and Lean libraries, and the score as the measure: not yet (one spike,
+   docs/spike-mutation.md).
+
+Added since: families by class (spec/seeds/families.json), laws with conditions (spec/laws.json), and model-based
+sequences for the state machines (spec/seeds/sequences.json).

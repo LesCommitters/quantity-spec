@@ -1,5 +1,7 @@
 # Persistence: profiles and required features
 
+*Status at spec 0.2.1:* a design; no persistence cases in the suites yet (docs/build-plan.md, step 6).
+
 A stored quantity, or an envelope around many, carries:
 
 ```json

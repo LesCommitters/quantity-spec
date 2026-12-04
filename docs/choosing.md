@@ -17,8 +17,8 @@ is valid for that profile.
 | --- | --- | --- | --- | --- | --- |
 | **Decimal** | ℤ[1/10], finite decimals | `non-terminating` (or rounded when asked) | refused | explicit only: a scale and a mode | money, invoices, accounting |
 | **Rational** | ℚ | `1/3 m/s`, exact (the rest in the unit's factor) | refused | explicit only | exact conversions, units engineering |
-| **Symbolic** | a field where equality is decidable: ℚ(π), algebraic numbers | `1/3 m/s` | `√2 m`, `π/6 rad`, exact | on demand, to a stated precision and mode | science, geometry, angles |
-| **Fixed precision** | p significant digits (or a fixed scale), every result rounded by a stated mode | `0.3333… m/s` (p digits) | `1.414… m` (p digits) | always, as the context says, deterministically | measurement, engineering, IoT |
+| **Symbolic** | a field where equality is decidable: ℚ(π) (specified), algebraic numbers (to come) | `1/3 m/s` | `π/6 rad` exact; `√2 m` exact once algebraic numbers are specified, `irrational` until then | on demand, to a stated precision and mode | science, geometry, angles |
+| **Fixed precision** (not yet specified) | p significant digits (or a fixed scale), every result rounded by a stated mode | `0.3333… m/s` (p digits) | `1.414… m` (p digits) | always, as the context says, deterministically | measurement, engineering, IoT |
 | **Binary float** | IEEE 754 doubles | inexact | inexact | implicit, binary | interop only: read as the shortest decimal at the boundary, never a conformant precision |
 
 Each row is an alternative of a choice point. What a row cannot hold is refused with a named reason, never silently

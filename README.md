@@ -26,18 +26,20 @@ in which order to build it.
    version, under a versioned URI. The test suite is cut from the specification by the profile, mechanically.
 3. **Persistence**: a stored value (or an envelope) carries its `profile` and `requires: [features]`, each feature
    `compat`, `ro_compat` or `incompat`; a reader hydrates only what its profile covers and refuses the rest (fail
-   closed).
+   closed). Designed (docs/persistence.md), not yet in the suites.
 4. **The oracle** executes layers 1–3 and nothing else: Lean modules, the factors cited; its laws are checked by
    generation (every instance), not yet proven. It is
    neither a library nor a spike. No second oracle: the libraries are the independent versions (decisions.md, D5).
 5. **Tests in layers**: seeds (expected outcomes from the oracle), generators for every group (orbit cases need no
    oracle: same outcome as the seed), one property-testing interpreter per language, and a ratchet of frozen, shrunk
-   counterexamples. Adequacy is measured by mutation score, starting with the historic bugs.
+   counterexamples. Adequacy is to be measured by mutation score, starting with the historic bugs (one spike so far,
+   docs/spike-mutation.md).
 6. **Representations are free**: any encoding whose map to values is a morphism, whose fibres pass the generators,
    and whose costs meet the model. Users select operations, choices and observers, never groups: the groups are
    fixed by the physics, and a representation only trades cost.
 7. **The specification exposes itself**, not only its tests: the structure, groups, operations, choices, data and
-   any selected profile are canonical JSON (with JSON Schema), and the generators of the test data are part of it.
+   any selected profile are canonical JSON, and the generators of the test data are part of it. The cases and
+   regressions have JSON Schemas (`schema/`); the other spec files are held by the drift checks of `tools/check.sh`.
    Anyone may write an interpreter, a generator or a library in any language against that JSON, without reading
    another library's code.
 8. **An AI brief** (`AGENTS.md`, `llms.txt`) guides a developer from domain questions to a profile, the suite cut,
