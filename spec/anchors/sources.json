@@ -237,6 +237,11 @@
       "title": "ECMA-262 (ECMAScript), 13.13.1 Runtime Semantics: Evaluation of LogicalANDExpression && : let lbool be ToBoolean(lval); if lbool is false, return lval; only then evaluate the right operand; || returns lval if lbool is true; ? propagates an abrupt completion of the left operand",
       "url": "https://tc39.es/ecma262/2024/multipage/ecmascript-language-expressions.html",
       "quoted": "2026-12-04"
+    },
+    "dlmf-5.4": {
+      "title": "NIST Digital Library of Mathematical Functions, §5.4(i): 5.4.1 Γ(1) = 1, n! = Γ(n+1), so 0! = 1, the product of no factors; §1.2(i), 1.2.1, the binomial coefficient n!/((n−k)! k!), which for k = n needs 0! = 1",
+      "url": "https://dlmf.nist.gov/5.4",
+      "quoted": "2026-12-04"
     }
   }
 }

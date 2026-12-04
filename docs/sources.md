@@ -18,7 +18,7 @@ below is the order of authority: a primary source wins over a guide derived from
 | Apportionment | Balinski and Young, Fair Representation (book) | | Wikipedia |
 | Complex numbers | NIST DLMF §1.9 | ISO 80000-2 | Wikipedia (Complex number; Electrical impedance) |
 | Statistics | NIST/SEMATECH e-Handbook 1.3.5.6 | ISO 3534-1 | Wikipedia (Standard deviation; Variance) |
-| Empty product | | Knuth, Graham, Patashnik, Concrete Mathematics (a book) | Wikipedia (Empty product) |
+| Empty product | NIST DLMF §5.4 (0! = Γ(1) = 1) | Knuth, Graham, Patashnik, Concrete Mathematics | Wikipedia (Empty product) |
 | Logic | Stanford Encyclopedia of Philosophy, Many-Valued Logic (strong and weak Kleene); ECMA-262 13.13 (short circuit) | Kleene, Introduction to Metamathematics (1952) | Wikipedia (Three-valued logic; Short-circuit evaluation) |
 | Bookkeeping, model-based testing | | | Wikipedia; Claessen and Hughes (QuickCheck, 2000) |
 
@@ -30,3 +30,7 @@ abbreviations, compound prefixes or lone prefixes), the non-SI units and the nep
 (which added l, dm, Gal and au, missing until then), and the bracketed constants on UCUM Table 6 ([c], [h], [k], [e]).
 UCUM still defines μ0 exactly, as before 2019; the SI Brochure makes it measured, so it is no unit here. [hbar], [N_A]
 and [Δν_Cs] are not UCUM symbols: the spec's own, in UCUM's bracket style.
+
+Not usable: OpenStax textbooks forbid ingestion by language models in their terms, so none is quoted. The IEC
+Electropedia (impedance, IEV 131-12-43) refuses automated requests; impedance in series and parallel stays on
+Wikipedia, its algebra on DLMF §1.9.

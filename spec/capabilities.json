@@ -195,6 +195,7 @@
       "domain": "mathematics",
       "theory": "Π over any number of values: dimensions multiply as values do; the empty product is the multiplicative identity, 1 of dimension one (the empty sum, by contrast, has no dimension unless one is given)",
       "sources": [
+        "dlmf-5.4",
         "wikipedia-empty-product"
       ],
       "levels": {},
