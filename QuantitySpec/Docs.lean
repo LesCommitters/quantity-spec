@@ -190,7 +190,18 @@ def main (args : List String) : IO UInt32 := do
         let ws := ((body.replace "," " ").splitOn " ").drop 1
         for w in ws.filter (fun w => !w.isEmpty && w != "and") do
           if !famNames.contains w then drift := drift.push s!"class {k}: its generator names no family {w}"
-  for d in drift do IO.eprintln s!"drift: {d}"
+  -- what profiles and cases refer to is defined: representations, codecs
+  let objKeys (j : Json) : List String := match j with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
+  let reps := objKeys ((← readJson (spec / "representations.json")).getObjValD "representations")
+  let codecs := (objKeys (← readJson (spec / "codecs.json"))).filter (· != "about")
+  for p in ← System.FilePath.readDir "profiles" do
+    for r in strs ((← readJson p.path).getObjValD "representations") do
+      if !reps.contains r then drift := drift.push s!"profile {p.fileName}: no representation {r}"
+  for c in cases do
+    let k := str c "codec"
+    if !k.isEmpty && !codecs.contains k then drift := drift.push s!"case {str c "about"}: no codec {k}"
+  for d in drift.toList.take 20 do IO.eprintln s!"drift: {d}"
+  if drift.size > 20 then IO.eprintln s!"drift: … {drift.size - 20} more"
   return (if drift.isEmpty then 0 else 1)
 
 end Spec.Docs

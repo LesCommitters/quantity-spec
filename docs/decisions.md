@@ -252,4 +252,5 @@ fact now has one source and the others are derived or checked: the reasons' orde
 the schema must list it so; the outcome forms are the schema's, the capabilities page renders them; every family has
 a declared class whose generator names it, every family a generator names exists, every operation the schema lists
 has a case. A suite changed after a release bumps the version: the patch when no outcome of an existing case changed
-(compared case by case with the release), the minor version otherwise.
+(compared case by case with the release), the minor version otherwise. Profiles name only defined representations, and cases only
+defined codecs.
