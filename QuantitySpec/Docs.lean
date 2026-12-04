@@ -34,7 +34,62 @@ def title (d : String) : String := match d.toList with
   | c :: cs => String.mk (c.toUpper :: cs)
   | [] => d
 
+/-- FNV-1a, 64 bits, in hex: a stable fingerprint of a reviewed text (not a security measure). -/
+def fnv64 (s : String) : String := Id.run do
+  let mut h : UInt64 := 0xcbf29ce484222325
+  for b in s.toUTF8 do
+    h := (h ^^^ b.toUInt64) * 0x100000001b3
+  let hex := Nat.toDigits 16 h.toNat
+  return String.mk (List.replicate (16 - hex.length) '0' ++ hex)
+
+inductive Stamp where
+  | reviewed (body version hash : String)
+  | frozen (body hash : String)
+  | log
+  | none
+
+def reviewedMark : String := "<!-- reviewed at spec "
+def frozenMark : String := "<!-- dated record, content "
+
+/-- A prose file's stamp: its last non-blank line, never a quotation of one; the body is the text before it. -/
+def stampOf (t : String) : Stamp :=
+  let lines := (t.splitOn "\n").reverse.dropWhile (fun l => l.all Char.isWhitespace) |>.reverse
+  match lines.getLast? with
+  | none => .none
+  | some last =>
+    let body := "\n".intercalate lines.dropLast ++ "\n"
+    let inside (mark : String) : String := (((last.splitOn mark).getLast?.getD "").splitOn " -->").headD ""
+    if last.startsWith reviewedMark then
+      match (inside reviewedMark).splitOn ", content " with
+      | [v, h] => .reviewed body v h
+      | _ => .reviewed body (inside reviewedMark) ""
+    else if last.startsWith frozenMark then .frozen body (inside frozenMark)
+    else if last.startsWith "<!-- dated record" then .log
+    else .none
+
+def proseFiles : IO (Array System.FilePath) := do
+  let mut prose : Array System.FilePath := #["README.md", "AGENTS.md", "llms.txt", "CHANGELOG.md"]
+  for e in ← System.FilePath.readDir "docs" do
+    if e.fileName.endsWith ".md" && e.fileName != "capabilities.md" then prose := prose.push e.path
+  return prose
+
+/-- `docs --restamp <file>...`: the review sign-off: each file's stamp set to the current version and its text's hash
+(a frozen record's hash only). Run it after rereading the file, never instead. -/
+def restamp (files : List String) : IO UInt32 := do
+  let version := ((← readJson ("spec" / "version.json")).getObjValAs? String "spec").toOption.getD ""
+  for f in files do
+    let t ← IO.FS.readFile f
+    let out := match stampOf t with
+      | .reviewed body _ _ => body ++ reviewedMark ++ s!"{version}, content {fnv64 body} -->\n"
+      | .frozen body _ => body ++ frozenMark ++ s!"{fnv64 body} -->\n"
+      | .log => t
+      | .none => let body := String.ofList (t.toList.reverse.dropWhile Char.isWhitespace).reverse ++ "\n\n"; body ++ reviewedMark ++ s!"{version}, content {fnv64 body} -->\n"
+    IO.FS.writeFile f out
+    IO.println s!"{f}: stamped"
+  return 0
+
 def main (args : List String) : IO UInt32 := do
+  if args.head? == some "--restamp" then return ← restamp args.tail
   let [suite, out] := args | IO.eprintln "usage: docs <exact suite.jsonl> <out.md>"; return 2
   let spec : System.FilePath := "spec"
   let caps ← readJson (spec / "capabilities.json")
@@ -230,19 +285,17 @@ def main (args : List String) : IO UInt32 := do
         if (next.splitOn "(in units-golden)").length > 1 then continue
         let p : System.FilePath := if tok.startsWith "../" || tok.startsWith "./" then (f.parent.getD ".") / tok else tok
         if !(← p.pathExists) then drift := drift.push s!"{f}: no such path {tok}"
-  -- prose is reviewed at each version: every prose file carries the version it was last reviewed at, or says it is a
-  -- dated record; a version the prose has not been reviewed at is drift
-  let mut prose : Array System.FilePath := #["README.md", "AGENTS.md", "llms.txt", "CHANGELOG.md"]
-  for e in ← System.FilePath.readDir "docs" do
-    if e.fileName.endsWith ".md" && e.fileName != "capabilities.md" then prose := prose.push e.path
-  for f in prose do
+  -- prose is reviewed: each prose file ends with a stamp naming the version it was reviewed at and a hash of the
+  -- text reviewed; a frozen dated record names its hash only; the decisions log is append-only (tools/check.sh)
+  for f in ← proseFiles do
     let t ← IO.FS.readFile f
-    if (t.splitOn "<!-- dated record").length > 1 then continue
-    match (t.splitOn "<!-- reviewed at spec ").drop 1 |>.head? with
-    | none => drift := drift.push s!"{f}: no review stamp (<!-- reviewed at spec {version} -->) and not a dated record"
-    | some rest =>
-      let v := (rest.splitOn " -->").headD ""
+    match stampOf t with
+    | .reviewed body v h =>
       if v != version then drift := drift.push s!"{f}: reviewed at spec {v}, the spec is {version}: review it, then restamp"
+      else if h != fnv64 body then drift := drift.push s!"{f}: edited since its review: review it, then restamp"
+    | .frozen body h => if h != fnv64 body then drift := drift.push s!"{f}: a frozen record, edited"
+    | .log => pure ()
+    | .none => drift := drift.push s!"{f}: no review stamp: review it, then restamp (lake exe docs --restamp {f})"
   for d in drift.toList.take 20 do IO.eprintln s!"drift: {d}"
   if drift.size > 20 then IO.eprintln s!"drift: … {drift.size - 20} more"
   return (if drift.isEmpty then 0 else 1)

@@ -273,4 +273,12 @@ record (this log, the spike, the changelog). When spec/version.json moves, every
 so `tools/check.sh` fails until each is reviewed against the new version and restamped: no version ships with prose
 nobody reread.
 
+## D30. A review bound to the text reviewed
+
+D29 left a gap: prose edited between two versions kept its stamp. The stamp now also names a fingerprint of the text
+reviewed (FNV-1a, 64 bits), so any edit is drift until the file is reread and restamped (`lake exe docs --restamp
+<file>`, the sign-off). The mutation spike is frozen (its fingerprint only); this log only grows: tools/check.sh
+requires its committed entries to be a prefix of the current file. A stamp is a file's last line: a quotation of one
+in the text is not read as one.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

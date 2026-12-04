@@ -37,6 +37,11 @@ cmp -s out/suites.lock suites.lock || { echo "suites.lock: the suites changed (d
 lake build docs >/dev/null
 ./.lake/build/bin/docs out/exact.jsonl out/capabilities.md
 cmp -s out/capabilities.md docs/capabilities.md || { echo "docs/capabilities.md is stale: run lake exe docs out/exact.jsonl docs/capabilities.md"; exit 1; }
+# the decisions log is append-only: the committed entries are a prefix of the current file
+if git rev-parse HEAD >/dev/null 2>&1; then
+  git show HEAD:docs/decisions.md | sed '/^<!-- dated record/,$d' > out/decisions.head
+  head -c "$(wc -c < out/decisions.head | tr -d ' ')" docs/decisions.md | cmp -s - out/decisions.head || { echo "docs/decisions.md: a committed entry was changed; the log only grows"; exit 1; }
+fi
 # regressions and anchors are append-only: none of the committed ones may disappear or change
 if git rev-parse HEAD >/dev/null 2>&1; then
   for f in spec/regressions/operations.jsonl spec/anchors/operations.jsonl; do

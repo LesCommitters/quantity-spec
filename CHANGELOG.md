@@ -55,4 +55,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- dated record: true when written, amended by later entries, never rewritten -->
+<!-- reviewed at spec 0.2.1, content 187e9f5b5c7c654c -->

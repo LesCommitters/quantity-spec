@@ -33,8 +33,9 @@ review, or a user's report):
    `spec/groups.json`), propose the seed or the generator too.
 5. Run `tools/check.sh`, then open a pull request that says which implementation broke and how.
 
-When a change moves spec/version.json, reread every prose file against the new version and update the review
-stamp at its end to that version; `tools/check.sh` fails until each is.
+Every prose file ends with a review stamp: the version it was reviewed at and a fingerprint of its text. After
+editing a prose file, or when spec/version.json moves, reread it, then sign it off with `lake exe docs --restamp
+<file>`; `tools/check.sh` fails until each is. docs/decisions.md only grows: add entries, never rewrite them.
 
 ## Anchors: known results from the field
 
@@ -52,4 +53,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.2.1 -->
+<!-- reviewed at spec 0.2.1, content e14776d23241ff79 -->

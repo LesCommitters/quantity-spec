@@ -159,4 +159,4 @@ written against the TypeScript representation (amounts as `number` up to 2^53, `
 Orbits and laws caught none of them: each mutant is consistent with itself. 108 anchors from 7 sources; the oracle
 agreed with all of them, after one gap was fixed (it could not read `m^3` or `km/h` in a written quantity).
 
-<!-- dated record: true when written, amended by later entries, never rewritten -->
+<!-- dated record, content 05edbcbffaa05281 -->

@@ -33,4 +33,4 @@ in is below, as it stands at spec 0.2.1; the full list of capabilities, with the
 - **Versions**: specification, vocabulary, profile.
 - **Adequacy**: mutation score and generator coverage.
 
-<!-- reviewed at spec 0.2.1 -->
+<!-- reviewed at spec 0.2.1, content 74167e35faaccb51 -->
