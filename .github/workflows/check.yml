@@ -1,0 +1,32 @@
+# Every check of tools/check.sh, on every push and pull request, and weekly (the pinned fetches and links still
+# resolve): the repository is drift-free only while this passes.
+name: check
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lean (the toolchain in lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.*', 'lake-manifest.json', 'QuantitySpec/**') }}
+          restore-keys: lake-${{ runner.os }}-
+      - name: tools/check.sh
+        env:
+          CHECK_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before || 'HEAD') }}
+        run: tools/check.sh

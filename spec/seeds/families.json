@@ -42,7 +42,13 @@
           "-"
         ]
       },
-      "class": "rounding-ties"
+      "class": "rounding-ties",
+      "every": [
+        {
+          "of": "mode",
+          "includes": "modes"
+        }
+      ]
     },
     {
       "name": "denominator-classes",
@@ -151,7 +157,13 @@
           "compactWhole"
         ]
       },
-      "class": "round-trips"
+      "class": "round-trips",
+      "every": [
+        {
+          "of": "codec",
+          "includes": "codecs.valid"
+        }
+      ]
     },
     {
       "name": "kind-pairs",
@@ -356,7 +368,23 @@
           "5 K",
           "0 K"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
     },
     {
       "name": "affine-subtract",
@@ -381,7 +409,23 @@
           "5 K",
           "0 K"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
     },
     {
       "name": "affine-compare",
@@ -406,7 +450,23 @@
           "5 K",
           "0 K"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
     },
     {
       "name": "affine-min",
@@ -431,7 +491,23 @@
           "5 K",
           "0 K"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
     },
     {
       "name": "affine-multiply",
@@ -456,7 +532,23 @@
           "5 K",
           "0 K"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
     },
     {
       "name": "calendar-month-ends",
@@ -497,7 +589,27 @@
           "-13",
           "0"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "d",
+          "includes": [
+            "2024-01-31",
+            "2024-02-29",
+            "2023-02-28",
+            "2024-03-31",
+            "2024-04-30",
+            "2024-05-31",
+            "2024-06-30",
+            "2024-07-31",
+            "2024-08-31",
+            "2024-09-30",
+            "2024-10-31",
+            "2024-11-30",
+            "2024-12-31"
+          ]
+        }
+      ]
     },
     {
       "name": "calendar-leap-years",
@@ -639,7 +751,13 @@
           "half-even",
           "half-odd"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "mode",
+          "includes": "modes"
+        }
+      ]
     },
     {
       "name": "currency-dimensions",
@@ -881,7 +999,13 @@
           "half-even",
           "half-odd"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "mode",
+          "includes": "modes"
+        }
+      ]
     },
     {
       "name": "rational-roots",
@@ -972,7 +1096,23 @@
           "3 dB",
           "1 W"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "30 dBm",
+            "3 dB"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "30 dBm",
+            "3 dB"
+          ]
+        }
+      ]
     },
     {
       "name": "level-algebra-subtract",
@@ -1101,7 +1241,7 @@
     {
       "name": "writing-compact",
       "class": "writing-compact",
-      "covers": "values across every prefix boundary, given in several prefixed units (NIST SP 811 7.9)",
+      "covers": "values across the prefix boundaries 1, 999, 1000, 0.001 and beyond, given in several prefixed units (NIST SP 811 7.9)",
       "op": "write",
       "template": {
         "args": [
@@ -1205,7 +1345,7 @@
     {
       "name": "normalisation",
       "class": "normalisation",
-      "covers": "every class of writing of a value, read alone: digits and trailing zeros, exponents, fractions, signs and zero, prefixed and compound symbols, powers; the value in its one canonical form (a reduced fraction, the dimension sorted)",
+      "covers": "the classes of writing of a value, read alone: digits and trailing zeros, exponents, fractions, signs and zero, prefixed and compound symbols, powers; the value in its one canonical form (a reduced fraction, the dimension sorted)",
       "op": "normalise",
       "template": {
         "args": [
@@ -1272,7 +1412,7 @@
     {
       "name": "reason-pairs",
       "class": "reason-pairs",
-      "covers": "two reasons at once: a unit of another dimension with a zero divisor, and each alone (one order of reasons)",
+      "covers": "two reasons at once: a unit of another dimension with a zero divisor, and either alone (one order of reasons)",
       "op": "divide",
       "template": {
         "args": [
@@ -1353,7 +1493,19 @@
           "1",
           "2"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "n",
+          "includes": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      ]
     },
     {
       "name": "zero-parameters",
@@ -1628,7 +1780,25 @@
           "°F",
           "°R"
         ]
-      }
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "°C",
+            "°F",
+            "°R"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "°C",
+            "°F",
+            "°R"
+          ]
+        }
+      ]
     },
     {
       "name": "unit-notation",

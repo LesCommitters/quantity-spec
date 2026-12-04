@@ -67,8 +67,9 @@ engineer**, an **accountant**, an **analyst**.
     rounding and allocation is posted, so the trial balance always holds. *Served by:* `state-machines`, in the
     `ledger` and `invoices-ts` profiles, with `roundMinor` for the currency's minor unit.
 25. As an app developer with large amounts, I want each operation's cost bounded by the length of its writing, and
-    a library's growth measured against that bound. *Served by:* `cost`.
+    a library's growth measured against that bound. *Served by:* `cost`, for sum, compare, normalise, multiply,
+    divide and round so far; the other operations are not measured yet.
 26. As a library implementer, I want each capability's tests, sources and levels on one page, current with the spec.
     *Served by:* docs/capabilities.md, built by `lake exe docs` and checked by tools/check.sh.
 
-<!-- reviewed at spec 0.3.0, content ae633a8bc5ac6f90 -->
+<!-- reviewed at spec 0.3.1, content 78f26f0557f08f27 -->

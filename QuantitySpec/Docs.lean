@@ -26,6 +26,35 @@ def readLines (p : System.FilePath) : IO (Array Json) := do
 
 def strs (j : Json) : List String := (j.getArr?.toOption.getD #[]).toList.filterMap (·.getStr?.toOption)
 
+/-- Whether a text claims a whole set: it says every, each or all, as words. -/
+def claimsWhole (t : String) : Bool :=
+  let ws := (t.map fun c => if c.isAlpha then c.toLower else ' ').splitOn " "
+  ws.contains "every" || ws.contains "each" || ws.contains "all"
+
+/-- What a case shows on one axis of a coverage proposition: its operation, mode, codec, exponent, the month of its
+date, its arguments as written, the unit of its first argument or that unit's minor digits, its levels. -/
+def shows (minorOf : String → Option String) (c : Json) (axis : String) : List String :=
+  let s (k : String) : List String := (c.getObjValAs? String k).toOption.toList
+  let args := ((c.getObjValD "args").getArr?.toOption.getD #[]).toList
+  let texts := args.filterMap (·.getStr?.toOption)
+  let unit : List String := (texts.head?.map fun t => ((t.splitOn " ").getLastD "")).toList
+  match axis with
+  | "op" => s "op" | "mode" => s "mode" | "codec" => s "codec"
+  | "n" => ((c.getObjValD "n").getInt?.toOption.map toString).toList
+  | "month" => texts.head?.toList.map fun t => ((t.drop 5).take 2).toString
+  | "date" => texts.head?.toList
+  | "args" => [", ".intercalate texts]
+  | "unit" => unit
+  | "minor" => unit.filterMap minorOf
+  | "levels" => match c.getObjValD "levels" with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
+  | _ => []
+
+/-- A named set, or a literal list. -/
+def setOf (named : String → Option (List String)) (j : Json) : Option (List String) :=
+  match j with
+  | .str n => named n
+  | _ => some (strs j)
+
 def cell (s : String) : String := (s.replace "|" "\\|").replace "\n" " "
 
 def domains : List String := ["mathematics", "physics", "economics", "computer science"]
@@ -302,6 +331,47 @@ def main (args : List String) : IO UInt32 := do
       let gtext := str ((gen.getObjValD "classes").getObjValD cl) "generator"
       let words := ((gtext.replace "," " ").splitOn " ").map fun w => (w.replace "(" "").replace ")" ""
       if !words.contains (str f "name") then drift := drift.push s!"family {str f "name"}: its class {cl} does not name it as its generator"
+
+  -- a claim of a whole set is a proposition, checked: each class or family text saying every, each or all states, in
+  -- `every`, the axes it covers and the sets it covers on them, and its cases (a family: its varied values) show them
+  let codecsJ ← readJson (spec / "codecs.json")
+  let validCodecs := match codecsJ with
+    | .obj m => m.toList.filterMap fun (p : String × Json) =>
+        if (p.2.getObjValAs? Bool "valid").toOption.getD true then some p.1 else none
+    | _ => []
+  let currJ := (← readJson (spec / "vocabulary" / "currencies.json")).getObjValD "currencies"
+  let minorOf (u : String) : Option String := ((currJ.getObjValD u).getObjValD "minor").getNat?.toOption.map toString
+  let minors := match currJ with
+    | .obj m => (m.toList.filterMap fun (p : String × Json) => (p.2.getObjValD "minor").getNat?.toOption.map toString).eraseDups
+    | _ => []
+  let named (n : String) : Option (List String) := match n with
+    | "modes" => some Spec.modes | "codecs.valid" => some validCodecs | "minor-units" => some minors
+    | "months" => some ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
+    | _ => none
+  let check (who text : String) (props : Json) (seen : String → List String) : Array String := Id.run do
+    let ps := (props.getArr?.toOption.getD #[]).toList
+    let mut out : Array String := #[]
+    if claimsWhole text && ps.isEmpty then
+      out := out.push s!"{who}: claims a whole set (every, each, all) with no proposition in `every`"
+    for p in ps do
+      let axis := str p "of"
+      match setOf named (p.getObjValD "includes") with
+      | none => out := out.push s!"{who}: no set named {(p.getObjValD "includes").compress}"
+      | some want =>
+        if want.isEmpty then out := out.push s!"{who}: an empty set on {axis}"
+        let got := seen axis
+        let missing := want.filter (fun w => !got.contains w)
+        if !missing.isEmpty then
+          out := out.push s!"{who}: claims every {axis} of {(p.getObjValD "includes").compress}, missing {missing}"
+    out
+  if let .obj cls := gen.getObjValD "classes" then
+    for (k, v) in cls.toList do
+      let mine := cases.toList.filter fun c => (strs (c.getObjValD "features")).contains s!"class:{k}"
+      drift := drift ++ check s!"class {k}" (str v "varies") (v.getObjValD "every")
+        (fun axis => (mine.flatMap fun c => shows minorOf c axis).eraseDups)
+  for f in families do
+    drift := drift ++ check s!"family {str f "name"}" (str f "covers") (f.getObjValD "every")
+      (fun axis => if axis == "op" then [str f "op"] else strs ((f.getObjValD "vary").getObjValD axis))
   if let .obj cls := gen.getObjValD "classes" then
     for (k, v) in cls.toList do
       let gtext := str v "generator"

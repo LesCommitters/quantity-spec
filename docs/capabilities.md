@@ -69,7 +69,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 
 | Class | Varies | Generator | Tests | Cases |
 | --- | --- | --- | --- | --- |
-| `affine-combinations` | point and difference in every position of every operation (point+difference, point-point, point+point, difference-point) | families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply, temperature-scales | 12 | 396 |
+| `affine-combinations` | point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, multiply; temperature scales converted | families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply, temperature-scales | 12 | 396 |
 | `allocation-ties` | allocations whose remainders tie, ratios permuted, and the apportionment paradoxes (Alabama, quota rule) | anchors (Alabama, Hare quota, RubyMoney) | 4 | 0 |
 | `calendar-leap-years` | the end of February in years divisible by 4, 100 and 400 | families calendar-leap-years | 2 | 7 |
 | `calendar-month-ends` | the last day of every month plus months, across leap and common years and centuries | families calendar-month-ends | 2 | 96 |
@@ -79,31 +79,31 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 | `complex-modulus` | Pythagorean and non-Pythagorean parts | family complex-modulus | 3 | 24 |
 | `complex-order` | order and equality against complex and real values | family complex-order | 3 | 696 |
 | `connectives` | and, or in the three logics over true, false and refused operands | family connectives | 17 | 135 |
-| `cost` | each operation at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent | families cost-sum, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round | 3 | 24 |
+| `cost` | each of sum, compare, normalise, multiply, divide and round at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent | families cost-sum, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round | 3 | 24 |
 | `currency-dimensions` | currencies mixed in every binary operation (sum, subtract, compare, ratio, multiply, divide); rates as quantities | families currency-dimensions, currency-dimensions-subtract, currency-dimensions-compare, currency-dimensions-ratio, currency-dimensions-multiply, currency-dimensions-divide | 2 | 1363 |
-| `defining-constants` | each defining constant in products and quotients that give its defining relation (E = hν, k·T, e·V in eV, N_A · 1 mol) | the tests, each orbited: every plain operand rewritten in other units of its dimension | 10 | 0 |
+| `defining-constants` | each of the seven defining constants ([Δν_Cs], [c], [h], [e], [k], [N_A], [K_cd]) in products and quotients that give its defining relation (E = hν, k·T, e·V in eV, N_A · 1 mol) | the tests, each orbited: every plain operand rewritten in other units of its dimension | 10 | 0 |
 | `degenerate-sums` | sums of nothing, of zeros of different dimensions, with and without a unit | families degenerate-sums | 3 | 5 |
-| `factor-exactness` | each exact factor of a non-SI unit (SI Brochure Table 8, UCUM) normalised and compared with its SI value | the tests, each orbited: every plain operand rewritten in other units of its dimension | 8 | 0 |
+| `factor-exactness` | exact factors of non-SI units (SI Brochure Table 8, UCUM), as captured in the tests, normalised and compared with their SI values | the tests, each orbited: every plain operand rewritten in other units of its dimension | 8 | 0 |
 | `kind-pairs` | pairs of symbols sharing a dimension but not a kind (Gy and Sv, Hz and Bq, lm and cd), under the binary same-kind operations: sum, subtract, compare, min, max, ratio | families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio | 14 | 4931 |
-| `laws-at-zero` | each law instantiated at a zero, a tie and a value crossing zero (spec/laws.json) | spec/laws.json (zero, tie and crossing instances) | 1 | 0 |
+| `laws-at-zero` | the laws instantiated at a zero divisor, a tie (2.5 m on 1 m) and values crossing zero (−3.5 m, −0.5 m), as far as a law's conditions admit them (spec/laws.json, instances marked `at`) | spec/laws.json (zero, tie and crossing instances) | 1 | 198 |
 | `level-algebra` | level and gain in every position of sum, subtract and convert; references changed | families level-algebra, level-algebra-subtract | 7 | 51 |
 | `level-combination` | incoherent sums, differences and means of levels, rounded at growing scales | families level-combination, level-difference, level-mean | 3 | 108 |
 | `level-exactness` | levels of ratios that are powers of ten (exact) and not (irrational), power and root-power | families level-exactness | 10 | 42 |
-| `malformed-input` | each parameter misspelled, missing, of the wrong type | families malformed-modes, malformed-units, malformed-amounts | 12 | 28 |
+| `malformed-input` | parameters misspelled, missing or of the wrong type: modes (round), units and amounts (normalise, sum) | families malformed-modes, malformed-units, malformed-amounts | 12 | 28 |
 | `minor-units` | every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties included | families minor-units | 2 | 3876 |
 | `non-decimal-quotients` | quotients, ratios and conversions whose exact value has a prime factor coprime to 10 in its denominator (the coprime class of split), under every level | families denominator-classes, denominator-classes-converted | 6 | 503 |
-| `normalisation` | every class of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from every operation, so a broken reader is diagnosed once | families normalisation, normalisation-symbolic, unit-notation | 13 | 2502 |
+| `normalisation` | the classes of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from the operations, so a broken reader is diagnosed once | families normalisation, normalisation-symbolic, unit-notation | 13 | 2502 |
 | `notation-not-precision` | the same value written with trailing zeros and other digit counts | families notation-not-precision | 3 | 328 |
-| `powers-at-zero` | zero to every exponent, and expressions where a zero factor meets an inverse | families powers-at-zero | 2 | 288 |
+| `powers-at-zero` | zero and one to every small exponent (−2 to 2), and expressions where a zero factor meets an inverse | families powers-at-zero | 2 | 288 |
 | `predicates` | less across values and dimensions | family connectives (its operands) | 5 | 0 |
 | `products` | three factors, two of one dimension in different units: zero, one, a negative, a fraction, a prefix | family products | 5 | 1007 |
-| `range` | magnitudes at and beyond the range every implementation holds exactly (spec/seeds/boundaries.json) | spec/seeds/boundaries.json and the limits | 2 | 0 |
+| `range` | magnitudes at and beyond the range an implementation must hold exactly (spec/seeds/boundaries.json) | spec/seeds/boundaries.json and the limits | 2 | 0 |
 | `rational-roots` | rational powers of perfect powers, of non-powers (irrational), of negatives with even roots, with rational dimensions | families rational-roots | 4 | 411 |
 | `reason-pairs` | pairs of reasons made to apply at once, the outcome the first in the order: a dimension mismatch with a zero divisor (generated), a zero parameter with another (captured as tests) | families reason-pairs, reason-pairs-rounded | 5 | 606 |
 | `round-trips` | every valid codec writing a value and reading it back, the value unchanged; an observer codec may refuse | family round-trips | 1 | 4617 |
 | `rounding-symmetries` | the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json) | spec/laws.json (rounding laws by mode) | 1 | 0 |
 | `rounding-ties` | values exactly on a half quantum, at even and odd neighbours, both signs, under every mode | families rounding-branches | 3 | 2912 |
-| `sequences` | random command sequences on each model, balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step | spec/seeds/sequences.json (model-based testing) | 7 | 60 |
+| `sequences` | random command sequences on the ledger and accumulator models, balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step | spec/seeds/sequences.json (model-based testing) | 7 | 60 |
 | `statistics` | the four statistics of three lengths | family statistics | 12 | 3278 |
 | `symbolic-arithmetic` | sums, quotients and rational functions in π; cancellations of π | families symbolic-arithmetic-sum, symbolic-arithmetic-subtract, symbolic-arithmetic-divide, symbolic-arithmetic-multiply | 7 | 271 |
 | `symbolic-equality` | values of ℚ(π) equal by different writings (degrees, radians, fractions of π) | families symbolic-equality | 5 | 24 |
@@ -111,7 +111,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 | `symbolic-rounding` | values of ℚ(π) rounded at growing scales | families symbolic-rounding | 2 | 767 |
 | `writing-as-given` | results written in an operand's unit, decimal and not | families writing-as-given | 2 | 8 |
 | `writing-compact` | values across prefix boundaries (1, 999, 1000, 0.001 and beyond), given in several prefixed units (the writing depends on the value only) | families writing-compact | 7 | 723 |
-| `zero-parameters` | each operation's parameters at zero and empty (quanta, ratios, parts, modes) | families zero-parameters, zero-parameters-split | 4 | 292 |
+| `zero-parameters` | the parameters of allocate, round and split at zero and empty (quanta, ratios, parts, modes) | families zero-parameters, zero-parameters-split | 4 | 292 |
 
 A class counting no case is generated by laws, boundaries, anchors or another class's operands, which carry no class feature; its generator says which.
 

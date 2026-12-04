@@ -342,4 +342,12 @@ stamped as reviewed at 0.2.4: the restamps at each version had not been rereadin
 naming another version. D10's "ten operations" are nine (add, subtract, multiply, divide, compare, max, min, quantize,
 power).
 
+## D37. A claim of every is a proposition
+
+Each review found prose claiming a whole set where the generator produced a part. Such a claim is now data: a class or
+family that says every, each or all lists, in `every`, the axis and the set it covers, and lake exe docs refuses it
+unless the cases show every member. The check found one claim false at once (laws-at-zero, one case of the many it
+described), fixed by tagging, not by rewording. What it cannot see: a claim of every in free prose (README, docs/),
+and a set chosen too small for its text; those remain for review.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

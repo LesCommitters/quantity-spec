@@ -6,20 +6,63 @@
       "generator": "families reason-pairs, reason-pairs-rounded"
     },
     "zero-parameters": {
-      "varies": "each operation's parameters at zero and empty (quanta, ratios, parts, modes)",
-      "generator": "families zero-parameters, zero-parameters-split"
+      "varies": "the parameters of allocate, round and split at zero and empty (quanta, ratios, parts, modes)",
+      "generator": "families zero-parameters, zero-parameters-split",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "allocate",
+            "round",
+            "split"
+          ]
+        }
+      ]
     },
     "malformed-input": {
-      "varies": "each parameter misspelled, missing, of the wrong type",
-      "generator": "families malformed-modes, malformed-units, malformed-amounts"
+      "varies": "parameters misspelled, missing or of the wrong type: modes (round), units and amounts (normalise, sum)",
+      "generator": "families malformed-modes, malformed-units, malformed-amounts",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "normalise",
+            "round",
+            "sum"
+          ]
+        }
+      ]
     },
     "non-decimal-quotients": {
       "varies": "quotients, ratios and conversions whose exact value has a prime factor coprime to 10 in its denominator (the coprime class of split), under every level",
-      "generator": "families denominator-classes, denominator-classes-converted"
+      "generator": "families denominator-classes, denominator-classes-converted",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "divide",
+            "ratio",
+            "convert"
+          ]
+        },
+        {
+          "of": "levels",
+          "includes": [
+            "decimal-amounts",
+            "decimal-in-base"
+          ]
+        }
+      ]
     },
     "rounding-ties": {
       "varies": "values exactly on a half quantum, at even and odd neighbours, both signs, under every mode",
-      "generator": "families rounding-branches"
+      "generator": "families rounding-branches",
+      "every": [
+        {
+          "of": "mode",
+          "includes": "modes"
+        }
+      ]
     },
     "rounding-symmetries": {
       "varies": "the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json)",
@@ -30,11 +73,23 @@
       "generator": "anchors (Alabama, Hare quota, RubyMoney)"
     },
     "powers-at-zero": {
-      "varies": "zero to every exponent, and expressions where a zero factor meets an inverse",
-      "generator": "families powers-at-zero"
+      "varies": "zero and one to every small exponent (−2 to 2), and expressions where a zero factor meets an inverse",
+      "generator": "families powers-at-zero",
+      "every": [
+        {
+          "of": "n",
+          "includes": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      ]
     },
     "range": {
-      "varies": "magnitudes at and beyond the range every implementation holds exactly (spec/seeds/boundaries.json)",
+      "varies": "magnitudes at and beyond the range an implementation must hold exactly (spec/seeds/boundaries.json)",
       "generator": "spec/seeds/boundaries.json and the limits"
     },
     "degenerate-sums": {
@@ -42,7 +97,7 @@
       "generator": "families degenerate-sums"
     },
     "laws-at-zero": {
-      "varies": "each law instantiated at a zero, a tie and a value crossing zero (spec/laws.json)",
+      "varies": "the laws instantiated at a zero divisor, a tie (2.5 m on 1 m) and values crossing zero (−3.5 m, −0.5 m), as far as a law's conditions admit them (spec/laws.json, instances marked `at`)",
       "generator": "spec/laws.json (zero, tie and crossing instances)"
     },
     "kind-pairs": {
@@ -50,8 +105,29 @@
       "generator": "families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio"
     },
     "affine-combinations": {
-      "varies": "point and difference in every position of every operation (point+difference, point-point, point+point, difference-point)",
-      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply, temperature-scales"
+      "varies": "point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, multiply; temperature scales converted",
+      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply, temperature-scales",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sum",
+            "subtract",
+            "compare",
+            "min",
+            "multiply"
+          ]
+        },
+        {
+          "of": "args",
+          "includes": [
+            "20 °C, 5 K",
+            "5 K, 20 °C",
+            "20 °C, 20 °C",
+            "5 K, 5 K"
+          ]
+        }
+      ]
     },
     "notation-not-precision": {
       "varies": "the same value written with trailing zeros and other digit counts",
@@ -83,7 +159,26 @@
     },
     "level-algebra": {
       "varies": "level and gain in every position of sum, subtract and convert; references changed",
-      "generator": "families level-algebra, level-algebra-subtract"
+      "generator": "families level-algebra, level-algebra-subtract",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sum",
+            "subtract",
+            "convert"
+          ]
+        },
+        {
+          "of": "args",
+          "includes": [
+            "30 dBm, 3 dB",
+            "3 dB, 30 dBm",
+            "30 dBm, 30 dBm",
+            "3 dB, 3 dB"
+          ]
+        }
+      ]
     },
     "level-combination": {
       "varies": "incoherent sums, differences and means of levels, rounded at growing scales",
@@ -91,15 +186,53 @@
     },
     "currency-dimensions": {
       "varies": "currencies mixed in every binary operation (sum, subtract, compare, ratio, multiply, divide); rates as quantities",
-      "generator": "families currency-dimensions, currency-dimensions-subtract, currency-dimensions-compare, currency-dimensions-ratio, currency-dimensions-multiply, currency-dimensions-divide"
+      "generator": "families currency-dimensions, currency-dimensions-subtract, currency-dimensions-compare, currency-dimensions-ratio, currency-dimensions-multiply, currency-dimensions-divide",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sum",
+            "subtract",
+            "compare",
+            "ratio",
+            "multiply",
+            "divide"
+          ]
+        }
+      ]
     },
     "minor-units": {
       "varies": "every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties included",
-      "generator": "families minor-units"
+      "generator": "families minor-units",
+      "every": [
+        {
+          "of": "minor",
+          "includes": "minor-units"
+        },
+        {
+          "of": "mode",
+          "includes": "modes"
+        }
+      ]
     },
     "calendar-month-ends": {
       "varies": "the last day of every month plus months, across leap and common years and centuries",
-      "generator": "families calendar-month-ends"
+      "generator": "families calendar-month-ends",
+      "every": [
+        {
+          "of": "month",
+          "includes": "months"
+        },
+        {
+          "of": "date",
+          "includes": [
+            "2024-02-29",
+            "2023-02-28",
+            "1900-01-31",
+            "2000-01-31"
+          ]
+        }
+      ]
     },
     "calendar-leap-years": {
       "varies": "the end of February in years divisible by 4, 100 and 400",
@@ -118,16 +251,37 @@
       "generator": "families writing-as-given"
     },
     "normalisation": {
-      "varies": "every class of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from every operation, so a broken reader is diagnosed once",
+      "varies": "the classes of writing of a value read alone (digits, exponents, fractions, signs and zero, prefixed and compound symbols, powers, π): the value map tested apart from the operations, so a broken reader is diagnosed once",
       "generator": "families normalisation, normalisation-symbolic, unit-notation"
     },
     "cost": {
-      "varies": "each operation at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent",
-      "generator": "families cost-sum, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round"
+      "varies": "each of sum, compare, normalise, multiply, divide and round at doubling digit counts (1000 to 8000), the operands deterministic digits: a runner fits the growth exponent",
+      "generator": "families cost-sum, cost-compare, cost-normalise, cost-multiply, cost-divide, cost-round",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sum",
+            "compare",
+            "normalise",
+            "multiply",
+            "divide",
+            "round"
+          ]
+        }
+      ]
     },
     "sequences": {
-      "varies": "random command sequences on each model, balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step",
-      "generator": "spec/seeds/sequences.json (model-based testing)"
+      "varies": "random command sequences on the ledger and accumulator models, balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step",
+      "generator": "spec/seeds/sequences.json (model-based testing)",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sequence"
+          ]
+        }
+      ]
     },
     "products": {
       "varies": "three factors, two of one dimension in different units: zero, one, a negative, a fraction, a prefix",
@@ -162,16 +316,36 @@
       "generator": "family connectives"
     },
     "defining-constants": {
-      "varies": "each defining constant in products and quotients that give its defining relation (E = hν, k·T, e·V in eV, N_A · 1 mol)",
-      "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
+      "varies": "each of the seven defining constants ([Δν_Cs], [c], [h], [e], [k], [N_A], [K_cd]) in products and quotients that give its defining relation (E = hν, k·T, e·V in eV, N_A · 1 mol)",
+      "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension",
+      "every": [
+        {
+          "of": "unit",
+          "includes": [
+            "[Δν_Cs]",
+            "[c]",
+            "[h]",
+            "[e]",
+            "[k]",
+            "[N_A]",
+            "[K_cd]"
+          ]
+        }
+      ]
     },
     "factor-exactness": {
-      "varies": "each exact factor of a non-SI unit (SI Brochure Table 8, UCUM) normalised and compared with its SI value",
+      "varies": "exact factors of non-SI units (SI Brochure Table 8, UCUM), as captured in the tests, normalised and compared with their SI values",
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
     },
     "round-trips": {
       "varies": "every valid codec writing a value and reading it back, the value unchanged; an observer codec may refuse",
-      "generator": "family round-trips"
+      "generator": "family round-trips",
+      "every": [
+        {
+          "of": "codec",
+          "includes": "codecs.valid"
+        }
+      ]
     }
   }
 }

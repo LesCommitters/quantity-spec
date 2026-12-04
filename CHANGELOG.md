@@ -3,6 +3,20 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.3.1
+
+A patch: no outcome, level or case changed; law cases gained a class tag.
+
+- Claims of a whole set are propositions, checked. A class or family text saying every, each or all states, in
+  `every`, the axes it covers (operation, mode, codec, exponent, month, date, arguments, unit, minor unit, levels) and
+  the set on each (a list, or `modes`, `codecs.valid`, `minor-units`, `months`, read from the specification); the
+  class's cases, or the family's varied values, must show every member. 26 propositions now hold; texts that could not
+  be stated so were made exact instead (factor-exactness, normalisation, range, writing-compact, reason-pairs).
+- CI: tools/check.sh on every push and pull request, and weekly (.github/workflows/check.yml); the append-only
+  checks compare with the state before the push (CHECK_BASE), not with the pushed commit itself.
+- laws-at-zero held one case: the law instances at a zero divisor, a tie and crossing zero are marked `at` in
+  spec/laws.json and their 199 cases carry the class.
+
 ## 0.3.0
 
 A minor version: one accepted outcome changed. A ratio is a quotient, so at the level `decimal-in-base` a ratio with
@@ -121,4 +135,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.3.0, content e2a4a913fcd6c8bd -->
+<!-- reviewed at spec 0.3.1, content 5eea9ecbcaf60698 -->

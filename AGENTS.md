@@ -33,13 +33,20 @@ review, or a user's report):
 4. If the case shows a gap rather than one bug (a kind of value no seed covers, a generator missing from
    [`spec/groups.json`](spec/groups.json)), propose the seed or the generator too.
 5. Run [`tools/check.sh`](tools/check.sh) (or install the pre-push hook once, `tools/install-hooks.sh`, which runs
-   cairn and then it before every push), then open a pull request that says which implementation broke and how.
+   cairn and then it before every push; CI runs it too, on every push and pull request and weekly,
+   [`.github/workflows/check.yml`](.github/workflows/check.yml)), then open a pull request that says which implementation broke and how.
 
 Every prose file but the generated capabilities page ends with a stamp: a review stamp (the version it was reviewed
 at and a fingerprint of its text), or a dated-record mark (the decisions log, append-only; the spike, frozen). After
 editing a prose file, or when [spec/version.json](spec/version.json) moves, reread it, then sign it off with `lake exe docs --restamp
 <file>`, and record what its links point at with `npx @sledorze/cairn@0.14.0 check --refs --stamp`;
 [`tools/check.sh`](tools/check.sh) fails until each is. [docs/decisions.md](docs/decisions.md) only grows: add entries, never rewrite them.
+
+Data that claims a whole set proves it. A generation class (spec/findings/generation.json) or family
+(spec/seeds/families.json) whose text says every, each or all lists in `every` what it covers: `{"of": <axis>,
+"includes": <set>}`, the axis one of op, mode, codec, n, month, date, args, unit, minor, levels, the set a list or
+one the specification defines (modes, codecs.valid, minor-units, months); `lake exe docs` fails until the cases show
+every member. Prefer making the claim true to rewording it (docs/decisions.md, D37).
 
 ## Anchors: known results from the field
 
@@ -57,4 +64,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.3.0, content 68915dea2df32c80 -->
+<!-- reviewed at spec 0.3.1, content 1b0513f6e32fa515 -->

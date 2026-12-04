@@ -534,7 +534,8 @@ def main (args : List String) : IO UInt32 := do
   let laws ← readJson (spec / "laws.json")
   for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do
     let .obj kv := inst | throw (IO.userError "an instance is not an object")
-    let vars := kv.toList.map fun (k, v) => (k, (v.getStr?.toOption).getD "")
+    let vars := (kv.toList.filter (·.1 != "at")).map fun (k, v) => (k, (v.getStr?.toOption).getD "")
+    let edge : List String := if (kv.get? "at").isSome then ["class:laws-at-zero"] else []
     for law in ← ok "laws" ((laws.getObjValD "laws").getArr?) do
       -- conditions: `x~z` the same dimension, `v≠0` non-zero, `v>0` positive
       let conds : List String := match law.getObjValD "requires" with
@@ -561,7 +562,7 @@ def main (args : List String) : IO UInt32 := do
         if let some f := first then
           if e != f then throw (IO.userError s!"law fails: {name}, side {i + 1}: {e.compress}, side 1 {f.compress}")
         else first := some e
-        out := out.push (withFields c [("expect", e), ("features", features "sumAll" ["composition"])])
+        out := out.push (withFields c [("expect", e), ("features", features "sumAll" (["composition"] ++ edge))])
   -- limits: a value or out-of-range, alike in each group of writings
   for g in ← readLines (spec / "seeds" / "limits.jsonl") do
     let about := (str? g "about").getD ""

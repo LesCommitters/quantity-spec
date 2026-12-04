@@ -44,15 +44,17 @@ shasum -a 256 -c spec/vendored.sha256 >/dev/null 2>&1 || { echo "a vendored file
 # links, heading anchors and what links point at (cairn, pinned); Node is required, never skipped
 command -v npx >/dev/null || { echo "Node (npx) is required: cairn checks the links and what they point at"; exit 1; }
 npx -y @sledorze/cairn@0.14.0 check --refs >out/cairn.log 2>&1 || { cat out/cairn.log; exit 1; }
-# the decisions log is append-only: the committed entries are a prefix of the current file
-if git rev-parse HEAD >/dev/null 2>&1; then
-  git show HEAD:docs/decisions.md | sed '/^<!-- dated record/,$d' > out/decisions.head
+# the decisions log is append-only: the committed entries are a prefix of the current file. The base is HEAD (before a
+# commit, the hook), or CHECK_BASE (in CI, the commit before the push or the pull request's base)
+base=${CHECK_BASE:-HEAD}
+if git rev-parse "$base" >/dev/null 2>&1; then
+  git show "$base:docs/decisions.md" | sed '/^<!-- dated record/,$d' > out/decisions.head
   head -c "$(wc -c < out/decisions.head | tr -d ' ')" docs/decisions.md | cmp -s - out/decisions.head || { echo "docs/decisions.md: a committed entry was changed; the log only grows"; exit 1; }
 fi
 # regressions and anchors are append-only: none of the committed ones may disappear or change
-if git rev-parse HEAD >/dev/null 2>&1; then
+if git rev-parse "$base" >/dev/null 2>&1; then
   for f in spec/regressions/operations.jsonl spec/anchors/operations.jsonl; do
-    git show "HEAD:$f" 2>/dev/null | while IFS= read -r line; do
+    git show "$base:$f" 2>/dev/null | while IFS= read -r line; do
       [ -z "$line" ] && continue
       grep -qxF "$line" "$f" || { echo "$f: an entry was removed or changed: $line"; exit 1; }
     done
