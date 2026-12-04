@@ -4,6 +4,7 @@ By dependency, not by story:
 
 1. **The specification as data** (`spec/`): structure, groups, operations with equivariance and laws, choices,
    extensions, with schemas. units-golden's `groups.json`, `choices.json` and features are drafts of it.
+   Its bindings are generated from the start (TypeScript, Lean, Python), checked by round trip to the canonical JSON.
 2. **The profile**: schema, URI, validation, explanation, and the suite cut by profile.
 3. **The oracle**: the Lean definitions of layers 1–3, the laws proven, emitting seed outcomes; it replaces
    `tools/operations.py`.
