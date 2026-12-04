@@ -21,3 +21,5 @@ Search summaries and recollection; to be confirmed against the sources before ci
 - **Richardson (1968)**: undecidability of equality for expressions with π, exp, sin (D3, D5).
 - **Profiles and features**: W3C Content Negotiation by Profile; Delta Lake reader and writer features; ext4 feature
   classes; Avro schema resolution; FHIR `meta.profile`; BIPM D-SI.
+
+<!-- reviewed at spec 0.2.1 -->

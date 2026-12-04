@@ -27,3 +27,5 @@ A stored quantity, or an envelope around many, carries:
 - The negative example: decNumber's context (precision, rounding, exponent range) is never stored with the value.
 
 No unit standard found records the unit-system version on each stored value: this is new.
+
+<!-- reviewed at spec 0.2.1 -->

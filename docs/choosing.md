@@ -57,3 +57,5 @@ Among the representations left, the choice is cost.
 
 Static and dynamic dimensions must refuse the same operations: the types are one more representation, and their
 refusals are checked against the suite's `refused` cases.
+
+<!-- reviewed at spec 0.2.1 -->

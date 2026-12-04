@@ -265,3 +265,12 @@ schemas, the spec files, the profiles and the tools, must now exist (`../` relat
 shell variables and another repository's files excepted). docs/decisions.md is a log: each entry true when taken,
 later ones amending earlier ones. docs/build-plan.md gives each step's status at the current version.
 
+## D29. Prose reviewed at every version
+
+Facts in data have one source or a check; prose can turn false without naming anything a rule can read. Every prose
+file now carries the version it was last reviewed at (`<!-- reviewed at spec 0.2.1 -->`), or says it is a dated
+record (this log, the spike, the changelog). When spec/version.json moves, every prose file not restamped is drift,
+so `tools/check.sh` fails until each is reviewed against the new version and restamped: no version ships with prose
+nobody reread.
+
+<!-- dated record: true when written, amended by later entries, never rewritten -->

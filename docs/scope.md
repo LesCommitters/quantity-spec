@@ -32,3 +32,5 @@ in is below, as it stands at spec 0.2.1; the full list of capabilities, with the
   stated on values, never on writings.
 - **Versions**: specification, vocabulary, profile.
 - **Adequacy**: mutation score and generator coverage.
+
+<!-- reviewed at spec 0.2.1 -->

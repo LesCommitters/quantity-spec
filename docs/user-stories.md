@@ -70,3 +70,5 @@ engineer**, an **accountant**, an **analyst**.
     a library's growth measured against that bound. *Served by:* `cost`.
 26. As a library implementer, I want each capability's tests, sources and levels on one page, current with the spec.
     *Served by:* docs/capabilities.md, built by `lake exe docs` and checked by tools/check.sh.
+
+<!-- reviewed at spec 0.2.1 -->

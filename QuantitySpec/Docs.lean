@@ -230,6 +230,19 @@ def main (args : List String) : IO UInt32 := do
         if (next.splitOn "(in units-golden)").length > 1 then continue
         let p : System.FilePath := if tok.startsWith "../" || tok.startsWith "./" then (f.parent.getD ".") / tok else tok
         if !(← p.pathExists) then drift := drift.push s!"{f}: no such path {tok}"
+  -- prose is reviewed at each version: every prose file carries the version it was last reviewed at, or says it is a
+  -- dated record; a version the prose has not been reviewed at is drift
+  let mut prose : Array System.FilePath := #["README.md", "AGENTS.md", "llms.txt", "CHANGELOG.md"]
+  for e in ← System.FilePath.readDir "docs" do
+    if e.fileName.endsWith ".md" && e.fileName != "capabilities.md" then prose := prose.push e.path
+  for f in prose do
+    let t ← IO.FS.readFile f
+    if (t.splitOn "<!-- dated record").length > 1 then continue
+    match (t.splitOn "<!-- reviewed at spec ").drop 1 |>.head? with
+    | none => drift := drift.push s!"{f}: no review stamp (<!-- reviewed at spec {version} -->) and not a dated record"
+    | some rest =>
+      let v := (rest.splitOn " -->").headD ""
+      if v != version then drift := drift.push s!"{f}: reviewed at spec {v}, the spec is {version}: review it, then restamp"
   for d in drift.toList.take 20 do IO.eprintln s!"drift: {d}"
   if drift.size > 20 then IO.eprintln s!"drift: … {drift.size - 20} more"
   return (if drift.isEmpty then 0 else 1)

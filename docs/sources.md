@@ -34,3 +34,5 @@ and [Δν_Cs] are not UCUM symbols: the spec's own, in UCUM's bracket style.
 Not usable: OpenStax textbooks forbid ingestion by language models in their terms, so none is quoted. The IEC
 Electropedia and the Feynman Lectures refuse automated requests; impedance in series and parallel rests on
 Steinmetz, who introduced the complex method, and its algebra on DLMF §1.9.
+
+<!-- reviewed at spec 0.2.1 -->

@@ -31,3 +31,5 @@ Steps 1–5 on today's operations, with the historic bugs (failure-classes.md) r
 through the layered suite, in TypeScript and Lean, under two profiles (`quotients: exact`, `decimal-in-base`), with
 a small fraction of the 6,748 flat cases. Extensions then come one at a time, each with its feature, its cases and its
 refusals.
+
+<!-- reviewed at spec 0.2.1 -->

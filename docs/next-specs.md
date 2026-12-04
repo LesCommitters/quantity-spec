@@ -18,3 +18,5 @@ sources quoted verbatim, levels, tests written first, generated families.
 | Dated exchange rates and time zones | economics, calendars | data with validity intervals | later |
 
 Outside the theory, deliberately: measurement uncertainty and significant figures (values, not measurements).
+
+<!-- reviewed at spec 0.2.1 -->

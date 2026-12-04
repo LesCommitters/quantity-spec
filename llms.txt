@@ -16,3 +16,5 @@
 
 ## Background
 - [Failure classes](docs/failure-classes.md), [Decisions](docs/decisions.md), [Persistence](docs/persistence.md), [Sources](docs/sources.md), [Next specifications](docs/next-specs.md)
+
+<!-- reviewed at spec 0.2.1 -->

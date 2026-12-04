@@ -33,6 +33,9 @@ review, or a user's report):
    `spec/groups.json`), propose the seed or the generator too.
 5. Run `tools/check.sh`, then open a pull request that says which implementation broke and how.
 
+When a change moves spec/version.json, reread every prose file against the new version and restamp it
+(`<!-- reviewed at spec X -->`); `tools/check.sh` fails until each is.
+
 ## Anchors: known results from the field
 
 The oracle's expectations are only as good as the oracle. Anchors keep it honest (docs/decisions.md, D10).
@@ -48,3 +51,5 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
+
+<!-- reviewed at spec 0.2.1 -->

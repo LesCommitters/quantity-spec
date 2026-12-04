@@ -61,3 +61,5 @@ Each was found in one of the two libraries and fixed; each is a mutant the suite
 6. zero with a huge raw exponent throwing (C4);
 7. quotient units whose size check counted the scale (C1, C4);
 8. unit definition checks before reduction (C1).
+
+<!-- reviewed at spec 0.2.1 -->
