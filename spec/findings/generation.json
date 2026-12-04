@@ -87,7 +87,7 @@
     },
     "level-combination": {
       "varies": "incoherent sums, differences and means of levels, rounded at growing scales",
-      "generator": "families level-combination"
+      "generator": "families level-combination, level-difference, level-mean"
     },
     "currency-dimensions": {
       "varies": "currencies mixed in every operation; rates as quantities",
@@ -130,7 +130,7 @@
       "generator": "spec/seeds/sequences.json (model-based testing)"
     },
     "products": {
-      "varies": "three factors of different dimensions: zero, one, a negative, a fraction, a prefix",
+      "varies": "three factors, two of one dimension in different units: zero, one, a negative, a fraction, a prefix",
       "generator": "family products"
     },
     "complex-arithmetic": {
@@ -166,7 +166,7 @@
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
     },
     "factor-exactness": {
-      "varies": "each exact factor of a non-SI unit (SI Brochure Table 8, UCUM) normalised and compared with its SI value",
+      "varies": "each exact factor of a non-SI unit (SI Brochure Table 8, NIST SP 811 Tables 9 and 10, UCUM) normalised and compared with its SI value",
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
     },
     "round-trips": {

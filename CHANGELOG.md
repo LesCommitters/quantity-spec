@@ -3,12 +3,30 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.2.3
+
+No outcome of a 0.2.2 case changed (checked case by case); found by a second independent review, of the data against
+itself and against its sources. One case renamed: C149's `about` now says what its case computes, `(1 m < 1 s) or
+(1 < 1 m ÷ 0 m), strict`.
+
+- Families that claim every rounding mode vary all ten (`minor-units`, `symbolic-rounding`); the differences and
+  means of levels have families of their own (`level-difference`, `level-mean`), as their class said.
+- The defining constant Δν_Cs has its test (C193): every defining constant is now tested.
+- Malformed tests spell their outcome `"malformed"`; C101 and C127 declare the levels the oracle gives them.
+- Corrected metadata: the generated flags of twenty tests, the source of F035–F037 (one id, not two joined), the
+  capability of F005, F016 and F031, the class of C071–C073, and the bar and the Gal cited to NIST SP 811 Tables 9
+  and 10 (the SI Brochure's Table 8 lists neither).
+- Sampled orbit variants are drawn per seed (from the profile's seed and the seed's name), so adding a seed no longer
+  redraws the others: this version redraws them once, under new names; from now on a seed's variants keep theirs.
+- Checks: a test's `generated` flag equals whether the suite holds its case from elsewhere; malformed tests are held
+  to the oracle's levels; a family claiming every mode varies every mode; every review row's source exists.
+
 ## 0.2.2
 
 No outcome of a 0.2.1 case changed (checked case by case); found by an independent review for drift.
 
 - One case per `about`, as the schema says: a case reached twice (a seed that is also a captured test) is one case
-  with its tags joined (42,446 cases became 42,337 in `exact`); two different cases under one name stop the build.
+  with its tags joined (109 duplicates merged in `exact`: 42,446 cases became 42,337, then 42,338 with C192); two different cases under one name stop the build.
 - The seventh defining constant, `[K_cd]` = 683 lm/W, in spec/vocabulary/constants.json, with its test (C192).
 - The schema: the never-generated `choice` field removed; `$id` is the file's name; `n`, `scale`, `unit` and `kind`
   name every operation that uses them.
@@ -68,4 +86,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.2.2, content b13a928325cd99d1 -->
+<!-- reviewed at spec 0.2.3, content 2e6cda559cbb612d -->

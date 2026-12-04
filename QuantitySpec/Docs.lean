@@ -165,11 +165,13 @@ def main (args : List String) : IO UInt32 := do
   let srcNames := match sources with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
   let classNames := match gen.getObjValD "classes" with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
   let srcsOf (k : String) : List String := strs ((capMap.get? k).getD Json.null |>.getObjValD "sources")
-  for t in tests do
+  for t in all do
     let id := str t "id"
     let k := str t "capability"
-    if !capNames.contains k then drift := drift.push s!"{id}: no capability {k}"
+    if !k.isEmpty && !capNames.contains k then drift := drift.push s!"{id}: no capability {k}"
     let s := str t "source"
+    -- a review row may have no source (a finding of a persona); a test always has one
+    if s.isEmpty && !(id.startsWith "C") then continue
     if !srcNames.contains s then drift := drift.push s!"{id}: no source {s}"
     else if capNames.contains k && !(srcsOf k).contains s then
       drift := drift.push s!"{id}: its source {s} is not among the sources of {k}"
@@ -242,6 +244,12 @@ def main (args : List String) : IO UInt32 := do
     if !exercised.contains o then drift := drift.push s!"schema: the operation {o} has no case"
   let families := ((← readJson (spec / "seeds" / "families.json")).getObjValD "families").getArr?.toOption.getD #[]
   let famNames := families.toList.map (str · "name")
+  -- a family that claims every mode varies every mode of the oracle
+  for f in families do
+    if ((str f "covers").splitOn "every mode").length > 1 then
+      let varied := strs ((f.getObjValD "vary").getObjValD "mode")
+      if !Spec.modes.all varied.contains then
+        drift := drift.push s!"family {str f "name"}: covers every mode, varies {varied}"
   for f in families do
     let cl := str f "class"
     if cl.isEmpty then drift := drift.push s!"family {str f "name"}: no class"

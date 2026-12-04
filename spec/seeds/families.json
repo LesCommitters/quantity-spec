@@ -476,10 +476,16 @@
           "2.675"
         ],
         "mode": [
-          "half-even",
-          "half-from-zero",
+          "ceil",
+          "floor",
           "to-zero",
-          "floor"
+          "from-zero",
+          "half-ceil",
+          "half-floor",
+          "half-to-zero",
+          "half-from-zero",
+          "half-even",
+          "half-odd"
         ]
       }
     },
@@ -587,9 +593,16 @@
           "12"
         ],
         "mode": [
-          "half-even",
+          "ceil",
           "floor",
-          "ceil"
+          "to-zero",
+          "from-zero",
+          "half-ceil",
+          "half-floor",
+          "half-to-zero",
+          "half-from-zero",
+          "half-even",
+          "half-odd"
         ]
       }
     },
@@ -723,6 +736,72 @@
         "mode": "half-even"
       },
       "about": "{a} dBW combined with {b} dBW to {s} decimals",
+      "vary": {
+        "a": [
+          "90",
+          "87",
+          "70",
+          "0"
+        ],
+        "b": [
+          "90",
+          "83",
+          "0"
+        ],
+        "s": [
+          "0",
+          "1",
+          "4"
+        ]
+      }
+    },
+    {
+      "name": "level-difference",
+      "class": "level-combination",
+      "covers": "incoherent differences of levels at growing scales, the background above, equal to and below the total",
+      "op": "levelDifferenceRounded",
+      "template": {
+        "args": [
+          "{a} dBW",
+          "{b} dBW"
+        ],
+        "scale": "#s",
+        "mode": "half-even"
+      },
+      "about": "{a} dBW less the {b} dBW background, incoherent, to {s} decimals",
+      "vary": {
+        "a": [
+          "90",
+          "87",
+          "70",
+          "0"
+        ],
+        "b": [
+          "90",
+          "83",
+          "0"
+        ],
+        "s": [
+          "0",
+          "1",
+          "4"
+        ]
+      }
+    },
+    {
+      "name": "level-mean",
+      "class": "level-combination",
+      "covers": "logarithmic means of levels at growing scales",
+      "op": "levelMeanRounded",
+      "template": {
+        "args": [
+          "{a} dBW",
+          "{b} dBW"
+        ],
+        "scale": "#s",
+        "mode": "half-even"
+      },
+      "about": "the logarithmic average of {a} dBW and {b} dBW, to {s} decimals",
       "vary": {
         "a": [
           "90",
@@ -1471,7 +1550,7 @@
     {
       "name": "products",
       "class": "products",
-      "covers": "Π over three factors of different dimensions: zero, one, a negative, a fraction, a prefix",
+      "covers": "Π over three factors, two lengths in different units (m and km) and a time: zero, one, a negative, a fraction, a prefix",
       "op": "product",
       "template": {
         "args": [

@@ -32,7 +32,8 @@ review, or a user's report):
    regression that no longer applies is still kept: it protects every future implementation.
 4. If the case shows a gap rather than one bug (a kind of value no seed covers, a generator missing from
    [`spec/groups.json`](spec/groups.json)), propose the seed or the generator too.
-5. Run [`tools/check.sh`](tools/check.sh), then open a pull request that says which implementation broke and how.
+5. Run [`tools/check.sh`](tools/check.sh) (or install the pre-push hook once, `tools/install-hooks.sh`, which runs
+   cairn and then it before every push), then open a pull request that says which implementation broke and how.
 
 Every prose file but the generated capabilities page ends with a stamp: a review stamp (the version it was reviewed
 at and a fingerprint of its text), or a dated-record mark (the decisions log, append-only; the spike, frozen). After
@@ -56,4 +57,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.2.2, content 55dc3575485472ff -->
+<!-- reviewed at spec 0.2.3, content 7ed83a55d269c381 -->

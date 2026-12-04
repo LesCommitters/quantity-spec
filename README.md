@@ -108,6 +108,7 @@ lake build
 tools/check.sh   # every profile generated twice, byte-identical, valid against the schema and as locked;
                  # the captured tests met; the capabilities page current, no drift; regressions append-only
 tools/release.sh # the release assets: gzipped suites and their SHA-256, matching suites.lock
+tools/install-hooks.sh # once per clone: pre-push runs cairn, then tools/check.sh (Node required)
 ```
 
 The oracle ([`QuantitySpec/Oracle.lean`](QuantitySpec/Oracle.lean)) evaluates any case on values; the generator ([`QuantitySpec/Generate.lean`](QuantitySpec/Generate.lean))
@@ -120,4 +121,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.2.2, content 3ca4c9f36e3696c9 -->
+<!-- reviewed at spec 0.2.3, content f29625b70934ee23 -->

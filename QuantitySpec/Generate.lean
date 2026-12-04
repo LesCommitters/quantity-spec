@@ -265,10 +265,13 @@ def main (args : List String) : IO UInt32 := do
       let malformed := str? r "kind" == some "malformed"
       -- the levels a test declares must be exactly those where the oracle's partial outcome differs
       let wantLevels := match r.getObjValD "levels" with | .obj kv => kv.toList | _ => []
-      let gotLevels := match got with | .ok o => levelsOf ctx.units c o | .error _ => []
+      let gotLevels := match got with
+        | .ok o => levelsOf ctx.units c o
+        | .error _ => if malformed then levelsOf ctx.units c (Json.str "malformed") else []
       let levelsMet := wantLevels.all (fun l => gotLevels.contains l) && gotLevels.all (fun l => wantLevels.contains l)
-      let isMet := if malformed then got.toOption.isNone else got.toOption == some (r.getObjValD "expect") && levelsMet
-      if !levelsMet && !malformed then
+      let isMet := if malformed then got.toOption.isNone && r.getObjValD "expect" == Json.str "malformed" && levelsMet
+        else got.toOption == some (r.getObjValD "expect") && levelsMet
+      if !levelsMet then
         IO.println s!"  levels {id}: declared {(Json.mkObj wantLevels).compress}, oracle {(Json.mkObj gotLevels).compress}"
       if isMet then met := met + 1; continue
       let gotText := match got with | .ok j => j.compress | .error e => s!"rejected ({e})"
@@ -415,7 +418,6 @@ def main (args : List String) : IO UInt32 := do
         fieldCases := fieldCases.push (withFields c [("expect", got), ("anchor", Json.str id),
           ("features", toJson ["operations", "anchors", s!"anchors:{(str? r "source").getD ""}"])])
   -- each seed with its expectation, then its orbit
-  let mut rng : Rng := ⟨ctx.seed⟩
   for s in seeds do
     if !selected ctx s then continue
     let op := (str? s "op").getD ""
@@ -435,8 +437,9 @@ def main (args : List String) : IO UInt32 := do
       (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue
     let mut seen : List (List Json) := [args]
-    let (els, rng') := elements ctx args.length rng
-    rng := rng'
+    -- each seed draws from its own stream, the profile's seed and the seed's name: adding a seed redraws no other
+    let named : UInt64 := about.toUTF8.foldl (fun h b => (h ^^^ b.toUInt64) * 0x100000001b3) 0xcbf29ce484222325
+    let (els, _) := elements ctx args.length ⟨ctx.seed ^^^ named⟩
     let mut variants : List (String × List String × List Json) := els.map fun (strategy, ts) =>
       (strategy, ts, (args.zip ts).map fun (a, t) => (inUnit ctx a t).getD a)
     variants := variants ++ [("digits", args.map fun _ => "zeros", args.map fun a => (trailingZeros a).getD a)]
@@ -586,6 +589,29 @@ def main (args : List String) : IO UInt32 := do
     | j => j
   let mut index : Std.HashMap String Nat := {}
   let mut merged : Array Json := #[]
+  -- the tests whose case the suite holds from elsewhere too (a seed, a family, a law, an anchor): `generated`
+  -- a case is its operation, arguments and parameters: its name, outcome and tags aside
+  let caseKey (c : Json) : String := match c with
+    | .obj kv => (Json.obj (["about", "expect", "features", "levels", "finding", "regression", "anchor", "group",
+        "orbit", "refusable"].foldl (fun m k => m.erase k) kv)).compress
+    | j => j.compress
+  let mut plain : Std.HashSet String := {}
+  let mut generatedIds : Std.HashSet String := {}
+  for c in out do
+    if (c.getObjVal? "finding").toOption.isNone then plain := plain.insert (caseKey c)
+  for c in out do
+    if let some fid := str? c "finding" then
+      if plain.contains (caseKey c) then generatedIds := generatedIds.insert fid
+  if (str? profile "profile").getD "" |>.splitOn ":exact:" |>.length |> (· > 1) then
+    let mut wrong : Array String := #[]
+    for f in ["review.jsonl", "capabilities.jsonl"] do
+      for r in ← readLines (spec / "findings" / f) do
+        if str? r "status" != some "binding" then continue
+        let id := (str? r "id").getD ""
+        let flag := ((r.getObjValD "generation").getObjValAs? Bool "generated").toOption.getD false
+        if flag != generatedIds.contains id then wrong := wrong.push s!"{id}={!flag}"
+    unless wrong.isEmpty do
+      throw (IO.userError s!"generation.generated, wrong for (id=the suite's answer): {" ".intercalate wrong.toList}")
   for c in out do
     let about := (str? c "about").getD ""
     match index.get? about with

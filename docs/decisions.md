@@ -300,4 +300,17 @@ docs`). Links, heading anchors and the content links point at are checked by @sl
 Node is now required by tools/check.sh, never skipped when missing, since a skipped check is invisible. File
 citations in prose became links so that cairn tracks them.
 
+## D33. A second independent review: the data against itself
+
+A reviewer recomputed 350 rows by hand and found no wrong outcome, but eight drifts in what the data says about
+itself: twenty `generated` flags wrong in both directions, two source ids joined in one string, tests filed under
+the wrong capability or class, families claiming every rounding mode and varying three or four, a class naming
+differences and means with only sums generated, Δν_Cs never tested, malformed outcomes spelled two ways, and the bar
+and the Gal cited to a table that lists neither (verified against NIST SP 811 chapter 5). Each claim of coverage was
+made true rather than cut (every mode, the level families, Δν_Cs); each flag a rule can derive is now checked against
+the suite (`generated`, by the case's operation, arguments and parameters, its name aside).
+Comparing with 0.2.2 showed every sampled orbit variant renamed: one stream served the whole profile, so a new seed
+redrew all later ones. Each seed now draws from its own stream; removing a family left all 4,236 other sampled
+cases of science-exact byte-identical.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
