@@ -3,6 +3,8 @@
 set -e
 cd "$(dirname "$0")/.."
 lake build generate >/dev/null
+# the decimal arithmetic testcases (anchors), fetched once and pinned by checksum, never committed
+[ -f .cache/gda/anchors.jsonl ] || tools/fetch-gda.sh >/dev/null
 mkdir -p out
 for p in profiles/*.json; do
   name=$(basename "$p" .json)

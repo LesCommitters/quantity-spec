@@ -100,7 +100,6 @@ Lean (toolchain in `lean-toolchain`), no dependencies:
 
 ```sh
 lake build
-tools/fetch-gda.sh   # once: the decimal arithmetic testcases, pinned by checksum, into .cache/ (never committed)
 ./.lake/build/bin/generate profiles/exact.json out/exact.jsonl
 tools/check.sh   # every profile generated twice, byte-identical, valid against the schema and as locked;
                  # the captured tests met; the capabilities page current, no drift; regressions append-only
