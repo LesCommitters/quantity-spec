@@ -213,6 +213,8 @@ def main (args : List String) : IO UInt32 := do
       combos := combos.flatMap fun combo => vs.toList.map fun v => combo ++ [(k, (v.getStr?.toOption).getD "")]
     for combo in combos do
       let t := substitute combo (f.getObjValD "template")
+      -- a combination whose arguments have no writing is not a case
+      if ((← ok "args" ((t.getObjValD "args").getArr?)).toList.mapM (value units)).toOption.isNone then continue
       let about := substitute combo (f.getObjValD "about")
       if let some r := rep? then fromRep := fromRep.insert ((about.getStr?.toOption).getD "") r
       seeds := seeds.push (withFields t [("about", about), ("op", f.getObjValD "op")])

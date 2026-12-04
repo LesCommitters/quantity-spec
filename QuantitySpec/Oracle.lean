@@ -188,7 +188,12 @@ partial def value (us : Units) (a : Json) : Except String (Dim × Rat) := do
       let some dt := str? out "dimension" | throw s!"an expression without a value: {out.compress}"
       let some v := (str? out "value").bind parseRat | throw "a malformed value"
       pure (Dim.parse dt, v)
-    else if let some t := str? j "of" then value us (.str t)
+    else if let some t := str? j "of" then
+      -- a writing exists only where the amount in that unit is a decimal
+      let (d, v) ← value us (.str t)
+      let some f := (str? j "in").bind parseRat | throw "no unit factor"
+      if !isDecimal (v / f) then throw s!"no writing: {t} has no decimal amount in units of {(str? j "in").getD ""}"
+      pure (d, v)
     else
       let some u := str? j "unit" | throw s!"a malformed argument: {j.compress}"
       let some ds := str? j "digits" | throw "no digits"

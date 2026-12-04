@@ -1,0 +1,8 @@
+{
+  "profile": "urn:quantity-spec:profile:science-exact:0.1",
+  "spec": "0.1",
+  "about": "Exact unit engineering: every operation, quotients exact, values as reduced fractions (Lean's Rat).",
+  "choices": { "quotients": "exact" },
+  "representations": ["reduced-fraction"],
+  "generation": { "seed": 13, "samples": 4 }
+}
