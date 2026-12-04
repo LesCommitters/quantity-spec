@@ -206,6 +206,7 @@
       "theory": "values a + bi over ℚ of one dimension (impedance Z = R + jX): sum (series), product, quotient, parallel (the inverse of the sum of inverses), modulus (rational or irrational), equality; no order, since C is not an ordered field: compare, min, max, less refused",
       "sources": [
         "dlmf-1.9",
+        "steinmetz-1900",
         "wikipedia-complex-number",
         "wikipedia-impedance"
       ],

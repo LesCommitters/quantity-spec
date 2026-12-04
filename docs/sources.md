@@ -16,7 +16,7 @@ below is the order of authority: a primary source wins over a guide derived from
 | Calendars | | ISO 8601-1:2019 | Wikipedia; java.time |
 | Logarithmic quantities | SI Brochure (Table 8), NIST SP 811 ch. 5 | ISO 80000-3 | Wikipedia, Decibel (Peters) |
 | Apportionment | Balinski and Young, Fair Representation (book) | | Wikipedia |
-| Complex numbers | NIST DLMF §1.9 | ISO 80000-2 | Wikipedia (Complex number; Electrical impedance) |
+| Complex numbers | NIST DLMF §1.9; Steinmetz, Alternating Current Phenomena (1900, public domain) for impedance and admittance | ISO 80000-2 | Wikipedia (Complex number; Electrical impedance) |
 | Statistics | NIST/SEMATECH e-Handbook 1.3.5.6 | ISO 3534-1 | Wikipedia (Standard deviation; Variance) |
 | Empty product | NIST DLMF §5.4 (0! = Γ(1) = 1) | Knuth, Graham, Patashnik, Concrete Mathematics | Wikipedia (Empty product) |
 | Logic | Stanford Encyclopedia of Philosophy, Many-Valued Logic (strong and weak Kleene); ECMA-262 13.13 (short circuit) | Kleene, Introduction to Metamathematics (1952) | Wikipedia (Three-valued logic; Short-circuit evaluation) |
@@ -32,5 +32,5 @@ UCUM still defines μ0 exactly, as before 2019; the SI Brochure makes it measure
 and [Δν_Cs] are not UCUM symbols: the spec's own, in UCUM's bracket style.
 
 Not usable: OpenStax textbooks forbid ingestion by language models in their terms, so none is quoted. The IEC
-Electropedia (impedance, IEV 131-12-43) refuses automated requests; impedance in series and parallel stays on
-Wikipedia, its algebra on DLMF §1.9.
+Electropedia and the Feynman Lectures refuse automated requests; impedance in series and parallel rests on
+Steinmetz, who introduced the complex method, and its algebra on DLMF §1.9.
