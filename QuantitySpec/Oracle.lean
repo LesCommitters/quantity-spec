@@ -226,7 +226,7 @@ def pointJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), (
 /-- The levels: a declared partial support, never the theory's answer (spec/capabilities.json). -/
 def levels : List String :=
   ["decimal-amounts", "decimal-in-base", "dimensions-only", "linear-only", "rational-only", "integer-exponents",
-   "no-calendar", "no-state"]
+   "no-calendar", "no-state", "no-complex"]
 
 def converted (us : Units) (level : Option String) (d : Dim) (v : Rat) (u : String) : Except String Json := do
   let (ud, uf) ← unitOf us u
@@ -845,6 +845,148 @@ partial def evaluateLog (voc : Voc) (level : Option String) (c : Json) : Except 
   | _ => pure "refused"
 end
 
+/-! ## Products, complex quantities, statistics, logic -/
+
+/-- A complex quantity `re + i·im` of one dimension (capability complex-quantities); a real is one with `im = 0`. -/
+structure Cx where
+  d : Dim
+  re : Rat
+  im : Rat
+  deriving Inhabited
+
+def cxJson (z : Cx) : Json := Json.mkObj [("dimension", z.d.text), ("re", ratText z.re), ("im", ratText z.im)]
+
+def Cx.mul (a b : Cx) : Cx := ⟨Dim.mul a.d b.d, a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩
+
+/-- The inverse, none for zero. -/
+def Cx.inv (a : Cx) : Option Cx :=
+  let n := a.re * a.re + a.im * a.im
+  if n == 0 then none else some ⟨Dim.pow a.d (-1), a.re / n, -a.im / n⟩
+
+/-- The reasons in their precedence order (capabilities.json, outcomes): the first wins. -/
+def reasonRank (r : String) : Nat :=
+  match r with
+  | "unsupported" => 0 | "refused" => 1 | "out-of-domain" => 2 | "division-by-zero" => 3
+  | "non-terminating" => 4 | "irrational" => 5 | "out-of-range" => 6 | _ => 7
+
+def firstReason (rs : List String) : String :=
+  rs.foldl (fun acc r => if reasonRank r < reasonRank acc then r else acc) (rs.headD "refused")
+
+def isComplexArg (a : Json) : Bool := match a with | .obj _ => (a.getObjVal? "re").isOk | _ => false
+
+def extOps : List String :=
+  ["product", "mean", "variance", "sampleVariance", "stdev", "parallel", "abs", "equal", "less", "and", "or", "not"]
+
+/-- A complex argument, or a real one with no imaginary part; a nested reason as `.error`. -/
+def complexOf (voc : Voc) (level : Option String) (a : Json) : Except String (Except String Cx) := do
+  let lift (r : Except String (Dim × Rat)) : Except String (Except String (Dim × Rat)) :=
+    match r with
+    | .ok x => pure (.ok x)
+    | .error e => if e.startsWith "reason:" then pure (.error (e.drop 7).toString) else throw e
+  if isComplexArg a then
+    match ← lift (value voc level (a.getObjValD "re")), ← lift (value voc level (a.getObjValD "im")) with
+    | .ok (d1, r), .ok (d2, i) =>
+      if d1 != d2 then throw "malformed: a complex quantity with parts of two dimensions"
+      pure (.ok ⟨d1, r, i⟩)
+    | .error e, _ | _, .error e => pure (.error e)
+  else
+    match ← lift (value voc level a) with
+    | .ok (d, v) => pure (.ok ⟨d, v, 0⟩)
+    | .error e => pure (.error e)
+
+/-- Products (Π, the empty product), complex quantities (ℚ(i): no order), statistics (mean, variance, standard
+deviation) and logic (predicates whose outcome may be a reason; connectives strict as Bochvar's, strong Kleene's, or
+left-sequential as McCarthy's). -/
+partial def evaluateExt (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
+  let op := (str? c "op").getD ""
+  let args ← (← c.getObjVal? "args").getArr?
+  let anyComplex := args.any isComplexArg
+  if anyComplex && level == some "no-complex" then return "unsupported"
+  match op with
+  | "and" | "or" | "not" =>
+    let logic := (str? c "logic").getD ""
+    if !["strict", "kleene", "sequential"].contains logic then throw s!"malformed: no logic {logic}"
+    let truth (a : Json) : Except String (Except String Bool) := do
+      match a with
+      | .bool b => pure (.ok b)
+      | _ => match ← evaluateExt voc level a with
+        | .bool b => pure (.ok b)
+        | .str r => pure (.error r)
+        | _ => throw "malformed: an operand not a predicate"
+    if op == "not" then
+      let some a := args[0]? | throw "malformed: not with no operand"
+      return match ← truth a with | .ok b => Json.bool !b | .error r => Json.str r
+    let dominant := op == "or"
+    if logic == "sequential" then
+      for a in args do
+        match ← truth a with
+        | .error r => return Json.str r
+        | .ok b => if b == dominant then return Json.bool b
+      return Json.bool !dominant
+    let ts ← args.toList.mapM truth
+    let reasons := ts.filterMap fun t => match t with | .error r => some r | .ok _ => none
+    let decided := ts.any fun t => match t with | .ok b => b == dominant | .error _ => false
+    if logic == "kleene" && decided then return Json.bool dominant
+    if !reasons.isEmpty then return Json.str (firstReason reasons)
+    return Json.bool (if decided then dominant else !dominant)
+  | _ =>
+  let zs ← args.toList.mapM (complexOf voc level)
+  let reasons := zs.filterMap fun z => match z with | .error r => some r | .ok _ => none
+  if !reasons.isEmpty then return Json.str (firstReason reasons)
+  let xs : List Cx := zs.filterMap fun z => match z with | .ok x => some x | .error _ => none
+  let sameDim := match xs with | x :: rest => rest.all (·.d == x.d) | [] => true
+  let real (z : Cx) : Json := if anyComplex then cxJson z else valJson z.d z.re
+  match op with
+  | "equal" | "less" =>
+    let [x, y] := xs | throw s!"malformed: {op} of two values"
+    if x.d != y.d then return "refused"
+    if op == "equal" then return Json.bool (x.re == y.re && x.im == y.im)
+    if anyComplex then return "refused"
+    return Json.bool (x.re < y.re)
+  | "product" => return real (xs.foldl Cx.mul ⟨[], 1, 0⟩)
+  | "abs" =>
+    let [x] := xs | throw "malformed: abs of one value"
+    match Reals.rootExact (x.re * x.re + x.im * x.im) 2 with
+    | some r => return valJson x.d r
+    | none => return "irrational"
+  | "parallel" =>
+    if xs.isEmpty then return "out-of-domain"
+    if !sameDim then return "refused"
+    let some invs := xs.mapM Cx.inv | return "division-by-zero"
+    let s : Cx := invs.foldl (fun (a b : Cx) => ⟨a.d, a.re + b.re, a.im + b.im⟩) ⟨Dim.pow xs.head!.d (-1), 0, 0⟩
+    match s.inv with
+    | some z => return real z
+    | none => return "division-by-zero"
+  | "mean" | "variance" | "sampleVariance" | "stdev" =>
+    if anyComplex then return "refused"
+    if xs.isEmpty then return "out-of-domain"
+    if !sameDim then return "refused"
+    let d := xs.head!.d
+    let n : Rat := xs.length
+    let mean := (xs.foldl (fun s x => s + x.re) 0) / n
+    if op == "mean" then return valJson d mean
+    let ss := xs.foldl (fun s x => s + (x.re - mean) * (x.re - mean)) 0
+    if op == "sampleVariance" then
+      return if xs.length == 1 then "division-by-zero" else valJson (Dim.pow d 2) (ss / (n - 1))
+    let var := ss / n
+    if op == "variance" then return valJson (Dim.pow d 2) var
+    match Reals.rootExact var 2 with
+    | some r => return valJson d r
+    | none => return "irrational"
+  | _ =>
+    -- the operations on complex quantities: no order
+    if !sameDim && ["sum", "subtract", "compare", "min", "max"].contains op then return "refused"
+    match op, xs with
+    | "normalise", [x] => return cxJson x
+    | "sum", _ => return cxJson (xs.foldl (fun (a b : Cx) => (⟨a.d, a.re + b.re, a.im + b.im⟩ : Cx)) ⟨xs.head!.d, 0, 0⟩)
+    | "subtract", [x, y] => return cxJson ⟨x.d, x.re - y.re, x.im - y.im⟩
+    | "multiply", [x, y] => return cxJson (x.mul y)
+    | "divide", [x, y] => match y.inv with
+      | some yi => return cxJson (x.mul yi)
+      | none => return "division-by-zero"
+    | "compare", _ | "min", _ | "max", _ => return "refused"
+    | _, _ => throw s!"unknown operation {op} on complex quantities"
+
 /-! ## State machines (capability state-machines): sequences of commands on a model, each step's outcome -/
 
 /-- An account's balances, by dimension (currency), zeros kept. -/
@@ -947,7 +1089,10 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
 def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
   if str? c "op" == some "sequence" then
     if level == some "no-state" then pure "unsupported" else runSequence voc c
-  else evaluate voc level c
+  else
+    let args := (c.getObjValD "args").getArr?.toOption.getD #[]
+    if extOps.contains ((str? c "op").getD "") || args.any isComplexArg then evaluateExt voc level c
+    else evaluate voc level c
 
 /-- The levels at which a case's outcome differs from the theory's, with the outcome accepted there. -/
 def levelsOf (voc : Voc) (c : Json) (theory : Json) : List (String × Json) :=

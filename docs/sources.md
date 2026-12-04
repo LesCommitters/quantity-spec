@@ -16,6 +16,8 @@ below is the order of authority: a primary source wins over a guide derived from
 | Calendars | | ISO 8601-1:2019 | Wikipedia; java.time |
 | Logarithmic quantities | SI Brochure (Table 8), NIST SP 811 ch. 5 | ISO 80000-3 | Wikipedia, Decibel (Peters) |
 | Apportionment | Balinski and Young, Fair Representation (book) | | Wikipedia |
+| Empty product, complex numbers, statistics | | | Wikipedia (Empty product; Complex number; Electrical impedance; Standard deviation; Variance) |
+| Logic | Kleene, Introduction to Metamathematics (1952, a book) | | Wikipedia (Three-valued logic; Short-circuit evaluation) |
 | Bookkeeping, model-based testing | | | Wikipedia; Claessen and Hughes (QuickCheck, 2000) |
 
 The audit that wrote this table refuted the earlier search in part: NIST SP 811 and Wikipedia stood in for the VIM

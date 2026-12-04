@@ -349,7 +349,7 @@ def main (args : List String) : IO UInt32 := do
     for combo in combos do
       let t := expandSized (substitute combo (f.getObjValD "template"))
       -- a combination whose arguments have no writing is not a case
-      let tc := withFields t ([("op", f.getObjValD "op")] ++
+      let tc := withFields t ([("op", substitute combo (f.getObjValD "op"))] ++
         (match f.getObjVal? "cost" with | .ok j => [("cost", substitute combo j)] | .error _ => []))
       if f.getObjValD "malformed" == Json.bool true then
         -- a malformed family: every combination must be rejected; a case of its own, with no orbit

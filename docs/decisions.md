@@ -191,3 +191,16 @@ primaries changed kinds: a value may declare its kind (`{"value": "1 J/K", "kind
 and entropy are different kinds the unit cannot tell (VIM 1.2 Note 2); a unit written as a ratio of one dimension
 (m/m, µm/m) names the kind of that ratio, and angle is not the same kind as other length ratios (SI Brochure,
 Table 4). Possible next specifications are kept in docs/next-specs.md.
+
+## D22. Products, complex quantities, statistics, logic
+
+Π joins Σ: the empty product is 1 of dimension one, while the empty sum has no dimension unless given one. Complex
+quantities are ℚ(i) of one dimension (Z = R + jX): series sums, parallel takes the inverse of the sum of inverses
+(division-by-zero when that sum is zero, an LC tank at resonance), the modulus is rational or irrational, and equality
+holds but order does not (C is not an ordered field), so compare, min, max and less are refused; a library without
+them answers `unsupported` at `no-complex`. Statistics: mean, variance (dimension squared), sample variance (n − 1),
+standard deviation (a root, often irrational). Logic: a predicate on values may answer a reason instead of a truth
+value, so connectives need a declared three-valued logic: strict (Bochvar), kleene (strong Kleene) or sequential
+(McCarthy's short circuit). They differ exactly when one operand decides and another has a reason, as the tests
+show: `false and refused` is refused, false and false in the three; `refused and false` is refused, false and
+refused. No logic is the default.

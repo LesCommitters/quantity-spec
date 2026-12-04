@@ -177,6 +177,41 @@
       "title": "BIPM, The International System of Units (SI Brochure), 9th edition 2019: Table 4 notes: rad = m/m not intrinsic and may be misleading since angle is not the same kind of quantity as other length ratios; a right angle is π/2 rad; solid angle not the same kind as other area ratios, a complete sphere subtends 4π sr; the hertz only for periodic phenomena, the becquerel only for stochastic processes; 5.4.6: (20 m)/(5 s) = 4 m/s, (a/b)/c but not a/b/c; 5.4.7: ratios of quantities of the same kind may be expressed with units (m/m, mol/mol), with SI prefixes (µm/m, nmol/mol); numbers of entities do not have this option",
       "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
       "quoted": "2026-12-04"
+    },
+    "wikipedia-empty-product": {
+      "title": "Wikipedia, Empty product: the result of multiplying no factors, by convention equal to the multiplicative identity; 0! = 1 and x^0 = 1",
+      "url": "https://en.wikipedia.org/wiki/Empty_product",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-complex-number": {
+      "title": "Wikipedia, Complex number: unlike the reals, C is not an ordered field, it is not possible to define a relation z1 < z2 compatible with the addition and multiplication; the absolute value (modulus) the square root of z times its conjugate, a non-negative real",
+      "url": "https://en.wikipedia.org/wiki/Complex_number",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-impedance": {
+      "title": "Wikipedia, Electrical impedance: in Cartesian form Z = R + jX, the real part the resistance, the imaginary part the reactance; in series the total impedance is the sum of the component impedances; in parallel the inverse total impedance is the sum of the inverses, Z_eq = Z1 Z2 / (Z1 + Z2) for two",
+      "url": "https://en.wikipedia.org/wiki/Electrical_impedance",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-standard-deviation": {
+      "title": "Wikipedia, Standard deviation: population standard deviation of grades of eight students, 2, 4, 4, 4, 5, 5, 7, 9: mean 5, variance 32/8 = 4, standard deviation the square root, 2",
+      "url": "https://en.wikipedia.org/wiki/Standard_deviation",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-variance": {
+      "title": "Wikipedia, Variance: a fair six-sided die, expected value 7/2, variance 35/12; the uncorrected sample variance a biased estimator, Bessel's correction n - 1",
+      "url": "https://en.wikipedia.org/wiki/Variance",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-three-valued-logic": {
+      "title": "Wikipedia, Three-valued logic: Kleene's strong logic of indeterminacy (truth tables for AND, OR, NOT; SQL's comparisons with NULL a fragment of strong K3); Bochvar's internal logic, Kleene's weak three-valued logic, its third value read as meaningless or undefined, contagious",
+      "url": "https://en.wikipedia.org/wiki/Three-valued_logic",
+      "quoted": "2026-12-04"
+    },
+    "wikipedia-short-circuit": {
+      "title": "Wikipedia, Short-circuit evaluation (minimal or McCarthy evaluation): the second argument is executed or evaluated only if the first argument does not suffice to determine the value of the expression",
+      "url": "https://en.wikipedia.org/wiki/Short-circuit_evaluation",
+      "quoted": "2026-12-04"
     }
   }
 }

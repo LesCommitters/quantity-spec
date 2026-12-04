@@ -190,6 +190,47 @@
         "no-state": "sequences unsupported"
       },
       "oracle": "implemented"
+    },
+    "products": {
+      "domain": "mathematics",
+      "theory": "Π over any number of values: dimensions multiply as values do; the empty product is the multiplicative identity, 1 of dimension one (the empty sum, by contrast, has no dimension unless one is given)",
+      "sources": [
+        "wikipedia-empty-product"
+      ],
+      "levels": {},
+      "oracle": "implemented"
+    },
+    "complex-quantities": {
+      "domain": "mathematics",
+      "theory": "values a + bi over ℚ of one dimension (impedance Z = R + jX): sum (series), product, quotient, parallel (the inverse of the sum of inverses), modulus (rational or irrational), equality; no order, since C is not an ordered field: compare, min, max, less refused",
+      "sources": [
+        "wikipedia-complex-number",
+        "wikipedia-impedance"
+      ],
+      "levels": {
+        "no-complex": "complex values unsupported"
+      },
+      "oracle": "implemented"
+    },
+    "statistics": {
+      "domain": "mathematics",
+      "theory": "mean, population variance (the dimension squared), sample variance (Bessel, n − 1), standard deviation (a square root: rational or irrational, capability rational-exponents); none of nothing (out-of-domain), no spread of one sample value (division-by-zero), none across dimensions (refused)",
+      "sources": [
+        "wikipedia-standard-deviation",
+        "wikipedia-variance"
+      ],
+      "levels": {},
+      "oracle": "implemented"
+    },
+    "logic": {
+      "domain": "mathematics",
+      "theory": "predicates on values (less, equal) whose outcome is true, false or a reason; connectives and, or, not in one of three declared logics: strict (Bochvar, weak Kleene: a reason is contagious, the first by precedence), kleene (strong Kleene: false decides and, true decides or, whatever the other operand), sequential (McCarthy, left to right: the first operand that decides, or the first reason); no default, an undeclared logic malformed",
+      "sources": [
+        "wikipedia-three-valued-logic",
+        "wikipedia-short-circuit"
+      ],
+      "levels": {},
+      "oracle": "implemented"
     }
   },
   "outside": {
@@ -212,6 +253,8 @@
       "unsupported"
     ],
     "malformed": "the request is rejected before any operation: a mode, unit, amount or parameter outside the specification, never read as a default",
-    "sequence": "the array of each step's outcome: posted, refused, balanced, added, reset, a value, shares, or a reason"
+    "sequence": "the array of each step's outcome: posted, refused, balanced, added, reset, a value, shares, or a reason",
+    "truth": "true or false: a predicate's or a connective's outcome",
+    "complex": "{dimension, re, im}: a complex value"
   }
 }

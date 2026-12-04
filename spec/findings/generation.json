@@ -224,6 +224,62 @@
       "tests": 6,
       "generated": 0,
       "generated cases (exact)": 60
+    },
+    "products": {
+      "varies": "three factors of different dimensions: zero, one, a negative, a fraction, a prefix",
+      "generator": "family products",
+      "tests": 3,
+      "generated": 0,
+      "generated cases (exact)": 1007
+    },
+    "complex-arithmetic": {
+      "varies": "real and imaginary parts zero, one, a negative fraction; the four operations and parallel",
+      "generator": "families complex-arithmetic, complex-parallel",
+      "tests": 8,
+      "generated": 0,
+      "generated cases (exact)": 405
+    },
+    "complex-order": {
+      "varies": "order and equality against complex and real values",
+      "generator": "family complex-order",
+      "tests": 3,
+      "generated": 0,
+      "generated cases (exact)": 693
+    },
+    "complex-modulus": {
+      "varies": "Pythagorean and non-Pythagorean parts",
+      "generator": "family complex-modulus",
+      "tests": 2,
+      "generated": 0,
+      "generated cases (exact)": 25
+    },
+    "complex-malformed": {
+      "varies": "parts of two dimensions",
+      "generator": "the test itself (a malformed writing)",
+      "tests": 1,
+      "generated": 0,
+      "generated cases (exact)": 0
+    },
+    "statistics": {
+      "varies": "the four statistics of three lengths",
+      "generator": "family statistics",
+      "tests": 9,
+      "generated": 0,
+      "generated cases (exact)": 3276
+    },
+    "predicates": {
+      "varies": "less across values and dimensions",
+      "generator": "family connectives (its operands)",
+      "tests": 4,
+      "generated": 0,
+      "generated cases (exact)": 0
+    },
+    "connectives": {
+      "varies": "and, or in the three logics over true, false and refused operands",
+      "generator": "family connectives",
+      "tests": 11,
+      "generated": 0,
+      "generated cases (exact)": 144
     }
   }
 }

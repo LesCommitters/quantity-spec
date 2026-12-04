@@ -1466,6 +1466,285 @@
           "8000"
         ]
       }
+    },
+    {
+      "name": "products",
+      "class": "products",
+      "covers": "Π over three factors of different dimensions: zero, one, a negative, a fraction, a prefix",
+      "op": "product",
+      "template": {
+        "args": [
+          "{a} m",
+          "{b} s",
+          "{c} km"
+        ]
+      },
+      "about": "{a} m × {b} s × {c} km",
+      "vary": {
+        "a": [
+          "0",
+          "1",
+          "-2",
+          "1/3"
+        ],
+        "b": [
+          "1",
+          "2.5",
+          "-1"
+        ],
+        "c": [
+          "1",
+          "0.001",
+          "-3"
+        ]
+      }
+    },
+    {
+      "name": "complex-arithmetic",
+      "class": "complex-arithmetic",
+      "covers": "the four operations on complex impedances, zero parts and zero divisors included",
+      "op": "{op}",
+      "template": {
+        "args": [
+          {
+            "re": "{a} Ω",
+            "im": "{b} Ω"
+          },
+          {
+            "re": "{c} Ω",
+            "im": "{d} Ω"
+          }
+        ]
+      },
+      "about": "({a} + {b}j) Ω {op} ({c} + {d}j) Ω",
+      "vary": {
+        "op": [
+          "sum",
+          "subtract",
+          "multiply",
+          "divide"
+        ],
+        "a": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "b": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "c": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "d": [
+          "0",
+          "1",
+          "-1/2"
+        ]
+      }
+    },
+    {
+      "name": "complex-parallel",
+      "class": "complex-arithmetic",
+      "covers": "two impedances in parallel, real and complex, a sum of inverses zero",
+      "op": "parallel",
+      "template": {
+        "args": [
+          {
+            "re": "{a} Ω",
+            "im": "{b} Ω"
+          },
+          {
+            "re": "{c} Ω",
+            "im": "{d} Ω"
+          }
+        ]
+      },
+      "about": "({a} + {b}j) Ω in parallel with ({c} + {d}j) Ω",
+      "vary": {
+        "a": [
+          "0",
+          "1",
+          "2"
+        ],
+        "b": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "c": [
+          "0",
+          "1",
+          "2"
+        ],
+        "d": [
+          "0",
+          "1",
+          "-1"
+        ]
+      }
+    },
+    {
+      "name": "complex-order",
+      "class": "complex-order",
+      "covers": "order refused, equality kept, a complex number with no imaginary part against a real",
+      "op": "{op}",
+      "template": {
+        "args": [
+          {
+            "re": "{a} m",
+            "im": "{b} m"
+          },
+          "{c} m"
+        ]
+      },
+      "about": "{op} of ({a} + {b}i) m and {c} m",
+      "vary": {
+        "op": [
+          "compare",
+          "min",
+          "max",
+          "equal",
+          "less"
+        ],
+        "a": [
+          "1",
+          "2"
+        ],
+        "b": [
+          "0",
+          "1"
+        ],
+        "c": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "name": "complex-modulus",
+      "class": "complex-modulus",
+      "covers": "moduli rational (Pythagorean triples) and irrational",
+      "op": "abs",
+      "template": {
+        "args": [
+          {
+            "re": "{a} Ω",
+            "im": "{b} Ω"
+          }
+        ]
+      },
+      "about": "|({a} + {b}j) Ω|",
+      "vary": {
+        "a": [
+          "0",
+          "3",
+          "-5",
+          "1",
+          "8"
+        ],
+        "b": [
+          "0",
+          "4",
+          "12",
+          "1",
+          "15"
+        ]
+      }
+    },
+    {
+      "name": "statistics",
+      "class": "statistics",
+      "covers": "mean, variance, sample variance, standard deviation of three lengths: equal values, a zero spread, rational and irrational deviations",
+      "op": "{op}",
+      "template": {
+        "args": [
+          "{a} m",
+          "{b} m",
+          "{c} m"
+        ]
+      },
+      "about": "{op} of {a} m, {b} m, {c} m",
+      "vary": {
+        "op": [
+          "mean",
+          "variance",
+          "sampleVariance",
+          "stdev"
+        ],
+        "a": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "b": [
+          "0",
+          "2",
+          "3"
+        ],
+        "c": [
+          "0",
+          "1",
+          "6"
+        ]
+      }
+    },
+    {
+      "name": "connectives",
+      "class": "connectives",
+      "covers": "and, or over predicates true, false or refused, in the three logics",
+      "op": "{op}",
+      "template": {
+        "logic": "{logic}",
+        "args": [
+          {
+            "op": "less",
+            "args": [
+              "{a}",
+              "{b}"
+            ]
+          },
+          {
+            "op": "less",
+            "args": [
+              "{c}",
+              "{d}"
+            ]
+          }
+        ]
+      },
+      "about": "({a} < {b}) {op} ({c} < {d}), {logic}",
+      "vary": {
+        "op": [
+          "and",
+          "or"
+        ],
+        "logic": [
+          "strict",
+          "kleene",
+          "sequential"
+        ],
+        "a": [
+          "1 m",
+          "2 m"
+        ],
+        "b": [
+          "1 m",
+          "2 m",
+          "1 s"
+        ],
+        "c": [
+          "1 m",
+          "2 m"
+        ],
+        "d": [
+          "1 m",
+          "1 s"
+        ]
+      }
     }
   ]
 }
