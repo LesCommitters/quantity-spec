@@ -204,6 +204,7 @@
       "domain": "mathematics",
       "theory": "values a + bi over ℚ of one dimension (impedance Z = R + jX): sum (series), product, quotient, parallel (the inverse of the sum of inverses), modulus (rational or irrational), equality; no order, since C is not an ordered field: compare, min, max, less refused",
       "sources": [
+        "dlmf-1.9",
         "wikipedia-complex-number",
         "wikipedia-impedance"
       ],
@@ -216,6 +217,7 @@
       "domain": "mathematics",
       "theory": "mean, population variance (the dimension squared), sample variance (Bessel, n − 1), standard deviation (a square root: rational or irrational, capability rational-exponents); none of nothing (out-of-domain), no spread of one sample value (division-by-zero), none across dimensions (refused)",
       "sources": [
+        "nist-sematech-spread",
         "wikipedia-standard-deviation",
         "wikipedia-variance"
       ],
@@ -226,6 +228,8 @@
       "domain": "mathematics",
       "theory": "predicates on values (less, equal) whose outcome is true, false or a reason; connectives and, or, not in one of three declared logics: strict (Bochvar, weak Kleene: a reason is contagious, the first by precedence), kleene (strong Kleene: false decides and, true decides or, whatever the other operand), sequential (McCarthy, left to right: the first operand that decides, or the first reason); no default, an undeclared logic malformed",
       "sources": [
+        "sep-many-valued",
+        "ecma-262",
         "wikipedia-three-valued-logic",
         "wikipedia-short-circuit"
       ],
