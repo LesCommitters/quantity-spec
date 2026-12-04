@@ -33,8 +33,8 @@ review, or a user's report):
    `spec/groups.json`), propose the seed or the generator too.
 5. Run `tools/check.sh`, then open a pull request that says which implementation broke and how.
 
-When a change moves spec/version.json, reread every prose file against the new version and restamp it
-(`<!-- reviewed at spec X -->`); `tools/check.sh` fails until each is.
+When a change moves spec/version.json, reread every prose file against the new version and update the review
+stamp at its end to that version; `tools/check.sh` fails until each is.
 
 ## Anchors: known results from the field
 
