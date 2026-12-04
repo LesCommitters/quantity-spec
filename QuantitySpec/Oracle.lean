@@ -197,7 +197,8 @@ def productOf (us : Units) (t : String) : Except String (Dim × Rat) := do
   if let some x := us.get? t then return x
   let mut d : Dim := []
   let mut f : Rat := 1
-  for part in t.splitOn "·" do
+  -- multiplication by a half-high dot or a space (SI Brochure 5.2)
+  for part in (t.splitOn "·").flatMap (·.splitOn " ") do
     if part.isEmpty then throw s!"unknown unit {t}"
     let (pd, pf) ← symbolOf us part
     d := Dim.mul d pd
@@ -211,7 +212,7 @@ def unitOf (us : Units) (u : String) : Except String (Dim × Rat) :=
   | [n, d] => do
     if n.isEmpty || d.isEmpty then throw s!"unknown unit {u}"
     let d ← if d.startsWith "(" && d.endsWith ")" then pure ((d.drop 1).dropEnd 1).toString
-      else if d.contains '·' then throw s!"unknown unit {u}: a product after a solidus needs parentheses"
+      else if d.contains '·' || d.contains ' ' then throw s!"unknown unit {u}: a product after a solidus needs parentheses"
       else pure d
     let (nd, nf) ← productOf us n
     let (dd, df) ← productOf us d

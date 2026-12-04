@@ -174,7 +174,7 @@
       "quoted": "2026-12-04"
     },
     "si-brochure-9": {
-      "title": "BIPM, The International System of Units (SI Brochure), 9th edition 2019: Table 4 notes: rad = m/m not intrinsic and may be misleading since angle is not the same kind of quantity as other length ratios; a right angle is π/2 rad; solid angle not the same kind as other area ratios, a complete sphere subtends 4π sr; the hertz only for periodic phenomena, the becquerel only for stochastic processes; 5.4.6: (20 m)/(5 s) = 4 m/s, (a/b)/c but not a/b/c; 5.4.7: ratios of quantities of the same kind may be expressed with units (m/m, mol/mol), with SI prefixes (µm/m, nmol/mol); numbers of entities do not have this option",
+      "title": "BIPM, The International System of Units (SI Brochure), 9th edition 2019: Table 4 notes: rad = m/m not intrinsic and may be misleading since angle is not the same kind of quantity as other length ratios; a right angle is π/2 rad; solid angle not the same kind as other area ratios, a complete sphere subtends 4π sr; the hertz only for periodic phenomena, the becquerel only for stochastic processes; 5.4.6: (20 m)/(5 s) = 4 m/s, (a/b)/c but not a/b/c; 5.4.7: ratios of quantities of the same kind may be expressed with units (m/m, mol/mol), with SI prefixes (µm/m, nmol/mol); numbers of entities do not have this option; 2.3.1: the definition of the ampere fixes the value of e instead of μ0, so μ0 must be determined experimentally, ε0, Z0, Y0 likewise; the product ε0μ0 = 1/c2 and quotient Z0/μ0 = c remain exact; Table 8 (non-SI units): 1 l = 1 L = 1 dm3, 1 ha = 104 m2, 1 Gal = 10−2 m/s2, 1 bar = 105 Pa, 1 au = 149 597 870 700 m, 1″ = (π/648 000) rad, 1 dB = (1/10) B, L_A = n Np means n = ln(A2/A1), m dB means m = 10 lg(X/X0); 5.2: multiplication by a space or a half-high dot, m/s = m s−1, no abbreviations (sec, cc, mps), no compound prefix, no prefix in isolation, a solidus not more than once without parentheses",
       "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf",
       "quoted": "2026-12-04"
     },
@@ -211,6 +211,11 @@
     "wikipedia-short-circuit": {
       "title": "Wikipedia, Short-circuit evaluation (minimal or McCarthy evaluation): the second argument is executed or evaluated only if the first argument does not suffice to determine the value of the expression",
       "url": "https://en.wikipedia.org/wiki/Short-circuit_evaluation",
+      "quoted": "2026-12-04"
+    },
+    "ucum": {
+      "title": "The Unified Code for Units of Measure (UCUM), Table 6, natural units: [c] 299792458 m/s, [h] 6.62607015 × 10−34 J.s, [k] 1.380649 × 10−23 J/K, [e] 1.602176634 × 10−19 C, exact; [mu_0] still 4.[pi].10*-7.N/A2, the definition before 2019",
+      "url": "https://ucum.org/ucum",
       "quoted": "2026-12-04"
     }
   }

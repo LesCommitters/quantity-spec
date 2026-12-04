@@ -204,3 +204,10 @@ value, so connectives need a declared three-valued logic: strict (Bochvar), klee
 (McCarthy's short circuit). They differ exactly when one operand decides and another has a reason, as the tests
 show: `false and refused` is refused, false and false in the three; `refused and false` is refused, false and
 refused. No logic is the default.
+
+## D23. Notation and non-SI units re-anchored on the SI Brochure
+
+A space multiplies unit symbols as the half-high dot does (SI Brochure 5.2: m s^-1 = m/s); a product after a solidus
+still needs parentheses, whichever sign multiplies. The litre is L or l; dm, Gal and au join the vocabulary (Table 8).
+Prefixed units remain an enumerated vocabulary: a compound prefix (mµm) or a lone prefix (k) is no unit. Since 2019
+μ0 is measured, not defined: an exact theory has no unit [mu_0], although UCUM keeps its old exact definition.

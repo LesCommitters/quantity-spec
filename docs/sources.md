@@ -23,5 +23,8 @@ below is the order of authority: a primary source wins over a guide derived from
 The audit that wrote this table refuted the earlier search in part: NIST SP 811 and Wikipedia stood in for the VIM
 and the SI Brochure, both free. Reading them changed the spec: the VIM makes heat capacity and entropy different
 kinds although the unit J/K cannot tell them (a value may declare its kind); the SI Brochure makes angle a different
-kind from other length ratios (rad against m/m). Next to re-anchor on primaries: notation (SI Brochure 5), the
-decibel (SI Brochure Table 8), and UCUM's syntax, whose bracketed constants ([h], [c]) the spec already uses.
+kind from other length ratios (rad against m/m). Then re-anchored on primaries: notation on SI Brochure 5.2 (a space multiplies, as the half-high dot does; no
+abbreviations, compound prefixes or lone prefixes), the non-SI units and the neper, bel and decibel on its Table 8
+(which added l, dm, Gal and au, missing until then), and the bracketed constants on UCUM Table 6 ([c], [h], [k], [e]).
+UCUM still defines μ0 exactly, as before 2019; the SI Brochure makes it measured, so it is no unit here. [hbar], [N_A]
+and [Δν_Cs] are not UCUM symbols: the spec's own, in UCUM's bracket style.
