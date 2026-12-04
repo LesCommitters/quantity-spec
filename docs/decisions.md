@@ -313,4 +313,12 @@ Comparing with 0.2.2 showed every sampled orbit variant renamed: one stream serv
 redrew all later ones. Each seed now draws from its own stream; removing a family left all 4,236 other sampled
 cases of science-exact byte-identical.
 
+## D34. A citation checked against a secondary source is not checked
+
+D33 said the SI Brochure's Table 8 lists neither the bar nor the Gal, and moved their citation to NIST SP 811. That
+rested on a secondary page describing the older table of fifteen accepted units. The brochure itself (the PDF the
+spec cites, Table 8 "Non-SI units", printed page 140) lists 1 Gal = 1 cm/s² = 10⁻² m/s² and 1 bar = 0.1 MPa = 10⁵
+Pa, as spec/anchors/sources.json had quoted. The citation is restored. A citation is corrected only against the
+primary source it names.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

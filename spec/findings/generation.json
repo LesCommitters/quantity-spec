@@ -166,7 +166,7 @@
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
     },
     "factor-exactness": {
-      "varies": "each exact factor of a non-SI unit (SI Brochure Table 8, NIST SP 811 Tables 9 and 10, UCUM) normalised and compared with its SI value",
+      "varies": "each exact factor of a non-SI unit (SI Brochure Table 8, UCUM) normalised and compared with its SI value",
       "generator": "the tests, each orbited: every plain operand rewritten in other units of its dimension"
     },
     "round-trips": {

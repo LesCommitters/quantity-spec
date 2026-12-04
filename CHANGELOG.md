@@ -14,8 +14,8 @@ itself and against its sources. One case renamed: C149's `about` now says what i
 - The defining constant Δν_Cs has its test (C193): every defining constant is now tested.
 - Malformed tests spell their outcome `"malformed"`; C101 and C127 declare the levels the oracle gives them.
 - Corrected metadata: the generated flags of twenty tests, the source of F035–F037 (one id, not two joined), the
-  capability of F005, F016 and F031, the class of C071–C073, and the bar and the Gal cited to NIST SP 811 Tables 9
-  and 10 (the SI Brochure's Table 8 lists neither).
+  capability of F005, F016 and F031, the class of C071–C073. (This entry first said the bar and the Gal were
+  wrongly cited to the SI Brochure's Table 8; the brochure itself lists both there, and their citation is unchanged.)
 - Sampled orbit variants are drawn per seed (from the profile's seed and the seed's name), so adding a seed no longer
   redraws the others: this version redraws them once, under new names; from now on a seed's variants keep theirs.
 - Checks: a test's `generated` flag equals whether the suite holds its case from elsewhere; malformed tests are held
@@ -86,4 +86,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.2.3, content 2e6cda559cbb612d -->
+<!-- reviewed at spec 0.2.3, content e5cf624d6a72c13b -->

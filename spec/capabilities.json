@@ -132,7 +132,7 @@
       "theory": "a unit is a dimension and an exact positive factor; a change of unit acts on values as a group, and every operation is equivariant under it",
       "sources": [
         "nist-sp811-b8",
-        "si-brochure-9", "nist-sp811-ch5"
+        "si-brochure-9"
       ],
       "oracle": "implemented"
     },

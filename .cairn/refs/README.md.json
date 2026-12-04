@@ -21,16 +21,16 @@
       "target": "suites.lock"
     },
     {
-      "hash": "e01670d2f8958d6d39e92fd6307e83ef3f4061a2afb105b092eb23d20e5f1c90",
+      "hash": "444901b532f80521717a140c5be248996dc6339bfa7bf0e9f2b87db15a49810c",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "e01670d2f8958d6d39e92fd6307e83ef3f4061a2afb105b092eb23d20e5f1c90",
+      "hash": "444901b532f80521717a140c5be248996dc6339bfa7bf0e9f2b87db15a49810c",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "95c2ff43d9dd678e808c50cd5a8057d1f1592f6255198b856c5a9d3e4a7dd348",
+      "hash": "259afede8e65378df5e9f956beaf90abef504b7c6dfcf009c436df3baac7424d",
       "target": "CHANGELOG.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "b3910334d449595c5d862439d369442b8344ccc0eb8536f707c91c04215858ec",
+      "hash": "bfe58c3061d146c81907d8a645b4e1d550c7cd17d399d820b13d245610a740a2",
       "target": "docs/decisions.md"
     },
     {
