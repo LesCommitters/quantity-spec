@@ -85,3 +85,15 @@ mode, the allocation tie rule.
 **Test first.** Every finding is captured as a test (`spec/findings/review.jsonl`) with the outcome the theory gives,
 its capability, its source when the literature has one, and the levels it admits, before the oracle or a library
 changes. `generate --findings` lists the pending ones; a binding one not met fails the build.
+
+## D12. Every capability specified before it is implemented; writing the unit is a policy
+
+The four planned capabilities (symbolic-factors, rational-exponents, logarithmic-units, currencies-and-calendars)
+and presentation are specified first: theory, literature, levels, outcome formats (spec/capabilities.json), their
+vocabularies (spec/vocabulary/angles, levels, currencies, calendar) and 43 tests from the literature
+(spec/findings/capabilities.jsonl, all pending). The oracle meets them next, test-first.
+
+The unit a value is written in is not a choice of arithmetic: a value is independent of the unit used to express it
+(NIST SP 811 7.1, 7.11). Choosing it is a writing policy (as given, left operand, base, compact, one unit for a set),
+with laws: it keeps the value, is idempotent, and compact depends on the value only. NIST 7.9's examples are its
+anchors. Sources marked `verify` were read from a summary, not verbatim, and are confirmed before a test binds.

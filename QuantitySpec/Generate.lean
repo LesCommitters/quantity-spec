@@ -209,7 +209,7 @@ def main (args : List String) : IO UInt32 := do
     let mut met := 0
     let mut pending : Array String := #[]
     let mut broken : Array String := #[]
-    let tests ← readLines (spec / "findings" / "review.jsonl")
+    let tests := (← readLines (spec / "findings" / "review.jsonl")) ++ (← readLines (spec / "findings" / "capabilities.jsonl"))
     for r in tests do
       let c := r.getObjValD "case"
       let id := (str? r "id").getD ""
