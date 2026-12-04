@@ -56,5 +56,22 @@ in which order to build it.
 - [docs/build-plan.md](docs/build-plan.md): build order by dependency, and the first proof of the system.
 - [docs/spike-mutation.md](docs/spike-mutation.md): the first spike: flat cases against seeds and generators, on
   reintroduced bugs.
+- [docs/generators.md](docs/generators.md): what a good generator is, refuting that we know; the deterministic suite
+  and the free search.
 - [docs/decisions.md](docs/decisions.md): decisions taken, with their reasons.
 - [docs/prior-work.md](docs/prior-work.md): related work and what to adopt.
+
+## Running
+
+Lean (toolchain in `lean-toolchain`), no dependencies:
+
+```sh
+lake build
+./.lake/build/bin/generate profiles/exact.json out/exact.jsonl
+tools/check.sh   # every profile generated twice, byte-identical; regressions append-only
+```
+
+The oracle (`QuantitySpec/Oracle.lean`) evaluates any case on values; the generator (`QuantitySpec/Generate.lean`)
+expands the seeds, families, laws, limits and regressions of `spec/`, adds orbits by the strategies of
+`spec/groups.json` and seeded samples, takes every expectation from the oracle, and stops if an orbit disagrees with
+its seed or a law's sides disagree.

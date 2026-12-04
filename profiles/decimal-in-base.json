@@ -1,0 +1,6 @@
+{
+  "profile": "urn:quantity-spec:profile:decimal-in-base:0.1",
+  "spec": "0.1",
+  "choices": { "quotients": "decimal-in-base" },
+  "generation": { "seed": 1, "samples": 4 }
+}

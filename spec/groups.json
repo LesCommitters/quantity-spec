@@ -1,0 +1,106 @@
+{
+  "representation": "A quantity is written as digits m and an exponent e (its amount a = m·10^e), a dimension d and a unit factor f > 0; its value is (d, a·f). The cases check that every operation depends on the value only: each case is run again on other representations of its arguments' values, elements of the groups below acting on them, and every case of a group must have the same outcome.",
+  "groups": {
+    "digits": {
+      "acts": "(m, e) -> (m·10^k, e - k): trailing zeros in the amount's digits",
+      "group": "the integers under addition, k >= 0 as written",
+      "generators": [
+        {
+          "name": "zeros",
+          "k": 3
+        }
+      ]
+    },
+    "split": {
+      "acts": "(a, f) -> (a/t, f·t): the value in the unit of factor t times the base unit, written {\"of\": text, \"in\": \"t\"}, kept when a/t is a decimal",
+      "group": "the positive rationals under multiplication: the free abelian group on the primes",
+      "classes": {
+        "ten": "powers of ten, the prefixes: shift the exponent only",
+        "twos-fives": "2 and 5, which divide 10: the amount stays a decimal, its digits change",
+        "coprime": "primes coprime to 10: the factor gets a part no decimal holds; 3 and 7 stand for them, algorithms treating them alike (by gcds and denominators)"
+      },
+      "generators": [
+        {
+          "t": "1000",
+          "class": "ten"
+        },
+        {
+          "t": "2",
+          "class": "twos-fives"
+        },
+        {
+          "t": "5",
+          "class": "twos-fives"
+        },
+        {
+          "t": "1/3",
+          "class": "coprime"
+        },
+        {
+          "t": "1/7",
+          "class": "coprime"
+        }
+      ]
+    },
+    "vocabulary": {
+      "acts": "the value written in another symbol of its dimension: the elements of split the vocabulary names",
+      "group": "a finite subset of split"
+    },
+    "order": {
+      "acts": "the terms of a symmetric operation (sumAll) permuted",
+      "group": "the symmetric group S_n",
+      "generators": [
+        {
+          "name": "reverse"
+        }
+      ]
+    }
+  },
+  "composition": "The arguments of a case are acted on independently: its group is (digits × split)^n, and S_n for a symmetric operation. The diagonal (one element on every argument) acts trivially on a homogeneous operation's result unit (t cancels in a quotient or a ratio), so the strategies take elements off the diagonal too.",
+  "strategies": [
+    {
+      "name": "generators",
+      "elements": "each generator of split alone, on every argument"
+    },
+    {
+      "name": "inverses",
+      "elements": "each generator's inverse, on every argument"
+    },
+    {
+      "name": "products",
+      "elements": "products of two generators of different classes (1000 × 1/3, 2 × 1/7), on every argument"
+    },
+    {
+      "name": "off-diagonal",
+      "elements": "a generator on one argument and another (or none) on the others"
+    },
+    {
+      "name": "digits",
+      "elements": "trailing zeros on every argument"
+    },
+    {
+      "name": "vocabulary",
+      "elements": "the other symbols of the dimension, the plainest first"
+    },
+    {
+      "name": "order",
+      "elements": "the terms reversed"
+    },
+    {
+      "name": "extremes",
+      "elements": "powers of ten past the bounds, on the exponent or on the unit: the limits level, where a value or out-of-range is accepted, alike in the group"
+    }
+  ],
+  "morphisms": {
+    "value map": "π : representations → values, π(m, e, d, f) = (d, m·10^e·f): a morphism onto ℚ graded by the dimension group ℤ^B (sums within one grade, products adding grades). The groups above are exactly the automorphisms of representations that π forgets: π∘g = π.",
+    "operations": "An operation op on representations is well defined on values when it descends along π: op(g·x) and op(x) have one outcome for every g, argument by argument (a quotient lift; one obligation per argument). The value-normal level checks it on orbits.",
+    "kinds": {
+      "invariant": "the outcome is a value, a reason or a sign: equal on an orbit (sum, multiply, divide, pow, compare, ratio, round, allocate)",
+      "equivariant": "the outcome is written in a unit given (convert, convertRounded, divideRounded, divide and pow with `unit`): a change of the given unit by t changes the result's writing by t, never its value or its reason",
+      "observer": "declared representation observers (encode as-is, compact): not lifted to values, outside the groups' checks"
+    },
+    "composition": "Morphisms that descend compose into morphisms that descend, so composites need no new obligation; what composites add are the laws of the value structure. The composition level checks them, each law a group of expressions of one value: inverses (x·y÷y = x, x+z−z = x), the unit (x·(y÷y) = x), powers composing ((x^m)^n = x^mn) and distributing ((x·y)^n = x^n·y^n), quotients composing ((x÷y)÷y = x÷(y·y)), distributivity, and a unit change as a morphism (x in units of 1/3 = (x÷3)·3: the action itself carried by the library's operations).",
+    "strategies": "Orbits and laws compose: an element of the groups acting on the leaves of a law's expression is a case again. The generators find a broken obligation alone; products and off-diagonal elements find two obligations that cancel; laws find a value wrong only after a crossing (decimal to rational and back)."
+  },
+  "about": "The groups that act on writings without moving values (passive), with the strategies that pick their elements. The active groups of physics (G₁ change of unit, G₂ change of origin) and each operation's own groups belong in operations.json."
+}

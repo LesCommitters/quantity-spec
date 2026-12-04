@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A regression: a case that broke an implementation, kept forever",
+  "type": "object",
+  "required": ["id", "case", "found"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^R[0-9]{4}$", "description": "R0001, R0002, …: never reused." },
+    "case": { "type": "object", "description": "An operation case without its expectation (schema/case.schema.json): the generator computes it with the oracle under each profile.", "required": ["about", "op", "args"] },
+    "expect": { "const": "value-or-out-of-range", "description": "Only for a limit case; otherwise left to the oracle." },
+    "found": {
+      "type": "object",
+      "required": ["implementation", "date", "by"],
+      "additionalProperties": false,
+      "properties": {
+        "implementation": { "type": "string", "description": "The library and version it broke." },
+        "date": { "type": "string", "format": "date" },
+        "by": { "type": "string", "description": "A person, a tool, or an AI assistant (which one)." },
+        "class": { "enum": ["C1", "C2", "C3", "C4"], "description": "docs/failure-classes.md" },
+        "seed": { "type": "string", "description": "The seed case's about, when this is an orbit of it." },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

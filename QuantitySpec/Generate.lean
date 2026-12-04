@@ -1,0 +1,287 @@
+import QuantitySpec.Oracle
+
+/-!
+# The generator: a profile's operation suite, deterministically
+
+`generate <profile.json> <out.jsonl>` reads `spec/` and a profile and writes the suite the profile selects, one case
+per line. The same inputs give the same bytes: the order is the order of the files and of the strategies, and every
+sampled element comes from a splitmix64 generator seeded by the profile.
+
+Every expectation comes from the oracle. The generator also checks the specification against itself: an orbit case
+must have its seed's outcome, and the sides of a law must have one outcome; otherwise it stops and names the case.
+-/
+
+open Lean Spec
+
+namespace Spec.Generate
+
+def readJson (p : System.FilePath) : IO Json := do
+  match Json.parse (← IO.FS.readFile p) with
+  | .ok j => pure j
+  | .error e => throw (IO.userError s!"{p}: {e}")
+
+def readLines (p : System.FilePath) : IO (Array Json) := do
+  if !(← p.pathExists) then return #[]
+  let mut out := #[]
+  for line in (← IO.FS.readFile p).splitOn "\n" do
+    if line.all Char.isWhitespace then continue
+    match Json.parse line with
+    | .ok j => out := out.push j
+    | .error e => throw (IO.userError s!"{p}: {e}")
+  pure out
+
+def ok {α} (what : String) : Except String α → IO α
+  | .ok a => pure a
+  | .error e => throw (IO.userError s!"{what}: {e}")
+
+/-- splitmix64: a deterministic stream of 64-bit words. -/
+structure Rng where
+  state : UInt64
+
+def Rng.next (r : Rng) : UInt64 × Rng :=
+  let s := r.state + 0x9e3779b97f4a7c15
+  let z := (s ^^^ (s >>> 30)) * 0xbf58476d1ce4e5b9
+  let z := (z ^^^ (z >>> 27)) * 0x94d049bb133111eb
+  (z ^^^ (z >>> 31), ⟨s⟩)
+
+/-- A rational as the dataset writes a unit factor: `p` or `p/q`. -/
+def factorText (t : Rat) : String := ratText t
+
+/-- A rational with a finite decimal form, as a decimal; none past `limit` digits. -/
+def decimalText (v : Rat) (limit : Nat := 30) : Option String := Id.run do
+  if !isDecimal v then return none
+  let mut k : Nat := 0
+  while (v * pow10 (k : Int)).den != 1 do k := k + 1
+  let n := (v * pow10 (k : Int)).num
+  let digits := (toString n.natAbs).pushn '0' 0
+  let digits := "".pushn '0' ((k + 1) - digits.length) ++ digits
+  if digits.length > limit then return none
+  let whole := (digits.take (digits.length - k)).toString
+  let frac := (digits.drop (digits.length - k)).toString
+  let t := if k == 0 then whole else
+    let f := (frac.toList.reverse.dropWhile (· == '0')).reverse
+    if f.isEmpty then whole else whole ++ "." ++ String.ofList f
+  pure (some ((if n < 0 then "-" else "") ++ t))
+
+def argText : Json → String
+  | .str t => t
+  | j => match str? j "of", str? j "in" with
+    | some t, some f => s!"{t} in units of {f}"
+    | _, _ => j.compress
+
+partial def substitute (vars : List (String × String)) : Json → Json
+  | .str s => match vars.find? (fun (k, _) => s == "$" ++ k) with
+    | some (_, v) => .str v
+    | none => .str (vars.foldl (fun acc (k, v) => acc.replace ("{" ++ k ++ "}") v) s)
+  | .arr xs => .arr (xs.map (substitute vars))
+  | .obj kvs => Json.mkObj (kvs.toList.map fun (k, v) => (k, substitute vars v))
+  | j => j
+
+/-- The operations an argument's expressions use. -/
+partial def opsOf : Json → List String
+  | .arr xs => xs.toList.flatMap opsOf
+  | j@(.obj _) =>
+    (match str? j "op" with | some o => [o] | none => []) ++
+      (match j.getObjVal? "args" with | .ok a => opsOf a | .error _ => [])
+  | _ => []
+
+structure Ctx where
+  units : Units
+  ordered : Array (String × Dim × Rat)
+  choices : Json
+  ops : Option (List String)
+  generators : List (String × String)
+  samples : Nat
+  seed : UInt64
+
+def rationalOps : List String := ["divide", "pow", "ratio", "convert", "divideRounded"]
+
+def features (op : String) (extra : List String) : Json :=
+  toJson (["operations"] ++ (if rationalOps.contains op then ["rational"] else []) ++ extra)
+
+def selected (ctx : Ctx) (c : Json) : Bool :=
+  match ctx.ops with
+  | none => true
+  | some ops => ((str? c "op").toList ++ opsOf (c.getObjValD "args")).all ops.contains
+
+/-- The quantity `text` in the unit of factor `t` × base, when its amount there is a decimal. -/
+def inUnit (ctx : Ctx) (a : Json) (t : String) : Option Json := do
+  let .str text := a | none
+  if t == "1" then none
+  let tv ← parseRat t
+  let (_, v) ← (value ctx.units a).toOption
+  if isDecimal (v / tv) then some (Json.mkObj [("of", text), ("in", t)]) else none
+
+def trailingZeros : Json → Option Json
+  | .str t =>
+    let (amount, rest) := match t.splitOn " " with | x :: r => (x, r) | [] => ("", [])
+    if amount.any (fun c => c == 'e' || c == '/') then none
+    else some (.str (" ".intercalate ((if amount.any (· == '.') then amount ++ "000" else amount ++ ".000") :: rest)))
+  | _ => none
+
+/-- Other writings of a quantity's value, in other symbols of its dimension, in vocabulary order. -/
+def rewritings (ctx : Ctx) : Json → List Json
+  | .str t =>
+    let sym := match t.splitOn " " with | _ :: r => " ".intercalate r | [] => ""
+    match value ctx.units (.str t) with
+    | .error _ => []
+    | .ok (d, v) => ctx.ordered.toList.filterMap fun (other, od, f) =>
+      if od != d || other == sym || other.isEmpty then none
+      else (decimalText (v / f)).map fun a => .str s!"{a} {other}"
+  | _ => []
+
+def ratOf (t : String) : Rat := (parseRat t).getD 1
+
+def product (t u : String) : String := factorText (ratOf t * ratOf u)
+
+/-- The strategies of groups.json: (strategy, the element on each of `n` arguments). -/
+def elements (ctx : Ctx) (n : Nat) (rng : Rng) : List (String × List String) × Rng := Id.run do
+  let gens := ctx.generators
+  let ts := gens.map (·.1)
+  let mut out := ts.map fun t => ("generators", List.replicate n t)
+  out := out ++ ts.map fun t => ("inverses", List.replicate n (factorText (1 / ratOf t)))
+  let pairs := (gens.zipIdx.flatMap fun ((t, c), i) =>
+    (gens.drop (i + 1)).filterMap fun (u, c') => if c != c' then some (product t u) else none).take 4
+  out := out ++ pairs.map fun p => ("products", List.replicate n p)
+  if n > 1 then
+    out := out ++ ts.map fun t => ("off-diagonal", t :: List.replicate (n - 1) "1")
+    out := out ++ (ts.take 3).map fun t => ("off-diagonal", List.replicate (n - 1) "1" ++ [t])
+    out := out ++ [("off-diagonal", (List.range n).map fun i => ts[i % ts.length]!)]
+  -- sampled: each argument acted on by a product of the generators, exponents -2..2
+  let mut r := rng
+  for _ in [0:ctx.samples] do
+    let mut elems := []
+    for _ in [0:n] do
+      let mut e : Rat := 1
+      for t in ts do
+        let (w, r') := r.next
+        r := r'
+        e := e * ratPow (ratOf t) ((w % 5).toNat - 2 : Int)
+      elems := elems ++ [factorText e]
+    out := out ++ [("sampled", elems)]
+  pure (out, r)
+
+def withFields (c : Json) (fields : List (String × Json)) : Json :=
+  fields.foldl (fun acc (k, v) => acc.setObjVal! k v) c
+
+def main (args : List String) : IO UInt32 := do
+  let [profilePath, outPath] := args | do
+    IO.eprintln "usage: generate <profile.json> <out.jsonl>"
+    return 2
+  let spec : System.FilePath := "spec"
+  let profile ← readJson profilePath
+  let voc ← readJson (spec / "vocabulary" / "si.json")
+  let units ← ok "vocabulary" (unitsOf voc)
+  let mut ordered := #[]
+  for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do
+    let d := Dim.parse ((str? e "dimension").getD "1")
+    for u in ← ok "units" ((e.getObjValD "units").getArr?) do
+      let pair ← ok "unit" u.getArr?
+      let sym ← ok "symbol" pair[0]!.getStr?
+      if let some (_, f) := units.get? sym then ordered := ordered.push (sym, d, f)
+  let groups ← readJson (spec / "groups.json")
+  let gens ← ok "generators" (((groups.getObjValD "groups").getObjValD "split").getObjValD "generators").getArr?
+  let generators := gens.toList.map fun g => ((str? g "t").getD "1", (str? g "class").getD "")
+  let gen := profile.getObjValD "generation"
+  let ctx : Ctx := {
+    units, ordered, generators
+    choices := profile.getObjValD "choices"
+    ops := (profile.getObjValAs? (List String) "operations").toOption
+    samples := (gen.getObjValAs? Nat "samples").toOption.getD 0
+    seed := ((gen.getObjValAs? Nat "seed").toOption.getD 0).toUInt64 }
+  let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluate ctx.units ctx.choices c)
+  let mut out : Array Json := #[]
+  -- seeds: explicit, then the families expanded
+  let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")
+  let families ← readJson (spec / "seeds" / "families.json")
+  for f in ← ok "families" ((families.getObjValD "families").getArr?) do
+    let .obj vary := f.getObjValD "vary" | throw (IO.userError "a family without vary")
+    let mut combos : List (List (String × String)) := [[]]
+    for (k, vs) in vary.toList do
+      let vs ← ok "vary" (vs.getArrVal? 0 *> vs.getArr?)
+      combos := combos.flatMap fun combo => vs.toList.map fun v => combo ++ [(k, (v.getStr?.toOption).getD "")]
+    for combo in combos do
+      let t := substitute combo (f.getObjValD "template")
+      seeds := seeds.push (withFields t [("about", substitute combo (f.getObjValD "about")), ("op", f.getObjValD "op")])
+  -- each seed with its expectation, then its orbit
+  let mut rng : Rng := ⟨ctx.seed⟩
+  for s in seeds do
+    if !selected ctx s then continue
+    let op := (str? s "op").getD ""
+    let about := (str? s "about").getD ""
+    let expect ← eval s
+    out := out.push (withFields s [("expect", expect), ("features", features op [])])
+    let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
+    let mut seen : List (List Json) := [args]
+    let (els, rng') := elements ctx args.length rng
+    rng := rng'
+    let mut variants : List (String × List String × List Json) := els.map fun (strategy, ts) =>
+      (strategy, ts, (args.zip ts).map fun (a, t) => (inUnit ctx a t).getD a)
+    variants := variants ++ [("digits", args.map fun _ => "zeros", args.map fun a => (trailingZeros a).getD a)]
+    if op == "sumAll" && args.length > 1 then variants := variants ++ [("order", ["reverse"], args.reverse)]
+    let options := args.map (rewritings ctx)
+    for i in [0:2] do
+      variants := variants ++ [("vocabulary", args.map fun _ => "symbol",
+        (args.zip options).map fun (a, o) => if o.isEmpty then a else o[min i (o.length - 1)]!)]
+    for (strategy, ts, vargs) in variants do
+      if seen.contains vargs then continue
+      seen := seen ++ [vargs]
+      let v := withFields s [
+        ("about", s!"{about}, {strategy}: {" and ".intercalate (vargs.map argText)}"),
+        ("args", Json.arr vargs.toArray), ("group", about),
+        ("orbit", Json.mkObj [("strategy", strategy), ("elements", toJson ts)])]
+      let e ← eval v
+      if e != expect then
+        throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
+      out := out.push (withFields v [("expect", e), ("features", features op ["value-normal"])])
+  -- laws: each instance, each law, its sides one group with one outcome
+  let laws ← readJson (spec / "laws.json")
+  for inst in ← ok "instances" ((laws.getObjValD "instances").getArr?) do
+    let .obj kv := inst | throw (IO.userError "an instance is not an object")
+    let vars := kv.toList.map fun (k, v) => (k, (v.getStr?.toOption).getD "")
+    for law in ← ok "laws" ((laws.getObjValD "laws").getArr?) do
+      if str? law "requires" == some "x~z" then
+        let some x := vars.lookup "x" | continue
+        let some z := vars.lookup "z" | continue
+        let some (dx, _) := (value ctx.units (.str x)).toOption | continue
+        let some (dz, _) := (value ctx.units (.str z)).toOption | continue
+        if dx != dz then continue
+      let name := (str? (substitute vars (law.getObjValD "about")) "").getD
+        ((substitute vars (law.getObjValD "about")).getStr?.toOption.getD "")
+      let sides ← ok "sides" ((substitute vars (law.getObjValD "sides")).getArr?)
+      let mut first : Option Json := none
+      for (side, i) in sides.toList.zipIdx do
+        let fields : List (String × Json) := [("about", Json.str (if i == 0 then name else s!"{name}, side {i + 1}")),
+          ("op", Json.str "sumAll"), ("args", Json.arr #[side])]
+        let c := Json.mkObj (fields ++ (if i == 0 then [] else [("group", Json.str name)]))
+        if !selected ctx c then continue
+        let e ← eval c
+        if let some f := first then
+          if e != f then throw (IO.userError s!"law fails: {name}, side {i + 1}: {e.compress}, side 1 {f.compress}")
+        else first := some e
+        out := out.push (withFields c [("expect", e), ("features", toJson ["operations", "composition"])])
+  -- limits: a value or out-of-range, alike in each group of writings
+  for g in ← readLines (spec / "seeds" / "limits.jsonl") do
+    let about := (str? g "about").getD ""
+    for (w, i) in (← ok "writings" ((g.getObjValD "writings").getArr?)).toList.zipIdx do
+      let c := withFields (Json.mkObj [("about", if i == 0 then about else s!"{about}, written {i}"),
+        ("op", g.getObjValD "op"), ("args", w)]) ((if (g.getObjVal? "n").isOk then [("n", g.getObjValD "n")] else []) ++
+        (if i == 0 then [] else [("group", Json.str about)]))
+      if !selected ctx c then continue
+      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("features", toJson ["operations", "limits"])])
+  -- regressions: every breaking sample ever found, never removed
+  for r in ← readLines (spec / "regressions" / "operations.jsonl") do
+    let c := r.getObjValD "case"
+    if !selected ctx c then continue
+    let e ← match (str? r "expect") with
+      | some "value-or-out-of-range" => pure (Json.str "value-or-out-of-range")
+      | _ => eval c
+    out := out.push (withFields c [("expect", e), ("regression", r.getObjValD "id"),
+      ("features", toJson ["operations", "regressions"])])
+  IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
+  IO.println s!"{out.size} cases"
+  return 0
+
+end Spec.Generate
+
+def main (args : List String) : IO UInt32 := Spec.Generate.main args

@@ -1,0 +1,9 @@
+name = "quantityspec"
+defaultTargets = ["generate"]
+
+[[lean_lib]]
+name = "QuantitySpec"
+
+[[lean_exe]]
+name = "generate"
+root = "QuantitySpec.Generate"

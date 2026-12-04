@@ -1,0 +1,15 @@
+# quantity-spec
+
+> A specification of exact quantities (values exact, equal values same outcome, nothing rounded unless asked, refusals named), configured by profiles, with a deterministic generator of the test suites libraries must pass.
+
+## Start
+- [README](README.md): the strategy in one page
+- [AGENTS.md](AGENTS.md): guiding a developer to a profile; contributing breaking cases back
+- [Choosing](docs/choosing.md): precision (profile), representation (implementation), dimension
+
+## Specification (canonical JSON)
+- [spec/choices.json](spec/choices.json), [spec/groups.json](spec/groups.json), [spec/laws.json](spec/laws.json)
+- [spec/seeds/](spec/seeds/), [spec/regressions/](spec/regressions/), [spec/vocabulary/si.json](spec/vocabulary/si.json)
+
+## Background
+- [Failure classes](docs/failure-classes.md), [Decisions](docs/decisions.md), [Persistence](docs/persistence.md)
