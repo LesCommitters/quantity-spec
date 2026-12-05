@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:ledger:0.3.4",
-  "spec": "0.3.4",
+  "profile": "urn:quantity-spec:profile:ledger:0.3.5",
+  "spec": "0.3.5",
   "about": "A double-entry ledger in cents: sums, comparisons, rounding and allocation only (no quotients); stored as a count of a fixed quantum, read and written as a coefficient and exponent.",
   "operations": [
     "sum",

@@ -37,11 +37,11 @@
       "families": [
         {
           "name": "exponent-edges",
-          "covers": "amounts whose exponents are far apart or equal, and zero at extreme exponents",
+          "covers": "amounts whose exponents are far apart, one apart or equal, and zero at extreme exponents",
           "op": "sum",
           "template": { "args": ["{a}", "{b}"] },
           "about": "{a} + {b}, exponent edges",
-          "vary": { "a": ["0e-900 m", "0e900 m", "1e-900 m", "1e900 m"], "b": ["1 m", "1e-899 m", "0 m"] }
+          "vary": { "a": ["0e-900 m", "0e900 m", "1e-900 m", "1e900 m"], "b": ["1 m", "1e-899 m", "1e-900 m", "0 m"] }
         }
       ]
     },

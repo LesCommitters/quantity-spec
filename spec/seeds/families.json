@@ -155,7 +155,7 @@
     },
     {
       "name": "round-trips",
-      "covers": "each codec as a morphism: a value written, then read back, keeps its value; codecs that write the unit as given are declared observers and may refuse instead, never change the value; crossed with codecs that change the unit (strictMinuteFractions writes seconds in minutes) and values with no decimal there (7 s is 7/60 min), so a fraction is written",
+      "covers": "each codec as a morphism: a value written, then read back, keeps its value; codecs that write the unit as given are declared observers and may refuse instead, never change the value; crossed with codecs that change the unit (strictMinuteFractions writes seconds in minutes) and values with no decimal there (7 s is 7/60 min), so a fraction is written; a velocity, so a preferred unit (preferredKmh: km/h) is written",
       "op": "roundTrip",
       "template": {
         "args": [
@@ -174,7 +174,8 @@
           "7 m",
           "7 s",
           "1 s",
-          "0.1 s"
+          "0.1 s",
+          "10 m/s"
         ],
         "codec": [
           "plain",
@@ -260,13 +261,21 @@
       "about": "1 {a} compared with 1 {b}",
       "vary": {
         "a": [
+          "Gy",
+          "Sv",
           "Hz",
           "Bq",
+          "lm",
+          "cd",
           "s^-1"
         ],
         "b": [
+          "Gy",
+          "Sv",
           "Hz",
           "Bq",
+          "lm",
+          "cd",
           "s^-1"
         ]
       }
@@ -530,6 +539,47 @@
         ]
       },
       "about": "{a} min {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "affine-max",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space)",
+      "op": "max",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} max {b}",
       "vary": {
         "a": [
           "20 °C",
@@ -1139,7 +1189,7 @@
     {
       "name": "level-exactness",
       "class": "level-exactness",
-      "covers": "levels of powers of ten (exact) and other ratios (irrational), power and root-power",
+      "covers": "levels of powers of ten (exact in B and dB; in Np only the ratio 1, since 1 B = ½ ln 10 Np) and other ratios (irrational), power and root-power; zero out-of-domain",
       "op": "level",
       "template": {
         "args": [
@@ -1624,7 +1674,7 @@
     {
       "name": "powers-at-zero",
       "class": "powers-at-zero",
-      "covers": "zero and one to every small exponent, 0^0 = 1",
+      "covers": "zero, one and minus one to every small exponent, 0^0 = 1",
       "op": "pow",
       "template": {
         "args": [

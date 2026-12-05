@@ -164,7 +164,7 @@
     },
     "logarithmic-units": {
       "domain": "physics",
-      "theory": "a level is a point referred to a stated reference, a gain in dB, B or Np a difference: level + gain = level, level - level = gain, level + level refused; levels of incoherent powers combine as 10 lg(Σ 10^(L/10)); exact where the ratio is a power of ten, else irrational, approximated on demand",
+      "theory": "a level is a point referred to a stated reference, a gain in dB, B or Np a difference: level + gain = level, level - level = gain, level + level refused; levels of incoherent powers combine as 10 lg(Σ 10^(L/10)); in B and dB exact where the ratio is a power of ten, in Np only at a ratio of 1 (1 B = ½ ln 10 Np), else irrational, approximated on demand; a level of zero out-of-domain",
       "oracle": "implemented",
       "sources": [
         "nist-sp811-ch5",

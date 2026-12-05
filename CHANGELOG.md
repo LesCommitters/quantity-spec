@@ -3,6 +3,17 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.3.5
+
+A patch: cases added, no expected outcome changed. From an eighth review, of what no review had reached (anchors,
+regressions, vocabularies, codecs, options, family templates): seven drifts, all in family and class texts.
+
+- Levels: exact in B and dB at powers of ten, in Np only at a ratio of 1 (1 B = ½ ln 10 Np), as the oracle always
+  gave; the texts said every power of ten. Zero is out-of-domain, now said.
+- Claims made true: exponents equal in exponent-edges; kind pairs compared across all three pairs; points and
+  differences in max (affine-max); a velocity through preferredKmh in round-trips. powers-at-zero says minus one too.
+- Disputes cite the tests they rest on (F012, F014).
+
 ## 0.3.4
 
 A patch: cases added, no expected outcome changed. From a seventh review (eleven drifts past the checks):
@@ -181,4 +192,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.3.4, content e162cb016898aeb8 -->
+<!-- reviewed at spec 0.3.5, content 8989404c96d4aa72 -->

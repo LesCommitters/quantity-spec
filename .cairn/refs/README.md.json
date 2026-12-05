@@ -17,60 +17,60 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "1abb72246c19af5d46b220e5591c3d1edc4ed1b887149917ea546972bd62d814",
+      "hash": "08bb4bd82177e8691f9274fedc72df045636ca29824ab1bfaf0d82308a459434",
       "target": "suites.lock"
     },
     {
-      "hash": "cbd95022e79d4e0109074bf50fecd267e4981f5c509d8892bfe1d370aa5871ab",
+      "hash": "f29fb07311bae5f81829e07c959203b071a3e1bffd0deed04781cb00151ea0ba",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "cbd95022e79d4e0109074bf50fecd267e4981f5c509d8892bfe1d370aa5871ab",
+      "hash": "f29fb07311bae5f81829e07c959203b071a3e1bffd0deed04781cb00151ea0ba",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "5063035cbccd4d0d49cfdc3ea6d2cd9399bfa90e3e3eacb41f7042f6f3d2354d",
+      "hash": "37c58ffa243faca1a08bdc8b8c28e189d7601ca7fb34442b9490c64eb4fee723",
       "target": "CHANGELOG.md"
     },
     {
-      "hash": "ebf6ae562ba64704700a87a2206e31291c559a1ac87bb4e4c732808d92a8184f",
+      "hash": "0a7bd1262e95137e829c27ff83d3636da0e5b756447e8a71d56669b26f2a3b1c",
       "target": "docs/sources.md"
     },
     {
-      "hash": "c4837cf3786ff0fc6fb017f3297c439fc3736ae852055444ed70441735713f58",
+      "hash": "c5eb1d26a7376d56a8de07f8f2e4262b545261a2b0e67cb05c81d843cfca81ac",
       "target": "docs/next-specs.md"
     },
     {
-      "hash": "420878c1872313ef8d6ec14d978ceda7f04761b9a2d0e8db921e0933a9cd20df",
+      "hash": "5efc5e4dc9e382bf2a079a8aa6da335384c598e9af22efb29c3b5b8526c2a79b",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "c2b45e82b6ceffcaa025f15e7edb18dc9e6a47b21e999808e3140abfc7881ccf",
+      "hash": "12b80c2cd5ab107e74733f7db344ad15b76fa7b811e4083a4ed471b8cf83220c",
       "target": "docs/architecture.md"
     },
     {
-      "hash": "3a176a83beabb9a185f143f9f131b524fd78dcbda241073a267e3c63d11d53ea",
+      "hash": "40d9310ffe3ea385b8f33fe08a86e6135977ea26db5f567f481d9cdf715d90aa",
       "target": "docs/user-stories.md"
     },
     {
-      "hash": "7c3e3b1131fc51c405bbf23effd47d2881710d1e97afb20b39d990be32a2fb05",
+      "hash": "b321b2bd769e8a4e1c06ffd2c10f3f7be5e89acdb05f5880108eee27fb9be48d",
       "target": "docs/failure-classes.md"
     },
     {
-      "hash": "da4399e0828e80abfe869da5224ddef487003501f657f5bd6e26c120caf1ad0b",
+      "hash": "8677f172f96ea04015aa037f23e941daef6ea8c771f8870adca0f26c0dbc16f8",
       "target": "docs/scope.md"
     },
     {
-      "hash": "cbe89564b2f0a042bcf31f42e3ca844d7ecbcc39e4cb13487f96ff4c5948fee8",
+      "hash": "04f4ec0008860da4d00978f8a666cd9aed0a03832908461bbefc0127197e7639",
       "target": "docs/persistence.md"
     },
     {
-      "hash": "3549325763caea5f338d9af8b79d72e0102d4cdd7783193be61fb990b2d8ade2",
+      "hash": "3dd29f84f269fb5605207bc20808eac35e0c387ccb191e062244a1f3db561f7c",
       "target": "docs/build-plan.md"
     },
     {
-      "hash": "f06fd37862ed14756c7f0afe97fcec914d56a1b4a2fa8370fda1c08352c9ec1a",
+      "hash": "3191c3f8836837ef6401ae9eaadaba782925ba9cccf2fb7a8755a73005e26aaa",
       "target": "docs/generators.md"
     },
     {
@@ -78,7 +78,7 @@
       "target": "docs/decisions.md"
     },
     {
-      "hash": "662b172b7229f87023c3519d6556bf575c2f59d4778975e8163f04ba49d18bea",
+      "hash": "893f2e925c6d702ba89369bdaf8212471af4019124a8702ccdfade2c50156a26",
       "target": "docs/prior-work.md"
     },
     {

@@ -73,7 +73,7 @@
       "generator": "anchors (Alabama, Hare quota, RubyMoney)"
     },
     "powers-at-zero": {
-      "varies": "zero and one to every small exponent (−2 to 2), and expressions where a zero factor meets an inverse",
+      "varies": "zero, one and minus one to every small exponent (−2 to 2), and expressions where a zero factor meets an inverse",
       "generator": "families powers-at-zero",
       "every": [
         {
@@ -102,11 +102,7 @@
     },
     "kind-pairs": {
       "varies": "pairs of symbols sharing a dimension but not a kind (Gy and Sv, Hz and Bq, lm and cd), under the binary same-kind operations: sum, subtract, compare, min, max, ratio",
-      "generator": "families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio"
-    },
-    "affine-combinations": {
-      "varies": "point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, multiply; temperature scales converted",
-      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-multiply, temperature-scales",
+      "generator": "families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio",
       "every": [
         {
           "of": "op",
@@ -115,6 +111,32 @@
             "subtract",
             "compare",
             "min",
+            "max",
+            "ratio"
+          ]
+        },
+        {
+          "of": "args",
+          "includes": [
+            "1 Gy, 1 Sv",
+            "1 Hz, 1 Bq",
+            "1 lm, 1 cd"
+          ]
+        }
+      ]
+    },
+    "affine-combinations": {
+      "varies": "point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, max, multiply; temperature scales converted",
+      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-max, affine-multiply, temperature-scales",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "sum",
+            "subtract",
+            "compare",
+            "min",
+            "max",
             "multiply"
           ]
         },
@@ -154,7 +176,7 @@
       "generator": "families rational-roots"
     },
     "level-exactness": {
-      "varies": "levels of ratios that are powers of ten (exact) and not (irrational), power and root-power",
+      "varies": "levels of ratios that are powers of ten (exact in B and dB, in Np only at 1) and not (irrational), power and root-power; zero out-of-domain",
       "generator": "families level-exactness"
     },
     "level-algebra": {
