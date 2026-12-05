@@ -401,4 +401,13 @@ gain minus a level, a unit named in no vocabulary), each turned into a property 
 (fixed test first, with the property that would have caught it), a missing capability (a declared level, never a
 skipped case). The trade-offs of each strategy are computed from the suites (docs/capabilities.md), never written.
 
+## D44. One dataset: units-golden's operations checked against the oracle
+
+units-golden and this specification both stated outcomes of the same operations, and drifted once (all-zero
+allocation weights, `division-by-zero` there). Its operation cases are now vendored at a pinned commit
+(spec/golden-operations.jsonl) and tools/check.sh requires each to state the oracle's outcome at `decimal-amounts`,
+its model (a decimal amount in the unit asked). A disagreement is triaged by the theory, never by which dataset came
+first. units-golden keeps what this specification does not cover (reading and writing text with codecs) and adds no
+operation case: its operations are frozen, superseded by the suites.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

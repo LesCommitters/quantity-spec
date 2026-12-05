@@ -230,8 +230,12 @@ def withFields (c : Json) (fields : List (String × Json)) : Json :=
   fields.foldl (fun acc (k, v) => acc.setObjVal! k v) c
 
 def main (args : List String) : IO UInt32 := do
-  let [profilePath, outPath] := args | do
-    IO.eprintln "usage: generate <profile.json> <out.jsonl>"
+  let (profilePath, outPath) ← match args with
+    | [p, o] => pure (p, o)
+    | [p, "--agree", _] => pure (p, "--agree")
+    | [p, "--agree", _, _] => pure (p, "--agree")
+    | _ => do
+    IO.eprintln "usage: generate <profile.json> <out.jsonl> | --findings | --agree <cases.jsonl>"
     return 2
   let spec : System.FilePath := "spec"
   let profile ← readJson profilePath
@@ -258,6 +262,23 @@ def main (args : List String) : IO UInt32 := do
   let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluateCase ctx.units none c)
   -- `--findings`: the captured tests (spec/findings), test-first: a pending one not met is reported, a binding one
   -- not met fails; a malformed case must be rejected
+  -- `--agree <file> [level]`: another dataset's cases (one JSON a line, this format), each evaluated by the oracle,
+  -- at a level if given: the outcome it states must be the oracle's; prints each disagreement, fails on any
+  if outPath == "--agree" then
+    let some (other : String) := args[2]? | throw (IO.userError "--agree <cases.jsonl>")
+    if !(← System.FilePath.pathExists other) then throw (IO.userError s!"--agree: no such file {other}")
+    let mut n := 0
+    let mut differ : Array String := #[]
+    for c in ← readLines (System.FilePath.mk other) do
+      n := n + 1
+      let got := match evaluateCase ctx.units args[3]? c with | .ok j => j.compress | .error e => s!"rejected ({e})"
+      if got != (c.getObjValD "expect").compress then
+        differ := differ.push s!"  {(str? c "about").getD ""}: oracle {got}, stated {(c.getObjValD "expect").compress}"
+    IO.println s!"agree {other}: {n - differ.size} of {n}"
+    for l in differ.toList.take 40 do IO.println l
+    -- nothing compared is no agreement
+    if n == 0 then IO.println "  no case read"
+    return (if differ.isEmpty && n > 0 then 0 else 1)
   if outPath == "--findings" then
     let mut met := 0
     let mut pending : Array String := #[]

@@ -39,6 +39,9 @@ cmp -s out/suites.lock suites.lock || { echo "suites.lock: the suites changed (d
 lake build docs >/dev/null
 ./.lake/build/bin/docs out/exact.jsonl out/capabilities.md
 cmp -s out/capabilities.md docs/capabilities.md || { echo "docs/capabilities.md is stale: run lake exe docs out/exact.jsonl docs/capabilities.md"; exit 1; }
+# units-golden's operation cases (vendored, pinned) state the oracle's outcomes at decimal-amounts, their model:
+# the two datasets cannot drift apart
+./.lake/build/bin/generate profiles/exact.json --agree spec/golden-operations.jsonl decimal-amounts > out/agree.log 2>&1 || { echo "units-golden's operation cases disagree with the oracle (out/agree.log): fix the side that breaks the theory"; head -20 out/agree.log; exit 1; }
 # vendored files are verbatim copies of their pinned origin (spec/vendored.json)
 shasum -a 256 -c spec/vendored.sha256 >/dev/null 2>&1 || { echo "a vendored file was edited: copy it anew from its origin (spec/vendored.json)"; shasum -a 256 -c spec/vendored.sha256; exit 1; }
 # links, heading anchors and what links point at (cairn, pinned); Node is required, never skipped

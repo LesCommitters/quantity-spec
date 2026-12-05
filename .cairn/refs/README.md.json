@@ -5,7 +5,7 @@
       "target": "docs/spike-mutation.md"
     },
     {
-      "hash": "fbbfc35e730cfb820a052ef85c65527b2ec168065813fd226108df540b4f3372",
+      "hash": "f37f1e80b0812d02420527402f813662a4a23c42bdfc2e4f9a6e2e1fc1ca0825",
       "target": "tools/check.sh"
     },
     {
@@ -30,7 +30,7 @@
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "6d91fdab6f8771e7d56343ec4571e107f7f78ec87799afaf501117bd3f1e1d4b",
+      "hash": "9d7a658812287f760c59f229dfc46a325ec90a81cfbe82deaaad16a0e4159b95",
       "target": "CHANGELOG.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "160e0800f6b1beb68e0f9ed009a0167dc70aff8087f52859b98768f6544bd9e7",
+      "hash": "6b1ddf2868420876eea265ad34e3be07ca61774bdf1f01e546f11f81684a5d8a",
       "target": "docs/decisions.md"
     },
     {
@@ -86,7 +86,7 @@
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "5fb9598a7ce7d6967da298a86be3dec7d8b58988aa16deab29f8f85c47dbd049",
+      "hash": "68bb03eb9a0f634052b3826758e64701dfa598b1fd7409cc5c1d3342d22136f3",
       "target": "QuantitySpec/Generate.lean"
     },
     {

@@ -3,6 +3,11 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## Unreleased
+
+- units-golden's operation cases (vendored at d7f2997) are checked against the oracle at `decimal-amounts`: 363 of
+  363 agree; a disagreement fails tools/check.sh (D44). No suite changes.
+
 ## 0.6.0
 
 A minor version: outcomes at two levels changed, and the expected outcome of a gain minus a level (F052, three
@@ -268,4 +273,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.6.0, content 852bbddd839eeb57 -->
+<!-- reviewed at spec 0.6.0, content af2896e3f46ce337 -->
