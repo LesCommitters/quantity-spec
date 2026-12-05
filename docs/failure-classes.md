@@ -45,7 +45,8 @@ Each class is sharpest where an operation leaves its domain:
 - rationals → irrationals and symbols: roots, logarithms, π. Equality of expressions in π, exp, sin is undecidable
   in general (Richardson's theorem), so symbols are restricted to classes where it is decidable (ℚ(π), algebraic
   numbers), and approximation is an explicit operation with a precision and a mode;
-- floats in: read as the shortest decimal that reads back to the same float, exactly checked.
+- floats in: to be read as the shortest decimal that reads back to the same float; not yet specified (no case reads a
+  float: docs/next-specs.md).
 
 Rounding cases cover every branch of every mode: `r < 1/2`, `r = 1/2`, `r > 1/2`, the parity of the whole part,
 the sign.
@@ -62,4 +63,4 @@ Each was found in one of the two libraries and fixed; each is a mutant the suite
 7. quotient units whose size check counted the scale (C1, C4);
 8. unit definition checks before reduction (C1).
 
-<!-- reviewed at spec 0.4.0, content 28828f83de1cc6dc -->
+<!-- reviewed at spec 0.4.1, content 70903a833fc6c852 -->

@@ -5,11 +5,11 @@
       "target": "docs/decisions.md"
     },
     {
-      "hash": "4637a3e91b7da732e5210d7e21988edcf95b0be85559e9406b679da629b15af7",
+      "hash": "9d66267530c2d3f591f8c3fc3528ce440603a83379ea68aacf54ee5694120b33",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "5fa581b6d9033b0030eaa0d9a5c9d64c4dda44ca01b20fafe92754535fe9bd8b",
+      "hash": "276a78fe1110a579107a1853f4474472bf49c7150a005e875fcfb033ffe13a15",
       "target": "schema/case.schema.json"
     },
     {

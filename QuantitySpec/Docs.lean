@@ -488,6 +488,14 @@ def main (args : List String) : IO UInt32 := do
         let ws := ((body.replace "," " ").splitOn " ").drop 1
         for w in ws.filter (fun w => !w.isEmpty && w != "and") do
           if !famNames.contains w then drift := drift.push s!"class {k}: its generator names no family {w}"
+          else if !(famsAll.any fun f => str f "name" == w && str f "class" == k) then
+            drift := drift.push s!"class {k}: its generator names the family {w}, which is not of this class"
+      -- a test a generator names is of the class: its case carries class:<k>
+      let idWords := ((gtext.map fun c => if c.isAlphanum then c else ' ').splitOn " ").filter fun w =>
+        w.length == 4 && (w.startsWith "F" || w.startsWith "C") && (w.drop 1).all Char.isDigit
+      for w in idWords do
+        let tagged := cases.any fun c => str c "finding" == w && (strs (c.getObjValD "features")).contains s!"class:{k}"
+        if !tagged then drift := drift.push s!"class {k}: its generator names the test {w}, whose case is not of this class"
   -- what profiles and cases refer to is defined: representations, codecs
   let objKeys (j : Json) : List String := match j with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
   let reps := objKeys ((← readJson (spec / "representations.json")).getObjValD "representations")

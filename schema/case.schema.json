@@ -71,7 +71,7 @@
     },
     "group": {
       "type": "string",
-      "description": "The `about` of the case whose value this one writes otherwise: every case of a group must have the same outcome."
+      "description": "The `about` of the case whose value this one writes otherwise: the cases of a group have one expected outcome; at a level each member gives the group's outcome there or that level's reason (its path crossed a value the level cannot hold)."
     },
     "orbit": {
       "type": "object",
@@ -336,7 +336,7 @@
         "irrational",
         "out-of-range"
       ],
-      "description": "No value, and why; when several apply, the first in this order: unsupported (a declared level cannot answer), refused (dimensions, kinds, order), out-of-domain (a parameter or argument outside the operation's domain), division-by-zero, non-terminating (no finite decimal at a decimal level), irrational (no rational value), out-of-range."
+      "description": "No value, and why; when several apply, the first in this order: unsupported (a declared level cannot answer), refused (dimensions, kinds, order), out-of-domain (a parameter or argument outside the operation's domain), division-by-zero, non-terminating (no finite decimal at a decimal level), irrational (no value in ℚ(π); at a decimal level, none rational), out-of-range."
     },
     "outcome": {
       "anyOf": [

@@ -21,7 +21,7 @@ that is valid for that profile.
 | **Rational** | ℚ | `1/3 m/s`, exact (the rest in the unit's factor) | `irrational` (√2); `unsupported` (π, the level `rational-only`) | explicit only | exact conversions, units engineering |
 | **Symbolic** | a field where equality is decidable: ℚ(π) (specified), algebraic numbers (to come) | `1/3 m/s` | `π/6 rad` exact; `√2 m` exact once algebraic numbers are specified, `irrational` until then | on demand, to a stated precision and mode | science, geometry, angles |
 | **Fixed precision** (not yet specified) | p significant digits (or a fixed scale), every result rounded by a stated mode | `0.3333… m/s` (p digits) | `1.414… m` (p digits) | always, as the context says, deterministically | measurement, engineering, IoT |
-| **Binary float** | IEEE 754 doubles | inexact | inexact | implicit, binary | interop only: read as the shortest decimal at the boundary, never a conformant precision |
+| **Binary float** | IEEE 754 doubles | inexact | inexact | implicit, binary | interop only: to be read as the shortest decimal at the boundary (not yet specified), never a conformant precision |
 
 Each row is a precision: the exact outcomes are the theory's, and a row holding less declares its level
 (`decimal-amounts`, `rational-only`), or is not yet specified. What a row cannot hold is refused with a named reason, never silently
@@ -61,4 +61,4 @@ Among the representations left, the choice is cost.
 Static and dynamic dimensions must refuse the same operations: the types are one more representation, and their
 refusals are checked against the suite's `refused` cases.
 
-<!-- reviewed at spec 0.4.0, content 1f772c7beb6ea3bc -->
+<!-- reviewed at spec 0.4.1, content dcb4a9eafdf1edda -->

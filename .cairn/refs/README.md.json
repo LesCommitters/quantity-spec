@@ -9,7 +9,7 @@
       "target": "tools/check.sh"
     },
     {
-      "hash": "5fa581b6d9033b0030eaa0d9a5c9d64c4dda44ca01b20fafe92754535fe9bd8b",
+      "hash": "276a78fe1110a579107a1853f4474472bf49c7150a005e875fcfb033ffe13a15",
       "target": "schema/case.schema.json"
     },
     {
@@ -17,60 +17,60 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "601529428ff1183bc782bd7f5b894ca22f1372f661223ddc5d6dfff30bf5127e",
+      "hash": "0d34a49183533ce35db732a23008bdc9d3a358114de34bcc4ddcd8869ed99891",
       "target": "suites.lock"
     },
     {
-      "hash": "4637a3e91b7da732e5210d7e21988edcf95b0be85559e9406b679da629b15af7",
+      "hash": "9d66267530c2d3f591f8c3fc3528ce440603a83379ea68aacf54ee5694120b33",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "4637a3e91b7da732e5210d7e21988edcf95b0be85559e9406b679da629b15af7",
+      "hash": "9d66267530c2d3f591f8c3fc3528ce440603a83379ea68aacf54ee5694120b33",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "3813d467b5a67fa1bde2c2705291344bfe0db437a82d3b4f279a4eb794148ef3",
+      "hash": "92f16d803b033ffcc9ad2910721e4d208fa6a865d15d776999c002c42e1d69f2",
       "target": "CHANGELOG.md"
     },
     {
-      "hash": "4d64c2e1f73826b561719042640227e5c5a4fb46d8fd9dacb29823e0c9944724",
+      "hash": "4c2f940b6dfddea17d81100157e5f51b2ad4a25795d72967fe859699168a41fe",
       "target": "docs/sources.md"
     },
     {
-      "hash": "480926b5d6c3b51c6dacf870300a0ab8ff3154974df9f517d256a37ee6f877d4",
+      "hash": "326e5b56669c77a7067d8d3d8465abb3ad53c3edd5f465edae1028c02b2ba305",
       "target": "docs/next-specs.md"
     },
     {
-      "hash": "b8ba9716314591cb4f52480bbef369f3d9a8d5af069e6b0a74a62ca1020dfbb4",
+      "hash": "a53208ce113121c8742c797fb1add55132ec4c756f2b2941cba52c9f03fcc643",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "f728bc0c0115d6243106d8d2f426ebf90e2e6df25a82ff35b81ead23f8432ea0",
+      "hash": "ab9f2ba87cf3186fa9c4dc1043bcd90060c16ec5a2726974261d7d1fbb055dcd",
       "target": "docs/architecture.md"
     },
     {
-      "hash": "0028563c7b1fb33e253af04b849ff7b4ddcc6506ec59b43933383a24cebc644d",
+      "hash": "a4f820292e7b1580df3f9f5ef18582b7fec612ae16c556858f92cc0c6364633e",
       "target": "docs/user-stories.md"
     },
     {
-      "hash": "f30a1027d42be2a32819ac1a760b95720d35f8236aed3a44f60797b57ca184c7",
+      "hash": "08f38f7da9655f0464607a77a957b31d7878f1248cfb6cff17e2540448c6506d",
       "target": "docs/failure-classes.md"
     },
     {
-      "hash": "a0678d42bd3485ebef7e7de9254bbe2a7e32413f9cbc9bcda44f0b3cf08150bb",
+      "hash": "5495b63399d93d1e70702f81e206d53e74676b5a6e2e5c67234d7fecdfd6548d",
       "target": "docs/scope.md"
     },
     {
-      "hash": "1c681cf69d44696490894a00bb913c65b4802499310076f0f128bef4d47fe946",
+      "hash": "d7d7a9d1ed43027552363a5bdfc2561cdb525da5d12e7ebd5c905966a82b588b",
       "target": "docs/persistence.md"
     },
     {
-      "hash": "76da930a56b50b5095b30c9b5eddb357062a1ab82ef285784c9b3dd55a7894d2",
+      "hash": "02ddeb4d72f4bfcbdb56179b70b578999fa22ddaf6aa1c50634dac6a680b8e03",
       "target": "docs/build-plan.md"
     },
     {
-      "hash": "38249e64775298320fb210dca7275d1827c3567bd5466febedff145526cb1462",
+      "hash": "23ef3c9237a724c4c864a9dc3a46b43dd19e864bc4b0e514951479c4759d623b",
       "target": "docs/generators.md"
     },
     {
@@ -78,15 +78,15 @@
       "target": "docs/decisions.md"
     },
     {
-      "hash": "04c2d611c5b9d66c62ee5b4b4cfcad64adede4d640e902f1d55fa12aa40eeb43",
+      "hash": "98728a47659d81edd424e4302db79845a038f9a707ee602b0d906435c3e0ae48",
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "e2e7b2a5959993cacccd3274e7579cf6739c5406316b01cf979e7fefb90e9fe4",
+      "hash": "a7542fb31bd194106390804a0f748c2df8971fd4f202e57ed1bd73a7cd13bf8c",
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "9ef7cc85956a75fe3a2cd578f0fff96e78b07c4a3a698e1b888c72a13ed78ac1",
+      "hash": "68465a79ff6592d5206264721015f77b19c9d2e2c75083004156f7766c851ffb",
       "target": "QuantitySpec/Generate.lean"
     },
     {

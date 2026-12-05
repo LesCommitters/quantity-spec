@@ -64,8 +64,9 @@ A runner, in any language:
 3. **Compares** with `expect`, exactly. A library that declares a level `L` (a profile's `levels` names them) may
    answer `levels[L]` instead; nothing else. The suite is the same whatever the levels: two profiles differing only in
    levels have one suite. `"malformed"` means the request must be rejected before any operation; `"value-or-out-of-range"` (a limit
-   case) accepts any value or `out-of-range`; a `roundTrip` with `refusable` may refuse. Cases sharing a `group` must
-   have one outcome.
+   case) accepts any value or `out-of-range`; a `roundTrip` with `refusable` may refuse. Cases sharing a `group` have one
+   expected outcome; at a level each member gives the group's outcome there or that level's reason, its path
+   crossing a value the level cannot hold (`(1 km ÷ 3) × 3` at `decimal-in-base`).
 4. **Times** the cases carrying `cost`: per `family`, fits the growth exponent in `n` and checks it against
    `max(bound, read)` (+0.5).
 5. **Reports** a failing case by its `about`; a case that breaks a library becomes a regression (AGENTS.md).
@@ -123,4 +124,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.4.0, content 836383e982da937c -->
+<!-- reviewed at spec 0.4.1, content 41e44e979f4429d2 -->

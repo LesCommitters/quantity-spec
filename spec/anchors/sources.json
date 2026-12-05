@@ -26,9 +26,9 @@
       "quoted": "2026-12-04"
     },
     "nist-sp811-b8": {
-      "title": "NIST SP 811, Appendix B.8, factors in boldface are exact",
+      "title": "NIST SP 811, Appendix B.8, factors in boldface are exact: day (d) to second (s) 8.64 E+04, hour (h) to second (s) 3.6 E+03, minute (min) to second (s) 6.0 E+01, all in boldface",
       "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
-      "quoted": "2026-12-04"
+      "quoted": "2026-12-05"
     },
     "wikipedia-dimensional-analysis": {
       "title": "Wikipedia, Dimensional analysis: only commensurable quantities may be compared, equated, added, or subtracted; only commensurable quantities may be compared, equated, added, or subtracted; scalar arguments to transcendental functions (exponential, trigonometric, logarithmic) must be dimensionless: the logarithm of 3 kg is undefined",

@@ -1,5 +1,5 @@
 {
-  "spec": "0.4.0",
+  "spec": "0.4.1",
   "suites": {
     "decimal-in-base": {"cases": 56255, "sha256": "7ba12abc31d6676961d022f9a0aa2c6905e05c4bec1e58e5d1441cb5ce118c25"},
     "exact": {"cases": 56255, "sha256": "7ba12abc31d6676961d022f9a0aa2c6905e05c4bec1e58e5d1441cb5ce118c25"},

@@ -10,6 +10,7 @@ sources quoted verbatim, levels, tests written first, generated families.
 | Σ and Π, the empty product | mathematics | Π over many values; the empty product 1, dimension one, as 0^0 = 1 | done: `products` (D22) |
 | Complex numbers | mathematics | ℚ(i): impedance, phasors; no order | done: `complex-quantities` (D22) |
 | Statistics | mathematics | mean, variance (dimension squared), standard deviation (a root: rational exponents) | done: `statistics` (D22) |
+| Floats in | computer science | an IEEE 754 double read as the shortest decimal that reads back to it, exactly; cases with a float codec | later |
 | Logic | computer science | predicates over quantities and their reasons: strict, Kleene, left-sequential | done: `logic` (D22) |
 | Product types: dimensioned vectors and matrices | mathematics, physics | each entry its own unit (Hart, Multidimensional Analysis); which products are legal | later |
 | Algebraic numbers and trigonometry | mathematics | √2 m and sin(30°) exact (user story 7): real algebraic numbers by minimal polynomial and isolating interval; sin and cos of rational multiples of π are algebraic | later |
@@ -19,4 +20,4 @@ sources quoted verbatim, levels, tests written first, generated families.
 
 Outside the theory, deliberately: measurement uncertainty and significant figures (values, not measurements).
 
-<!-- reviewed at spec 0.4.0, content 3440a89cec7b65ed -->
+<!-- reviewed at spec 0.4.1, content a43a54f340da9fa6 -->

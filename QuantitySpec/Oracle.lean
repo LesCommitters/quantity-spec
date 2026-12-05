@@ -224,8 +224,9 @@ def valJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("v
 
 def pointJson (d : Dim) (v : Rat) : Json := Json.mkObj [("dimension", d.text), ("point", true), ("value", ratText v)]
 
-/-- Levels whose bound each implementation declares (`bounded-range`: out-of-range beyond its declared magnitudes):
-no outcome per case, so not in `levels`. -/
+/-- Levels whose bound is each implementation's own (`bounded-range`: out-of-range beyond the magnitudes it holds):
+no outcome per case, so not in `levels`; the limit cases accept a value or out-of-range from every implementation, and
+no profile declares them. -/
 def parametricLevels : List String := ["bounded-range"]
 
 /-- The levels: a declared partial support, never the theory's answer (spec/capabilities.json). -/

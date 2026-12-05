@@ -343,8 +343,8 @@
       "generator": "family statistics"
     },
     "predicates": {
-      "varies": "less across values and dimensions",
-      "generator": "family connectives (its operands)"
+      "varies": "compare, less and equal: true or false within a dimension, refused across dimensions and for a complex number",
+      "generator": "the tests C071, C137, C138, C139, C150"
     },
     "connectives": {
       "varies": "and, or in the three logics over true, false and refused operands",

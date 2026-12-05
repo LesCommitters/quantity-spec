@@ -3,6 +3,23 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.4.1
+
+A patch: no expected outcome changed; profiles declare levels their representations need. From a tenth review (five
+drifts, two weaker items):
+
+- Groups: one expected outcome, and at a level each member gives the group's outcome there or a reason (a law side
+  through `1 km ÷ 3` at `decimal-in-base`); said so in the README and the schema, checked over every suite.
+- Profiles whose representations hold no value of ℚ(π) (science-exact, ledger, invoices-ts) declare `rational-only`;
+  a rule now requires it, as it does `decimal-amounts` for representations holding no rational.
+- The schema's `irrational`: no value in ℚ(π), and at a decimal level none rational.
+- Citations: C053 cites NIST SP 811 chapter 4 (the steradian a special name for one); C158 Appendix B.8, whose day,
+  hour and minute rows are now quoted (read from the page); C023 and C024 say where dBm's reference comes from.
+- The class predicates names its tests and their outcomes; a rule: a family or a test a class's generator names is of
+  that class.
+- Floats in: not yet specified, now said (docs/next-specs.md); `bounded-range` is parametric, never declared, and a
+  profile declaring it is refused with that reason.
+
 ## 0.4.0
 
 A minor version: accepted outcomes added at a level. No expected outcome changed. From a ninth review (six drifts):
@@ -212,4 +229,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.4.0, content e733b1795f201a65 -->
+<!-- reviewed at spec 0.4.1, content e907ab41d698dce0 -->
