@@ -30,6 +30,23 @@
     "profile-levels": {
       "statement": "∀ L declared: L not parametric ∧ ∃ c: L ∈ levels(c); ∀ (L, k) ∈ needs: no representation holds k ∧ ∃ c: L ∈ levels(c) ⇒ L declared",
       "needs": {"decimal-amounts": "rational", "rational-only": "symbolic"}
+    },
+    "unsupported-first": {
+      "statement": "∀ c not malformed, ∀ L: uses_L(c) ⇒ o_L(c) = unsupported (a level answers before the operation: unsupported precedes every reason)",
+      "levels": {
+        "rational-only": "an input has π, or a unit with a factor in π",
+        "linear-only": "an input has a point unit or a level unit",
+        "no-calendar": "an input is a date",
+        "no-complex": "an input is a complex value",
+        "integer-exponents": "a power, at the top or nested, has an exponent that is not an integer",
+        "no-state": "the case is a sequence",
+        "decimal-amounts": {"none": "it lacks no capability: it refuses values, not inputs"},
+        "decimal-in-base": {"none": "it lacks no capability: it refuses values, not inputs"},
+        "dimensions-only": {"none": "it lacks no capability: it merges kinds"}
+      }
+    },
+    "affine": {
+      "statement": "∀ c = a ± b: (a, b points ∧ op = sum) ∨ (a a displacement, b a point ∧ op = subtract) ⇒ expect(c) = refused (points of an affine space: a point plus a displacement is a point, a point minus a point a displacement; nothing else combines a point). Points are temperatures on a scale, levels, and dates."
     }
   }
 }

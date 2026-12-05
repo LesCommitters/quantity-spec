@@ -392,4 +392,13 @@ levels name every level, every property examines something and catches its plant
 `holdable`, found 1805 cases (in the exact suite) no review had: quotients at `decimal-in-base` with no level. The rules over prose stay in
 the docs tool, to move into the same form.
 
+## D43. Libraries are the independent check, under their own profiles
+
+Reviews and properties check the specification against itself; an implementation checks it from outside (D5). The
+Lean library now runs the suite under its own profile, its levels derived from what it holds, not from what passes.
+Its first run found three specification errors that nine reviews and four properties had missed (a precedence, a
+gain minus a level, a unit named in no vocabulary), each turned into a property or a rule. Each library failure is triaged: a library bug (fixed, then a regression), a specification error
+(fixed test first, with the property that would have caught it), a missing capability (a declared level, never a
+skipped case). The trade-offs of each strategy are computed from the suites (docs/capabilities.md), never written.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

@@ -194,7 +194,7 @@ partial def hasDate : Json → Bool
 calendar month or π (a kind is kept by rewriting within it) (those have their own groups, or none). -/
 def plainArg (u : Voc) (a : Json) : Bool :=
   let special (s : String) := u.origins.contains s || u.levelUnits.contains s || u.gains.contains s ||
-    u.symbolic.contains s || s == "month"
+    u.symbolic.contains s || u.calendar.contains s
   !mentions special a && !contains a.compress "π" && !hasDate a
 
 def product (t u : String) : String := factorText (ratOf t * ratOf u)
@@ -238,7 +238,7 @@ def main (args : List String) : IO UInt32 := do
   let voc ← readJson (spec / "vocabulary" / "si.json")
   let units ← ok "vocabulary" (vocOf voc (← readJson (spec / "vocabulary" / "kinds.json")) (← readJson (spec / "vocabulary" / "points.json"))
     (mergeUnits (← readJson (spec / "vocabulary" / "angles.json")) (← readJson (spec / "vocabulary" / "constants.json"))) (← readJson (spec / "vocabulary" / "levels.json"))
-    (← readJson (spec / "vocabulary" / "currencies.json")))
+    (← readJson (spec / "vocabulary" / "currencies.json")) (← readJson (spec / "vocabulary" / "calendar.json")))
   let mut ordered := #[]
   for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do
     let d := Dim.parse ((str? e "dimension").getD "1")

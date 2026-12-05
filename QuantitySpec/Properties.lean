@@ -209,6 +209,102 @@ def profileLevelsProfile (env : Env) : Json :=
   | l :: _ => env.profile.setObjVal! "levels" (toJson (declared.erase l))
   | [] => env.profile.setObjVal! "levels" (toJson (parametricLevels.take 1))
 
+/-! ## unsupported-first: a case using what a level lacks is unsupported there, before any other reason -/
+
+/-- The texts a case's inputs write: its arguments (nested ones too), their `of` and `unit`, the case's unit. -/
+partial def inputTexts (a : Json) : List String := match a with
+  | .str t => [t]
+  | .arr xs => xs.toList.flatMap inputTexts
+  | .obj _ => ((a.getObjValD "args").getArr?.toOption.getD #[]).toList.flatMap inputTexts ++
+      (str? a "of").toList ++ (str? a "unit").toList
+  | _ => []
+
+/-- The unit symbols a text names: its words after the amount, split at products, quotients and powers. -/
+def symbolsOf (t : String) : List String :=
+  let words := (t.splitOn " ").drop 1
+  let words := if words.isEmpty then [t] else words
+  words.flatMap fun w => ((w.map fun ch => if ch == '/' || ch == '·' || ch == '(' || ch == ')' then ' ' else ch).splitOn " ").map
+    fun p => ((p.splitOn "^").headD "")
+
+partial def anyObj (p : Json → Bool) (a : Json) : Bool := match a with
+  | .arr xs => xs.any (anyObj p)
+  | .obj _ => p a || ((a.getObjValD "args").getArr?.toOption.getD #[]).any (anyObj p)
+  | _ => false
+
+def isDate (t : String) : Bool :=
+  let cs := t.toList
+  cs.length == 10 && cs[4]? == some '-' && cs[7]? == some '-' && (cs.filter Char.isDigit).length == 8
+
+/-- Whether a case uses the capability a level lacks: `none` for a level that lacks none. -/
+def uses (voc : Voc) (l : String) (c : Json) : Option Bool :=
+  let texts := inputTexts (c.getObjValD "args") ++ (str? c "unit").toList
+  let syms := texts.flatMap symbolsOf
+  let rationalPower (j : Json) : Bool := str? j "op" == some "pow" && (j.getObjVal? "n").toOption.isSome &&
+    (j.getObjValAs? Int "n").toOption.isNone
+  match l with
+  | "rational-only" => some (texts.any hasPi || syms.any (voc.symbolic.contains ·))
+  | "linear-only" => some (syms.any fun x => voc.origins.contains x || voc.levelUnits.contains x)
+  | "no-calendar" => some (texts.any isDate)
+  | "no-complex" => some (anyObj (fun j => (j.getObjVal? "re").toOption.isSome) (c.getObjValD "args"))
+  | "integer-exponents" => some (rationalPower c || anyObj rationalPower (c.getObjValD "args"))
+  | "no-state" => some (str? c "op" == some "sequence")
+  | _ => none
+
+def unsupportedFirst (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    -- a case malformed in the theory is rejected before any level
+    if c.getObjValD "expect" == Json.str "malformed" then continue
+    for l in levels do
+      if uses env.voc l c == some true then
+        r := { r with support := r.support + 1 }
+        if atLevel c l != Json.str "unsupported" then
+          r := { r with violations := r.violations.push s!"{about c} at {l}: {(atLevel c l).compress}, not unsupported" }
+  r
+
+def unsupportedFirstMutant (env : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if uses env.voc "no-complex" c == some true && c.getObjValD "expect" != Json.str "malformed" then
+      let ls := match c.getObjValD "levels" with | .obj kv => Json.obj (kv.erase "no-complex") | j => j
+      return some (suite.set! i (c.setObjVal! "levels" ls))
+  none
+
+/-! ## affine: points (temperatures on a scale, levels, dates) combine as points of an affine space -/
+
+/-- Whether an argument is a point: a text in a point unit or a level unit, or a date. -/
+def isPoint (voc : Voc) (a : Json) : Bool := match a with
+  | .str t => isDate t || match (t.splitOn " ").getLast? with
+    | some u => voc.origins.contains u || voc.levelUnits.contains u
+    | none => false
+  | _ => false
+
+/-- The rule a sum or difference of two arguments falls under: a point plus a point, or a displacement minus a point,
+is not defined (refused); `none` for any other. -/
+def affineRule (voc : Voc) (c : Json) : Option String :=
+  match str? c "op", (c.getObjValD "args").getArr?.toOption.map (·.toList) with
+  | some "sum", some [a, b] => if isPoint voc a && isPoint voc b then some "a point plus a point" else none
+  | some "subtract", some [a, b] =>
+    if !isPoint voc a && isPoint voc b then some "a displacement minus a point" else none
+  | _, _ => none
+
+def affine (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    let some rule := affineRule env.voc c | continue
+    r := { r with support := r.support + 1 }
+    let e := c.getObjValD "expect"
+    if e != Json.str "refused" && e != Json.str "malformed" then
+      r := { r with violations := r.violations.push s!"{about c}: {rule} gives {e.compress}, not refused" }
+  r
+
+def affineMutant (env : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if (affineRule env.voc c).isSome && c.getObjValD "expect" == Json.str "refused" then
+      return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("level", "27"), ("unit", "dBm")])))
+  none
+
 /-! ## The registry -/
 
 /-- A property: its checker and its mutant (of the suite, or of the profile). -/
@@ -221,7 +317,9 @@ def registry : List (String × Property) :=
   [("holdable", { check := holdable, mutateSuite := holdableMutant }),
    ("level-direction", { check := levelDirection, mutateSuite := levelDirectionMutant }),
    ("groups", { check := groups, mutateSuite := groupsMutant }),
-   ("profile-levels", { check := profileLevels, mutateProfile := some profileLevelsProfile })]
+   ("profile-levels", { check := profileLevels, mutateProfile := some profileLevelsProfile }),
+   ("unsupported-first", { check := unsupportedFirst, mutateSuite := unsupportedFirstMutant }),
+   ("affine", { check := affine, mutateSuite := affineMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

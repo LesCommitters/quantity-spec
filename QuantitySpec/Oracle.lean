@@ -121,6 +121,8 @@ structure Voc where
   levelUnits : Std.HashMap String (String × Dim × Rat) := {}
   gains : List String := ["dB", "B", "Np"]
   minors : Std.HashMap String Nat := {}
+  /-- Calendar units (spec/vocabulary/calendar.json): each its own dimension, not a multiple of the second. -/
+  calendar : List String := []
 
 def unitsOf (voc : Json) : Except String Units := do
   let entries ← (← voc.getObjVal? "vocabulary").getArr?
@@ -141,7 +143,7 @@ def unitsOf (voc : Json) : Except String Units := do
 def str? (j : Json) (k : String) : Option String := (j.getObjValAs? String k).toOption
 
 /-- The vocabulary and the capability files (spec/vocabulary): kinds, points, angles, levels, currencies. -/
-def vocOf (voc kinds points angles levels currencies : Json) : Except String Voc := do
+def vocOf (voc kinds points angles levels currencies calendar : Json) : Except String Voc := do
   let mut us ← unitsOf voc
   let mut ks : Std.HashMap String String := {}
   if let .ok (.obj kv) := kinds.getObjVal? "kinds" then
@@ -178,9 +180,13 @@ def vocOf (voc kinds points angles levels currencies : Json) : Except String Voc
     for (code, e) in kv.toList do
       us := us.insert code ([(code, 1)], 1)
       ms := ms.insert code ((e.getObjValAs? Nat "minor").toOption.getD 2)
-  -- the calendar month: a calendar unit, not a multiple of the second
-  us := us.insert "month" ([("month", 1)], 1)
-  pure { units := us, kinds := ks, origins := os, symbolic := sy, levelUnits := ls, minors := ms }
+  -- calendar units: each its own dimension, not a multiple of the second
+  let mut cal : List String := []
+  if let .ok (.obj kv) := calendar.getObjVal? "units" then
+    for (sym, e) in kv.toList do
+      us := us.insert sym ([((str? e "dimension").getD sym, 1)], 1)
+      cal := cal ++ [sym]
+  pure { units := us, kinds := ks, origins := os, symbolic := sy, levelUnits := ls, minors := ms, calendar := cal }
 
 /-- One symbol, or a symbol to an integer power (`m^3`, `s^-2`). -/
 def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
@@ -565,10 +571,14 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     | some s => voc.levelUnits.contains s || voc.gains.contains s | none => false
   let usesLog := op.startsWith "level" || syms.any isLevelSym || (u.map (fun x => isLevelSym (some x))).getD false
   let isDate (a : Json) := match a with | .str t => (dateOf t).isSome | _ => false
-  let usesCal := op == "plusMonths" || args.any isDate || syms.contains (some "month")
+  let usesCal := op == "plusMonths" || args.any isDate || syms.any (fun s => match s with | some s => voc.calendar.contains s | none => false)
   if usesSym && level == some "rational-only" then return "unsupported"
   if usesLog && level == some "linear-only" then return "unsupported"
   if usesCal && level == some "no-calendar" then return "unsupported"
+  -- a point unit, among the arguments or as the unit asked, at a level with no points
+  let pointUnit := (syms.any fun s => match s with | some s => voc.origins.contains s | none => false) ||
+    (u.map voc.origins.contains).getD false
+  if pointUnit && level == some "linear-only" then return "unsupported"
   if op == "write" then
     let policy := (str? c "policy").getD ""
     if policy == "one-unit" then
@@ -682,6 +692,8 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
       | .ok n, _ => pure (n : Rat)
       | _, some t => match parseRat t with | some r => pure r | none => throw "no n"
       | _, _ => throw "no n"
+    -- a rational power at a level with integer exponents only: unsupported, before any reason of the operation
+    if n.den != 1 && level == some "integer-exponents" then return "unsupported"
     let d := Dim.pow x.1 n
     if let some u := u then
       let (ud, _) ← unitOf us u
@@ -689,7 +701,6 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     if x.2 == 0 && n < 0 then return "division-by-zero"
     if n.den != 1 then
       -- a rational power: the root of a rational power, rational or not (capability rational-exponents)
-      if level == some "integer-exponents" then return "unsupported"
       let b := ratPow x.2 n.num
       if b < 0 && n.den % 2 == 0 then return "out-of-domain"
       let r := Reals.rootExact (if b < 0 then -b else b) n.den
@@ -835,6 +846,8 @@ partial def evaluateLog (voc : Voc) (level : Option String) (c : Json) : Except 
   | "sum" | "subtract" =>
     match lvs, gs, qs with
     | [a], [g], [] =>
+      -- a point minus a displacement is a point; a displacement minus a point is not defined (F052)
+      if base == "subtract" && (ps.head?.bind (·.1)).isNone then return "refused"
       let gd := gainDb g.1 g.2
       let r := if base == "sum" then Reals.Real.add (Reals.Real.ofRat a.2) gd else Reals.Real.sub (Reals.Real.ofRat a.2) gd
       realOut r rounded scale mode (levelJson · a.1)

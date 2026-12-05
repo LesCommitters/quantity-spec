@@ -1,0 +1,39 @@
+{
+  "profile": "urn:quantity-spec:profile:quantity-lean:0.6.0",
+  "spec": "0.6.0",
+  "about": "The Lean 4 library Quantity (sledorze/quantity): exact decimal amounts in units with exact rational factors, dimensions in the type, partial operations returning a reason. Its amounts are decimals (decimal-amounts); its vocabulary does not tell kinds apart (dimensions-only); integer powers only (integer-exponents); no unit with a factor in π (rational-only); no complex values (no-complex); no dates (no-calendar).",
+  "operations": [
+    "sum",
+    "subtract",
+    "multiply",
+    "divide",
+    "divideRounded",
+    "pow",
+    "convert",
+    "convertRounded",
+    "compare",
+    "min",
+    "max",
+    "ratio",
+    "round",
+    "allocate",
+    "split",
+    "sumAll",
+    "roundTrip"
+  ],
+  "representations": [
+    "amount-unit-factor"
+  ],
+  "generation": {
+    "seed": 7,
+    "samples": 4
+  },
+  "levels": [
+    "decimal-amounts",
+    "dimensions-only",
+    "integer-exponents",
+    "rational-only",
+    "no-complex",
+    "no-calendar"
+  ]
+}

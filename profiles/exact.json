@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:exact:0.5.0",
-  "spec": "0.5.0",
+  "profile": "urn:quantity-spec:profile:exact:0.6.0",
+  "spec": "0.6.0",
   "generation": {
     "seed": 1,
     "samples": 4

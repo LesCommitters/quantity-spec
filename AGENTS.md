@@ -51,8 +51,9 @@ every member. Prefer making the claim true to rewording it (docs/decisions.md, D
 What every suite satisfies is stated once, as propositions, in [spec/properties.json](spec/properties.json): a
 value held at each level (`holdable`), a level only replacing values by reasons or reasons by values
 (`level-direction`), one outcome per group (`groups`), a profile's levels used and covering what its representations
-cannot hold (`profile-levels`). A library's property-testing interpreter runs them as the generator does. A new
-property is three things at once: its statement there, its checker and its planted error in
+cannot hold (`profile-levels`), a case using what a level lacks unsupported there before any other reason
+(`unsupported-first`), points combined only as an affine space allows (`affine`). A library's property-testing
+interpreter runs them as the generator does. A new property is three things at once: its statement there, its checker and its planted error in
 [QuantitySpec/Properties.lean](QuantitySpec/Properties.lean); a table over the levels names every level. The
 generator refuses a suite with a violation; `lake exe docs` refuses a property with no checker (or a checker with no
 statement), a level a table omits, and a property that examines nothing, or catches its planted error in no suite.
@@ -74,4 +75,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.5.0, content 34c8b5eab228f0d9 -->
+<!-- reviewed at spec 0.6.0, content 07290700f9159a6e -->

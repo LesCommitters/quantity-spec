@@ -3,6 +3,29 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.6.0
+
+A minor version: outcomes at two levels changed, and one expected outcome (F052). The first library run against the
+suites:
+
+- The Lean library Quantity, under its own profile (`quantity-lean`: amount and unit factor; levels derived from what
+  it holds), agrees on 44,106 of 44,164 cases. The rest: levels in dB, which it does not combine by reference (30);
+  temperatures below 0 K, which it refuses, where the specification keeps the theory: a scale is an affine line, and
+  negative absolute temperatures exist in physics (14: the library's to change or declare); exact
+  constants, kinds and unit syntax its runner does not read (14).
+- It found three specification errors no review or property had, each now a property or a rule:
+  - `0 m^2` to the power `-1/2` was `division-by-zero` at `integer-exponents`, though `unsupported` precedes every
+    reason (F051); the property `unsupported-first` states it for every level that lacks a capability, and found a
+    second: a point unit asked was not refused at `linear-only` (C063 declares it).
+  - `3 dB - 30 dBm`, a gain minus a level, was subtracted in the other order and gave `27 dBm`; a displacement minus a
+    point is not defined, as `5 K - 20 °C` is refused (F052). The property `affine` states it for temperatures,
+    levels and dates.
+  - The calendar month was known to the oracle but named in no vocabulary file, so a library could not tell it from
+    a malformed unit. spec/vocabulary/calendar.json declares it; a rule requires every unit an input uses to be named
+    in spec/vocabulary.
+- docs/capabilities.md computes, per profile, the representations it chose and what they hold, and each level it
+  declares with the cases it replaces and their share: the trade-offs of each strategy, from the suites.
+
 ## 0.5.0
 
 A minor version: accepted outcomes added at a level; no expected outcome changed. The checks become one structure:
@@ -243,4 +266,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.5.0, content d86c6c3c44aeb93b -->
+<!-- reviewed at spec 0.6.0, content a590d0e31db6990c -->
