@@ -7,7 +7,7 @@
     },
     "zero-parameters": {
       "varies": "the parameters of allocate, round and split at zero and empty (quanta, ratios, parts, modes)",
-      "generator": "families zero-parameters, zero-parameters-split",
+      "generator": "families zero-parameters, zero-parameters-split; seeds (spec/seeds/operations.jsonl) with the tests F006, F007 for allocate",
       "every": [
         {
           "of": "op",
@@ -35,7 +35,7 @@
     },
     "non-decimal-quotients": {
       "varies": "quotients, ratios and conversions whose exact value has a prime factor coprime to 10 in its denominator (the coprime class of split), under every level",
-      "generator": "families denominator-classes, denominator-classes-converted",
+      "generator": "families denominator-classes, denominator-classes-converted, denominator-classes-ratio, denominator-classes-unit",
       "every": [
         {
           "of": "op",
@@ -159,7 +159,7 @@
     },
     "level-algebra": {
       "varies": "level and gain in every position of sum, subtract and convert; references changed",
-      "generator": "families level-algebra, level-algebra-subtract",
+      "generator": "families level-algebra, level-algebra-subtract; the tests C023, C024, C078 (convert)",
       "every": [
         {
           "of": "op",

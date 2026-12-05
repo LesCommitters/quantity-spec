@@ -1,12 +1,12 @@
 # Choosing: precision, then representation
 
-Two different kinds of choice, never to be mixed:
+Two different kinds of decision, never to be mixed:
 
-- **Precision** is a choice of the *specification*. It changes outcomes: the oracle gives the exact one, and an
+- **Precision** is set by the *specification*, through levels. It changes outcomes: the oracle gives the exact one, and an
   implementation holding less declares the level for it in its profile (`decimal-amounts`, `rational-only`); a
   case's `levels` gives the outcome accepted under that level, so the suite is the same and the profile names the
   level.
-- **Representation** (the ADT) is a choice of the *implementation*. It never changes an outcome, only cost and what
+- **Representation** (the ADT) is decided by the *implementation*. It never changes an outcome, only cost and what
   can be observed. It must pass its own groups (its fibres: the writings of one value), and the suite is the same
   whichever is chosen.
 
@@ -23,7 +23,8 @@ that is valid for that profile.
 | **Fixed precision** (not yet specified) | p significant digits (or a fixed scale), every result rounded by a stated mode | `0.3333… m/s` (p digits) | `1.414… m` (p digits) | always, as the context says, deterministically | measurement, engineering, IoT |
 | **Binary float** | IEEE 754 doubles | inexact | inexact | implicit, binary | interop only: read as the shortest decimal at the boundary, never a conformant precision |
 
-Each row is an alternative of a choice point. What a row cannot hold is refused with a named reason, never silently
+Each row is a precision: the exact outcomes are the theory's, and a row holding less declares its level
+(`decimal-amounts`, `rational-only`), or is not yet specified. What a row cannot hold is refused with a named reason, never silently
 approximated. Fixed precision is the decimal row with a context (precision, mode, exponent range), and the context is
 part of the profile, so it is persisted with the data, unlike decNumber's.
 
@@ -60,4 +61,4 @@ Among the representations left, the choice is cost.
 Static and dynamic dimensions must refuse the same operations: the types are one more representation, and their
 refusals are checked against the suite's `refused` cases.
 
-<!-- reviewed at spec 0.3.2, content cc088f734d82615f -->
+<!-- reviewed at spec 0.3.3, content a2cc3390eef324a1 -->

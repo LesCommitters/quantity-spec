@@ -296,6 +296,48 @@ def main (args : List String) : IO UInt32 := do
   for (k, v) in capMap.toList do
     for ch in strs (v.getObjValD "choices") do
       if !choicePoints.contains ch then drift := drift.push s!"capability {k}: choice {ch} is no choice point of spec/choices.json"
+  -- a level a captured test's decision or finding names is one its row declares (rows declaring none discuss levels)
+  let levelNames := Spec.levels ++ Spec.parametricLevels
+  let named (t : String) : List String := levelNames.filter fun l =>
+    let parts := t.splitOn l
+    -- a whole name, not a part of a longer one (decimal-in-base is not decimal-in-base-x)
+    parts.length > 1 && (parts.drop 1).any fun p => !(p.startsWith "-")
+  for t in all do
+    match t.getObjValD "levels" with
+    | .obj m =>
+      let keys := m.toList.map (fun (p : String × Json) => p.1)
+      for l in named (str t "decision" ++ " " ++ str t "finding") do
+        if !keys.contains l then drift := drift.push s!"{str t "id"}: its decision names the level {l}, which its levels do not declare"
+    | _ => pure ()
+  -- a dispute's argument names the levels its anchor's case has in the suite
+  let anchorRows ← readLines (spec / "anchors" / "operations.jsonl")
+  let sameCase (a c : Json) : Bool :=
+    str a "op" == str c "op" && (a.getObjValD "args").compress == (c.getObjValD "args").compress
+      && str a "unit" == str c "unit"
+  for dsp in ← readLines (spec / "anchors" / "disputes.jsonl") do
+    let id := str dsp "id"
+    -- a disputed anchor is not in the suite: its case is found by its operation and arguments
+    let anchorCase := ((anchorRows.find? (str · "id" == id)).map (·.getObjValD "case")).getD Json.null
+    match cases.find? (fun c => str c "anchor" == id || (anchorCase != Json.null && sameCase anchorCase c)) with
+    | some c =>
+      let keys := match c.getObjValD "levels" with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
+      for l in named (str dsp "argument") do
+        if !keys.contains l then drift := drift.push s!"dispute {id}: its argument names the level {l}, which its case does not have"
+      for l in keys do
+        if (named (str dsp "argument")).length > 0 && !(named (str dsp "argument")).contains l then
+          drift := drift.push s!"dispute {id}: its case has the level {l}, which its argument omits"
+    | none => pure ()
+  -- an operation a class claims in `every` comes from a family of the class, or its generator names seeds or tests
+  let famsAll := (((← readJson (spec / "seeds" / "families.json")).getObjValD "families").getArr?.toOption.getD #[]).toList
+  if let .obj cls := gen.getObjValD "classes" then
+    for (k, v) in cls.toList do
+      let gtext := str v "generator"
+      let elsewhere := (gtext.splitOn "seeds").length > 1 || (gtext.splitOn "tests").length > 1 || (gtext.splitOn "laws.json").length > 1
+      let famOps := (famsAll.filter (str · "class" == k)).map (str · "op")
+      for p in ((v.getObjValD "every").getArr?.toOption.getD #[]).toList do
+        if str p "of" == "op" && !elsewhere then
+          for o in strs (p.getObjValD "includes") do
+            if !famOps.contains o then drift := drift.push s!"class {k}: claims the operation {o}, which none of its families has, and its generator names no other source"
   let strategyNames := (((← readJson (spec / "groups.json")).getObjValD "strategies").getArr?.toOption.getD #[]).toList.map (str · "name")
   for st in (cases.toList.filterMap fun c => (((c.getObjValD "orbit").getObjValAs? String "strategy").toOption)).eraseDups do
     if !strategyNames.contains st then drift := drift.push s!"orbit strategy {st}: generated, not described in spec/groups.json"
@@ -351,7 +393,7 @@ def main (args : List String) : IO UInt32 := do
     else if !classNames.contains cl then drift := drift.push s!"family {str f "name"}: no generation class {cl}"
     else
       let gtext := str ((gen.getObjValD "classes").getObjValD cl) "generator"
-      let words := ((gtext.replace "," " ").splitOn " ").map fun w => (w.replace "(" "").replace ")" ""
+      let words := (((gtext.replace "," " ").replace ";" " ").splitOn " ").map fun w => (w.replace "(" "").replace ")" ""
       if !words.contains (str f "name") then drift := drift.push s!"family {str f "name"}: its class {cl} does not name it as its generator"
 
   -- a claim of a whole set is a proposition, checked: each class or family text saying every, each or all states, in
@@ -469,6 +511,14 @@ def main (args : List String) : IO UInt32 := do
         let named := "0." ++ (after.takeWhile (fun c => c.isDigit || c == '.')).toString
         let named := String.ofList (named.toList.reverse.dropWhile (· == '.')).reverse
         if named != version then drift := drift.push s!"{f}: names spec {named}, the spec is {version}"
+      -- "is a choice" and "as a choice" claim a choice point: the sentence names one of spec/choices.json
+      for sentence in (body.replace "\n" " ").splitOn ". " do
+        -- a quoted phrase is mentioned, not claimed: text between double quotes is left out
+        let unquoted := String.join ((sentence.splitOn "\"").zipIdx.filterMap fun (p, i) => if i % 2 == 0 then some p else none)
+        let low := unquoted.toLower
+        if (low.splitOn "is a choice").length > 1 || (low.splitOn "as a choice").length > 1 then
+          if !choicePoints.any (fun cp => (sentence.splitOn cp).length > 1) then
+            drift := drift.push s!"{f}: calls something a choice, naming no choice point of spec/choices.json: {(sentence.take 90).toString}"
       if v != version then drift := drift.push s!"{f}: reviewed at spec {v}, the spec is {version}: review it, then restamp"
       else if h != fnv64 body then drift := drift.push s!"{f}: edited since its review: review it, then restamp"
     | .frozen body h => if h != fnv64 body then drift := drift.push s!"{f}: a frozen record, edited"

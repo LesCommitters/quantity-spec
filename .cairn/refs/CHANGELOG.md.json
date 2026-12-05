@@ -1,15 +1,15 @@
 {
   "refs": [
     {
-      "hash": "e50a108098c1af255bfbeaab577f2c3beaebca6498cba42bd68c509d7f5a9122",
+      "hash": "98c2338bddd9792862e358bdaeab300dd53c9db20c373d2d1fcda27df72f0f01",
       "target": "docs/decisions.md"
     },
     {
-      "hash": "3156227d9c32665e1ab3871ff0b8b036e8c5840b30e055365df2719e47ccb1b1",
+      "hash": "2f6dc015bfda0d4331a79dcc6d3c7c590ffd8449b6ce45b67a2137e7d93cbb24",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "f371acea485f97bef4d47d5bcd036cb1224a3c50e914a3e44dc3eadbd656ac1b",
+      "hash": "dd5a1269b192fc224aea3279a6ae91d375bad3be2e8f7e6231e0091bd3bde0b4",
       "target": "schema/case.schema.json"
     },
     {

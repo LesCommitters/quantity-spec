@@ -10,8 +10,8 @@ in which order to build it.
 ## The strategy in one page
 
 1. **The specification, top-down.** Each layer constrains only those below it.
-   1. *Value structure* (mathematics): quantities form a field graded by the dimension group (ℤ^B, or ℚ^B as a
-      choice), with kinds of quantity as a finer grading, affine spaces for points (temperatures, times, dates), and
+   1. *Value structure* (mathematics): quantities form a field graded by the dimension group (ℤ^B; ℚ^B with rational
+      exponents, a capability whose absence is the level `integer-exponents`), with kinds of quantity as a finer grading, affine spaces for points (temperatures, times, dates), and
       a number ladder (decimal, rational, symbolic), symbols approximated only on demand, to a stated precision.
    2. *Symmetry groups* (physics), in the mathematical sense: G₁ change of unit, (ℚ>0)^B acting by the character
       λ^d; G₂ change of origin, on points; G₃ permutations of symmetric operations; and each operation's own
@@ -30,8 +30,8 @@ in which order to build it.
 4. **The oracle** executes layers 1–3 and nothing else: Lean modules, the factors cited; its laws are checked by
    generation (every instance), not yet proven. It is
    neither a library nor a spike. No second oracle: the libraries are the independent versions (decisions.md, D5).
-5. **Tests in layers**: seeds (expected outcomes from the oracle), generators for every group (orbit cases need no
-   oracle: same outcome as the seed), one property-testing interpreter per language, and a ratchet of frozen, shrunk
+5. **Tests in layers**: seeds (expected outcomes from the oracle), generators for the passive groups (orbit cases need no
+   oracle: same outcome as the seed; the other groups as laws, spec/laws.json), one property-testing interpreter per language, and a ratchet of frozen, shrunk
    counterexamples. Adequacy is to be measured by mutation score, starting with the historic bugs (one spike so far,
    [docs/spike-mutation.md](docs/spike-mutation.md)).
 6. **Representations are free**: any encoding whose map to values is a morphism, whose fibres pass the generators,
@@ -56,7 +56,7 @@ A runner, in any language:
 
 1. **Runs the suite of its profile**, cut by the profile's operations, every case: a capability supported in part is
    declared as a level (step 3), never by skipping cases ([docs/capabilities.md](docs/capabilities.md)). `features`
-   say where a case comes from (`class:`, `boundary:`, `anchors`, and `capability:` on the literature tests), for
+   say where a case comes from (`class:`, `boundary:`, `anchors`, and `capability:` on the captured tests, from the literature and from review), for
    reports.
 2. **Evaluates** `op` on `args` (writings such as `1.5 km`, or the argument forms of the schema) with the case's
    parameters (`unit`, `scale`, `mode`, `n`, `ratios`, `parts`, `logic`, …), or runs `steps` on `model` for a
@@ -123,4 +123,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.3.2, content fda3ac6c4003b8be -->
+<!-- reviewed at spec 0.3.3, content 836383e982da937c -->

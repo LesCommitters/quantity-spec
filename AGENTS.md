@@ -26,7 +26,7 @@ review, or a user's report):
 
 1. Shrink it: the simplest seed value and the smallest group element that still break it.
 2. Add it to [`spec/regressions/operations.jsonl`](spec/regressions/operations.jsonl) as the next `R` number (schema/regression.schema.json), with
-   `found`: the implementation and version, the date, who found it (name the assistant if it was you), its class
+   `found`: the implementation and version, the date, who found it (name the assistant if it was you), its class when known
    (C1–C4, [docs/failure-classes.md](docs/failure-classes.md)), and its seed if it is an orbit.
 3. Never remove or edit an existing regression: the file is append-only and [`tools/check.sh`](tools/check.sh) fails otherwise. A
    regression that no longer applies is still kept: it protects every future implementation.
@@ -64,4 +64,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.3.2, content 0d1a7f897aced958 -->
+<!-- reviewed at spec 0.3.3, content 2afc22c9ec366f6f -->

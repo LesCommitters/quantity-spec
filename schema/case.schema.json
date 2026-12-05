@@ -80,7 +80,7 @@
         "elements"
       ],
       "additionalProperties": false,
-      "description": "How this case's arguments came from its group's: a strategy of spec/groups.json and the element acting on each argument.",
+      "description": "How this case's arguments came from its seed's: a strategy of spec/groups.json and the element acting on each argument. With `group` the case shares its seed's outcome; a roundTrip orbit forms no group (each codec writes its own way), so it has none.",
       "properties": {
         "strategy": {
           "type": "string"

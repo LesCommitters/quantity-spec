@@ -104,6 +104,56 @@
       "class": "non-decimal-quotients"
     },
     {
+      "name": "denominator-classes-ratio",
+      "covers": "as denominator-classes, a ratio of lengths: a pure number, its denominator in the classes 1, 2^a, 5^b, 2^a·5^b, coprime to 10, mixed",
+      "op": "ratio",
+      "template": {
+        "args": [
+          "1 m",
+          "{d} m"
+        ]
+      },
+      "about": "1 m / {d} m, a denominator class",
+      "vary": {
+        "d": [
+          "1",
+          "4",
+          "25",
+          "20",
+          "3",
+          "7",
+          "6",
+          "15",
+          "21"
+        ]
+      },
+      "class": "non-decimal-quotients"
+    },
+    {
+      "name": "denominator-classes-unit",
+      "covers": "conversions whose exact amount has a denominator coprime to 10 (a metre in feet, inches, yards, miles) next to those that terminate",
+      "op": "convert",
+      "template": {
+        "args": [
+          "1 m"
+        ],
+        "unit": "{u}"
+      },
+      "about": "1 m in {u}, a denominator class",
+      "vary": {
+        "u": [
+          "km",
+          "cm",
+          "ft",
+          "in",
+          "yd",
+          "mi",
+          "nmi"
+        ]
+      },
+      "class": "non-decimal-quotients"
+    },
+    {
       "name": "round-trips",
       "covers": "each codec as a morphism: a value written, then read back, keeps its value; codecs that write the unit as given are declared observers and may refuse instead, never change the value; crossed with codecs that change the unit (strictMinuteFractions writes seconds in minutes) and values with no decimal there (7 s is 7/60 min), so a fraction is written",
       "op": "roundTrip",

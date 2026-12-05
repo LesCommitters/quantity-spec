@@ -358,4 +358,13 @@ count in the changelog written by hand and wrong. Rule: every enumerated value o
 is removed (`unbalanced`, unreachable by the theory). A number in prose is written from a computation, never from
 memory. A mistake of method too: `lake build` does not rebuild the docs tool; a rule is tested after `lake build docs`.
 
+## D39. What the reviews say about convergence
+
+Drifts past the checks, by review: 16, 8 (fifth), 9 (sixth). The counts did not fall, but the kinds did change: of
+the sixth's nine, five were of two kinds now checked (choice claims, level names in texts), and its search of the
+oracle, the counts in prose, the strategies and the profiles found nothing. A rule written this round caught a
+mistake of the same round (a dispute edited by a blanket replace). What stays human: whether a sentence's claim is
+true when no data names it (README's layers, a table's purpose); the reviews remain, the checks shrink what they
+must read.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

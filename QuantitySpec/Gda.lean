@@ -174,7 +174,7 @@ def main (args : List String) : IO UInt32 := do
           | .ok j => lines := lines.push j.compress; taken := taken + 1
           | .error _ => skipped := skipped + 1
     IO.println s!"{gop}: {taken} taken, {skipped} skipped"
-  -- rounding.decTest: every mode, at precisions 1 to 10
+  -- rounding.decTest: every mode with an equivalent (05up has none), at precisions 1 to 10
   let mut mode := "half_up"
   let mut precision := 9
   let mut taken := 0

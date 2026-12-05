@@ -3,6 +3,20 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.3.3
+
+A patch: cases added, no expected outcome changed. From a sixth review (nine drifts past the checks):
+
+- Prose called the tie rule, rational exponents and the precisions choices; spec/choices.json has one choice point
+  (quotients). Reworded; and a rule: a sentence saying "is a choice" or "as a choice" names a choice point.
+- F013's decision named decimal-amounts, its level is decimal-in-base; the ratio disputes named one of their two
+  levels. Rules: a level a decision names is one its row declares; a dispute's argument names exactly its case's
+  levels (a disputed anchor is joined to the suite by its operation and arguments).
+- Classes claiming an operation now say where it comes from: a family, or the tests and seeds they name. Ratios and
+  conversions through the denominator classes are generated (denominator-classes-ratio, denominator-classes-unit).
+- README: generators for the passive groups (the others as laws); `capability:` on review tests too. The schema says
+  a roundTrip orbit forms no group. AGENTS: a regression's class when known.
+
 ## 0.3.2
 
 A patch: cases added, no expected outcome changed. From a fifth review, which looked only for drift past the checks:
@@ -151,4 +165,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.3.2, content 1b4d20b9d7093e98 -->
+<!-- reviewed at spec 0.3.3, content 9043d5af057dd527 -->
