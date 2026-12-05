@@ -5,14 +5,16 @@ change are in [docs/decisions.md](docs/decisions.md).
 
 ## 0.6.0
 
-A minor version: outcomes at two levels changed, and one expected outcome (F052). The first library run against the
-suites:
+A minor version: outcomes at two levels changed, and the expected outcome of a gain minus a level (F052, three
+cases). The first library run against the suites:
 
 - The Lean library Quantity, under its own profile (`quantity-lean`: amount and unit factor; levels derived from what
-  it holds), agrees on 44,106 of 44,164 cases. The rest: levels in dB, which it does not combine by reference (30);
-  temperatures below 0 K, which it refuses, where the specification keeps the theory: a scale is an affine line, and
-  negative absolute temperatures exist in physics (14: the library's to change or declare); exact
-  constants, kinds and unit syntax its runner does not read (14).
+  it holds), agrees on 44,106 of 44,164 cases. The other 58 are triaged in the library's own list of
+  disagreements, which its CI requires to match the run exactly: levels in dB, which it does not combine by
+  reference (30); temperatures below 0 K, which it refuses, where the specification keeps the theory: a scale is an
+  affine line, and negative absolute temperatures exist in physics (13: the library's to change or declare); a
+  unit written as given, which it writes in its canonical form (2); exact constants, kinds and unit syntax its
+  runner does not read (13).
 - It found three specification errors no review or property had, each now a property or a rule:
   - `0 m^2` to the power `-1/2` was `division-by-zero` at `integer-exponents`, though `unsupported` precedes every
     reason (F051); the property `unsupported-first` states it for every level that lacks a capability, and found a
@@ -266,4 +268,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.6.0, content a590d0e31db6990c -->
+<!-- reviewed at spec 0.6.0, content 852bbddd839eeb57 -->
