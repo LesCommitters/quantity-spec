@@ -3,6 +3,20 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.5.0
+
+A minor version: accepted outcomes added at a level; no expected outcome changed. The checks become one structure:
+
+- spec/properties.json states what every suite satisfies, as propositions a library's property-testing
+  interpreter runs too: `holdable`, `level-direction`, `groups`, `profile-levels`. Each has a checker and a planted
+  error (QuantitySpec/Properties.lean); the generator refuses a violation, and `lake exe docs` a property with no
+  checker, a level a table omits, a property that examines nothing or catches its planted error in no suite. The
+  generator's separate rules for groups and profile levels are now these properties.
+- Found by `holdable` on its first run (1805 cases in the exact suite): at `decimal-in-base` the statistics (mean, variance, sample
+  variance), a power with a rational negative exponent (`(9/4 m^2)^-1/2`), and a rational quotient of ℚ(π)
+  (`1 ° ÷ π/2 rad`) had no level. The quotients are one list, the oracle's and the catalogue's (a drift check); C131,
+  C133 and C176 declare the level.
+
 ## 0.4.1
 
 A patch: no expected outcome changed; profiles declare levels their representations need. From a tenth review (five
@@ -229,4 +243,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.4.1, content e907ab41d698dce0 -->
+<!-- reviewed at spec 0.5.0, content d86c6c3c44aeb93b -->

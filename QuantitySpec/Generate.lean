@@ -1,4 +1,5 @@
 import QuantitySpec.Oracle
+import QuantitySpec.Properties
 
 /-!
 # The generator: a profile's operation suite, deterministically
@@ -635,42 +636,20 @@ def main (args : List String) : IO UInt32 := do
           if let some v := (c.getObjVal? k).toOption then joined := withFields joined [(k, v)]
       merged := merged.set! i joined
   out := merged
-  -- a level the profile declares applies to some case of its suite, or the profile claims a support it never uses
-  for l in (profile.getObjValAs? (List String) "levels").toOption.getD [] do
-    if Spec.parametricLevels.contains l then
-      throw (IO.userError s!"the profile declares the level {l}, which is parametric: the limit cases accept it from every implementation, undeclared")
-    unless out.any (fun c => ((c.getObjValD "levels").getObjVal? l).toOption.isSome) do
-      throw (IO.userError s!"the profile declares the level {l}, which no case of its suite has")
-  -- a group's cases have one expected outcome; at a level a member gives the group's outcome there or a reason (its
-  -- path crossed a value the level cannot hold, as (1 km ÷ 3) × 3 at decimal-in-base)
-  let mut heads : Std.HashMap String Json := {}
-  for c in out do
-    if (c.getObjVal? "group").toOption.isNone then heads := heads.insert ((str? c "about").getD "") c
-  for c in out do
-    let some g := str? c "group" | continue
-    let some h := heads.get? g | throw (IO.userError s!"group {g}: no case with that about")
-    if c.getObjValD "expect" != h.getObjValD "expect" then
-      throw (IO.userError s!"group {g}: {(str? c "about").getD ""} expects {(c.getObjValD "expect").compress}, the group {(h.getObjValD "expect").compress}")
-    for l in Spec.levels do
-      let atLevel (x : Json) : Json := ((x.getObjValD "levels").getObjVal? l).toOption.getD (x.getObjValD "expect")
-      let want := atLevel h
-      match atLevel c with
-      | .str r => if r == "unsupported" || Spec.reasons.contains r || .str r == want then pure ()
-                  else throw (IO.userError s!"group {g} at {l}: {(str? c "about").getD ""} gives {r}")
-      | o => if o != want then
-               throw (IO.userError s!"group {g} at {l}: {(str? c "about").getD ""} gives {o.compress}, the group {want.compress}")
-  -- a profile's representations hold kinds of value (spec/representations.json); a level whose cases ask for a kind
-  -- none of them holds must be declared: decimal-amounts where they hold no rational, rational-only where none holds a
-  -- value of ℚ(π)
-  let catalogueReps := (← readJson (spec / "representations.json")).getObjValD "representations"
-  let profileReps := (profile.getObjValAs? (List String) "representations").toOption.getD []
-  let holdsAny (k : String) : Bool := profileReps.any fun r =>
-    (((catalogueReps.getObjValD r).getObjValAs? (List String) "holds").toOption.getD []).contains k
-  let declared := (profile.getObjValAs? (List String) "levels").toOption.getD []
-  for (lvl, kind) in [("decimal-amounts", "rational"), ("rational-only", "symbolic")] do
-    if !profileReps.isEmpty && !holdsAny kind && !declared.contains lvl &&
-        out.any (fun c => ((c.getObjValD "levels").getObjVal? lvl).toOption.isSome) then
-      throw (IO.userError s!"the profile's representations {profileReps} hold no {kind} value, its suite has cases at the level {lvl}: declare it")
+  -- the properties of spec/properties.json, each by its checker (QuantitySpec/Properties.lean): no violation; its
+  -- support and whether it caught its planted error, written beside the suite for Docs to sum over every suite
+  let catalogue := (← readJson (spec / "properties.json")).getObjValD "properties"
+  let reps ← readJson (spec / "representations.json")
+  let mut summary : List (String × Json) := []
+  for (id, p) in Properties.registry do
+    let env : Properties.Env := { voc := ctx.units, entry := catalogue.getObjValD id, profile, reps }
+    let v := p.check env out
+    unless v.violations.isEmpty do
+      IO.FS.writeFile ((outPath.dropEnd 6).toString ++ s!".{id}.violations") (String.join (v.violations.toList.map (· ++ "\n")))
+      throw (IO.userError s!"property {id}: {v.violations.size} violations, the first: {" | ".intercalate (v.violations.toList.take 5)}")
+    let caught : Json := match Properties.caught p env out with | some b => Json.bool b | none => Json.null
+    summary := summary ++ [(id, Json.mkObj [("support", toJson v.support), ("caught", caught)])]
+  IO.FS.writeFile ((outPath.dropEnd 6).toString ++ ".properties.json") ((Json.mkObj summary).pretty ++ "\n")
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
   return 0

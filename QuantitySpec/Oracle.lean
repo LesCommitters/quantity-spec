@@ -1134,14 +1134,31 @@ def runSequence (voc : Voc) (level : Option String) (c : Json) : Except String J
     out := out.push res
   pure (Json.arr out)
 
+/-- The quotients, which the level `decimal-in-base` holds as decimals in the base unit when asked in no unit: a
+division, a power (an inverse), a ratio, and the statistics dividing by a count. spec/properties.json names the same
+(a drift check). -/
+def quotientOps : List String := ["divide", "pow", "ratio", "mean", "variance", "sampleVariance", "stdev"]
+
+/-- At `decimal-in-base`, a quotient asked in no unit whose value has no finite decimal: `non-terminating` when it is
+rational, `irrational` when it is not. -/
+def inBase (level : Option String) (c : Json) (r : Json) : Json :=
+  if level != some "decimal-in-base" || !quotientOps.contains ((str? c "op").getD "") || (str? c "unit").isSome then r
+  else match str? r "value" with
+    | some t =>
+      if (t.splitOn "π").length > 1 then "irrational"
+      else match parseRat t with
+        | some v => if isDecimal v then r else "non-terminating"
+        | none => r
+    | none => r
+
 /-- Any case: a sequence on its model, or an operation. -/
 def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
   if str? c "op" == some "sequence" then
     if level == some "no-state" then pure "unsupported" else runSequence voc level c
   else
     let args := (c.getObjValD "args").getArr?.toOption.getD #[]
-    if extOps.contains ((str? c "op").getD "") || args.any isComplexArg then evaluateExt voc level c
-    else evaluate voc level c
+    (if extOps.contains ((str? c "op").getD "") || args.any isComplexArg then evaluateExt voc level c
+    else evaluate voc level c).map (inBase level c)
 
 /-- The levels at which a case's outcome differs from the theory's, with the outcome accepted there. -/
 def levelsOf (voc : Voc) (c : Json) (theory : Json) : List (String × Json) :=

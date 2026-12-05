@@ -20,4 +20,4 @@ sources quoted verbatim, levels, tests written first, generated families.
 
 Outside the theory, deliberately: measurement uncertainty and significant figures (values, not measurements).
 
-<!-- reviewed at spec 0.4.1, content a43a54f340da9fa6 -->
+<!-- reviewed at spec 0.5.0, content a43a54f340da9fa6 -->

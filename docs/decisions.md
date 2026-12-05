@@ -382,4 +382,14 @@ D17 a representation never changes an outcome and a level names what is accepted
 but `no-state`. They now have `decimal-amounts`: a posting, an addition or a quantum with no finite decimal is
 non-terminating and changes nothing, as a refused posting does. Drifts past the checks by review: 16, 8, 9, 11, 7, 6.
 
+## D42. Properties, stated once and enforced as a whole
+
+Reviews found drift past the checks in every round (16, 8, 9, 11, 7, 6, 5), each kind then getting its own rule,
+scattered through the generator and the docs tool. What every suite satisfies is now one catalogue of propositions
+(spec/properties.json), part of the specification a library tests itself against, each with a checker and a planted
+error. Completeness is checked, not remembered: catalogue and registry name the same properties, tables over the
+levels name every level, every property examines something and catches its planted error. Its first property,
+`holdable`, found 1805 cases (in the exact suite) no review had: quotients at `decimal-in-base` with no level. The rules over prose stay in
+the docs tool, to move into the same form.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

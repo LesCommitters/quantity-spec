@@ -4,6 +4,7 @@ suite, so that it never falls behind them; tools/check.sh compares it with the c
 -/
 import Lean.Data.Json
 import QuantitySpec.Oracle
+import QuantitySpec.Properties
 import Std.Data.HashSet
 
 open Lean
@@ -496,6 +497,34 @@ def main (args : List String) : IO UInt32 := do
       for w in idWords do
         let tagged := cases.any fun c => str c "finding" == w && (strs (c.getObjValD "features")).contains s!"class:{k}"
         if !tagged then drift := drift.push s!"class {k}: its generator names the test {w}, whose case is not of this class"
+  -- the properties (spec/properties.json): the catalogue and the registry name the same; a table over the levels names
+  -- every level; the quotients are the oracle's; summed over every suite, each examined something and caught its
+  -- planted error
+  let props := (← readJson (spec / "properties.json")).getObjValD "properties"
+  let catIds := match props with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
+  let regIds := Properties.registry.map (·.1)
+  for i in catIds do if !regIds.contains i then drift := drift.push s!"property {i}: no checker in QuantitySpec/Properties.lean"
+  for i in regIds do if !catIds.contains i then drift := drift.push s!"property {i}: a checker the catalogue does not declare"
+  for i in catIds do
+    if let .obj ls := (props.getObjValD i).getObjValD "levels" then
+      let named := ls.toList.map (fun (p : String × Json) => p.1)
+      for l in Spec.levels do if !named.contains l then drift := drift.push s!"property {i}: says nothing of the level {l}"
+      for l in named do if !Spec.levels.contains l then drift := drift.push s!"property {i}: no level {l}"
+  let quot := strs (((props.getObjValD "holdable").getObjValD "domains").getObjValD "quotients")
+  if quot != Spec.quotientOps then drift := drift.push s!"property holdable: its quotients {quot}, the oracle's {Spec.quotientOps}"
+  let mut support : Std.HashMap String Nat := {}
+  let mut caught : Std.HashMap String Bool := {}
+  for p in ← System.FilePath.readDir "profiles" do
+    let name := (p.fileName.dropEnd 5).toString
+    let f : System.FilePath := "out" / s!"{name}.properties.json"
+    if !(← f.pathExists) then drift := drift.push s!"profile {name}: no out/{name}.properties.json (generate it)"; continue
+    if let .obj m := ← readJson f then
+      for (i, v) in m.toList do
+        support := support.insert i ((support.getD i 0) + ((v.getObjValD "support").getNat?.toOption.getD 0))
+        if v.getObjValD "caught" == Json.bool true then caught := caught.insert i true
+  for i in regIds do
+    if support.getD i 0 == 0 then drift := drift.push s!"property {i}: examines nothing in any suite"
+    if !(caught.getD i false) then drift := drift.push s!"property {i}: no suite catches its planted error"
   -- what profiles and cases refer to is defined: representations, codecs
   let objKeys (j : Json) : List String := match j with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
   let reps := objKeys ((← readJson (spec / "representations.json")).getObjValD "representations")
