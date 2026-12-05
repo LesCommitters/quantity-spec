@@ -21,7 +21,7 @@
     },
     "args": {
       "$ref": "#/$defs/args",
-      "description": "Quantities as the plain codec reads them; or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
+      "description": "Quantities: an amount as the plain codec reads it, then a unit in the grammar of NIST SP 811 6.1.5 and 6.1.6 (SI Brochure 5.2): symbols multiplied by a half-high dot or a space, over at most one solidus, a denominator of more than one symbol in parentheses (`m·kg/(s^3·A)`, `m s^-1`); or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
     },
     "unit": {
       "type": "string",

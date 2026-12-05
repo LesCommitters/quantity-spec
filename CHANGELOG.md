@@ -7,6 +7,10 @@ change are in [docs/decisions.md](docs/decisions.md).
 
 - units-golden's operation cases (vendored at d7f2997) are checked against the oracle at `decimal-amounts`: 363 of
   363 agree; a disagreement fails tools/check.sh (D44). No suite changes.
+- The schema said a case's arguments are read as the plain codec reads them, yet the plain codec reads no space as a
+  product, and C160 and the normalisation cases write `m s^-1` and `m·kg/(s^3·A)`. The schema now states the
+  grammar the oracle reads, NIST SP 811 6.1.5 and 6.1.6: a product by a half-high dot or a space, at most one
+  solidus, a denominator of several symbols in parentheses. Found by the Lean library's run.
 
 ## 0.6.0
 
@@ -273,4 +277,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.6.0, content af2896e3f46ce337 -->
+<!-- reviewed at spec 0.6.0, content bef95f1001bfb168 -->
