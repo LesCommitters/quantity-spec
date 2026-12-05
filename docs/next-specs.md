@@ -16,8 +16,10 @@ sources quoted verbatim, levels, tests written first, generated families.
 | Algebraic numbers and trigonometry | mathematics | √2 m and sin(30°) exact (user story 7): real algebraic numbers by minimal polynomial and isolating interval; sin and cos of rational multiples of π are algebraic | later |
 | Natural units | physics | ħ = c = 1 merges dimensions: a quotient of the dimension group | later |
 | Orientational analysis | physics | Siano: torque and energy told apart by structure, not by symbol | later |
+| Notations from locale data | computer science | one reader and writer parameterised by a notation (decimal mark, group mark, grouping, minus, unit position, spacing), the notations taken from Unicode CLDR as data: a new language adds no parser | later |
+| Reading under several notations | computer science | a text whose notation is unknown read under each candidate, accepted only when every reading agrees (`1.5` once a group needs three digits; `1,234` refused): no ambiguity resolved by guessing | later |
 | Dated exchange rates and time zones | economics, calendars | data with validity intervals | later |
 
 Outside the theory, deliberately: measurement uncertainty and significant figures (values, not measurements).
 
-<!-- reviewed at spec 0.6.0, content a43a54f340da9fa6 -->
+<!-- reviewed at spec 0.6.0, content 3453d73aa48616a6 -->
