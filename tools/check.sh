@@ -39,6 +39,8 @@ cmp -s out/suites.lock suites.lock || { echo "suites.lock: the suites changed (d
 lake build docs >/dev/null
 ./.lake/build/bin/docs out/exact.jsonl out/capabilities.md
 cmp -s out/capabilities.md docs/capabilities.md || { echo "docs/capabilities.md is stale: run lake exe docs out/exact.jsonl docs/capabilities.md"; exit 1; }
+# each drift rule is caught by its planted error (spec/rules.json), made in a copy of the repository
+./.lake/build/bin/docs --rules out/exact.jsonl || { echo "a drift rule no longer catches its planted error, or is not catalogued (spec/rules.json)"; exit 1; }
 # units-golden's operation cases (vendored, pinned) state the oracle's outcomes at decimal-amounts, their model:
 # the two datasets cannot drift apart
 ./.lake/build/bin/generate profiles/exact.json --agree spec/golden-operations.jsonl decimal-amounts > out/agree.log 2>&1 || { echo "units-golden's operation cases disagree with the oracle (out/agree.log): fix the side that breaks the theory"; head -20 out/agree.log; exit 1; }

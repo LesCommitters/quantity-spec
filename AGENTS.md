@@ -59,6 +59,12 @@ generator refuses a suite with a violation; `lake exe docs` refuses a property w
 statement), a level a table omits, and a property that examines nothing, or catches its planted error in no suite.
 When a review finds a kind of drift, add the property that would have found it.
 
+The drift rules of `lake exe docs` are catalogued the same way, in [spec/rules.json](spec/rules.json): each rule's
+statement and a planted error, an edit of one file that must trip it. `docs --rules` makes each planted error in a
+copy of the repository and requires its rule to report it; every report names its rule (`[rule-id]`), and the rules
+the code reports are exactly the catalogue's. A new rule is a section of Docs.lean with its `rule :=` id, and its
+entry with a planted error.
+
 ## Anchors: known results from the field
 
 The oracle's expectations are only as good as the oracle. Anchors keep it honest (docs/decisions.md, D10).
@@ -75,4 +81,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.6.0, content 07290700f9159a6e -->
+<!-- reviewed at spec 0.6.0, content 92fd134d1401c9a3 -->

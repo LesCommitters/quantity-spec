@@ -5,7 +5,7 @@
       "target": "docs/spike-mutation.md"
     },
     {
-      "hash": "f37f1e80b0812d02420527402f813662a4a23c42bdfc2e4f9a6e2e1fc1ca0825",
+      "hash": "2646339bb7fca3d0c4790ca62f6e333cf2dd7df92cf710efcb2ea9b427c08a94",
       "target": "tools/check.sh"
     },
     {
@@ -30,7 +30,7 @@
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "83fe3c06dbcac10571a0f8badaf0fcd9783480820a6b96c8e1afebee567bf8e2",
+      "hash": "2ff89727fb652c8dfad886b153e10fcdb8ed0807a29fb66d3689b225969cfe21",
       "target": "CHANGELOG.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "6b1ddf2868420876eea265ad34e3be07ca61774bdf1f01e546f11f81684a5d8a",
+      "hash": "bae202b8c720a289cb687de09bf7714a08d4dec3622e569088d3ad604e5683ae",
       "target": "docs/decisions.md"
     },
     {

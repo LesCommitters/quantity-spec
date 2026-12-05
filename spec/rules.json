@@ -1,0 +1,205 @@
+{
+  "about": "The drift rules of lake exe docs: what is kept consistent by hand, checked. Each has a planted error, an edit of one file (old to new, applying exactly once; old empty creates the file) that must trip it; docs --rules makes each in a copy of the repository, and requires the rules the code reports to be exactly these.",
+  "rules": {
+    "references": {
+      "statement": "every capability, source and generation class a row, capability or anchor names exists, and each is used",
+      "planted": {
+        "file": "spec/findings/review.jsonl",
+        "old": "\"id\": \"F052\", \"from\": \"implementation\", \"finding\": \"a gain minus a level subtracted in the other order\", \"capability\": \"logarithmic-units\"",
+        "new": "\"id\": \"F052\", \"from\": \"implementation\", \"finding\": \"a gain minus a level subtracted in the other order\", \"capability\": \"logarithmic-unitz\""
+      }
+    },
+    "operations-exercised": {
+      "statement": "a profile names the current version, and each operation it lists has a case",
+      "planted": {
+        "file": "profiles/ledger.json",
+        "old": "\"spec\": \"0.6.0\"",
+        "new": "\"spec\": \"0.5.9\""
+      }
+    },
+    "docs-capabilities": {
+      "statement": "a capability the user stories or next specifications name exists, and a decision they cite is recorded",
+      "planted": {
+        "file": "docs/next-specs.md",
+        "old": "done: `cost` (D19)",
+        "new": "done: `costs` (D19)"
+      }
+    },
+    "field-operations": {
+      "statement": "a schema field whose description opens with operations names every operation that uses it",
+      "planted": {
+        "file": "schema/case.schema.json",
+        "old": "\"description\": \"convert, convertRounded, divideRounded: the unit's symbol",
+        "new": "\"description\": \"convert, convertRounded: the unit's symbol"
+      }
+    },
+    "codec-vocabulary": {
+      "statement": "a codec's options are keys of the default notation and its features are defined",
+      "planted": {
+        "file": "spec/codecs.json",
+        "old": "\"fr\": {\n    \"features\": [\n      \"lenient\",\n      \"marks\"\n    ],\n    \"options\": {\n      \"decimal\": \",\",",
+        "new": "\"fr\": {\n    \"features\": [\n      \"lenient\",\n      \"marks\"\n    ],\n    \"options\": {\n      \"decimals\": \",\","
+      }
+    },
+    "vendored-list": {
+      "statement": "the vendored files are listed and hashed alike; a capability's choice is a choice point",
+      "planted": {
+        "file": "spec/vendored.sha256",
+        "old": "  spec/features.json",
+        "new": "  spec/feature.json"
+      }
+    },
+    "test-levels-named": {
+      "statement": "a level a captured test's decision names is one its row declares",
+      "planted": {
+        "file": "spec/findings/review.jsonl",
+        "old": "\"levels\": {\"integer-exponents\": \"unsupported\"}, \"decision\": \"unsupported precedes every reason",
+        "new": "\"levels\": {\"rational-only\": \"unsupported\"}, \"decision\": \"unsupported precedes every reason"
+      }
+    },
+    "schema-patterns": {
+      "statement": "every schema pattern stands under a format the validator checks",
+      "planted": {
+        "file": "schema/case.schema.json",
+        "old": "\"unit\": {\n      \"type\": \"string\",",
+        "new": "\"unit\": {\n      \"type\": \"string\",\n      \"pattern\": \"^.*$\","
+      }
+    },
+    "test-capability": {
+      "statement": "every case of a captured test carries the test's capability",
+      "planted": {
+        "file": "spec/findings/review.jsonl",
+        "old": "\"id\": \"F052\", \"from\": \"implementation\", \"finding\": \"a gain minus a level subtracted in the other order\", \"capability\": \"logarithmic-units\"",
+        "new": "\"id\": \"F052\", \"from\": \"implementation\", \"finding\": \"a gain minus a level subtracted in the other order\", \"capability\": \"affine-points\""
+      }
+    },
+    "reasons-order-text": {
+      "statement": "a text ordering reasons names them all, in the oracle's order",
+      "planted": {
+        "file": "spec/findings/review.jsonl",
+        "old": "found wiring the Lean library's points into its runner, then stated as the property affine",
+        "new": "found wiring the Lean library's points into its runner, then stated as the property affine (refused > unsupported)"
+      }
+    },
+    "choice-points": {
+      "statement": "a decision that speaks of a choice names a choice point",
+      "planted": {
+        "file": "spec/findings/review.jsonl",
+        "old": "found wiring the Lean library's points into its runner, then stated as the property affine",
+        "new": "found wiring the Lean library's points into its runner, then stated as the property affine, a choice of ours"
+      }
+    },
+    "dispute-levels": {
+      "statement": "a dispute's argument names exactly the levels its anchor's case has",
+      "planted": {
+        "file": "spec/anchors/disputes.jsonl",
+        "old": "\"id\": \"A0078\", \"date\": \"2026-12-04\", \"argument\": \"the source shows the exact value has no finite decimal expansion; refusing it is the levels decimal-amounts and decimal-in-base",
+        "new": "\"id\": \"A0078\", \"date\": \"2026-12-04\", \"argument\": \"the source shows the exact value has no finite decimal expansion; refusing it is the levels decimal-amounts and rational-only"
+      }
+    },
+    "class-operations": {
+      "statement": "an operation a class claims comes from its families or named sources; a generated orbit strategy is described",
+      "planted": {
+        "file": "spec/groups.json",
+        "old": "\"name\": \"digits\",",
+        "new": "\"name\": \"digitz\","
+      }
+    },
+    "nested-operations": {
+      "statement": "an operation nested in arguments is one the description of args names",
+      "planted": {
+        "file": "schema/case.schema.json",
+        "old": "sum, subtract, multiply, divide, pow, round, less or not, applied",
+        "new": "sum, subtract, multiply, pow, round, less or not, applied"
+      }
+    },
+    "enums-shown": {
+      "statement": "every value a schema enumeration allows is shown by some case",
+      "planted": {
+        "file": "schema/case.schema.json",
+        "old": "\"policy\": {\n      \"enum\": [\n        \"compact\",",
+        "new": "\"policy\": {\n      \"enum\": [\n        \"compact\",\n        \"sideways\","
+      }
+    },
+    "reasons-order-schema": {
+      "statement": "the schema's reasons are the oracle's, in its order",
+      "planted": {
+        "file": "schema/case.schema.json",
+        "old": "\"unsupported\",\n        \"refused\",\n        \"out-of-domain\",",
+        "new": "\"refused\",\n        \"unsupported\",\n        \"out-of-domain\","
+      }
+    },
+    "operations-and-families": {
+      "statement": "every operation the schema lists has a case; every family is classed and named by its class's generator",
+      "planted": {
+        "file": "schema/case.schema.json",
+        "old": "\"op\": {\n      \"enum\": [\n        \"abs\",",
+        "new": "\"op\": {\n      \"enum\": [\n        \"abs\",\n        \"frobnicate\","
+      }
+    },
+    "every-mode": {
+      "statement": "a family claiming every mode varies every mode",
+      "planted": {
+        "file": "spec/seeds/families.json",
+        "old": "\"name\": \"minor-units\",\n      \"class\": \"minor-units\",\n      \"covers\": \"every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties of both signs\",\n      \"op\": \"roundMinor\",\n      \"template\": {\n        \"args\": [\n          \"{x} {c}\"\n        ],\n        \"mode\": \"{mode}\"\n      },\n      \"about\": \"{x} {c} to its minor unit, {mode}\",\n      \"vary\": {\n        \"c\": [\n          \"JPY\",\n          \"EUR\",\n          \"BHD\",\n          \"CLF\"\n        ],\n        \"x\": [\n          \"1234.5\",\n          \"-1234.5\",\n          \"1.2345\",\n          \"0.00005\",\n          \"-0.125\",\n          \"2.675\"\n        ],\n        \"mode\": [\n          \"ceil\",",
+        "new": "\"name\": \"minor-units\",\n      \"class\": \"minor-units\",\n      \"covers\": \"every ISO 4217 minor unit (0, 2, 3, 4) under every mode, ties of both signs\",\n      \"op\": \"roundMinor\",\n      \"template\": {\n        \"args\": [\n          \"{x} {c}\"\n        ],\n        \"mode\": \"{mode}\"\n      },\n      \"about\": \"{x} {c} to its minor unit, {mode}\",\n      \"vary\": {\n        \"c\": [\n          \"JPY\",\n          \"EUR\",\n          \"BHD\",\n          \"CLF\"\n        ],\n        \"x\": [\n          \"1234.5\",\n          \"-1234.5\",\n          \"1.2345\",\n          \"0.00005\",\n          \"-0.125\",\n          \"2.675\"\n        ],\n        \"mode\": [\n"
+      }
+    },
+    "every-claims": {
+      "statement": "a claim of a whole set states its axes and sets, its cases show them; a generator names families and tests of its class",
+      "planted": {
+        "file": "spec/findings/generation.json",
+        "old": "\"generator\": \"families rounding-branches\",",
+        "new": "\"generator\": \"families rounding-branchez\","
+      }
+    },
+    "properties": {
+      "statement": "the property catalogue and registry agree, tables name every level, each property examines something and catches its planted error",
+      "planted": {
+        "file": "spec/properties.json",
+        "old": "\"affine\": {",
+        "new": "\"affinez\": {"
+      }
+    },
+    "references-defined": {
+      "statement": "what profiles and cases refer to is defined: representations, codecs",
+      "planted": {
+        "file": "profiles/ledger.json",
+        "old": "\"representations\": [",
+        "new": "\"representations\": [\n    \"abacus\","
+      }
+    },
+    "paths-exist": {
+      "statement": "every repository path the prose, schemas, profiles and tools mention exists",
+      "planted": {
+        "file": "README.md",
+        "old": "[`spec/groups.json`](spec/groups.json)",
+        "new": "[`spec/groupz.json`](spec/groupz.json)"
+      }
+    },
+    "prose-reviewed": {
+      "statement": "each prose file carries a review stamp of the current version and of its text",
+      "planted": {
+        "file": "docs/scope.md",
+        "old": "was refuted on 2026-12-04",
+        "new": "was refuted on 2026-12-03"
+      }
+    },
+    "no-orphan-data": {
+      "statement": "every file of spec/ is read by the code or named by another file",
+      "planted": {
+        "file": "spec/orphan.json",
+        "old": "",
+        "new": "{}\n"
+      }
+    },
+    "units-named": {
+      "statement": "every unit symbol an input uses is named in spec/vocabulary",
+      "planted": {
+        "file": "spec/vocabulary/calendar.json",
+        "old": "\"month\": {\"dimension\": \"month\"",
+        "new": "\"monthz\": {\"dimension\": \"month\""
+      }
+    }
+  }
+}

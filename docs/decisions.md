@@ -410,4 +410,12 @@ its model (a decimal amount in the unit asked). A disagreement is triaged by the
 first. units-golden keeps what this specification does not cover (reading and writing text with codecs) and adds no
 operation case: its operations are frozen, superseded by the suites.
 
+## D45. Drift rules, each with a permanent planted error
+
+Each drift rule was confirmed once by a planted error, by hand; nothing kept it catching what it claimed. The rules
+are now catalogued like the properties (D42): spec/rules.json states each with a planted error, an edit of one file,
+and `docs --rules` makes each in a copy of the repository and requires its rule, named in every report, to fire. A
+rule that stops catching its error, a report naming no catalogued rule, or a catalogued rule the code never reports,
+fails tools/check.sh.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
