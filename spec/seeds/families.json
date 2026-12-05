@@ -1760,7 +1760,7 @@
     {
       "name": "symbolic-arithmetic-sum",
       "class": "symbolic-arithmetic",
-      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "covers": "sums in ℚ(π), π cancelling or not",
       "op": "sum",
       "template": {
         "args": [
@@ -1787,7 +1787,7 @@
     {
       "name": "symbolic-arithmetic-subtract",
       "class": "symbolic-arithmetic",
-      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "covers": "differences in ℚ(π), π cancelling or not",
       "op": "subtract",
       "template": {
         "args": [
@@ -1814,7 +1814,7 @@
     {
       "name": "symbolic-arithmetic-divide",
       "class": "symbolic-arithmetic",
-      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "covers": "quotients in ℚ(π), π cancelling or not; a zero divisor, division-by-zero",
       "op": "divide",
       "template": {
         "args": [
@@ -1841,7 +1841,7 @@
     {
       "name": "symbolic-arithmetic-multiply",
       "class": "symbolic-arithmetic",
-      "covers": "sums, quotients and products in ℚ(π), π cancelling or not",
+      "covers": "products in ℚ(π), π cancelling or not",
       "op": "multiply",
       "template": {
         "args": [
@@ -2358,7 +2358,7 @@
           "{c} m"
         ]
       },
-      "about": "{op} of ({a} + {b}i) m and {c} m",
+      "about": "{op} of ({a} + {b}j) m and {c} m",
       "vary": {
         "op": [
           "compare",
@@ -2415,7 +2415,7 @@
     {
       "name": "statistics",
       "class": "statistics",
-      "covers": "mean, variance, sample variance, standard deviation of three lengths: equal values, a zero spread, rational and irrational deviations",
+      "covers": "mean, variance, sample variance, standard deviation of three lengths: equal values (a zero spread), rational means and variances, irrational deviations",
       "op": "{op}",
       "template": {
         "args": [
@@ -2452,7 +2452,7 @@
     {
       "name": "connectives",
       "class": "connectives",
-      "covers": "and, or over predicates true, false or refused, in the three logics",
+      "covers": "and, or over predicates true, false or refused on either side, in the three logics",
       "op": "{op}",
       "template": {
         "logic": "{logic}",
@@ -2499,6 +2499,7 @@
         ],
         "d": [
           "1 m",
+          "2 m",
           "1 s"
         ]
       }

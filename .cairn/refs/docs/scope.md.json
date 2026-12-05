@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "f29fb07311bae5f81829e07c959203b071a3e1bffd0deed04781cb00151ea0ba",
+      "hash": "4637a3e91b7da732e5210d7e21988edcf95b0be85559e9406b679da629b15af7",
       "target": "capabilities.md"
     },
     {
-      "hash": "c5eb1d26a7376d56a8de07f8f2e4262b545261a2b0e67cb05c81d843cfca81ac",
+      "hash": "480926b5d6c3b51c6dacf870300a0ab8ff3154974df9f517d256a37ee6f877d4",
       "target": "next-specs.md"
     }
   ]

@@ -44,7 +44,7 @@ editing a prose file, or when [spec/version.json](spec/version.json) moves, rere
 
 Data that claims a whole set proves it. A generation class (spec/findings/generation.json) or family
 (spec/seeds/families.json) whose text says every, each or all lists in `every` what it covers: `{"of": <axis>,
-"includes": <set>}`, the axis one of op, mode, codec, n, month, date, args, unit, minor, levels, the set a list or
+"includes": <set>}`, the axis one of op, mode, codec, n, month, date, args, unit, minor, levels, outcome, the set a list or
 one the specification defines (modes, codecs.valid, minor-units, months); `lake exe docs` fails until the cases show
 every member. Prefer making the claim true to rewording it (docs/decisions.md, D37).
 
@@ -64,4 +64,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.3.5, content 2afc22c9ec366f6f -->
+<!-- reviewed at spec 0.4.0, content b809f27b91e10c57 -->

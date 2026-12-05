@@ -591,7 +591,24 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll"]
   if kindsDiffer && sameKind.contains op then return "refused"
   if usesLog then return ← evaluateLog voc level c
-  if usesSym then return ← evaluateSym voc level c
+  if usesSym then
+    let r ← evaluateSym voc level c
+    -- a value of ℚ(π) that is not rational: a decimal level cannot hold it, and the reason is irrational (a rational
+    -- with no finite decimal is non-terminating; this one has no rational value at all)
+    -- as for rationals: decimal-amounts holds the amount in the unit asked (a ratio's value, having no unit), and
+    -- decimal-in-base a quotient asked in no unit; elsewhere the rest goes into the unit's factor
+    let hasPi (t : String) : Bool := (t.splitOn "π").length > 1
+    let some vt := (match r with | .obj _ => str? r "value" | _ => none) | return r
+    let some v := Reals.Sym.parse vt parseRat | return r
+    let amountIrrational : Bool ← match u with
+      | some uu => do
+        let (_, f) ← unitSym voc uu
+        pure (((v.div f).map (fun a => hasPi a.text)).getD false)
+      | none => pure (hasPi vt)
+    let quotientOp := op == "divide" || op == "pow"
+    if level == some "decimal-amounts" && (u.isSome || op == "ratio") && amountIrrational then return "irrational"
+    if level == some "decimal-in-base" && (quotientOp || op == "ratio") && u.isNone && hasPi vt then return "irrational"
+    return r
   -- points (affine-points, dates) and kinds, from the units written
   let isPoint := (args.toList.zip syms).map fun (a, s) =>
     isDate a || match s with | some s => voc.origins.contains s | none => false
@@ -698,7 +715,7 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     if x.1 != y.1 then return "refused"
     if y.2 == 0 then return "division-by-zero"
     let r := x.2 / y.2
-    -- a ratio is a quotient: at decimal-in-base as at divide, a value with no finite decimal is refused
+    -- a ratio is a quotient: at decimal-in-base as at divide, a rational value with no finite decimal is non-terminating
     pure (if level == some "decimal-amounts" && !isDecimal r then "non-terminating" else quotient level [] r)
   | "round" =>
     if x.1 != y.1 then return "refused"
@@ -1028,8 +1045,11 @@ def totals (es : List (Dim × Rat)) : List (Dim × Rat) :=
 /-- A ledger (double entry): `post` entries equal and opposite in each dimension, else refused and nothing changes;
 `balance` an account's (one dimension, else refused; none posted, the empty sum: out-of-domain); `trial` whether
 debits equal credits in every dimension; `allocate` an account's balance to others by ratios in a quantum; `round`
-an account at a declared point, the difference posted to another. An accumulator: `add`, `total`, `reset`. -/
-def runSequence (voc : Voc) (c : Json) : Except String Json := do
+an account at a declared point, the difference posted to another. An accumulator: `add`, `total`, `reset`. At the
+level `decimal-amounts` an amount or a quantum that is rational with no finite decimal is `non-terminating`, and
+changes nothing. -/
+def runSequence (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
+  let held (v : Rat) : Bool := level != some "decimal-amounts" || isDecimal v
   let model := (str? c "model").getD ""
   let steps ← (← c.getObjVal? "steps").getArr?
   let mut books : Books := []
@@ -1049,6 +1069,7 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
           let (d, v) ← value voc none amt
           entries := entries ++ [(← a.getStr?, d, v)]
         if (totals (entries.map (·.2))).any (·.2 != 0) then pure "refused"
+        else if !entries.all (fun e => held e.2.2) then pure "non-terminating"
         else
           for (a, d, v) in entries do books := books.add a d v
           pure "posted"
@@ -1071,7 +1092,7 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
         match (books.lookup src).getD [] with
         | [x] =>
           if tos.size != rs.length then throw "malformed: as many ratios as accounts"
-          let shares := allocation x q rs
+          let shares := if held q.2 then allocation x q rs else Json.str "non-terminating"
           match shares with
           | .arr parts =>
             for (t, p) in tos.toList.zip parts.toList do
@@ -1093,6 +1114,7 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
         | [x] =>
           if x.1 != q.1 then pure "refused"
           else if q.2 ≤ 0 then pure "out-of-domain"
+          else if !held q.2 then pure "non-terminating"
           else
             let r := (roundMode (x.2 / q.2) m : Rat) * q.2
             books := (books.add a x.1 (r - x.2)).add into x.1 (x.2 - r)
@@ -1101,6 +1123,7 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
         | _ => pure "refused"
       | "accumulator", "add" => do
         let (d, v) ← value voc none arg
+        if !held v then pure "non-terminating" else
         match acc with
         | none => acc := some (d, v); pure "added"
         | some (d0, t) => if d0 != d then pure "refused" else acc := some (d0, t + v); pure "added"
@@ -1113,7 +1136,7 @@ def runSequence (voc : Voc) (c : Json) : Except String Json := do
 /-- Any case: a sequence on its model, or an operation. -/
 def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
   if str? c "op" == some "sequence" then
-    if level == some "no-state" then pure "unsupported" else runSequence voc c
+    if level == some "no-state" then pure "unsupported" else runSequence voc level c
   else
     let args := (c.getObjValD "args").getArr?.toOption.getD #[]
     if extOps.contains ((str? c "op").getD "") || args.any isComplexArg then evaluateExt voc level c

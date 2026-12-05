@@ -514,7 +514,7 @@ def main (args : List String) : IO UInt32 := do
           for (st, o) in steps.toList.zip outs.toList do
             if (st.getObjVal? "trial").isOk && o != Json.str "balanced" then
               throw (IO.userError s!"conservation fails: {model} sequence {i + 1}")
-        out := out.push (withFields c [("expect", got), ("levels", Json.mkObj [("no-state", "unsupported")]),
+        out := out.push (withFields c [("expect", got), ("levels", Json.mkObj (levelsOf ctx.units c got)),
           ("features", features "sequence" ["state-machines", "class:sequences", s!"model:{model}"])])
   -- the binding tests (spec/findings): each a case of the suites, with its generation class
   for f in ["review.jsonl", "capabilities.jsonl"] do
@@ -562,7 +562,8 @@ def main (args : List String) : IO UInt32 := do
         if let some f := first then
           if e != f then throw (IO.userError s!"law fails: {name}, side {i + 1}: {e.compress}, side 1 {f.compress}")
         else first := some e
-        out := out.push (withFields c [("expect", e), ("features", features "sumAll" (["composition"] ++ edge))])
+        out := out.push (withFields c [("expect", e), ("features", features "sumAll" (["composition"] ++ edge ++
+          (if ((str? law "name").getD "").startsWith "rounding" then ["class:rounding-symmetries"] else [])))])
   -- limits: a value or out-of-range, alike in each group of writings
   for g in ← readLines (spec / "seeds" / "limits.jsonl") do
     let about := (str? g "about").getD ""
@@ -571,7 +572,7 @@ def main (args : List String) : IO UInt32 := do
         ("op", g.getObjValD "op"), ("args", w)]) ((if (g.getObjVal? "n").isOk then [("n", g.getObjValD "n")] else []) ++
         (if i == 0 then [] else [("group", Json.str about)]))
       if !selected ctx c then continue
-      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("features", features ((str? c "op").getD "") ["limits"])])
+      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("features", features ((str? c "op").getD "") ["limits", "class:range"])])
   -- regressions: every breaking sample ever found, never removed
   for r in ← readLines (spec / "regressions" / "operations.jsonl") do
     let c := r.getObjValD "case"
@@ -638,6 +639,16 @@ def main (args : List String) : IO UInt32 := do
   for l in (profile.getObjValAs? (List String) "levels").toOption.getD [] do
     unless out.any (fun c => ((c.getObjValD "levels").getObjVal? l).toOption.isSome) do
       throw (IO.userError s!"the profile declares the level {l}, which no case of its suite has")
+  -- a profile whose representations hold decimals only declares decimal-amounts when its suite has values with no
+  -- finite decimal: the representation cannot hold them, so the level says what is accepted instead
+  let catalogueReps := (← readJson (spec / "representations.json")).getObjValD "representations"
+  let profileReps := (profile.getObjValAs? (List String) "representations").toOption.getD []
+  let decimalOnly := !profileReps.isEmpty && profileReps.all fun r =>
+    !(((catalogueReps.getObjValD r).getObjValAs? (List String) "holds").toOption.getD []).contains "rational"
+  let declared := (profile.getObjValAs? (List String) "levels").toOption.getD []
+  if decimalOnly && !declared.contains "decimal-amounts" &&
+      out.any (fun c => ((c.getObjValD "levels").getObjVal? "decimal-amounts").toOption.isSome) then
+    throw (IO.userError s!"the profile's representations {profileReps} hold decimals only, its suite has values it cannot hold: declare the level decimal-amounts")
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
   return 0

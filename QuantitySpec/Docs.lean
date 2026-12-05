@@ -33,7 +33,8 @@ def claimsWhole (t : String) : Bool :=
   ws.contains "every" || ws.contains "each" || ws.contains "all"
 
 /-- What a case shows on one axis of a coverage proposition: its operation, mode, codec, exponent, the month of its
-date, its arguments as written, the unit of its first argument or that unit's minor digits, its levels. -/
+date, its arguments as written, the unit of its first argument or that unit's minor digits, its levels, its
+expected outcome (a reason, or the JSON of a value). -/
 def shows (minorOf : String → Option String) (c : Json) (axis : String) : List String :=
   let s (k : String) : List String := (c.getObjValAs? String k).toOption.toList
   let args := ((c.getObjValD "args").getArr?.toOption.getD #[]).toList
@@ -48,6 +49,7 @@ def shows (minorOf : String → Option String) (c : Json) (axis : String) : List
   | "unit" => unit
   | "minor" => unit.filterMap minorOf
   | "levels" => match c.getObjValD "levels" with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
+  | "outcome" => match c.getObjValD "expect" with | .str t => [t] | j => [j.compress]
   | _ => []
 
 /-- A named set, or a literal list. -/
@@ -372,7 +374,9 @@ def main (args : List String) : IO UInt32 := do
     for (k, v) in cls.toList do
       let gtext := str v "generator"
       let elsewhere := (gtext.splitOn "seeds").length > 1 || (gtext.splitOn "tests").length > 1 || (gtext.splitOn "laws.json").length > 1
-      let famOps := (famsAll.filter (str · "class" == k)).map (str · "op")
+      -- a family's operation, or each value of its `op` axis when the operation is `{op}`
+      let famOps := (famsAll.filter (str · "class" == k)).flatMap fun f =>
+        if str f "op" == "{op}" then strs ((f.getObjValD "vary").getObjValD "op") else [str f "op"]
       for p in ((v.getObjValD "every").getArr?.toOption.getD #[]).toList do
         if str p "of" == "op" && !elsewhere then
           for o in strs (p.getObjValD "includes") do

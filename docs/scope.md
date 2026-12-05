@@ -33,4 +33,4 @@ in is below, as it stands at the current version (spec/version.json); the full l
 - **Versions**: specification, vocabulary, profile.
 - **Adequacy**: mutation score and generator coverage.
 
-<!-- reviewed at spec 0.3.5, content a3809568a19542d8 -->
+<!-- reviewed at spec 0.4.0, content a3809568a19542d8 -->

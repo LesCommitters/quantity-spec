@@ -23,8 +23,8 @@
         "nist-sp811-ch7"
       ],
       "levels": {
-        "decimal-amounts": "results held as decimal amounts: non-terminating where the exact value has no finite decimal in the unit asked",
-        "decimal-in-base": "quotients held as decimals in the base unit: non-terminating where the exact value has none there (not equivariant under a change of unit)",
+        "decimal-amounts": "results held as decimal amounts: non-terminating where the exact value is rational with no finite decimal in the unit asked, irrational where it is not rational",
+        "decimal-in-base": "quotients held as decimals in the base unit: non-terminating where the exact value is rational with none there, irrational where it is not rational (not equivariant under a change of unit)",
         "bounded-range": "out-of-range beyond the magnitudes the implementation declares, never inside the range every implementation holds exactly: adjusted exponents within ±9999 and up to 10000 digits"
       },
       "oracle": "implemented"

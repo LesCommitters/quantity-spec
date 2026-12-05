@@ -6,7 +6,7 @@
       "generator": "families reason-pairs, reason-pairs-rounded"
     },
     "zero-parameters": {
-      "varies": "the parameters of allocate, round and split at zero and empty (quanta, ratios, parts, modes)",
+      "varies": "the parameters of allocate, round and split at zero and empty: quanta zero or negative, ratios all zero or none, parts zero",
       "generator": "families zero-parameters, zero-parameters-split; seeds (spec/seeds/operations.jsonl) with the tests F006, F007 for allocate",
       "every": [
         {
@@ -66,11 +66,11 @@
     },
     "rounding-symmetries": {
       "varies": "the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json)",
-      "generator": "spec/laws.json (rounding laws by mode)"
+      "generator": "spec/laws.json (rounding laws by mode, each tagged with this class)"
     },
     "allocation-ties": {
-      "varies": "allocations whose remainders tie, ratios permuted, and the apportionment paradoxes (Alabama, quota rule)",
-      "generator": "anchors (Alabama, Hare quota, RubyMoney)"
+      "varies": "allocations whose remainders tie and ratios permuted (the tests); the Alabama paradox and the quota rule as anchors, tagged by their source",
+      "generator": "the tests F021, F022, F023, F041; anchors (Alabama, Hare quota, RubyMoney), tagged anchors:<source>"
     },
     "powers-at-zero": {
       "varies": "zero, one and minus one to every small exponent (−2 to 2), and expressions where a zero factor meets an inverse",
@@ -89,8 +89,8 @@
       ]
     },
     "range": {
-      "varies": "magnitudes at and beyond the range an implementation must hold exactly (spec/seeds/boundaries.json)",
-      "generator": "spec/seeds/boundaries.json and the limits"
+      "varies": "magnitudes at and beyond the range an implementation must hold exactly: the limits, a value or out-of-range alike within a group (spec/seeds/limits.jsonl)",
+      "generator": "spec/seeds/limits.jsonl; the tests F026, F027"
     },
     "degenerate-sums": {
       "varies": "sums of nothing, of zeros of different dimensions, with and without a unit",
@@ -164,7 +164,7 @@
       "generator": "families symbolic-order"
     },
     "symbolic-arithmetic": {
-      "varies": "sums, quotients and rational functions in π; cancellations of π",
+      "varies": "sums, differences, quotients and products in ℚ(π); cancellations of π; a zero divisor",
       "generator": "families symbolic-arithmetic-sum, symbolic-arithmetic-subtract, symbolic-arithmetic-divide, symbolic-arithmetic-multiply"
     },
     "symbolic-rounding": {
@@ -307,7 +307,7 @@
       ]
     },
     "sequences": {
-      "varies": "random command sequences on the ledger and accumulator models, balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step",
+      "varies": "random command sequences on the ledger and accumulator models (spec/seeds/sequences.json), balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step; and hand-written sequences, as they are",
       "generator": "spec/seeds/sequences.json (model-based testing)",
       "every": [
         {
@@ -348,7 +348,24 @@
     },
     "connectives": {
       "varies": "and, or in the three logics over true, false and refused operands",
-      "generator": "family connectives"
+      "generator": "family connectives",
+      "every": [
+        {
+          "of": "op",
+          "includes": [
+            "and",
+            "or"
+          ]
+        },
+        {
+          "of": "outcome",
+          "includes": [
+            "true",
+            "false",
+            "refused"
+          ]
+        }
+      ]
     },
     "defining-constants": {
       "varies": "each of the seven defining constants ([Δν_Cs], [c], [h], [e], [k], [N_A], [K_cd]) in products and quotients that give its defining relation (E = hν, k·T, e·V in eV, N_A · 1 mol)",
@@ -381,6 +398,10 @@
           "includes": "codecs.valid"
         }
       ]
+    },
+    "result-conversions": {
+      "varies": "results of products, quotients and powers converted into a unit given: of their dimension, the value kept; of another, refused",
+      "generator": "the tests F044, F045"
     }
   }
 }

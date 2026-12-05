@@ -3,6 +3,26 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.4.0
+
+A minor version: accepted outcomes added at a level. No expected outcome changed. From a ninth review (six drifts):
+
+- Sequences have levels: at `decimal-amounts` a posting, an addition or a quantum that is rational with no finite
+  decimal is `non-terminating` and changes nothing (test first, F046). The ledger profile, in cents (fixed quantum,
+  coefficient and exponent: decimals only), declares `decimal-amounts`; a rule: a profile whose representations hold
+  decimals only declares it whenever its suite has such values.
+- Claims made true: connectives with a true right operand, so all nine operand pairs in each logic (`every` has a new
+  axis, `outcome`); an allocation into no parts (F047); the rounding laws carry `class:rounding-symmetries`, the limits
+  `class:range`. Texts made exact: statistics (no nonzero rational deviation of three of its values), the
+  symbolic-arithmetic families, allocation-ties (the paradoxes are anchors), sequences, zero-parameters.
+- Irrational is not non-terminating: a value of ℚ(π) a decimal level cannot hold is `irrational` there (the amount
+  in the unit asked at `decimal-amounts`, a quotient in the base unit at `decimal-in-base`); test first, F049, F050,
+  and the levels of C002, C010, C011, C077.
+- F044 and F045 move to a class of their own, result-conversions. complex-order writes `j`, as the theory does (its
+  cases renamed; orbits are seeded by the text, so its orbit variants are redrawn).
+- Against 0.3.5: no expected outcome changed in any suite; levels added only (`irrational` at the decimal levels,
+  `decimal-amounts` on sequences).
+
 ## 0.3.5
 
 A patch: cases added, no expected outcome changed. From an eighth review, of what no review had reached (anchors,
@@ -192,4 +212,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.3.5, content 8989404c96d4aa72 -->
+<!-- reviewed at spec 0.4.0, content e733b1795f201a65 -->

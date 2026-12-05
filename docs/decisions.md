@@ -375,4 +375,11 @@ six were of kinds now checked. The validator ignored `pattern` and an unknown fo
 a `date` format never enforced. The goal stays: every kind a review finds becomes a rule where a rule can see it; the
 reviews continue for what only reading can see.
 
+## D41. A level for state, where the representation cannot hold the value
+
+The ninth review found the ledger profile's suite expecting `1/3 EUR` from a representation that holds cents. By
+D17 a representation never changes an outcome and a level names what is accepted instead; sequences had no levels
+but `no-state`. They now have `decimal-amounts`: a posting, an addition or a quantum with no finite decimal is
+non-terminating and changes nothing, as a refused posting does. Drifts past the checks by review: 16, 8, 9, 11, 7, 6.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
