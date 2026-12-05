@@ -525,7 +525,7 @@ def main (args : List String) : IO UInt32 := do
       let cls := (str? (r.getObjValD "generation") "class").getD ""
       if str? r "kind" == some "malformed" then
         out := out.push (withFields c [("expect", "malformed"), ("finding", r.getObjValD "id"),
-          ("features", features ((str? c "op").getD "") ["malformed", "findings", s!"class:{cls}"])])
+          ("features", features ((str? c "op").getD "") ["malformed", "findings", s!"class:{cls}", s!"capability:{(str? r "capability").getD ""}"])])
         continue
       let got ← eval c
       out := out.push (withFields c [("expect", got), ("finding", r.getObjValD "id"),

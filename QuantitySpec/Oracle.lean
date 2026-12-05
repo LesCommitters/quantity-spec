@@ -644,7 +644,13 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   match op with
   | "sum" => pure (if x.1 == y.1 then valJson x.1 (x.2 + y.2) else "refused")
   | "subtract" => pure (if x.1 == y.1 then valJson x.1 (x.2 - y.2) else "refused")
-  | "multiply" => pure (valJson (Dim.mul x.1 y.1) (x.2 * y.2))
+  | "multiply" =>
+    let d := Dim.mul x.1 y.1
+    -- converted only into a unit of its own dimension, as for divide and pow
+    if let some u := u then
+      let (ud, _) ← unitOf us u
+      if ud != d then return "refused"
+    pure (valJson d (x.2 * y.2))
   | "divide" =>
     let d := Dim.mul x.1 y.1 (-1)
     if let some u := u then
@@ -738,7 +744,12 @@ partial def evaluateSym (voc : Voc) (level : Option String) (c : Json) : Except 
   match op with
   | "sum" => pure (if x.1 == y.1 then out x.1 (x.2.add y.2) else "refused")
   | "subtract" => pure (if x.1 == y.1 then out x.1 (x.2.sub y.2) else "refused")
-  | "multiply" => pure (out (Dim.mul x.1 y.1) (x.2.mul y.2))
+  | "multiply" =>
+    let d := Dim.mul x.1 y.1
+    if let some u := u then
+      let (ud, _) ← unitSym voc u
+      if ud != d then return "refused"
+    pure (out d (x.2.mul y.2))
   | "compare" => if x.1 != y.1 then pure "refused" else pure (toJson (← cmp))
   | "min" => if x.1 != y.1 then pure "refused" else pure (out x.1 (if (← cmp) ≤ 0 then x.2 else y.2))
   | "max" => if x.1 != y.1 then pure "refused" else pure (out x.1 (if (← cmp) ≥ 0 then x.2 else y.2))
@@ -870,6 +881,9 @@ def Cx.mul (a b : Cx) : Cx := ⟨Dim.mul a.d b.d, a.re * b.re - a.im * b.im, a.r
 def Cx.inv (a : Cx) : Option Cx :=
   let n := a.re * a.re + a.im * a.im
   if n == 0 then none else some ⟨Dim.pow a.d (-1), a.re / n, -a.im / n⟩
+
+/-- The formats `validate` checks (QuantitySpec/Schema.lean): each schema `pattern` stands beside or under one. -/
+def schemaFormats : List String := ["rational", "exact-value", "positive-rational", "integer-digits", "regression-id", "date"]
 
 /-- The reasons in their precedence order, the first wins: `unsupported` (a level answers before the operation),
 then the theory's. schema/case.schema.json lists them in this order (a drift check). -/

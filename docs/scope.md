@@ -13,7 +13,7 @@ in is below, as it stands at the current version (spec/version.json); the full l
   (`symbolic-factors`), algebraic numbers to come; approximation on demand, to a stated precision and mode.
 - **Logarithmic units**: dB, B, Np, maps through a logarithm (pH not yet).
 - **Currencies**: separate base dimensions; conversion by a rate with a date, as data, never a group element.
-- **Calendars and points**: dates and times as affine points; months and years as calendar units, not fixed
+- **Calendars and points**: dates and times as affine points; months as calendar units (a year twelve of them), not fixed
   multiples of a second.
 - **Per-operation groups**: sign reflection (the mirrored mode: floor and ceil, half-floor and half-ceil exchange; the others are their own mirror), translation by whole quanta (floor, ceil, half-floor, half-ceil; half-even and half-odd by an even number of quanta only; the sign-defined modes to-zero, from-zero, half-to-zero, half-from-zero by none), scaling and permutation of allocation ratios (ties to the first
   part, a rule).
@@ -33,4 +33,4 @@ in is below, as it stands at the current version (spec/version.json); the full l
 - **Versions**: specification, vocabulary, profile.
 - **Adequacy**: mutation score and generator coverage.
 
-<!-- reviewed at spec 0.3.3, content c8f37f43d20d1580 -->
+<!-- reviewed at spec 0.3.4, content a3809568a19542d8 -->

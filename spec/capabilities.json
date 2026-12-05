@@ -31,7 +31,7 @@
     },
     "rounding": {
       "domain": "mathematics",
-      "theory": "rounding to a multiple of a positive quantum by a named mode: the directed modes, and the half modes differing only at ties; translation by quanta a symmetry (by even multiples for half-even and half-odd), reflection exchanging the mirrored modes",
+      "theory": "rounding to a multiple of a positive quantum by a named mode: the directed modes, and the half modes differing only at ties; translation by quanta a symmetry of floor, ceil, half-floor and half-ceil (by even multiples for half-even and half-odd, none for the modes defined by the sign), reflection exchanging the mirrored modes",
       "sources": [
         "java-roundingmode",
         "gda-dectest"
@@ -177,7 +177,7 @@
     },
     "presentation": {
       "domain": "physics",
-      "theory": "metrological practice for writing a value: the value is independent of the unit written (A = {A}[A]); a writing policy chooses the unit (as given or the left operand, base units, compact prefixes for numerical values in [1, 1000) (within NIST's recommended 0.1 to 1000, the one choice that makes the writing unique) by steps of 10^3, one unit for a set of values), keeps the value, is idempotent, and compact depends on the value only; digits written imply no significance (values, not measurements)",
+      "theory": "metrological practice for writing a value: the value is independent of the unit written (A = {A}[A]); a writing policy chooses the unit (as given or the left operand, compact prefixes for numerical values in [1, 1000) (within NIST's recommended 0.1 to 1000, the one choice that makes the writing unique) by steps of 10^3, one unit for a set of values), keeps the value, is idempotent, and compact depends on the value only; digits written imply no significance (values, not measurements)",
       "sources": [
         "nist-sp811-ch7",
         "pint-overview",
@@ -203,7 +203,7 @@
     },
     "calendars": {
       "domain": "physics",
-      "theory": "the civil time scale: dates are points of an affine time line in the proleptic Gregorian calendar (its leap years), days are durations; months and years are calendar units, not durations (a month is not 30 d), added to a date with the day clamped to the month's last; date − date a duration, date + date refused",
+      "theory": "the civil time scale: dates are points of an affine time line in the proleptic Gregorian calendar (its leap years), days are durations; months are calendar units, not durations (a month is not 30 d; a year is twelve of them), added to a date with the day clamped to the month's last; date − date a duration, date + date refused",
       "sources": [
         "wikipedia-iso-8601",
         "wikipedia-leap-year",

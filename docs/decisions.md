@@ -367,4 +367,12 @@ mistake of the same round (a dispute edited by a blanket replace). What stays hu
 true when no data names it (README's layers, a table's purpose); the reviews remain, the checks shrink what they
 must read.
 
+## D40. Reviews seven: what the counts mean
+
+Drifts past the checks: 16, 8, 9, 11. The count does not fall because each review reads further (the seventh read the
+oracle in full and found a second defect of the same shape as the first: a unit given and not checked). Of its eleven,
+six were of kinds now checked. The validator ignored `pattern` and an unknown format; it now refuses both, which found
+a `date` format never enforced. The goal stays: every kind a review finds becomes a rule where a rule can see it; the
+reviews continue for what only reading can see.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

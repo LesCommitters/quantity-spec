@@ -7,9 +7,10 @@ errors": they are fetched, pinned by checksum, never committed (tools/fetch-gda.
 oracle is adjudicated (spec/anchors/disputes.jsonl), never settled by either side alone.
 
 A line is taken when its operands and result are finite and it raises no condition, so precision played no part:
-the result is the exact one. Two exceptions, each part of the operation's meaning: `quantize` rounds by design
+the result is the exact one. Three exceptions, each part of the operation's meaning: `quantize` rounds by design
 (`Inexact`, `Rounded` allowed), and `divide` by zero (`Division_by_zero`, `Division_undefined`: both
-`division-by-zero` here, the spec's choice to merge them).
+`division-by-zero` here, as the spec merges them), and the `add` and `multiply` lines of
+`rounding.decTest` (`Inexact`, `Rounded`), taken as the exact result rounded to the precision's quantum.
 -/
 import Lean.Data.Json
 import QuantitySpec.Oracle

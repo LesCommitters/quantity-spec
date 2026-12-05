@@ -5,7 +5,7 @@
   "required": ["id", "case", "found"],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^R[0-9]{4}$", "description": "R0001, R0002, …: never reused." },
+    "id": { "type": "string", "pattern": "^R[0-9]{4}$", "format": "regression-id", "description": "R0001, R0002, …: never reused." },
     "case": { "type": "object", "description": "An operation case without its expectation (schema/case.schema.json): the generator computes it with the oracle under each profile.", "required": ["about", "op", "args"] },
     "expect": { "const": "value-or-out-of-range", "description": "Only for a limit case; otherwise left to the oracle." },
     "found": {

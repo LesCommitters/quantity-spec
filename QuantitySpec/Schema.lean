@@ -1,9 +1,11 @@
 /-
 `validate <schema.json> <file.jsonl>...`: every line of each file against a JSON Schema (draft 2020-12), in the subset
 the specification's schemas use: type, enum, const, anyOf, $ref to $defs, required, properties, additionalProperties,
-minProperties, maxProperties, items, minItems, minimum, and two formats checked with the oracle's own parsers:
+minProperties, maxProperties, items, minItems, minimum, and formats checked with the oracle's own parsers:
 `rational` (an integer or a reduced fraction) and `exact-value` (that, or a value of ℚ(π)), each in its canonical text.
-`pattern` is left to other validators: the formats are stricter. Exit 1 if a line fails.
+`positive-rational`, `integer-digits`, `regression-id` and `date` (a proleptic Gregorian YYYY-MM-DD). `pattern` itself is not read: every pattern stands beside a
+format that checks it, or under one (lake exe docs refuses a pattern with none). An unknown format fails. Exit 1 if
+a line fails.
 -/
 import Lean.Data.Json
 import QuantitySpec.Oracle
@@ -20,6 +22,23 @@ def canonicalExact (t : String) : Bool :=
   canonicalRational t || match Reals.Sym.parse t parseRat with
     | some s => s.text == t
     | none => false
+
+/-- A positive rational as `in` writes it: digits not all zero, then `/` and digits not led by zero. -/
+def positiveRational (t : String) : Bool :=
+  let digits (x : String) := !x.isEmpty && x.all Char.isDigit
+  match t.splitOn "/" with
+  | [n] => digits n && n.any (· != '0')
+  | [n, d] => digits n && n.any (· != '0') && digits d && !d.startsWith "0"
+  | _ => false
+
+/-- An integer's digits, with an optional minus sign. -/
+def integerDigits (t : String) : Bool :=
+  let b := if t.startsWith "-" then (t.drop 1).toString else t
+  !b.isEmpty && b.all Char.isDigit
+
+/-- `R` and four digits. -/
+def regressionId (t : String) : Bool :=
+  t.length == 5 && t.startsWith "R" && (t.drop 1).toString.all Char.isDigit
 
 partial def check (root : Json) (s : Json) (j : Json) (path : String) : List String := Id.run do
   match s with
@@ -53,7 +72,11 @@ partial def check (root : Json) (s : Json) (j : Json) (path : String) : List Str
       let fine := match f with
         | "rational" => canonicalRational t
         | "exact-value" => canonicalExact t
-        | _ => true
+        | "positive-rational" => positiveRational t
+        | "integer-digits" => integerDigits t
+        | "regression-id" => regressionId t
+        | "date" => (dateOf t).isSome && t.length == 10
+        | _ => false
       if !fine then errs := errs ++ [s!"{path}: {t} is not a canonical {f}"]
   if let .obj kv := j then
     for r in ((s.getObjValAs? (List String) "required").toOption.getD []) do

@@ -3,6 +3,22 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.3.4
+
+A patch: cases added, no expected outcome changed. From a seventh review (eleven drifts past the checks):
+
+- Oracle: a product converted into a unit of another dimension is refused, as a quotient or a power always was (the
+  unit was ignored); test first (F044), with F045.
+- Malformed captured tests carry their `capability:` (15 cases). C026 drops a `kind` no conversion reads; the schema
+  says which operations read `kind`.
+- Texts made true: translation symmetry by mode (F018–F020, the rounding theory), the full order of reasons (F001–F005),
+  the tie rule a rule (F021–F023), no `base units` writing policy, a year twelve months (no unit of its own), the
+  modes symmetric under reflection (spec/laws.json), the Gda header's three exceptions.
+- validate reads no `pattern`; it now checks a format beside every pattern (`positive-rational`, `integer-digits`,
+  `regression-id`, and `date`, which was declared and never checked), and an unknown format fails.
+- Checks: every captured test's case carries its capability; a decision ordering reasons orders all of them; a
+  decision naming a choice names a choice point; every schema pattern stands beside or under a checked format.
+
 ## 0.3.3
 
 A patch: cases added, no expected outcome changed. From a sixth review (nine drifts past the checks):
@@ -165,4 +181,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.3.3, content 9043d5af057dd527 -->
+<!-- reviewed at spec 0.3.4, content e162cb016898aeb8 -->

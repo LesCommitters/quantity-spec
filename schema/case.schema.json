@@ -110,7 +110,7 @@
     },
     "kind": {
       "type": "string",
-      "description": "level, levelRounded, and convertRounded between logarithmic units: power or root-power."
+      "description": "level and levelRounded: power or root-power, the quantity the level is of. A conversion between logarithmic units takes the kind from the unit (spec/vocabulary/levels.json) and reads no `kind`."
     },
     "policy": {
       "enum": [
@@ -500,7 +500,8 @@
             "in": {
               "type": "string",
               "pattern": "^0*[1-9][0-9]*(/[1-9][0-9]*)?$",
-              "description": "A positive rational t: the quantity in the unit t × the base unit of its dimension."
+              "description": "A positive rational t: the quantity in the unit t × the base unit of its dimension.",
+              "format": "positive-rational"
             }
           }
         },
@@ -515,7 +516,8 @@
           "properties": {
             "digits": {
               "type": "string",
-              "pattern": "^-?[0-9]+$"
+              "pattern": "^-?[0-9]+$",
+              "format": "integer-digits"
             },
             "exponent": {
               "type": "integer"

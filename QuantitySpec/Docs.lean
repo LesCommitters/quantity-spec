@@ -309,6 +309,45 @@ def main (args : List String) : IO UInt32 := do
       for l in named (str t "decision" ++ " " ++ str t "finding") do
         if !keys.contains l then drift := drift.push s!"{str t "id"}: its decision names the level {l}, which its levels do not declare"
     | _ => pure ()
+  -- every schema pattern stands beside or under a format `validate` checks: it reads no pattern itself
+  let rec patterns (j : Json) (covered : Bool) (path : String) (fuel : Nat) : List String := match fuel, j with
+    | 0, _ => []
+    | n + 1, .obj kv =>
+      let fmt := (j.getObjValAs? String "format").toOption
+      let known := fmt.any Spec.schemaFormats.contains
+      if let some f := fmt then
+        if !Spec.schemaFormats.contains f then [s!"{path}: the format {f} is not one validate checks"] else
+        kv.toList.flatMap fun (p : String × Json) => patterns p.2 (covered || known) (path ++ "/" ++ p.1) n
+      else
+        (if (j.getObjVal? "pattern").isOk && !covered then [s!"{path}: a pattern with no format validate checks"] else [])
+          ++ kv.toList.flatMap fun (p : String × Json) => patterns p.2 covered (path ++ "/" ++ p.1) n
+    | n + 1, .arr xs => xs.toList.flatMap (patterns · covered path n)
+    | _, _ => []
+  for sf in ["case.schema.json", "regression.schema.json"] do
+    for e in patterns (← readJson (System.FilePath.mk "schema" / sf)) false sf 14 do drift := drift.push s!"schema {e}"
+  -- every case of a captured test carries the test's capability, whatever its outcome
+  for c in cases do
+    if let some fid := (c.getObjValAs? String "finding").toOption then
+      match all.find? (str · "id" == fid) with
+      | some t =>
+        let want := s!"capability:{str t "capability"}"
+        if !(strs (c.getObjValD "features")).contains want then
+          drift := drift.push s!"{fid}: its case does not carry {want}"
+      | none => drift := drift.push s!"a case names the finding {fid}, which no row has"
+  -- a text ordering reasons names them all, in the oracle's order
+  for t in all do
+    let d := str t "decision"
+    let named := Spec.reasons.filter fun r => (d.splitOn r).length > 1
+    if named.length ≥ 2 && (d.splitOn " > ").length > 1 then
+      let positions := named.map fun r => ((d.splitOn r).headD "").length
+      let ordered := (positions.zip (positions.drop 1)).all fun (a, b) => a < b
+      if named.length != Spec.reasons.length || !ordered then
+        drift := drift.push s!"{str t "id"}: orders reasons ({named}), not all of the oracle's in its order {Spec.reasons}"
+  -- "choice" in a captured test's decision names a choice point
+  for t in all do
+    let d := str t "decision"
+    if (d.splitOn "choice ").length > 1 && !choicePoints.any (fun cp => (d.splitOn cp).length > 1) then
+      drift := drift.push s!"{str t "id"}: its decision names a choice, and no choice point of spec/choices.json"
   -- a dispute's argument names the levels its anchor's case has in the suite
   let anchorRows ← readLines (spec / "anchors" / "operations.jsonl")
   let sameCase (a c : Json) : Bool :=
