@@ -13,8 +13,8 @@
       "statement": "a profile names the current version, and each operation it lists has a case",
       "planted": {
         "file": "profiles/ledger.json",
-        "old": "\"spec\": \"0.6.0\"",
-        "new": "\"spec\": \"0.5.9\""
+        "old": "\"operations\": [",
+        "new": "\"operations\": [\n    \"frobnicate\","
       }
     },
     "docs-capabilities": {

@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "1c7f63c16af2e0b7c658b1bef4f1da8a0aed7412c22b88b3f677486ea8a2fb01",
+      "hash": "99d119ef4c5020813d21bad63950836d1112fb036480943c4999a3fa8d06d784",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "329dc83e8c1f7c63f5f3be1447fc9b18cddb169dd78b265398f23fcb3a531d60",
+      "hash": "351db58380251bd91467f3e756f75eeb3aa751100fcef42fa0901fe80716f99e",
       "target": "docs/capabilities.md"
     },
     {
@@ -13,7 +13,7 @@
       "target": "spec/choices.json"
     },
     {
-      "hash": "271d3dc0d3d2921d94b96d2c663c828917ff5d6074f07b18bc885b76c3147af7",
+      "hash": "b4facca14d32573a55912026dddb1b2ac08da20516822b785653d4c4cfdec532",
       "target": "docs/persistence.md"
     },
     {
@@ -21,7 +21,7 @@
       "target": "spec/regressions/operations.jsonl"
     },
     {
-      "hash": "67029e97198a205da7da6d6cf6aeb7bdf4b6affc1f177d1bdf4df6bc204f4db6",
+      "hash": "22b25060ca6798a137141da73b9603f9e9a5ddbdf8c486fb8fc9bbd48cc851ed",
       "target": "docs/failure-classes.md"
     },
     {
@@ -37,23 +37,23 @@
       "target": ".github/workflows/check.yml"
     },
     {
-      "hash": "6758dcc48064d9482a8815d322b4d83c21ac747e78df2508f7c6a14bc7b672b8",
+      "hash": "27f4a5daabc5f4f190cd7a7a4896eaf6666cde43ef9252a7b4344f18885eec6f",
       "target": "spec/version.json"
     },
     {
-      "hash": "bae202b8c720a289cb687de09bf7714a08d4dec3622e569088d3ad604e5683ae",
+      "hash": "3ffe78de84f2563b3b1cb3d53e840e0966cd7c6634ddd208a3002653bb83043b",
       "target": "docs/decisions.md"
     },
     {
-      "hash": "e0167cc62a35aafa23e4f8961bfe721baff849ba9dd6325f837982009c945776",
+      "hash": "fec328c07e88c03ada4a6bc39927333128fca77a41c226b4ab45e1e66290307c",
       "target": "spec/properties.json"
     },
     {
-      "hash": "e1f9302cf57616cbf39103941cccb31b0cb1b64d35b724f05992a906dc14f2e0",
+      "hash": "e8bef67b1253a15f1d76f1ba23f0b900fa5363563811b9edb5f90423e642e54d",
       "target": "QuantitySpec/Properties.lean"
     },
     {
-      "hash": "5bea19e74322b095da49b3c3857a96b0b2302b4b02f55927e7bbfaeecb5b1bcf",
+      "hash": "c655ffb9a92f6b2fe06c709b71272cd317f70331983eb86a435f83f65192323b",
       "target": "spec/rules.json"
     },
     {

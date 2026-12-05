@@ -3,7 +3,14 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
-## Unreleased
+## 0.7.0
+
+A minor version: a new level gives the cases with a level unit a new outcome. A second library run, the
+TypeScript module Quantity under its own profile (`quantity-ts`), found that a library holding points but no
+logarithmic units had no level to declare: `linear-only` lacks points, dates and levels alike. `no-logarithmic`
+lacks levels alone, as `no-calendar` lacks dates (F053, D46); it refines, a level unit is unsupported under it, and
+the properties holdable, level-direction and unsupported-first state it.
+
 
 - units-golden's operation cases (vendored at d7f2997) are checked against the oracle at `decimal-amounts`: 363 of
   363 agree; a disagreement fails tools/check.sh (D44). No suite changes.
@@ -13,6 +20,8 @@ change are in [docs/decisions.md](docs/decisions.md).
   solidus, a denominator of several symbols in parentheses. Found by the Lean library's run.
 - The drift rules are catalogued (spec/rules.json, D45): 25 rules, each with a planted error that tools/check.sh
   makes in a copy of the repository and requires its rule to report; each report names its rule.
+- A profile for the TypeScript module Quantity (`quantity-ts`): amount and unit factor, its levels derived from what
+  it holds.
 
 ## 0.6.0
 
@@ -279,4 +288,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.6.0, content af21dc02c54c68b6 -->
+<!-- reviewed at spec 0.7.0, content 27d025e6fe5e5130 -->

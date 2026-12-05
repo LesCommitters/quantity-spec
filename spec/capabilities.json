@@ -173,7 +173,8 @@
         "si-brochure-9"
       ],
       "levels": {
-        "linear-only": "no levels: a level unit is unsupported"
+        "linear-only": "no levels: a level unit is unsupported",
+        "no-logarithmic": "no levels, points held: a level unit is unsupported"
       }
     },
     "presentation": {

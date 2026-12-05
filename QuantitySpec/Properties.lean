@@ -73,6 +73,7 @@ def holds (env : Env) (l : String) (c : Json) (v : Json) : Option Bool :=
     match str? v "dimension" with | some d => some (!d.contains '/') | none => none
   | "no-complex" => some (v.getObjVal? "re").toOption.isNone
   | "no-calendar" => some (v.getObjVal? "date").toOption.isNone
+  | "no-logarithmic" => some (v.getObjVal? "level").toOption.isNone
   | "linear-only" => some (v.getObjValD "point" != Json.bool true && (v.getObjVal? "date").toOption.isNone &&
       (v.getObjVal? "level").toOption.isNone)
   | _ => none
@@ -245,6 +246,7 @@ def uses (voc : Voc) (l : String) (c : Json) : Option Bool :=
   | "rational-only" => some (texts.any hasPi || syms.any (voc.symbolic.contains ·))
   | "linear-only" => some (syms.any fun x => voc.origins.contains x || voc.levelUnits.contains x)
   | "no-calendar" => some (texts.any isDate)
+  | "no-logarithmic" => some (syms.any (voc.levelUnits.contains ·))
   | "no-complex" => some (anyObj (fun j => (j.getObjVal? "re").toOption.isSome) (c.getObjValD "args"))
   | "integer-exponents" => some (rationalPower c || anyObj rationalPower (c.getObjValD "args"))
   | "no-state" => some (str? c "op" == some "sequence")

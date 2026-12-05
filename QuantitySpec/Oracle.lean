@@ -238,7 +238,7 @@ def parametricLevels : List String := ["bounded-range"]
 /-- The levels: a declared partial support, never the theory's answer (spec/capabilities.json). -/
 def levels : List String :=
   ["decimal-amounts", "decimal-in-base", "dimensions-only", "linear-only", "rational-only", "integer-exponents",
-   "no-calendar", "no-state", "no-complex"]
+   "no-calendar", "no-logarithmic", "no-state", "no-complex"]
 
 def converted (us : Units) (level : Option String) (d : Dim) (v : Rat) (u : String) : Except String Json := do
   let (ud, uf) ← unitOf us u
@@ -573,7 +573,7 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   let isDate (a : Json) := match a with | .str t => (dateOf t).isSome | _ => false
   let usesCal := op == "plusMonths" || args.any isDate || syms.any (fun s => match s with | some s => voc.calendar.contains s | none => false)
   if usesSym && level == some "rational-only" then return "unsupported"
-  if usesLog && level == some "linear-only" then return "unsupported"
+  if usesLog && (level == some "linear-only" || level == some "no-logarithmic") then return "unsupported"
   if usesCal && level == some "no-calendar" then return "unsupported"
   -- a point unit, among the arguments or as the unit asked, at a level with no points
   let pointUnit := (syms.any fun s => match s with | some s => voc.origins.contains s | none => false) ||

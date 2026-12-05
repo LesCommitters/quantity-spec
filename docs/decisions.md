@@ -418,4 +418,11 @@ and `docs --rules` makes each in a copy of the repository and requires its rule,
 rule that stops catching its error, a report naming no catalogued rule, or a catalogued rule the code never reports,
 fails tools/check.sh.
 
+## D46. A level per capability a library may lack: no-logarithmic
+
+A TypeScript library holding points on scales, and no logarithmic units, could not say so: the only level lacking
+levels, `linear-only`, lacks points and dates too, so declaring it would claim the library cannot answer what it
+answers. A level declares one missing capability; `no-calendar` already separates dates. `no-logarithmic` separates
+levels: under it a level unit is unsupported, nothing else changes (F053). `linear-only` stays, the three together.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

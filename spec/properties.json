@@ -10,6 +10,7 @@
         "integer-exponents": "no dimension has a fractional exponent",
         "no-complex": "no value has an imaginary part",
         "no-calendar": "no value is a date",
+        "no-logarithmic": "no value is a level",
         "linear-only": "no value is a point, a date or a level",
         "no-state": "a sequence's outcome is a reason",
         "dimensions-only": {"none": "it gives values where the theory refuses, and holds every value"}
@@ -20,7 +21,8 @@
       "statement": "∀ c, ∀ L ∈ levels(c): refines(L) ∧ (o_L(c) = expect ∨ o_L(c) ∈ Reasons ∨ a sequence equal up to its first reason) ∨ coarsens(L) ∧ (o_L(c) = expect ∨ expect ∈ Reasons)",
       "levels": {
         "decimal-amounts": "refines", "decimal-in-base": "refines", "rational-only": "refines",
-        "integer-exponents": "refines", "no-complex": "refines", "no-calendar": "refines", "linear-only": "refines",
+        "integer-exponents": "refines", "no-complex": "refines", "no-calendar": "refines", "no-logarithmic": "refines",
+        "linear-only": "refines",
         "no-state": "refines", "dimensions-only": "coarsens"
       }
     },
@@ -37,6 +39,7 @@
         "rational-only": "an input has π, or a unit with a factor in π",
         "linear-only": "an input has a point unit or a level unit",
         "no-calendar": "an input is a date",
+        "no-logarithmic": "an input has a level unit",
         "no-complex": "an input is a complex value",
         "integer-exponents": "a power, at the top or nested, has an exponent that is not an integer",
         "no-state": "the case is a sequence",
