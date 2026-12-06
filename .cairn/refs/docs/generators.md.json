@@ -15,6 +15,10 @@
     {
       "hash": "a9d46c7e72a2824d8f5eeca521bfcbe88dfda6e22d0ddb493187bc4f62d8047f",
       "target": "spike-mutation.md"
+    },
+    {
+      "hash": "6bbad8de474785dc380c8b478e86794b7e017fa5950256c7a13e4992dbdc2d09",
+      "target": "suite-plan.md"
     }
   ]
 }

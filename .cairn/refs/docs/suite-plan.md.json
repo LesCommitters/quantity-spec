@@ -1,0 +1,20 @@
+{
+  "refs": [
+    {
+      "hash": "3c90314a6034b063faa85be5708cb5778c47bf1b972aa0d5398aefd75ff03f6d",
+      "target": "generators.md"
+    },
+    {
+      "hash": "4c1f6274de484bf5320f2834346b501d9b0569310ccd8ac1a3429a6e469673a8",
+      "target": "text-plan.md"
+    },
+    {
+      "hash": "a9d46c7e72a2824d8f5eeca521bfcbe88dfda6e22d0ddb493187bc4f62d8047f",
+      "target": "spike-mutation.md"
+    },
+    {
+      "hash": "5fb59b04303ac56f540e9a0a848468e5554228980ead39115a8a21ebf3cb6eab",
+      "target": "../spec/groups.json"
+    }
+  ]
+}

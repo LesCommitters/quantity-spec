@@ -68,7 +68,9 @@ bytes when the catalogue was added).
 5. A mutant generator for the TypeScript and Lean libraries, and the score as the measure: not yet (one spike,
    [docs/spike-mutation.md](spike-mutation.md)).
 
+Items 2 to 5 are tracked in [suite-plan.md](suite-plan.md), with coverage as the measure rather than mutation.
+
 Added since: families by class (spec/seeds/families.json), laws with conditions (spec/laws.json), and model-based
 sequences for the state machines (spec/seeds/sequences.json).
 
-<!-- reviewed at spec 0.7.1, content 379002613c12c846 -->
+<!-- reviewed at spec 0.7.1, content 3e9603f61618454d -->
