@@ -432,4 +432,60 @@ implementation holds exactly: adjusted exponents within ±9999, up to 10000 digi
 is no promise: a library bounded at 8001 digits, or at exponent -5000, passed every suite. Seeds on the edge, each
 result inside the range, give exact outcomes; past the edge the limit cases still accept a value or out-of-range.
 
+## D48. A library's coverage under the suites is fixed whole
+
+The TypeScript library, run against these suites alone, left 871 branch arms and functions unreached
+([coverage-candidates.md](coverage-candidates.md)). Code no case reaches is behaviour that can drift between
+libraries, so every item is fixed: a case in a component, a new component grounded in theory, or a proof that no
+input reaches it, after which the library removes the code. There is no exemption and no allow list, even one meant
+to shrink. Where the code serves a host (a persisted form, a generator, a compiled writer, a value outside the
+declared type), the component is an **adapter contract**: stated without naming any host, it binds a library's
+host-facing layer, and the library's runner exercises it. A value outside the declared type is a defect and throws;
+a refusal always names a reason of the theory (I14).
+
+## D49. Reading admits the whole range
+
+The readings' defaults bounded an exponent read at 1000 and a text at 1000 characters, while D47 requires every
+implementation to hold exponents within ±9999 and 10,000 digits, and the seeds read `1e9999`. A value the
+specification requires to hold must be readable: the default `maximumExponent` is 10000 and `maximumLength` is
+16384, enough for 10,000 digits grouped in threes (3,333 marks), a sign, a decimal mark and a unit of 3,000
+characters. The bound on a unit's exponents applies to the unit read, once its factors are combined
+(`m^1000·m^1000` is past it): a bound on what is written alone is bypassed by repeating it (I4). spec/options.json is
+vendored until the text component takes it over (text plan, step 7), and changes then.
+
+## D50. A remainder's sign is a choice, floored by default
+
+`remainder(-7 m, 2 m)` has three answers in use: truncated (`-1 m`, C and ECMAScript), floored (`1 m`, the sign of
+the divisor: Knuth, TAOCP 1.2.4, `x mod y = x − y⌊x/y⌋`) and Euclidean (`1 m`, never negative: Boute, 1992).
+Mathematics fixes none, so the specification offers the three as a choice: floored is the default and the oracle's,
+after Knuth, the reference most cited; a library declares another as its level.
+
+## D51. Tolerances are Knuth's two relations
+
+A comparison within a relative tolerance ε has two standard forms (Knuth, TAOCP 4.2.2): approximately equal,
+`|u − v| ≤ ε·max(|u|, |v|)`, also Python's `math.isclose` (PEP 485), and essentially equal, with `min`. The
+specification defines both, approximately equal being the one a library offers first. A relation against the mean
+of the magnitudes is neither and is not conforming (I7). An absolute tolerance is `|u − v| ≤ t`, `t` of the values'
+dimension.
+
+## D52. Thermodynamic temperature has a lowest point
+
+The kelvin measures thermodynamic temperature, which is never negative: 0 K is its lowest point, and so −273.15 °C
+and −459.67 °F. A point below it (`-300 °C`) is `out-of-domain`. A scale may declare its lowest point; the
+temperature scales of the vocabulary declare absolute zero. Negative absolute temperatures of spin systems are not
+thermodynamic temperatures of a body in equilibrium and are not points of these scales (I11).
+
+## D53. A host's binary number means its shortest decimal
+
+A host's binary floating-point number given as an amount or a factor (`times(q, 0.1)`) is read as the shortest
+decimal that reads back to the same binary number (ECMA-262 `Number::toString`, Steele and White's shortest
+round trip): the number its writer wrote, `0.1`, not the binary value `0.1000000000000000055511151231257827…`. A
+number that is not finite is refused (I12).
+
+## D54. Precision may depend on the dimension
+
+Money is written to its currency's minor unit (ISO 4217: EUR 2 decimals, JPY 0, KWD 3, CLF 4, in the vocabulary of
+currencies), so one precision per codec cannot write two currencies right. A codec's precision is one, or one per
+dimension, keyed like its unit choice; a dimension it does not name is written exactly (I13).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

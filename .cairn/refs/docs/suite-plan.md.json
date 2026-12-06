@@ -13,6 +13,14 @@
       "target": "spike-mutation.md"
     },
     {
+      "hash": "58dcebc82ca133ddf3d864129e5f7bdc90d06d387b36a7033536f635316b3a13",
+      "target": "coverage-candidates.md"
+    },
+    {
+      "hash": "31b8a3ffc5ade36d02491e93df61d91192d7c07fb95a858a2ae1c2b801004a34",
+      "target": "../spec/findings/coverage.jsonl"
+    },
+    {
       "hash": "5fb59b04303ac56f540e9a0a848468e5554228980ead39115a8a21ebf3cb6eab",
       "target": "../spec/groups.json"
     }

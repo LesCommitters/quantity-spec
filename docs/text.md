@@ -35,7 +35,7 @@ options override the defaults of [spec/options.json](../spec/options.json); the 
 | `position` | `after`, `before` | TW1, TW17 |
 | `negative` | `minus`, `parentheses` | TW18 |
 | `fractions` | boolean | TW24, TR17 |
-| `precision` | `{ scale, mode, minimum? }` | TW20 |
+| `precision` | `{ scale, mode, minimum? }`, or one per dimension, keyed like `unit` (D54) | TW20 |
 | `unit` | `as-is`, `base`, `compact`, `{ dimension: symbol }` | TW22, TW23 |
 | `read` | `lenient`, `strict`, or flags over `lenient` | TR1 to TR24 |
 
@@ -197,7 +197,7 @@ units-golden cases record a refusal as `null`).
 | Id | Flag or rule | Reads | Status |
 | --- | --- | --- | --- |
 | TR1 | `scientific` | `5e10`, `5E-2`, `1.5e+2` | source: CLDR 49 `exponential` `E` |
-| TR2 | `timesTen` | `1.5×10^3`, `1.5×10³`, `5*10^3` | source: SI Brochure 5.4.6, "When multiplying numbers only the multiplication sign × should be used"; `*` is a decision |
+| TR2 | `timesTen` | `1.5×10^3`, `1.5×10³`, `5*10^3`; never the half-high dot (`1.5·10^3` refused) | source: SI Brochure 5.4.6, "When multiplying numbers only the multiplication sign × should be used. For example, 25 × 60.5 but not 25 ⋅ 60.5"; `*` is a decision |
 | TR3 | `plus` | `+5 m` | source: CLDR 49 `plusSign` |
 | TR4 | `unicodeMinus` | `−5 m` (U+2212) | decision: the Unicode MINUS SIGN; CLDR writes U+002D |
 | TR5 | `bareFraction` | `.5 m` | decision: read although TW6 writes `0.5` |
@@ -211,11 +211,11 @@ units-golden cases record a refusal as `null`).
 | TR13 | `unitBefore` | `m 5` where the codec writes the unit after | decision |
 | TR14 | `parentheses` | `(5 m)`, `(5) m`: negative | source for `(5 m)`: CLDR 49 accounting patterns; decision for `(5) m` |
 | TR15 | `anyCase` | units in any letter case | **deviation**: NIST SP 811 6.1.2, case is significant; an invalid codec for a vocabulary whose symbols differ only by case |
-| TR16 | `compound` | `1 h 30 min`, `5 ft 10 in`, `1 km 200 m`: one dimension, units decreasing, each later part less than one of the unit before, a sign only in front; decimals are read in any part (`1.5 h 30 min` is 2 h), open in step 3 | source: SI Brochure 5.4.3 excepts time and plane angle from TW4; reading other dimensions is a decision |
+| TR16 | `compound` | `1 h 30 min`, `5 ft 10 in`, `1 km 200 m`: one dimension, units decreasing, each later part less than one of the unit before, a sign only in front; decimals are read in any part (`1.5 h 30 min` is 2 h), open in step 3 | source: SI Brochure 5.4.3 excepts time and plane angle from TW4: `22° 12′` is read where the vocabulary declares `°` and `′`, though their dimension is one; reading other dimensions is a decision |
 | TR17 | `fractions` | `1/3 h`, `4/3 h`, `1 1/2 h`, `½ h`, `1½ h`: a whole part only before a proper fraction; a zero denominator refused | values: UCD 18.0 numeric values (`½` is `1/2`); the forms are a decision |
 | TR18 | `spaceProduct` | `9.81 m s^-2` | source: NIST SP 811 6.1.5, "a halfhigh (that is, centered) dot or a space" |
 | TR19 | `excessDecimals` | `keep`, `reject` or `round` decimals beyond the precision | decision |
-| TR20 | `maximumExponent`, `maximumLength` | the largest exponent read (`e`, `×10`, and a unit's power of ten past its vocabulary's), the longest text | decision; a unit's exponents are at most 1000 whatever the reading |
+| TR20 | `maximumExponent`, `maximumLength` | the largest exponent read (`e`, `×10`, and a unit's power of ten past its vocabulary's), the longest text; by default 10000 and 16384, so that every value of the range is read ([decisions.md](decisions.md) D49) | decision; a unit's exponents are at most 1000 whatever the reading, in the unit read once its factors are combined (`m^1000·m^1000` refused) |
 | TR21 | always | `µ` (U+00B5) and `μ` (U+03BC) alike | source: UCD 18.0, U+00B5 decomposes to U+03BC |
 | TR22 | always | digits other than U+0030 to U+0039 refused (`٥ m`) | decision: the `latn` numbering system of CLDR only |
 | TR23 | always | no ambiguity resolved by guessing: `1,234 km` is 1 234 km where `,` groups, 1.234 km where it is the decimal mark, refused where no digits are grouped; `5 1/m` refused where spaces group digits; `m 5 km` (a unit on both sides) refused | decision |
@@ -239,4 +239,4 @@ written with one symbol; the merge is the same in either order, or refused. **De
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.7.1, content 05b6fdb408b35fd4 -->
+<!-- reviewed at spec 0.7.1, content 377213b961161051 -->
