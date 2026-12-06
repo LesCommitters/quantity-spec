@@ -136,10 +136,9 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
   49 currency and accounting patterns; the inventory now 25 sourced, 2 deviating (TW19, TR15), 28 decisions; TR2
   settled by the Brochure (× only); the Brochure prevails where it and NIST SP 811 differ.
 
-<!-- reviewed at spec 0.7.1, content be18a0328a6b8372 -->
 - 2026-12-06: step 2 drafted: text.md with the 55 rules and the reading grammar; the behaviour the cases leave open
   probed on a library and recorded as decisions or findings (grouped decimals not read, compound decimals in any
   part, the tab read as white space, parenthesised denominators read but in no case); cairn coverage edges between
   text.md and this plan (a removed link planted and caught), and from `QuantitySpec/Text*.lean` to text.md.
 
-<!-- reviewed at spec 0.7.1, content 32acc9c324daa370 -->
+<!-- reviewed at spec 0.8.0, content fccead22f7de0e82 -->

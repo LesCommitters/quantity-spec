@@ -713,10 +713,17 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     | none => pure (if n < 0 then quotient level d v else valJson d v)
   | "divideRounded" =>
     let d := Dim.mul x.1 y.1 (-1)
-    let (ud, _) ← if (u.getD "").isEmpty then pure (([] : Dim), (1 : Rat)) else unitOf us (u.getD "")
-    if ud != d then return "refused"
-    if y.2 == 0 then return "division-by-zero"
-    roundedIn us d (x.2 / y.2) (u.getD "") scale mode
+    match u with
+    | none =>
+      -- no unit asked: decimals of the base unit of the quotient's dimension, a rounding of the value alone (D55)
+      if y.2 == 0 then return "division-by-zero"
+      let n := roundMode (x.2 / y.2 * pow10 scale) mode
+      pure (valJson d ((n : Rat) * pow10 (-(scale : Int))))
+    | some unit =>
+      let (ud, _) ← if unit.isEmpty then pure (([] : Dim), (1 : Rat)) else unitOf us unit
+      if ud != d then return "refused"
+      if y.2 == 0 then return "division-by-zero"
+      roundedIn us d (x.2 / y.2) unit scale mode
   | "convert" => converted us level x.1 x.2 (u.getD "")
   | "convertRounded" => roundedIn us x.1 x.2 (u.getD "") scale mode
   | "compare" => pure (if x.1 != y.1 then "refused" else
@@ -740,7 +747,12 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     let q := pow10 (-(minor : Int))
     pure (valJson x.1 ((roundMode (x.2 / q) mode : Rat) * q))
   | "allocate" =>
-    let .ok rs := c.getObjValAs? (List Nat) "ratios" | throw "no ratios"
+    -- a ratio is a natural number, written as a JSON number or, of any size, as a string of digits
+    let .ok raw := c.getObjValAs? (List Json) "ratios" | throw "no ratios"
+    let rs ← raw.mapM fun (r : Json) => match r with
+      | .num _ => match r.getNat? with | .ok n => pure n | .error _ => throw "malformed: a ratio is a natural number"
+      | .str t => match t.toNat? with | some n => pure n | none => throw "malformed: a ratio is a natural number"
+      | _ => throw "malformed: a ratio is a natural number"
     pure (allocation x y rs)
   | "split" =>
     let .ok n := c.getObjValAs? Nat "parts" | throw "no parts"
@@ -914,7 +926,7 @@ def Cx.inv (a : Cx) : Option Cx :=
   if n == 0 then none else some ⟨Dim.pow a.d (-1), a.re / n, -a.im / n⟩
 
 /-- The formats `validate` checks (QuantitySpec/Schema.lean): each schema `pattern` stands beside or under one. -/
-def schemaFormats : List String := ["rational", "exact-value", "positive-rational", "integer-digits", "regression-id", "date"]
+def schemaFormats : List String := ["rational", "exact-value", "positive-rational", "integer-digits", "natural-digits", "regression-id", "date"]
 
 /-- The reasons in their precedence order, the first wins: `unsupported` (a level answers before the operation),
 then the theory's. schema/case.schema.json lists them in this order (a drift check). -/

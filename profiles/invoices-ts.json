@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:invoices-ts:0.7.1",
-  "spec": "0.7.1",
+  "profile": "urn:quantity-spec:profile:invoices-ts:0.8.0",
+  "spec": "0.8.0",
   "about": "An example: invoices in a TypeScript library storing an amount and a unit factor, digits a JS number while safe, else a bigint; a value of ℚ(π) is unsupported (the level rational-only).",
   "operations": [
     "sum",

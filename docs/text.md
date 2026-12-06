@@ -239,4 +239,4 @@ written with one symbol; the merge is the same in either order, or refused. **De
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.7.1, content 377213b961161051 -->
+<!-- reviewed at spec 0.8.0, content 377213b961161051 -->

@@ -35,6 +35,13 @@ judged on the most used standard for its subject, not in favour of either party.
 | I13 | Precision is one setting per codec, but money needs per-currency minor units (EUR 2, JPY 0, KWD 3) | ISO 4217 minor units, already in [spec/vocabulary/currencies.json](../spec/vocabulary/currencies.json) | **specification gap**: precision keyed by dimension |
 | I14 | `decode("5 m", {})` and `Dimension.parse(5)` throw | reachable only against the host's types, but a published package has untyped callers | **neither**: a value outside the declared type is a defect and throws; a refusal names a reason of the theory. An adapter contract (host interface) pins it |
 
+Two more were revealed when the first cases ran on the library (2026-12-06):
+
+| # | Inconsistency | Standard | Verdict |
+| --- | --- | --- | --- |
+| I15 | `divideRounded` with no unit asked rounds in the unit the quotient is held in: one value, `1 km ÷ 3 m`, gave 0, 333, 334, 335, 400, 500 or 1000/3 depending on how its arguments were written | the specification's value-normality (an outcome is a function of the values) | **library**, and the case was missing: [decisions.md](decisions.md) D55, decimals of the base unit |
+| I16 | `pow` of `1 mi` to 4000 was `out-of-range` and of `1609.344 m` a value: the bound on a unit's factor applied to the unit the value was written in | the property `groups`: every writing of a value is answered alike | **library**: a factor that cannot be raised, when it is an integer times a power of ten, is raised in the base unit |
+
 The proposal of hash-collision vectors for the host's own hash function was rejected: the specification follows
 theory, not one host's hash. It states the law (equal values hash alike, distinct symbols never alias), and the
 adapter finds its own collisions to exercise it.
@@ -84,4 +91,4 @@ simplification in the ledger.
 5. **The thresholds** in the library's CI rise with each component and end at 100%: the same rule then holds for
    any code added later.
 
-<!-- dated record, content 1c9415895a51214b -->
+<!-- dated record, content 3bafd96e52f84c6b -->

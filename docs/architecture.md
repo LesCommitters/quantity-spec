@@ -54,4 +54,4 @@ The target design; the status is at the current version (spec/version.json; docs
 | Domains (21–25) | brief → capabilities page → profile → the suite's cases of that capability |
 | Implement (26) | capabilities page, built from spec/ and checked current |
 
-<!-- reviewed at spec 0.7.1, content b323b54ac46894f4 -->
+<!-- reviewed at spec 0.8.0, content b323b54ac46894f4 -->

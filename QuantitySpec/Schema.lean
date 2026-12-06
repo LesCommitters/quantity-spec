@@ -3,7 +3,7 @@
 the specification's schemas use: type, enum, const, anyOf, $ref to $defs, required, properties, additionalProperties,
 minProperties, maxProperties, items, minItems, minimum, and formats checked with the oracle's own parsers:
 `rational` (an integer or a reduced fraction) and `exact-value` (that, or a value of ℚ(π)), each in its canonical text.
-`positive-rational`, `integer-digits`, `regression-id` and `date` (a proleptic Gregorian YYYY-MM-DD). `pattern` itself is not read: every pattern stands beside a
+`positive-rational`, `integer-digits`, `natural-digits`, `regression-id` and `date` (a proleptic Gregorian YYYY-MM-DD). `pattern` itself is not read: every pattern stands beside a
 format that checks it, or under one (lake exe docs refuses a pattern with none). An unknown format fails. Exit 1 if
 a line fails.
 -/
@@ -35,6 +35,10 @@ def positiveRational (t : String) : Bool :=
 def integerDigits (t : String) : Bool :=
   let b := if t.startsWith "-" then (t.drop 1).toString else t
   !b.isEmpty && b.all Char.isDigit
+
+/-- Digits alone: a natural number of any size. -/
+def naturalDigits (t : String) : Bool :=
+  !t.isEmpty && t.all Char.isDigit
 
 /-- `R` and four digits. -/
 def regressionId (t : String) : Bool :=
@@ -74,6 +78,7 @@ partial def check (root : Json) (s : Json) (j : Json) (path : String) : List Str
         | "exact-value" => canonicalExact t
         | "positive-rational" => positiveRational t
         | "integer-digits" => integerDigits t
+        | "natural-digits" => naturalDigits t
         | "regression-id" => regressionId t
         | "date" => (dateOf t).isSome && t.length == 10
         | _ => false

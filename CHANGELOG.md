@@ -3,6 +3,23 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.8.0 (in progress)
+
+A minor version, in progress: the TypeScript library's coverage under these suites alone left 871 items unreached;
+each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
+component (D48). Reading will admit the whole range (D49), which changes outcomes.
+
+- Operations, cases in existing components: rounding ties past 2^53 (half-even, half-odd, half-ceil), quanta zero
+  and negative, floor, ceiling and toward zero; divideRounded of digits past 2^53 by a negative divisor, and with
+  no unit asked, which rounds in the base unit (D55); comparisons of negative amounts orders of magnitude apart;
+  allocation in a quantum zero, negative or not dividing the amount, and by ratios past 2^53 written as digits;
+  sums in a unit asked and across 2^53. Limits: powers whose exponent leaves every range, a power of a unit's
+  factor past its bound, values held beyond the range, sums of terms millions of digits apart that cancel or
+  not, a rounding to two million decimals; a limits line now carries `unit`, `scale` and `mode`.
+  Run on the TypeScript library, they revealed two inconsistencies, both the library's (I15, I16 in the coverage
+  candidates): a rounding with no unit depended on the units the arguments were written in, and a power on the
+  unit a value was written in. A ratio may be written as a string of digits (schema format `natural-digits`).
+
 ## 0.7.1
 
 A patch: cases added, no outcome changed. The capabilities state the range every implementation holds exactly,
@@ -300,4 +317,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.7.1, content 0b123deb298de798 -->
+<!-- reviewed at spec 0.8.0, content b48cde961edc1e3f -->

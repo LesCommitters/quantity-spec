@@ -488,4 +488,12 @@ Money is written to its currency's minor unit (ISO 4217: EUR 2 decimals, JPY 0, 
 currencies), so one precision per codec cannot write two currencies right. A codec's precision is one, or one per
 dimension, keyed like its unit choice; a dimension it does not name is written exactly (I13).
 
+## D55. A rounding with no unit asked rounds in the base unit
+
+`divideRounded(1 km, 3 m)` to 0 decimals with no unit gave `0` in a library: rounded in the unit the quotient was
+held in (km/m, a thousand), so the answer depended on how the arguments were written, not on their values. Every
+outcome is a function of the values (value-normal): with no unit asked, decimals are counted in the base unit of the
+quotient's dimension, 333 here, and `1 m ÷ 3 s` to 2 decimals is 0.33 m/s (I15 in
+[coverage-candidates.md](coverage-candidates.md)).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

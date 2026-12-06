@@ -50,10 +50,12 @@
     "ratios": {
       "type": "array",
       "items": {
-        "type": "integer",
-        "minimum": 0
+        "anyOf": [
+          { "type": "integer", "minimum": 0 },
+          { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }
+        ]
       },
-      "description": "allocate: the integer ratios."
+      "description": "allocate: the integer ratios, each a natural number, or a string of its digits when it is past what a binary floating-point number holds exactly (2^53)."
     },
     "parts": {
       "type": "integer",
