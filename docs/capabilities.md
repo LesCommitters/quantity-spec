@@ -54,6 +54,10 @@ From [schema/case.schema.json](../schema/case.schema.json), the contract.
 - **date: {date}**: A date: ISO 8601, YYYY-MM-DD, in the proleptic Gregorian calendar.
 - **text: {text}**: A writing produced by a writing policy.
 - **texts: {texts}**: Writings of a set of values in one unit (policy one-unit).
+- **dimensionOutcome: {dimension}**: A dimension, in normal form: base symbols sorted, exponent 1 omitted, zero exponents dropped, `1` for the identity.
+- **unitOutcome: {dimension, factor}**: A unit: its dimension and its factor, a positive rational, over the base unit of that dimension.
+- **viewOutcome: object**: An outcome seen as an option or as a result: it keeps the value, or the reason.
+- **integer**: An exponent of a dimension, or the scale of a power of ten.
 - **reason: "unsupported", "refused", "out-of-domain", "division-by-zero", "non-terminating", "irrational", "out-of-range"**: No value, and why; when several apply, the first in this order: unsupported (a declared level cannot answer), refused (dimensions, kinds, order), out-of-domain (a parameter or argument outside the operation's domain), division-by-zero, non-terminating (no finite decimal at a decimal level), irrational (no value in ℚ(π); at a decimal level, none rational), out-of-range.
 - **-1, 0, 1**: A comparison: less, equal, greater.
 - **boolean**: A predicate or a connective.
@@ -97,7 +101,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 | `powers-at-zero` | zero, one and minus one to every small exponent (−2 to 2), and expressions where a zero factor meets an inverse | families powers-at-zero | 3 | 288 |
 | `predicates` | compare, less and equal: true or false within a dimension, refused across dimensions and for a complex number | the tests C071, C137, C138, C139, C150 | 5 | 0 |
 | `products` | three factors, two of one dimension in different units: zero, one, a negative, a fraction, a prefix | family products | 5 | 1007 |
-| `range` | magnitudes at and beyond the range an implementation must hold exactly: the limits, a value or out-of-range alike within a group (spec/seeds/limits.jsonl) | spec/seeds/limits.jsonl; the tests F026, F027 | 2 | 53 |
+| `range` | magnitudes at and beyond the range an implementation must hold exactly: the limits, a value or out-of-range alike within a group (spec/seeds/limits.jsonl) | spec/seeds/limits.jsonl; the tests F026, F027 | 2 | 63 |
 | `rational-roots` | rational powers of perfect powers, of non-powers (irrational), of negatives with even roots, with rational dimensions | families rational-roots | 4 | 411 |
 | `reason-pairs` | pairs of reasons made to apply at once, the outcome the first in the order: a dimension mismatch with a zero divisor (generated), a zero parameter with another (captured as tests) | families reason-pairs, reason-pairs-rounded | 5 | 606 |
 | `result-conversions` | results of products, quotients and powers converted into a unit given: of their dimension, the value kept; of another, refused | the tests F044, F045 | 2 | 0 |
@@ -124,13 +128,13 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 
 | Profile | Representations (hold) | Operations | Cases | Level: cases replaced (share), outcomes there |
 | --- | --- | --- | --- | --- |
-| `decimal-in-base` | any | all | 57066 | `decimal-in-base`: 3496 (6.1%), non-terminating 3489, irrational 7 |
-| `exact` | any | all | 57066 | none |
-| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 47695 | `rational-only`: 865 (1.8%), unsupported 865 |
-| `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27628 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
-| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 44971 | `decimal-amounts`: 1252 (2.8%), non-terminating 1249, irrational 3<br>`dimensions-only`: 942 (2.1%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.7%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
-| `quantity-ts` | amount-unit-factor (decimal, rational) | 17 | 44971 | `decimal-amounts`: 1252 (2.8%), non-terminating 1249, irrational 3<br>`dimensions-only`: 942 (2.1%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.7%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30<br>`no-logarithmic`: 31 (0.1%), unsupported 31 |
-| `science-exact` | reduced-fraction (rational) | all | 57278 | `rational-only`: 883 (1.5%), unsupported 883 |
+| `decimal-in-base` | any | all | 57333 | `decimal-in-base`: 3496 (6.1%), non-terminating 3489, irrational 7 |
+| `exact` | any | all | 57333 | none |
+| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 47834 | `rational-only`: 865 (1.8%), unsupported 865 |
+| `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27740 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
+| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 45110 | `decimal-amounts`: 1252 (2.8%), non-terminating 1249, irrational 3<br>`dimensions-only`: 942 (2.1%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.7%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
+| `quantity-ts` | amount-unit-factor (decimal, rational) | 29 | 45236 | `decimal-amounts`: 1254 (2.8%), non-terminating 1249, a value 2, irrational 3<br>`dimensions-only`: 942 (2.1%), a value 785, 0 157<br>`integer-exponents`: 422 (0.9%), unsupported 422<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.7%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30<br>`no-logarithmic`: 31 (0.1%), unsupported 31 |
+| `science-exact` | reduced-fraction (rational) | all | 57546 | `rational-only`: 883 (1.5%), unsupported 883 |
 
 ## Outside the theory
 

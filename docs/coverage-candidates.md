@@ -42,6 +42,15 @@ Two more were revealed when the first cases ran on the library (2026-12-06):
 | I15 | `divideRounded` with no unit asked rounds in the unit the quotient is held in: one value, `1 km ÷ 3 m`, gave 0, 333, 334, 335, 400, 500 or 1000/3 depending on how its arguments were written | the specification's value-normality (an outcome is a function of the values) | **library**, and the case was missing: [decisions.md](decisions.md) D55, decimals of the base unit |
 | I16 | `pow` of `1 mi` to 4000 was `out-of-range` and of `1609.344 m` a value: the bound on a unit's factor applied to the unit the value was written in | the property `groups`: every writing of a value is answered alike | **library**: a factor that cannot be raised, when it is an integer times a power of ten, is raised in the base unit |
 
+Three more were revealed when the cases of dimensions, unit algebra, dimension checks and outcome views ran on the
+library (2026-12-06):
+
+| # | Inconsistency | Standard | Verdict |
+| --- | --- | --- | --- |
+| I17 | `compare` of `1 m` and `1 s` gave `-1`: the runner called `Quantity.Order`, which ranks two dimensions (a total order to sort a mixed collection), where the checked comparisons (`isLessThan`, `isGreaterThan`) refuse them | dimensional homogeneity: only quantities of one dimension compare (the capability dimensional-analysis); a total order over every dimension is a host's sorting utility | **runner**: the specification's `compare` is the checked comparison, and `Order` is held to agree with it within one dimension; the library keeps its documented order. [decisions.md](decisions.md) D56 |
+| I18 | `toScale(2 ** 53)` answered `out-of-domain` | the reasons of the theory: a power of ten with an integer exponent is a unit (the domain is the integers), and an integer a number cannot hold exactly is `out-of-range`; `out-of-domain` is for `1.5`, NaN and infinity | **library**: `toScale` answers `out-of-range` for an integer past the safe integers |
+| I19 | `Dimension.parse("m^9007199254740992")` failed with `invalid exponent "9007199254740992"`, naming a well-written integer as malformed, where the sum `m^9007199254740991·m` said the exponent must be a safe integer | the same: a well-written integer past the range a host holds is out of range, not malformed | **library**: the message names the range, and the specification's `out-of-range` is mapped from it |
+
 The proposal of hash-collision vectors for the host's own hash function was rejected: the specification follows
 theory, not one host's hash. It states the law (equal values hash alike, distinct symbols never alias), and the
 adapter finds its own collisions to exercise it.
@@ -91,4 +100,4 @@ simplification in the ledger.
 5. **The thresholds** in the library's CI rise with each component and end at 100%: the same rule then holds for
    any code added later.
 
-<!-- dated record, content 3bafd96e52f84c6b -->
+<!-- dated record, content 948a6f221a57b598 -->

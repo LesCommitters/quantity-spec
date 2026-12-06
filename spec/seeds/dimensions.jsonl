@@ -1,0 +1,121 @@
+{"about": "dimension 1, the identity", "op": "dimension", "args": [], "text": "1"}
+{"about": "dimension m·m^-1: the exponents cancel", "op": "dimension", "args": [], "text": "m·m^-1"}
+{"about": "dimension m·m: repeated names combine", "op": "dimension", "args": [], "text": "m·m"}
+{"about": "dimension s·m: sorted by base symbol", "op": "dimension", "args": [], "text": "s·m"}
+{"about": "dimension m·s: sorted by base symbol", "op": "dimension", "args": [], "text": "m·s"}
+{"about": "dimension m^0·s: a zero exponent drops", "op": "dimension", "args": [], "text": "m^0·s"}
+{"about": "dimension m^01: a leading zero is not significant", "op": "dimension", "args": [], "text": "m^01"}
+{"about": "dimension s^-2·kg·m: sorted by base symbol", "op": "dimension", "args": [], "text": "s^-2·kg·m"}
+{"about": "dimension m^2·kg·s^-3: sorted, exponents kept", "op": "dimension", "args": [], "text": "m^2·kg·s^-3"}
+{"about": "dimension A·m: the symbol sorting first", "op": "dimension", "args": [], "text": "A·m"}
+{"about": "dimension m^9999: the edge of the range", "op": "dimension", "args": [], "text": "m^9999"}
+{"about": "dimension m^-9999: the edge of the range", "op": "dimension", "args": [], "text": "m^-9999"}
+{"about": "dimension m^3/2: a fractional exponent", "op": "dimension", "args": [], "text": "m^3/2"}
+{"about": "dimension of exponents {m: 0}: a zero entry is the identity", "op": "dimension", "args": [], "exponents": {"m": 0}}
+{"about": "dimension of exponents {m: 1, s: -2}", "op": "dimension", "args": [], "exponents": {"m": 1, "s": -2}}
+{"about": "dimension of exponents {}: no entry", "op": "dimension", "args": [], "exponents": {}}
+{"about": "dimension of exponents {s: -2, m: 1, kg: 1, A: 0}: zero dropped, sorted", "op": "dimension", "args": [], "exponents": {"s": -2, "m": 1, "kg": 1, "A": 0}}
+{"about": "dimension of \"m^1.5\" is refused", "op": "dimension", "args": [], "text": "m^1.5"}
+{"about": "dimension of \"m^2^3\" is refused", "op": "dimension", "args": [], "text": "m^2^3"}
+{"about": "dimension of \"m^\" is refused", "op": "dimension", "args": [], "text": "m^"}
+{"about": "dimension of \"m^-\" is refused", "op": "dimension", "args": [], "text": "m^-"}
+{"about": "dimension of \"m^+1\" is refused", "op": "dimension", "args": [], "text": "m^+1"}
+{"about": "dimension of \"\" is refused", "op": "dimension", "args": [], "text": ""}
+{"about": "dimension of \"m·\" is refused", "op": "dimension", "args": [], "text": "m·"}
+{"about": "dimension of \"·m\" is refused", "op": "dimension", "args": [], "text": "·m"}
+{"about": "dimension of \"m s\" is refused", "op": "dimension", "args": [], "text": "m s"}
+{"about": "dimension of \"m/s\" is refused", "op": "dimension", "args": [], "text": "m/s"}
+{"about": "dimension of \"1^2\" is refused", "op": "dimension", "args": [], "text": "1^2"}
+{"about": "dimension of \"1·m\" is refused", "op": "dimension", "args": [], "text": "1·m"}
+{"about": "dimension of \"m^-m\" is refused", "op": "dimension", "args": [], "text": "m^-m"}
+{"about": "dimension of \"m·^2\" is refused", "op": "dimension", "args": [], "text": "m·^2"}
+{"about": "exponent of s in m·s^-2", "op": "exponent", "args": [], "text": "m·s^-2", "base": "s"}
+{"about": "exponent of kg in m·s^-2", "op": "exponent", "args": [], "text": "m·s^-2", "base": "kg"}
+{"about": "exponent of m in 1", "op": "exponent", "args": [], "text": "1", "base": "m"}
+{"about": "exponent of m in A·m", "op": "exponent", "args": [], "text": "A·m", "base": "m"}
+{"about": "exponent of A in A·m", "op": "exponent", "args": [], "text": "A·m", "base": "A"}
+{"about": "exponent of m in A·m·s", "op": "exponent", "args": [], "text": "A·m·s", "base": "m"}
+{"about": "exponent of kg in kg·m^2·s^-3", "op": "exponent", "args": [], "text": "kg·m^2·s^-3", "base": "kg"}
+{"about": "scale 3", "op": "scale", "args": [], "text": "3"}
+{"about": "scale -3", "op": "scale", "args": [], "text": "-3"}
+{"about": "scale 0", "op": "scale", "args": [], "text": "0"}
+{"about": "scale -0", "op": "scale", "args": [], "text": "-0"}
+{"about": "scale 9999", "op": "scale", "args": [], "text": "9999"}
+{"about": "scale -9999", "op": "scale", "args": [], "text": "-9999"}
+{"about": "scale 1.5", "op": "scale", "args": [], "text": "1.5"}
+{"about": "scale NaN", "op": "scale", "args": [], "text": "NaN"}
+{"about": "scale Infinity", "op": "scale", "args": [], "text": "Infinity"}
+{"about": "unit of 0 m", "op": "unitOf", "args": ["0 m"]}
+{"about": "unit of -1 m", "op": "unitOf", "args": ["-1 m"]}
+{"about": "unit of 3 m", "op": "unitOf", "args": ["3 m"]}
+{"about": "unit of 3 km", "op": "unitOf", "args": ["3 km"]}
+{"about": "unit of 1 min", "op": "unitOf", "args": ["1 min"]}
+{"about": "unit of 1/3 h", "op": "unitOf", "args": ["1/3 h"]}
+{"about": "unit of 0.5 kg", "op": "unitOf", "args": ["0.5 kg"]}
+{"about": "unit m to the power 2", "op": "unitPow", "args": ["m"], "n": 2}
+{"about": "unit km to the power -1", "op": "unitPow", "args": ["km"], "n": -1}
+{"about": "unit m to the power 0", "op": "unitPow", "args": ["m"], "n": 0}
+{"about": "unit km to the power 2", "op": "unitPow", "args": ["km"], "n": 2}
+{"about": "unit h to the power -1", "op": "unitPow", "args": ["h"], "n": -1}
+{"about": "unit km/h to the power 2", "op": "unitPow", "args": ["km/h"], "n": 2}
+{"about": "unit m to the power 1", "op": "unitPow", "args": ["m"], "n": 1}
+{"about": "unit m to the power 3/2", "op": "unitPow", "args": ["m"], "n": "3/2"}
+{"about": "unit m times s", "op": "unitMultiply", "args": ["m", "s"]}
+{"about": "unit km times h", "op": "unitMultiply", "args": ["km", "h"]}
+{"about": "unit N times m", "op": "unitMultiply", "args": ["N", "m"]}
+{"about": "unit m times m^-1", "op": "unitMultiply", "args": ["m", "m^-1"]}
+{"about": "unit km times km", "op": "unitMultiply", "args": ["km", "km"]}
+{"about": "unit km over h", "op": "unitDivide", "args": ["km", "h"]}
+{"about": "unit m over m", "op": "unitDivide", "args": ["m", "m"]}
+{"about": "unit J over s", "op": "unitDivide", "args": ["J", "s"]}
+{"about": "unit m over km", "op": "unitDivide", "args": ["m", "km"]}
+{"about": "unit m over s", "op": "unitDivide", "args": ["m", "s"]}
+{"about": "units equal: km and the unit of 1000 m", "op": "unitEquals", "args": ["km", {"op": "unitOf", "args": ["1000 m"]}]}
+{"about": "units equal: km and km", "op": "unitEquals", "args": ["km", "km"]}
+{"about": "units equal: km/h and km over h", "op": "unitEquals", "args": ["km/h", {"op": "unitDivide", "args": ["km", "h"]}]}
+{"about": "units equal: m·s and s·m", "op": "unitEquals", "args": ["m·s", "s·m"]}
+{"about": "units equal: min and the unit of 60 s", "op": "unitEquals", "args": ["min", {"op": "unitOf", "args": ["60 s"]}]}
+{"about": "units equal: km and m", "op": "unitEquals", "args": ["km", "m"]}
+{"about": "units equal: h and min", "op": "unitEquals", "args": ["h", "min"]}
+{"about": "units equal: m and s", "op": "unitEquals", "args": ["m", "s"]}
+{"about": "units equal: m and m times km over km", "op": "unitEquals", "args": ["m", {"op": "unitMultiply", "args": ["m", {"op": "unitDivide", "args": ["km", "km"]}]}]}
+{"about": "units equal: km and a text", "op": "unitEquals", "args": ["km", {"foreign": "text"}]}
+{"about": "units equal: km and a number", "op": "unitEquals", "args": ["km", {"foreign": "number"}]}
+{"about": "units equal: km and a quantity", "op": "unitEquals", "args": ["km", {"foreign": "quantity"}]}
+{"about": "1 m has dimension m", "op": "hasDimension", "args": ["1 m"], "dimension": "m"}
+{"about": "1 m has dimension s", "op": "hasDimension", "args": ["1 m"], "dimension": "s"}
+{"about": "1 m·s^-1 has dimension s^-1·m", "op": "hasDimension", "args": ["1 m·s^-1"], "dimension": "s^-1·m"}
+{"about": "1 N has dimension kg·m·s^-2", "op": "hasDimension", "args": ["1 N"], "dimension": "kg·m·s^-2"}
+{"about": "1 km/h has dimension m·s", "op": "hasDimension", "args": ["1 km/h"], "dimension": "m·s"}
+{"about": "1 m·s^-1 has dimension 1", "op": "hasDimension", "args": ["1 m·s^-1"], "dimension": "1"}
+{"about": "refine 1 m to dimension m", "op": "refine", "args": ["1 m"], "dimension": "m"}
+{"about": "refine 1 m to dimension s", "op": "refine", "args": ["1 m"], "dimension": "s"}
+{"about": "refine 1 m·s^-1 to dimension s^-1·m", "op": "refine", "args": ["1 m·s^-1"], "dimension": "s^-1·m"}
+{"about": "refine 2.5 km to dimension m", "op": "refine", "args": ["2.5 km"], "dimension": "m"}
+{"about": "refine 1 N to dimension kg·m·s^-2", "op": "refine", "args": ["1 N"], "dimension": "kg·m·s^-2"}
+{"about": "refine 1 J to dimension kg·m·s^-2", "op": "refine", "args": ["1 J"], "dimension": "kg·m·s^-2"}
+{"about": "refine unit km to dimension m", "op": "refineUnit", "args": ["km"], "dimension": "m"}
+{"about": "refine unit km to dimension s", "op": "refineUnit", "args": ["km"], "dimension": "s"}
+{"about": "refine unit km/h to dimension s^-1·m", "op": "refineUnit", "args": ["km/h"], "dimension": "s^-1·m"}
+{"about": "refine unit N to dimension kg·m^2·s^-2", "op": "refineUnit", "args": ["N"], "dimension": "kg·m^2·s^-2"}
+{"about": "option view of 1 m divided by 0 s", "op": "view", "args": [{"op": "divide", "args": ["1 m", "0 s"]}], "view": "option"}
+{"about": "result view of 1 m divided by 0 s", "op": "view", "args": [{"op": "divide", "args": ["1 m", "0 s"]}], "view": "result"}
+{"about": "option view of 1 m divided by 2 s", "op": "view", "args": [{"op": "divide", "args": ["1 m", "2 s"]}], "view": "option"}
+{"about": "result view of 1 m divided by 2 s", "op": "view", "args": [{"op": "divide", "args": ["1 m", "2 s"]}], "view": "result"}
+{"about": "option view of 1 min converted into h", "op": "view", "args": [{"op": "convert", "args": ["1 min"], "unit": "h"}], "view": "option"}
+{"about": "result view of 1 min converted into h", "op": "view", "args": [{"op": "convert", "args": ["1 min"], "unit": "h"}], "view": "result"}
+{"about": "option view of 1 m divided by 3 s to 2 decimals, half-even", "op": "view", "args": [{"op": "divideRounded", "args": ["1 m", "3 s"], "scale": 2, "mode": "half-even"}], "view": "option"}
+{"about": "result view of 1 m divided by 3 s to 2 decimals, half-even", "op": "view", "args": [{"op": "divideRounded", "args": ["1 m", "3 s"], "scale": 2, "mode": "half-even"}], "view": "result"}
+{"about": "option view of 2 m times 3 s", "op": "view", "args": [{"op": "multiply", "args": ["2 m", "3 s"]}], "view": "option"}
+{"about": "result view of 2 m times 3 s", "op": "view", "args": [{"op": "multiply", "args": ["2 m", "3 s"]}], "view": "result"}
+{"about": "option view of 1 m raised to the power -1", "op": "view", "args": [{"op": "pow", "args": ["1 m"], "n": -1}], "view": "option"}
+{"about": "result view of 1 m raised to the power -1", "op": "view", "args": [{"op": "pow", "args": ["1 m"], "n": -1}], "view": "result"}
+{"about": "option view of 0 m raised to the power -1", "op": "view", "args": [{"op": "pow", "args": ["0 m"], "n": -1}], "view": "option"}
+{"about": "result view of 0 m raised to the power -1", "op": "view", "args": [{"op": "pow", "args": ["0 m"], "n": -1}], "view": "result"}
+{"about": "option view of 1 m by 0 m as a ratio", "op": "view", "args": [{"op": "ratio", "args": ["1 m", "0 m"]}], "view": "option"}
+{"about": "result view of 1 m by 0 m as a ratio", "op": "view", "args": [{"op": "ratio", "args": ["1 m", "0 m"]}], "view": "result"}
+{"about": "1 m allocated by [1, 1] in quanta of 1 s", "op": "allocate", "args": ["1 m", "1 s"], "ratios": [1, 1]}
+{"about": "1 m split in 2 parts in quanta of 1 s", "op": "split", "args": ["1 m", "1 s"], "parts": 2}
+{"about": "ratio of 1 m to 1 s", "op": "ratio", "args": ["1 m", "1 s"]}
+{"about": "sum of ['1 m', '1 m', '1 s']", "op": "sumAll", "args": ["1 m", "1 m", "1 s"]}
+{"about": "sum of ['1 s', '1 m', '1 m']", "op": "sumAll", "args": ["1 s", "1 m", "1 m"]}

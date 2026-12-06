@@ -354,7 +354,9 @@ def main (args : List String) : IO UInt32 := do
     return (if broken.isEmpty && uncaptured.isEmpty && slow.isEmpty then 0 else 1)
   let mut out : Array Json := #[]
   -- seeds: explicit, then the families expanded
+  -- the operations on quantities, then those on dimensions, units and outcomes (spec/seeds/dimensions.jsonl)
   let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")
+  seeds := seeds ++ (← readLines (spec / "seeds" / "dimensions.jsonl"))
   let families ← readJson (spec / "seeds" / "families.json")
   -- the components the profile selects: the specification's families, then those of each representation it names
   -- (spec/representations.json); a representation's seeds carry its name as a feature and go through every orbit
@@ -459,7 +461,7 @@ def main (args : List String) : IO UInt32 := do
     out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields ++ anchorField))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
-    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" &&
+    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && !dimOps.contains op &&
       (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact") &&
       (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue
@@ -591,7 +593,7 @@ def main (args : List String) : IO UInt32 := do
     let about := (str? g "about").getD ""
     for (w, i) in (← ok "writings" ((g.getObjValD "writings").getArr?)).toList.zipIdx do
       let c := withFields (Json.mkObj [("about", if i == 0 then about else s!"{about}, written {i}"),
-        ("op", g.getObjValD "op"), ("args", w)]) ((["n", "unit", "scale", "mode"].filterMap fun k =>
+        ("op", g.getObjValD "op"), ("args", w)]) ((["n", "unit", "scale", "mode", "text", "base", "dimension", "exponents"].filterMap fun k =>
           if (g.getObjVal? k).isOk then some (k, g.getObjValD k) else none) ++
         (if i == 0 then [] else [("group", Json.str about)]))
       if !selected ctx c then continue

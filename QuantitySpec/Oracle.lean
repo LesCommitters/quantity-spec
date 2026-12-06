@@ -1159,6 +1159,158 @@ def runSequence (voc : Voc) (level : Option String) (c : Json) : Except String J
     out := out.push res
   pure (Json.arr out)
 
+/-! ## Dimensions and units themselves, their checks, and the views of an outcome
+
+Dimensions form the free abelian group on the base dimensions (SI Brochure 2.3.3, ISO 80000-1): one normal form per
+dimension, which the operations below read and write. A unit is a dimension and a positive rational factor over the
+base unit of that dimension (ISO 80000-1, 6.5): units multiply, divide and power as that group does, and are equal
+when both parts are. -/
+
+/-- The operations on a dimension, a unit, or an outcome rather than on quantities. -/
+def dimOps : List String :=
+  ["dimension", "exponent", "scale", "unitOf", "unitPow", "unitMultiply", "unitDivide", "unitEquals", "hasDimension",
+   "refine", "refineUnit", "view"]
+
+/-- A base dimension's name: not empty, not the identity's text `1`, and holding no separator, grouping, superscript,
+space or control character, so that every normal form reads back to itself. -/
+def dimNameOk (n : String) : Bool :=
+  !n.isEmpty && n != "1" && n.toList.all fun c => !(c.isWhitespace || c.val < 32 || "·*/^()⁰¹²³⁴⁵⁶⁷⁸⁹⁻".contains c)
+
+/-- An exponent's writing: an integer in decimal digits (a leading zero is not significant), or a reduced fraction
+`p/q` with `q` at least 2. No sign but `-`, no decimal mark. -/
+def readExponent (t : String) : Option Rat :=
+  let digits (u : String) : Bool := !u.isEmpty && u.all Char.isDigit
+  let signed (u : String) : Bool := digits (if u.startsWith "-" then (u.drop 1).toString else u)
+  match t.splitOn "/" with
+  | [p] => if signed p then (p.toInt?).map (fun i => (i : Rat)) else none
+  | [p, q] =>
+    if signed p && digits q then
+      match p.toInt?, q.toNat? with
+      | some i, some k => if k ≥ 2 && Nat.gcd i.natAbs k == 1 then some ((i : Rat) / (k : Rat)) else none
+      | _, _ => none
+    else none
+  | _ => none
+
+/-- A dimension's writing: `1`, or entries `name` or `name^exponent` joined by `·`; repeated names combine, zero
+exponents drop, the result is the normal form. Anything else is `refused`. -/
+def readDim (t : String) : Except String Dim :=
+  if t == "1" then pure [] else do
+    let mut es : List (String × Rat) := []
+    for part in t.splitOn "·" do
+      let (n, e) ← match part.splitOn "^" with
+        | [n] => pure (n, (1 : Rat))
+        | [n, e] => match readExponent e with | some r => pure (n, r) | none => throw "refused"
+        | _ => throw "refused"
+      if !dimNameOk n then throw "refused"
+      es := es ++ [(n, e)]
+    pure (Dim.norm es)
+
+/-- Whether a dimension's writing has a fractional exponent (`m^3/2`), which a level of integer exponents lacks. -/
+def hasFractionalExponent (t : String) : Bool :=
+  ((t.splitOn "^").drop 1).any fun p => (((p.splitOn "·").headD "").splitOn "/").length > 1
+
+def dimJson (d : Dim) : Json := Json.mkObj [("dimension", d.text)]
+
+def unitJson (u : Dim × Rat) : Json := Json.mkObj [("dimension", u.1.text), ("factor", ratText u.2)]
+
+/-- A unit operand: a unit's writing (`km/h`), or an expression: `unitOf` of a quantity (the unit that quantity
+defines: positive only), `unitPow` (`n`), `unitMultiply`, `unitDivide`. -/
+partial def unitExpr (voc : Voc) (level : Option String) (a : Json) : Except String (Dim × Rat) := do
+  match a with
+  | .str t => unitOf voc.units t
+  | .obj _ =>
+    let op := (str? a "op").getD ""
+    let args := ((a.getObjValD "args").getArr?.toOption.getD #[]).toList
+    match op, args with
+    | "unitOf", [q] =>
+      let (d, v) ← value voc level q
+      if v ≤ 0 then throw "out-of-domain"
+      pure (d, v)
+    | "unitPow", [u] =>
+      let (d, f) ← unitExpr voc level u
+      let n : Rat ← match a.getObjValAs? Int "n", str? a "n" with
+        | .ok n, _ => pure (n : Rat)
+        | _, some t => match parseRat t with | some r => pure r | none => throw "malformed: no n"
+        | _, _ => throw "malformed: no n"
+      if n.den != 1 && level == some "integer-exponents" then throw "unsupported"
+      if n.den == 1 then pure (Dim.pow d n, ratPow f n.num)
+      else if f == 1 then pure (Dim.pow d n, 1)
+      else throw "malformed: a fractional power of a unit with a factor other than 1"
+    | "unitMultiply", [u, v] =>
+      let (d, f) ← unitExpr voc level u
+      let (e, g) ← unitExpr voc level v
+      pure (Dim.mul d e, f * g)
+    | "unitDivide", [u, v] =>
+      let (d, f) ← unitExpr voc level u
+      let (e, g) ← unitExpr voc level v
+      pure (Dim.mul d e (-1), f / g)
+    | _, _ => throw s!"malformed: {op} is not a unit expression"
+  | _ => throw "malformed: not a unit"
+
+/-- A reason raised while evaluating (`reason:r`, or a reason's literal) is the outcome; anything else is malformed. -/
+def asOutcome (r : Except String Json) : Except String Json :=
+  match r with
+  | .error e =>
+    if e.startsWith "reason:" then .ok (Json.str (e.drop 7).toString)
+    else if reasons.contains e then .ok (Json.str e)
+    else .error e
+  | ok => ok
+
+/-- The operations on a dimension, a unit, or a dimension check. -/
+def evaluateDim (voc : Voc) (level : Option String) (c : Json) : Except String Json := asOutcome do
+  let op := (str? c "op").getD ""
+  let args := ((c.getObjValD "args").getArr?.toOption.getD #[]).toList
+  -- a dimension's text, or a map of exponents by base dimension
+  let dimOf : Except String Dim := match str? c "text", c.getObjVal? "exponents" with
+    | some t, _ => readDim t
+    | none, .ok (.obj kv) => do
+      let mut es : List (String × Rat) := []
+      for (k, v) in kv.toList do
+        let .ok i := v.getInt? | throw "malformed: an exponent is an integer"
+        if !dimNameOk k then throw "refused"
+        es := es ++ [(k, (i : Rat))]
+      pure (Dim.norm es)
+    | _, _ => throw "malformed: no dimension"
+  let target : Except String Dim := match str? c "dimension" with
+    | some t => readDim t
+    | none => throw "malformed: no dimension"
+  match op with
+  | "dimension" | "exponent" =>
+    let d ← dimOf
+    -- a level of integer exponents cannot hold a fractional one: unsupported, before any other reason
+    if level == some "integer-exponents" && d.any (·.2.den != 1) then throw "unsupported"
+    if op == "dimension" then return dimJson d
+    let some base := str? c "base" | throw "malformed: no base"
+    let e := ((d.find? (·.1 == base)).map (·.2)).getD 0
+    if e.den != 1 then throw "malformed: a fractional exponent"
+    pure (toJson e.num)
+  | "scale" =>
+    -- the exponent of a power of ten: an integer; a number that is not one is outside the domain
+    let some t := str? c "text" | throw "malformed: no text"
+    match t.toInt? with
+    | some n => pure (toJson n)
+    | none => throw "out-of-domain"
+  | "unitOf" | "unitPow" | "unitMultiply" | "unitDivide" => pure (unitJson (← unitExpr voc level c))
+  | "unitEquals" =>
+    let [u, v] := args | throw "malformed: two units"
+    let x ← unitExpr voc level u
+    -- a unit equals only a unit: a text, a number or a quantity is never one
+    if (v.getObjVal? "foreign").isOk then return toJson false
+    let y ← unitExpr voc level v
+    pure (toJson (x == y))
+  | "hasDimension" | "refine" =>
+    let [q] := args | throw "malformed: one quantity"
+    let (d, v) ← value voc level q
+    let t ← target
+    if op == "hasDimension" then return toJson (d == t)
+    if d == t then pure (valJson d v) else throw "refused"
+  | "refineUnit" =>
+    let [u] := args | throw "malformed: one unit"
+    let x ← unitExpr voc level u
+    let t ← target
+    if x.1 == t then pure (unitJson x) else throw "refused"
+  | _ => throw s!"malformed: {op}"
+
 /-- The quotients, which the level `decimal-in-base` holds as decimals in the base unit when asked in no unit: a
 division, a power (an inverse), a ratio, and the statistics dividing by a count. spec/properties.json names the same
 (a drift check). -/
@@ -1177,9 +1329,21 @@ def inBase (level : Option String) (c : Json) (r : Json) : Json :=
     | none => r
 
 /-- Any case: a sequence on its model, or an operation. -/
-def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
+partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
   if str? c "op" == some "sequence" then
     if level == some "no-state" then pure "unsupported" else runSequence voc level c
+  else if str? c "op" == some "view" then do
+    -- the optional and result views of an outcome keep it: a reason is none, or the failure with that reason; a
+    -- value is some, or the success, unchanged
+    let some inner := ((c.getObjValD "args").getArr?.toOption.getD #[])[0]? | throw "malformed: no operation to view"
+    let o ← evaluateCase voc level inner
+    let reason := match o with | .str _ => true | _ => false
+    if o == Json.str "unsupported" then return o
+    match str? c "view" with
+    | some "option" => pure (Json.mkObj [("option", if reason then Json.null else o)])
+    | some "result" => pure (Json.mkObj [(if reason then "failure" else "success", o)])
+    | _ => throw "malformed: a view is option or result"
+  else if dimOps.contains ((str? c "op").getD "") then evaluateDim voc level c
   else
     let args := (c.getObjValD "args").getArr?.toOption.getD #[]
     (if extOps.contains ((str? c "op").getD "") || args.any isComplexArg then evaluateExt voc level c

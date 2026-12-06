@@ -496,4 +496,26 @@ outcome is a function of the values (value-normal): with no unit asked, decimals
 quotient's dimension, 333 here, and `1 m ÷ 3 s` to 2 decimals is 0.33 m/s (I15 in
 [coverage-candidates.md](coverage-candidates.md)).
 
+## D56. Dimensions, units and views are operations of their own
+
+A dimension is an element of the free abelian group on the base dimensions (SI Brochure 2.3.3, ISO 80000-1): one
+normal form, base symbols sorted, exponent 1 omitted, zero exponents dropped, `1` for the identity. Reading it
+(`dimension`, from a text or a map of exponents), a coordinate of it (`exponent`), and a unit (a dimension and a
+positive rational factor over the base unit: `unitOf`, `unitPow`, `unitMultiply`, `unitDivide`, `unitEquals`) are
+operations the suites state, as are the checks that narrow a quantity or a unit to a dimension (`hasDimension`,
+`refine`, `refineUnit`) and the views of an outcome (`view`: the optional view of a reason is none, the result view
+is a failure with that same reason, a value is kept). A dimension's writing is `1`, or entries `name` or
+`name^exponent` joined by `·`; a base name is not empty, is not `1`, and holds no separator, grouping, superscript,
+space or control character, so that every normal form reads back to itself; an exponent is an integer (a leading
+zero is not significant) or a reduced fraction, which a level of integer exponents answers `unsupported`; anything
+else (`m^1.5`, `m^+1`, `m s`, `m/s`, `1·m`) is `refused`.
+
+Exponents of dimensions and scales of units beyond the range every implementation holds (D47: ±9999) are limit
+cases, a value or `out-of-range`, as are sums of exponents that leave it: the specification does not bind a host
+to a bound it does not state. A scale is an integer: `1.5`, NaN and infinity are `out-of-domain`, and `-0` is `0`.
+
+A mismatch of dimensions is refused by the library itself: a runner does not answer `refused` before calling it.
+A total order over quantities of every dimension, offered to sort a mixed collection, is a host's utility and not the
+specification's `compare`, which refuses two dimensions (I17).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

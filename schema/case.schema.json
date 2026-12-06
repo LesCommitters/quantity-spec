@@ -21,7 +21,7 @@
     },
     "args": {
       "$ref": "#/$defs/args",
-      "description": "Quantities: an amount as the plain codec reads it, then a unit in the grammar of NIST SP 811 6.1.5 and 6.1.6 (SI Brochure 5.2): symbols multiplied by a half-high dot or a space, over at most one solidus, a denominator of more than one symbol in parentheses (`m·kg/(s^3·A)`, `m s^-1`); or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
+      "description": "Quantities: an amount as the plain codec reads it, then a unit in the grammar of NIST SP 811 6.1.5 and 6.1.6 (SI Brochure 5.2): symbols multiplied by a half-high dot or a space, over at most one solidus, a denominator of more than one symbol in parentheses (`m·kg/(s^3·A)`, `m s^-1`); or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied; also divideRounded, convert and ratio, which a view takes the outcome of. For the operations on units, a unit operand is a unit's writing (`km/h`) or an expression unitOf (the unit a quantity defines), unitPow, unitMultiply or unitDivide. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
     },
     "unit": {
       "type": "string",
@@ -45,7 +45,7 @@
           "$ref": "#/$defs/rational"
         }
       ],
-      "description": "pow: the exponent, an integer, or a rational as a reduced fraction (`1/2`: a square root). plusMonths: the whole number of calendar months added."
+      "description": "pow, unitPow: the exponent, an integer, or a rational as a reduced fraction (`1/2`: a square root). plusMonths: the whole number of calendar months added."
     },
     "ratios": {
       "type": "array",
@@ -61,6 +61,32 @@
       "type": "integer",
       "minimum": 0,
       "description": "split: the number of equal parts; zero parts is out-of-domain."
+    },
+    "text": {
+      "type": "string",
+      "description": "dimension, exponent: the dimension's writing (`1`, or entries `name` or `name^exponent` joined by `·`, in any order, an exponent an integer or a reduced fraction); scale: a host number's writing (`3`, `-0`, `1.5`, `NaN`, `Infinity`), read as the exponent of a power of ten."
+    },
+    "exponents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "dimension: the dimension as a map of exponents by base dimension, zero entries the identity."
+    },
+    "base": {
+      "type": "string",
+      "description": "exponent: the base dimension whose exponent is asked, 0 when the dimension has none."
+    },
+    "dimension": {
+      "type": "string",
+      "description": "hasDimension, refine, refineUnit: the dimension asked, in any writing of its normal form."
+    },
+    "view": {
+      "enum": [
+        "option",
+        "result"
+      ],
+      "description": "view: the projection of the outcome of the operation in `args`: the optional view (none for a reason) or the result view (failure with the reason)."
     },
     "features": {
       "type": "array",
@@ -328,6 +354,66 @@
       },
       "description": "Writings of a set of values in one unit (policy one-unit)."
     },
+    "dimensionOutcome": {
+      "type": "object",
+      "required": [
+        "dimension"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "type": "string"
+        }
+      },
+      "description": "A dimension, in normal form: base symbols sorted, exponent 1 omitted, zero exponents dropped, `1` for the identity."
+    },
+    "unitOutcome": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "factor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "type": "string"
+        },
+        "factor": {
+          "type": "string",
+          "pattern": "^0*[1-9][0-9]*(/[1-9][0-9]*)?$",
+          "format": "positive-rational"
+        }
+      },
+      "description": "A unit: its dimension and its factor, a positive rational, over the base unit of that dimension."
+    },
+    "viewOutcome": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "option": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "The optional view: null for none (a reason), the value for some."
+        },
+        "success": {
+          "$ref": "#/$defs/value",
+          "description": "The result view of a value."
+        },
+        "failure": {
+          "$ref": "#/$defs/reason",
+          "description": "The result view of a reason: the same literal."
+        }
+      },
+      "description": "An outcome seen as an option or as a result: it keeps the value, or the reason."
+    },
     "reason": {
       "enum": [
         "unsupported",
@@ -362,6 +448,19 @@
         },
         {
           "$ref": "#/$defs/texts"
+        },
+        {
+          "$ref": "#/$defs/dimensionOutcome"
+        },
+        {
+          "$ref": "#/$defs/unitOutcome"
+        },
+        {
+          "$ref": "#/$defs/viewOutcome"
+        },
+        {
+          "type": "integer",
+          "description": "An exponent of a dimension, or the scale of a power of ten."
         },
         {
           "$ref": "#/$defs/reason"
@@ -564,6 +663,23 @@
           "description": "A value with its declared kind (VIM 1.2)."
         },
         {
+          "type": "object",
+          "required": [
+            "foreign"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "foreign": {
+              "enum": [
+                "text",
+                "number",
+                "quantity"
+              ]
+            }
+          },
+          "description": "unitEquals: something that is not a unit, to compare a unit with: a text, a number, or a quantity (1 of the first unit)."
+        },
+        {
           "$ref": "#/$defs/expression"
         },
         {
@@ -585,9 +701,12 @@
         "compare",
         "convert",
         "convertRounded",
+        "dimension",
         "divide",
         "divideRounded",
         "equal",
+        "exponent",
+        "hasDimension",
         "less",
         "level",
         "levelDifferenceRounded",
@@ -606,17 +725,26 @@
         "pow",
         "product",
         "ratio",
+        "refine",
+        "refineUnit",
         "round",
         "roundMinor",
         "roundTrip",
         "sampleVariance",
+        "scale",
         "sequence",
         "split",
         "stdev",
         "subtract",
         "sum",
         "sumAll",
+        "unitDivide",
+        "unitEquals",
+        "unitMultiply",
+        "unitOf",
+        "unitPow",
         "variance",
+        "view",
         "write"
       ]
     },

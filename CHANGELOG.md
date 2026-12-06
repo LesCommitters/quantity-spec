@@ -19,6 +19,16 @@ component (D48). Reading will admit the whole range (D49), which changes outcome
   Run on the TypeScript library, they revealed two inconsistencies, both the library's (I15, I16 in the coverage
   candidates): a rounding with no unit depended on the units the arguments were written in, and a power on the
   unit a value was written in. A ratio may be written as a string of digits (schema format `natural-digits`).
+- Dimensions, units, dimension checks and views (D56), new operations: `dimension` (a text or a map of exponents to
+  its normal form, and the texts refused), `exponent`, `scale` (the exponent of a power of ten), `unitOf`,
+  `unitPow`, `unitMultiply`, `unitDivide`, `unitEquals`, `hasDimension`, `refine`, `refineUnit`, and `view` (the
+  optional and result views of an outcome keep it). Exponents and scales past ±9999 are limit cases. Quantities of two
+  dimensions are refused by the library itself, not before the call: cases of allocate, split, ratio and sumAll across
+  dimensions join those of sum, subtract, compare, min, max and round. Run on the TypeScript library they revealed
+  three inconsistencies (I17 to I19 in the coverage candidates): its `Order` ranks two dimensions where the
+  specification's `compare` refuses them (the runner called the wrong function), `toScale` of an integer past the safe
+  integers answered `out-of-domain` for `out-of-range`, and a dimension's text with an exponent past them was
+  `invalid` where a sum past them was out of range.
 
 ## 0.7.1
 
@@ -317,4 +327,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content b48cde961edc1e3f -->
+<!-- reviewed at spec 0.8.0, content 2e6987ac1f854269 -->

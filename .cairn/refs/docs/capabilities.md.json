@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "8b8f21c1f30ec18c924e1c7201e31cd7c8df4b8f9b26b6022c710130486a22aa",
+      "hash": "afb027eca3ec09ba9c41229d0d44177982c76359482796a15cad689ab9bfd10f",
       "target": "../schema/case.schema.json"
     }
   ]

@@ -23,7 +23,11 @@ structure Verdict where
   support : Nat := 0
   violations : Array String := #[]
 
-def isReason (j : Json) : Bool := match j with | .str s => reasons.contains s | _ => false
+/-- A reason: its literal, or an outcome viewed (none, or a failure) that keeps it. -/
+def isReason (j : Json) : Bool := match j with
+  | .str s => reasons.contains s
+  | .obj _ => (j.getObjVal? "failure").isOk || (match j.getObjVal? "option" with | .ok .null => true | _ => false)
+  | _ => false
 
 /-- A case's outcome at a level: the level's, else the theory's. -/
 def atLevel (c : Json) (l : String) : Json :=
@@ -32,7 +36,10 @@ def atLevel (c : Json) (l : String) : Json :=
 /-- The value objects in an outcome: itself, a sequence's steps, an allocation's shares. -/
 partial def valuesIn (o : Json) : List Json := match o with
   | .arr xs => xs.toList.flatMap valuesIn
-  | .obj _ => [o]
+  -- an outcome viewed as an option or a result holds its value
+  | .obj _ => match o.getObjVal? "option", o.getObjVal? "success" with
+    | .ok v, _ | _, .ok v => valuesIn v
+    | _, _ => if (o.getObjVal? "failure").isOk then [] else [o]
   | _ => []
 
 def hasPi (t : String) : Bool := (t.splitOn "π").length > 1
@@ -240,8 +247,10 @@ def isDate (t : String) : Bool :=
 def uses (voc : Voc) (l : String) (c : Json) : Option Bool :=
   let texts := inputTexts (c.getObjValD "args") ++ (str? c "unit").toList
   let syms := texts.flatMap symbolsOf
-  let rationalPower (j : Json) : Bool := str? j "op" == some "pow" && (j.getObjVal? "n").toOption.isSome &&
-    (j.getObjValAs? Int "n").toOption.isNone
+  -- a power with a fractional exponent, of a quantity or of a unit; a dimension written with one
+  let rationalPower (j : Json) : Bool := ((str? j "op" == some "pow" || str? j "op" == some "unitPow") &&
+    (j.getObjVal? "n").toOption.isSome && (j.getObjValAs? Int "n").toOption.isNone) ||
+    (str? j "op" == some "dimension" && ((str? j "text").map hasFractionalExponent).getD false)
   match l with
   | "rational-only" => some (texts.any hasPi || syms.any (voc.symbolic.contains ·))
   | "linear-only" => some (syms.any fun x => voc.origins.contains x || voc.levelUnits.contains x)

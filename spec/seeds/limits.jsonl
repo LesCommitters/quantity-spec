@@ -21,3 +21,13 @@
 {"about": "sum of [1e3000000 m, 1 m]", "op": "sumAll", "writings": [[{"digits": "1", "exponent": 3000000, "unit": "m"}, "1 m"]]}
 {"about": "sum of [1e3000000 m, 1 m, 1e-3000000 m]", "op": "sumAll", "writings": [[{"digits": "1", "exponent": 3000000, "unit": "m"}, "1 m", {"digits": "1", "exponent": -3000000, "unit": "m"}]]}
 {"about": "1 m in ft to 2000000 decimals, half-even", "op": "convertRounded", "unit": "ft", "scale": 2000000, "mode": "half-even", "writings": [["1 m"], ["100 cm"]]}
+{"about": "dimension of m^9007199254740991, a limit", "op": "dimension", "text": "m^9007199254740991", "writings": [[]]}
+{"about": "dimension of m^-9007199254740991, a limit", "op": "dimension", "text": "m^-9007199254740991", "writings": [[]]}
+{"about": "dimension of m^9007199254740992, a limit", "op": "dimension", "text": "m^9007199254740992", "writings": [[]]}
+{"about": "dimension of m^9007199254740991·m, a limit", "op": "dimension", "text": "m^9007199254740991·m", "writings": [[]]}
+{"about": "dimension of m^2251799813685248·m^2251799813685248, a limit", "op": "dimension", "text": "m^2251799813685248·m^2251799813685248", "writings": [[]]}
+{"about": "dimension of m^-9007199254740991·m^-1, a limit", "op": "dimension", "text": "m^-9007199254740991·m^-1", "writings": [[]]}
+{"about": "scale 9007199254740991, a limit", "op": "scale", "text": "9007199254740991", "writings": [[]]}
+{"about": "scale 9007199254740992, a limit", "op": "scale", "text": "9007199254740992", "writings": [[]]}
+{"about": "scale -9007199254740992, a limit", "op": "scale", "text": "-9007199254740992", "writings": [[]]}
+{"about": "unit m to the power 2^40 then 2^20, a limit", "op": "unitPow", "n": 1048576, "writings": [[{"op": "unitPow", "args": ["m"], "n": 1099511627776}]]}
