@@ -1,5 +1,62 @@
 {
-  "roots": ["docs", "."],
-  "ignore": [".lake/**", "out/**", "dist/**", ".cache/**", "node_modules/**"],
-  "checks": { "summaries": false, "links": true }
+  "roots": [
+    "docs",
+    "."
+  ],
+  "ignore": [
+    ".lake/**",
+    "out/**",
+    "dist/**",
+    ".cache/**",
+    "node_modules/**"
+  ],
+  "checks": {
+    "summaries": false,
+    "links": true,
+    "coverage": {
+      "kinds": [
+        {
+          "id": "text-description",
+          "select": {
+            "by": "path",
+            "glob": "**/docs/text.md"
+          },
+          "description": "The normative description of reading and writing quantities as text: each rule TW, TR or TV, its source quoted or its decision."
+        },
+        {
+          "id": "text-plan",
+          "select": {
+            "by": "path",
+            "glob": "**/docs/text-plan.md"
+          },
+          "description": "The plan tracking the text format into the specification: steps, evidence, the rule inventory with each rule's status, open decisions."
+        }
+      ],
+      "rules": [
+        {
+          "name": "tracked_by",
+          "from": "text-description",
+          "to": "text-plan",
+          "description": "The normative text description must link the plan that tracks it: direction runs FROM the rules TO their status, sources read and open decisions. Hollow when a rule changes status in text.md (a decision recorded, a deviation corrected) and the plan's inventory row still shows the old status."
+        },
+        {
+          "name": "describes",
+          "from": "text-plan",
+          "to": "text-description",
+          "description": "The plan must link the description it tracks: direction runs FROM the step and inventory TO the rules they count. Hollow when the plan's counts (sourced, deviating, decisions) are not recomputed from text.md after an edit."
+        }
+      ]
+    },
+    "docCoverage": {
+      "sources": [
+        "QuantitySpec/Text*.lean"
+      ],
+      "coveredBy": [
+        {
+          "glob": "**/docs/text.md",
+          "kind": "text-description"
+        }
+      ]
+    }
+  }
 }

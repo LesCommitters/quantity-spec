@@ -1,0 +1,24 @@
+{
+  "refs": [
+    {
+      "hash": "f381f6aaeeafd50d64cdc8eb76eacb360cdf0e9fe8d7c587322bb1a903340382",
+      "target": "decisions.md"
+    },
+    {
+      "hash": "4c1f6274de484bf5320f2834346b501d9b0569310ccd8ac1a3429a6e469673a8",
+      "target": "text-plan.md"
+    },
+    {
+      "hash": "feed31166b30ef77963d1f47fe32ddc785c63b0a221e3fd987fc151ff5b4d54e",
+      "target": "../spec/options.json"
+    },
+    {
+      "hash": "1140fb9509f1be9099abe3fb7d56afb79d74f481202edbb9404101702bde4d02",
+      "target": "../spec/codecs.json"
+    },
+    {
+      "hash": "3815efe45ff91393522bd48762e08ec1a33dc412d4d4ecd7d627c97c71b893bf",
+      "target": "../spec/features.json"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ claim, and the two libraries that pass the cases share a design.
 | # | Step | Status | Evidence |
 | --- | --- | --- | --- |
 | 1 | Inventory: every rule the codecs, options and readings imply, each sourced, deviating, or a decision to make | done 2026-12-06 | the inventory below; sources read 2026-12-06 |
-| 2 | Normative description: `docs/text.md` and a grammar, one section per rule, the rule identifiers below | to do | |
+| 2 | Normative description: [text.md](text.md) and a grammar, one section per rule, the rule identifiers below | in progress | text.md drafted 2026-12-06: the 55 rules, a reading grammar (W3C EBNF), sources quoted; cairn coverage ties text.md and this plan, and any oracle source `QuantitySpec/Text*.lean` to text.md (file granularity: a rule's own consistency is the oracle's tests, step 4) |
 | 3 | Decisions: each open decision below recorded in docs/decisions.md, each deviation kept or corrected | to do | |
 | 4 | Oracle: a reader and a writer derived from the description (QuantitySpec), with properties: what it writes it reads back to the value; it reads or refuses by a named reason | to do | |
 | 5 | Anchors: texts and readings quoted from the sources (NIST SP 811 examples, CLDR patterns) | to do | |
@@ -120,6 +120,12 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 - **TR2**: settled: the SI Brochure (5.4.6) multiplies numbers by `×` only, whatever the decimal marker.
 - **Locale group marks**: `en`, `de`, `ch` group with marks the SI Brochure forbids between groups; they follow CLDR.
   A codec is a locale's convention or the SI's, and says which.
+- **Grouped decimals not read**: the readings refuse `1 234,567 8 m`, the SI Brochure's own way of writing numbers
+  (`43 279.168 29`): with TW8, step 3 decides whether a codec following the Brochure reads them.
+- **Compound decimals**: `1.5 h 30 min` is read as 2 h; decimals are read in any part, not only the last.
+- **White space**: the readings accept the tab (category Cc) as a space; the set read as white space is undecided.
+- **Parenthesised denominators**: no units-golden case has one (`kg/(s^3·A)`), although NIST SP 811 6.1.6 writes it
+  and the libraries read it; cases to add in step 6.
 - **TV2**: units-golden bounds factors at 65,536 bits, the specification's range at adjusted exponents ±9999 (D47).
 
 ## Log
@@ -131,3 +137,9 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
   settled by the Brochure (× only); the Brochure prevails where it and NIST SP 811 differ.
 
 <!-- reviewed at spec 0.7.1, content be18a0328a6b8372 -->
+- 2026-12-06: step 2 drafted: text.md with the 55 rules and the reading grammar; the behaviour the cases leave open
+  probed on a library and recorded as decisions or findings (grouped decimals not read, compound decimals in any
+  part, the tab read as white space, parenthesised denominators read but in no case); cairn coverage edges between
+  text.md and this plan (a removed link planted and caught), and from `QuantitySpec/Text*.lean` to text.md.
+
+<!-- reviewed at spec 0.7.1, content 32acc9c324daa370 -->
