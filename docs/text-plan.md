@@ -22,12 +22,14 @@ claim, and the two libraries that pass the cases share a design.
 
 ## Sources read
 
+- **SI Brochure**, 9th edition (2019; BIPM PDF updated June 2026), sections 5.4.3 to 5.4.7, read 2026-12-06; and
+  **CGPM 2003 Resolution 10**, the decimal marker, read at bipm.org.
 - **NIST SP 811** (2008), Guide for the Use of the International System of Units: chapters 6, 7 and 10, read
-  2026-12-06 at nist.gov.
-- **Unicode CLDR 49** number data (cldr-json 49.0.0) for `en`, `fr`, `de`, `de-CH`, `en-IN`, read 2026-12-06; and
-  **UTS #35 Part 3** (Numbers), the grouping sizes.
-- Not yet read: the SI Brochure, 9th edition, section 5.4 (its PDF could not be extracted; to read before step 2), and
-  the Unicode Character Database for the micro sign and the vulgar fractions.
+  2026-12-06 at nist.gov. Where it and the Brochure differ, the Brochure, the international text, prevails.
+- **Unicode CLDR 49** number data (cldr-json 49.0.0) for `en`, `fr`, `de`, `de-CH`, `en-IN`: symbols, decimal,
+  percent, currency and accounting patterns, read 2026-12-06; and **UTS #35 Part 3** (Numbers), the grouping sizes.
+- **Unicode Character Database 18.0.0** (its main data file): decompositions, general categories and numeric values, read
+  2026-12-06.
 
 ## Inventory
 
@@ -39,15 +41,15 @@ accepts more than a source writes is not a deviation: sources say how to write, 
 
 | Id | Rule | Status | Source |
 | --- | --- | --- | --- |
-| TW1 | The unit symbol after the amount, a space between | sourced | NIST SP 811 7.2: "the unit symbol is placed after the numerical value and a space is left between the numerical value and the unit symbol" |
-| TW2 | A space before `%` too | sourced | NIST SP 811 7.10.2: "a space is left between the symbol % and the number by which it is multiplied"; CLDR `fr` and `de` write it (U+00A0), `en` does not |
-| TW3 | No space before the plane-angle degree, minute, second | sourced, unused | NIST SP 811 7.2; no angle symbol in the vocabulary yet |
-| TW4 | One unit per value: compound amounts are read, never written | sourced | NIST SP 811 7.3: "The value of a quantity is expressed using no more than one unit", time intervals and plane angles excepted |
-| TW5 | The decimal marker: `.` or `,` by the codec | sourced | NIST SP 811 10.5.2; CLDR 49 `decimal` |
-| TW6 | A zero before the decimal marker below one (`0.5`) | sourced | NIST SP 811 10.5.2: "For numbers less than one, a zero is written before the decimal marker" |
-| TW7 | Integer digits grouped in threes by the codec's mark | sourced | NIST SP 811 10.5.3; CLDR 49 `group`: `en` U+002C, `fr` U+202F, `de` U+002E, `de-CH` U+0027; `si` the thin space U+2009 (NIST: "a thin, fixed space") |
-| TW8 | Decimal digits never grouped | **deviates** | NIST SP 811 10.5.3 groups "counting from the decimal marker towards the left and right": `si` writes `0.833344`, NIST `0.833 344` |
-| TW9 | Four-digit integers grouped like longer ones | decision | NIST SP 811 10.5.3 allows `8012` or `8 012`; CLDR groups four digits; no case shows a four-digit integer under `si` |
+| TW1 | The unit symbol after the amount, a space between | sourced | SI Brochure 9th ed. 5.4.3: "The numerical value always precedes the unit and a space is always used to separate the unit from the number"; NIST SP 811 7.2 |
+| TW2 | A space before `%` too | sourced | SI Brochure 9th ed. 5.4.7: "a space separates the number and the symbol %"; NIST SP 811 7.10.2; CLDR `fr` and `de` write it (U+00A0), `en` does not |
+| TW3 | No space before the plane-angle degree, minute, second | sourced, unused | SI Brochure 9th ed. 5.4.3 and NIST SP 811 7.2: no space before °, ′, ″ of plane angle; no angle symbol in the vocabulary yet |
+| TW4 | One unit per value: compound amounts are read, never written | sourced | SI Brochure 9th ed. 5.4.3: "In any expression, only one unit is used", time and plane angle in non-SI units excepted; NIST SP 811 7.3 |
+| TW5 | The decimal marker: `.` or `,` by the codec | sourced | CGPM 2003 Resolution 10: "the point on the line or the comma on the line"; SI Brochure 9th ed. 5.4.4: the one "customary in the language and context"; CLDR 49 `decimal` |
+| TW6 | A zero before the decimal marker below one (`0.5`) | sourced | SI Brochure 9th ed. 5.4.4: "If the number is between +1 and −1, then the decimal marker is always preceded by a zero"; NIST SP 811 10.5.2 |
+| TW7 | Integer digits grouped in threes by the codec's mark | sourced | SI Brochure 9th ed. 5.4.4 groups by a space ("Neither dots nor commas are ever inserted in the spaces between groups"): `si` (U+2009) and `fr` (U+202F); CLDR 49 `group` for the locale codecs `en` U+002C, `de` U+002E, `ch` U+0027; each codec states which source it follows |
+| TW8 | Decimal digits never grouped | decision | SI Brochure 9th ed. 5.4.4 groups decimals too (`43 279.168 29`) but grouping "is a matter of choice": `si` groups the integer digits and not the decimals (`0.833344`) |
+| TW9 | Four-digit integers grouped like longer ones | decision | SI Brochure 9th ed. 5.4.4: "when there are only four digits before or after the decimal marker, it is customary not to use a space to isolate a single digit"; CLDR groups four digits (`1,234`); no case shows a four-digit integer under `si` |
 | TW10 | Indian grouping: three, then twos (`12,34,567`) | sourced | UTS #35 Part 3, primary and secondary grouping sizes; CLDR 49 `en-IN` pattern `#,##,##0.###` |
 | TW11 | Products of symbols by the half-high dot `·` | sourced | NIST SP 811 6.1.5, which prefers the dot to the space |
 | TW12 | At most one solidus; several symbols after it in parentheses | sourced | NIST SP 811 6.1.6 |
@@ -55,8 +57,8 @@ accepts more than a source writes is not a deviation: sources say how to write, 
 | TW14 | Exponents written `^n` | decision | NIST writes superscripts; `^` is a plain-text convention no source read states |
 | TW15 | Symbols in their case, unchanged in the plural | sourced | NIST SP 811 6.1.2, 6.1.3 |
 | TW16 | The micro prefix written as declared (`µ` or `μ`) | decision | NIST SP 811 10.2 names μ; which code point to write is not settled by it |
-| TW17 | A unit before the amount (`€ 5`), by option | decision | NIST SP 811 7.2 puts the unit after; before is a currency convention (CLDR currency patterns, not yet read) |
-| TW18 | Negatives with `-`, or in parentheses by option | decision | NIST does not address the minus sign; CLDR 49 `minusSign` U+002D; parentheses are CLDR accounting patterns (not yet read) |
+| TW17 | A unit before the amount (`€ 5`), by option | sourced | CLDR 49 currency patterns place the symbol before the amount: `en` `¤#,##0.00`, `de-CH` `¤ #,##0.00`; for SI units SI Brochure 9th ed. 5.4.3 puts it after: an option for currencies |
+| TW18 | Negatives with `-`, or in parentheses by option | sourced | CLDR 49 `minusSign` U+002D; accounting patterns `(¤#,##0.00)` (`en`, `en-IN`, `fr`): the whole text in parentheses |
 | TW19 | No space between amount and unit, by option (`tight`) | **deviates** | NIST SP 811 7.2; kept as an option for typographic conventions that omit it |
 | TW20 | Exact or refused: rounding only by an explicit precision and mode | decision | the specification's principle for values, applied to writing |
 | TW21 | What a codec writes, it reads back, and writes again the same (fixed points) | decision | units-golden principle; becomes a property of the oracle |
@@ -72,7 +74,7 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 | Id | Rule (flag) | Status | Source |
 | --- | --- | --- | --- |
 | TR1 | `scientific`: `5e10`, `5E-2` | sourced | CLDR 49 `exponential` `E` |
-| TR2 | `timesTen`: `1.5×10^3`, `1.5×10³` | sourced | NIST SP 811 10.5.4: the cross `×` with the dot decimal marker; with the comma, NIST prefers the half-high dot, which no reading accepts yet (decision) |
+| TR2 | `timesTen`: `1.5×10^3`, `1.5×10³` | sourced | SI Brochure 9th ed. 5.4.6: "When multiplying numbers only the multiplication sign × should be used"; NIST SP 811 10.5.4 prefers the half-high dot with a decimal comma, which the Brochure rules out |
 | TR3 | `plus`: a leading `+` | sourced | CLDR 49 `plusSign` |
 | TR4 | `unicodeMinus`: U+2212 as a minus | decision | the Unicode MINUS SIGN; CLDR 49 writes U+002D |
 | TR5 | `bareFraction`: `.5` | decision | read although NIST SP 811 10.5.2 writes `0.5` |
@@ -80,18 +82,18 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 | TR7 | `leadingZeros`: `007` | decision | |
 | TR8 | `extraSpace`: spaces around, and repeated between amount and unit | decision | |
 | TR9 | `attachedUnit`: `5m` where the codec writes `5 m` | decision | read although NIST SP 811 7.2 writes the space |
-| TR10 | `lookalikes`: any space for a space group mark, `’` for `'`, `–` as a minus | decision | |
+| TR10 | `lookalikes`: any space for a space group mark, `’` for `'`, `–` as a minus | decision | UCD 18.0: U+2009, U+202F and U+00A0 decompose to U+0020 (`<compat>`, `<noBreak>`), the source for any space reading as a space group mark; `’` for `'` and `–` as a minus have none |
 | TR11 | `ungrouped`: integer digits without group marks | decision | NIST SP 811 10.5.3 itself allows four digits ungrouped |
-| TR12 | `unitless`: an amount alone is dimensionless | decision | |
+| TR12 | `unitless`: an amount alone is dimensionless | sourced | SI Brochure 9th ed. 5.4.7: "values of quantities with the unit one can be expressed simply as numbers" |
 | TR13 | `unitBefore`: a unit before the amount where the codec writes it after | decision | |
-| TR14 | `parentheses`: `(5 m)`, `(5) m` | decision | with TW18 |
+| TR14 | `parentheses`: `(5 m)`, `(5) m` | decision | CLDR 49 accounting patterns write `(5 m)` (TW18); `(5) m` has no source |
 | TR15 | `anyCase`: units in any case; refused where symbols differ only by case | **deviates** | NIST SP 811 6.1.2: case is significant; kept as an option, refused for the SI vocabulary |
 | TR16 | `compound`: `1 h 30 min`, units decreasing, each later part less than one of the unit before, a sign only in front | sourced | NIST SP 811 7.3 excepts time intervals and plane angles; units-golden also reads `5 ft 10 in`, `1 km 200 m` (decision) |
-| TR17 | `fractions`: `1/3 h`, `1 1/2 h`, `½ h`, `1½ h` | decision | the vulgar fractions' values from the Unicode Character Database (not yet read) |
+| TR17 | `fractions`: `1/3 h`, `1 1/2 h`, `½ h`, `1½ h` | decision | UCD 18.0 gives each vulgar fraction its value (`½` U+00BD `1/2`); which forms are read (`1 1/2 h`, `1½ h`) has no source |
 | TR18 | `spaceProduct`: a space between symbols as their product | sourced | NIST SP 811 6.1.5: "a halfhigh (that is, centered) dot or a space" |
 | TR19 | `excessDecimals`: keep, reject or round decimals past the precision | decision | |
 | TR20 | `maximumExponent`, `maximumLength`: bounds read | decision | the specification's range (D47) for exponents |
-| TR21 | The micro sign U+00B5 and the Greek mu U+03BC read alike | decision | NIST SP 811 10.2 names μ; the Unicode compatibility mapping (not yet read) |
+| TR21 | The micro sign U+00B5 and the Greek mu U+03BC read alike | sourced | UCD 18.0: U+00B5 MICRO SIGN decomposes to U+03BC GREEK SMALL LETTER MU (`<compat>`) |
 | TR22 | Digits other than ASCII refused (`٥ m`) | decision | CLDR numbering systems: only `latn` is read |
 | TR23 | No ambiguity resolved by guessing (`1,234 km` refused where no digits are grouped; `m 5 km` refused) | decision | units-golden principle |
 | TR24 | A unit alone, with no amount, refused | sourced | NIST SP 811 7.8: unit symbols are not used without a number |
@@ -100,7 +102,7 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 
 | Id | Rule | Status | Source |
 | --- | --- | --- | --- |
-| TV1 | A symbol names one unit; symbols and names hold no space, invisible character or reserved character, and are never read as a number | decision | invisible characters by Unicode general category (Cc, Cf; not yet read) |
+| TV1 | A symbol names one unit; symbols and names hold no space, invisible character or reserved character, and are never read as a number | sourced | UCD 18.0 general categories: invisible characters are Cc and Cf (U+200B ZERO WIDTH SPACE and U+202E RIGHT-TO-LEFT OVERRIDE are Cf) |
 | TV2 | A factor is a positive exact number within 65,536 bits; powers of ten `\|n\| ≤ 16384` | decision | units-golden; the specification's range differs (D47) and is to reconcile |
 | TV3 | Two vocabularies merge alike in either order, or the merge is refused | decision | units-golden principle |
 | TV4 | When several symbols name one unit, the first declared is written | decision | |
@@ -112,16 +114,20 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 - **Refusals have no reason.** units-golden writes a refusal as `null`; the specification names every refusal
   (`division-by-zero`, `out-of-range`, …). The fold (step 7) needs a reason for each: `unreadable`, `ambiguous`,
   `out-of-range`, … to decide in step 3.
-- **TW8**: the `si` codec does not group decimals; NIST groups them. Either `si` changes its writing (an outcome
-  change, recorded in step 6) or the codec is renamed for what it does.
+- **TW8**: the `si` codec groups integer digits but not decimals; the SI Brochure groups both, as a matter of
+  choice. To decide (step 3): `si` groups decimals too (an outcome change, step 6), or states that it does not.
 - **TW9**: no case writes a four-digit integer under a space-grouping codec; NIST allows both forms.
-- **TR2**: with a decimal comma NIST prefers the half-high dot for multiplying numbers; no reading accepts
-  `1,5·10^3`.
+- **TR2**: settled: the SI Brochure (5.4.6) multiplies numbers by `×` only, whatever the decimal marker.
+- **Locale group marks**: `en`, `de`, `ch` group with marks the SI Brochure forbids between groups; they follow CLDR.
+  A codec is a locale's convention or the SI's, and says which.
 - **TV2**: units-golden bounds factors at 65,536 bits, the specification's range at adjusted exponents ±9999 (D47).
 
 ## Log
 
 - 2026-12-06: plan chosen (standard first); step 1 done: 55 rules, 20 sourced, 3 deviating (TW8, TW19, TR15), 32 decisions; sources
   read: NIST SP 811 chapters 6, 7, 10; CLDR 49; UTS #35 Part 3.
+- 2026-12-06: sources completed before step 2: SI Brochure 5.4.3–5.4.7 and CGPM 2003 Resolution 10, UCD 18.0.0, CLDR
+  49 currency and accounting patterns; the inventory now 25 sourced, 2 deviating (TW19, TR15), 28 decisions; TR2
+  settled by the Brochure (× only); the Brochure prevails where it and NIST SP 811 differ.
 
-<!-- reviewed at spec 0.7.1, content 02723a572ec3762b -->
+<!-- reviewed at spec 0.7.1, content be18a0328a6b8372 -->
