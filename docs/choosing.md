@@ -34,7 +34,7 @@ part of the profile, so it is persisted with the data, unlike decNumber's.
 | --- | --- | --- | --- | --- | --- | --- |
 | **Reduced fraction** (numerator, denominator; gcd 1), Lean's `Rat` | trivial: one value, one writing | structural | gcd each time | gcd each time | no (a unit beside it) | rational, symbolic coefficients |
 | **Coefficient × 10^e** (BigDecimal) | trailing zeros: ℤ | after normalising | align exponents | cheap | no | decimal, fixed precision |
-| **Amount × unit factor** (amount a decimal, factor in ℚ>0) | ℚ>0 acting on (amount, factor), and trailing zeros | cross-multiplied | align, then factors | cheap, factors multiply | yes: writes as written | rational, decimal |
+| **Amount × unit factor** (amount a decimal, factor in ℚ>0) | ℚ>0 acting on (amount, factor), and trailing zeros | cross-multiplied | align, then factors | cheap, factors multiply | yes: the unit, not the digits (12.50 € and 12.5 € are one value: notation-not-precision) | rational, decimal |
 | **Integer count of a quantum** (cents as a big integer) | none, for one fixed quantum | structural | integer | rescale | one quantum only | decimal at a fixed scale |
 | **Field element** (polynomial in π over ℚ; algebraic number: minimal polynomial and isolating interval) | its normal form | normal forms, decidable by construction | polynomial | polynomial, then reduced | no | symbolic |
 | **Interval or ball** | none (a set, not a value) | refused when undecidable | interval | interval | no | approximation on demand, to a stated precision |
@@ -61,4 +61,4 @@ Among the representations left, the choice is cost.
 Static and dynamic dimensions must refuse the same operations: the types are one more representation, and their
 refusals are checked against the suite's `refused` cases.
 
-<!-- reviewed at spec 0.7.0, content dcb4a9eafdf1edda -->
+<!-- reviewed at spec 0.7.1, content 43ff7f2ea4d26674 -->

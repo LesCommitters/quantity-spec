@@ -72,4 +72,4 @@ engineer**, an **accountant**, an **analyst**.
 26. As a library implementer, I want each capability's tests, sources and levels on one page, current with the spec.
     *Served by:* docs/capabilities.md, built by `lake exe docs` and checked by tools/check.sh.
 
-<!-- reviewed at spec 0.7.0, content 6be266a91b666137 -->
+<!-- reviewed at spec 0.7.1, content 6be266a91b666137 -->

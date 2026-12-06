@@ -3,6 +3,18 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.7.1
+
+A patch: cases added, no outcome changed. The capabilities state the range every implementation holds exactly,
+adjusted exponents within ±9999 and up to 10000 digits, yet one case reached its edge (`1e9999 m + 1 m`) and the
+longest amount had 8000 digits: a library bounded short of the range passed every suite. Eleven seeds now sit on
+the edge, `1e±9999 m` and 10000-digit amounts at adjusted exponents 9999 and -9999, through comparison, sum,
+subtraction, min, rounding and the plain codec's round trip, each result inside the range, so none may be
+out-of-range (D47). Found by asking which corners the two libraries hit that the suites do not.
+
+- docs/choosing.md said the amount × unit factor representation "writes as written", against the family
+  notation-not-precision: 12.50 € and 12.5 € are one value. It keeps the user's unit, not the digits.
+
 ## 0.7.0
 
 A minor version: a new level gives the cases with a level unit a new outcome. A second library run, the
@@ -288,4 +300,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.7.0, content 27d025e6fe5e5130 -->
+<!-- reviewed at spec 0.7.1, content 0b123deb298de798 -->

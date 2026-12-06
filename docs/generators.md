@@ -71,4 +71,4 @@ bytes when the catalogue was added).
 Added since: families by class (spec/seeds/families.json), laws with conditions (spec/laws.json), and model-based
 sequences for the state machines (spec/seeds/sequences.json).
 
-<!-- reviewed at spec 0.7.0, content 379002613c12c846 -->
+<!-- reviewed at spec 0.7.1, content 379002613c12c846 -->

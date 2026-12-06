@@ -425,4 +425,11 @@ levels, `linear-only`, lacks points and dates too, so declaring it would claim t
 answers. A level declares one missing capability; `no-calendar` already separates dates. `no-logarithmic` separates
 levels: under it a level unit is unsupported, nothing else changes (F053). `linear-only` stays, the three together.
 
+## D47. The range every implementation holds exactly is tested at its edge
+
+bounded-range lets an implementation answer out-of-range past the magnitudes it holds, never inside the range every
+implementation holds exactly: adjusted exponents within ±9999, up to 10000 digits. A promise with no case at its edge
+is no promise: a library bounded at 8001 digits, or at exponent -5000, passed every suite. Seeds on the edge, each
+result inside the range, give exact outcomes; past the edge the limit cases still accept a value or out-of-range.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
