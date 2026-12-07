@@ -407,7 +407,7 @@
     {
       "name": "affine-sum",
       "class": "affine-combinations",
-      "covers": "a point and a difference in every position (affine space)",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
       "op": "sum",
       "template": {
         "args": [
@@ -420,12 +420,15 @@
         "a": [
           "20 °C",
           "5 K",
-          "-273.15 °C"
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
         ],
         "b": [
           "20 °C",
           "5 K",
-          "0 K"
+          "0 K",
+          "491.67 °R"
         ]
       },
       "every": [
@@ -448,7 +451,7 @@
     {
       "name": "affine-subtract",
       "class": "affine-combinations",
-      "covers": "a point and a difference in every position (affine space)",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
       "op": "subtract",
       "template": {
         "args": [
@@ -461,12 +464,15 @@
         "a": [
           "20 °C",
           "5 K",
-          "-273.15 °C"
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
         ],
         "b": [
           "20 °C",
           "5 K",
-          "0 K"
+          "0 K",
+          "491.67 °R"
         ]
       },
       "every": [
@@ -489,7 +495,7 @@
     {
       "name": "affine-compare",
       "class": "affine-combinations",
-      "covers": "a point and a difference in every position (affine space)",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
       "op": "compare",
       "template": {
         "args": [
@@ -502,12 +508,15 @@
         "a": [
           "20 °C",
           "5 K",
-          "-273.15 °C"
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
         ],
         "b": [
           "20 °C",
           "5 K",
-          "0 K"
+          "0 K",
+          "491.67 °R"
         ]
       },
       "every": [
@@ -530,7 +539,7 @@
     {
       "name": "affine-min",
       "class": "affine-combinations",
-      "covers": "a point and a difference in every position (affine space)",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
       "op": "min",
       "template": {
         "args": [
@@ -543,12 +552,15 @@
         "a": [
           "20 °C",
           "5 K",
-          "-273.15 °C"
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
         ],
         "b": [
           "20 °C",
           "5 K",
-          "0 K"
+          "0 K",
+          "491.67 °R"
         ]
       },
       "every": [
@@ -571,7 +583,7 @@
     {
       "name": "affine-max",
       "class": "affine-combinations",
-      "covers": "a point and a difference in every position (affine space)",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
       "op": "max",
       "template": {
         "args": [
@@ -584,12 +596,191 @@
         "a": [
           "20 °C",
           "5 K",
-          "-273.15 °C"
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
         ],
         "b": [
           "20 °C",
           "5 K",
-          "0 K"
+          "0 K",
+          "491.67 °R"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "affine-isLessThan",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
+      "op": "isLessThan",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} isLessThan {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K",
+          "491.67 °R"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "affine-isLessThanOrEqualTo",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
+      "op": "isLessThanOrEqualTo",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} isLessThanOrEqualTo {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K",
+          "491.67 °R"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "affine-isGreaterThan",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
+      "op": "isGreaterThan",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} isGreaterThan {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K",
+          "491.67 °R"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "affine-isGreaterThanOrEqualTo",
+      "class": "affine-combinations",
+      "covers": "a point and a difference in every position (affine space), on two scales, and a point below absolute zero (D52)",
+      "op": "isGreaterThanOrEqualTo",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}"
+        ]
+      },
+      "about": "{a} isGreaterThanOrEqualTo {b}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "-273.15 °C",
+          "68 °F",
+          "-300 °C"
+        ],
+        "b": [
+          "20 °C",
+          "5 K",
+          "0 K",
+          "491.67 °R"
         ]
       },
       "every": [
@@ -1465,7 +1656,8 @@
           "0.25 kW",
           "2 h",
           "1/3 m",
-          "-40 °C"
+          "-40 °C",
+          "68 °F"
         ]
       }
     },

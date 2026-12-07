@@ -9,6 +9,10 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- Points (D61): the temperature scales declare their lowest point, absolute zero, and a point below it is
+  `out-of-domain` (D52 decided it; the suite held such points, I28); `pointText`, a point's canonical text; a point is
+  written by its coordinate (`-40 °C` written as given was `233.15 °C`); the affine families cross scales, and the
+  order predicates take points.
 - The property `observers` (D60): comparisons agree with their operands' values, and an implementation's equality,
   hash and orders on quantities and dimensions are held to the axioms of an equivalence and a total order.
 - Canonical text (D59, I10, I27), new operations: `unitText` (a unit's dimension and exact factor, `m·s^-1×5/18`) and
@@ -347,4 +351,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content d9cad3e5eda24627 -->
+<!-- reviewed at spec 0.8.0, content fc2de3f0f6a29307 -->

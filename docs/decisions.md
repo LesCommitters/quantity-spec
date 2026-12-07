@@ -591,4 +591,17 @@ comparison's expectation against its operands' values (3,161 in the exact suite,
 holds its library's observers to the rest on the quantities and dimensions of those comparisons, at the levels the
 library declares (at `dimensions-only` two kinds of one dimension are one).
 
+## D61. A point is written by its coordinate, and none lies below its scale's lowest point
+
+D52 decided that thermodynamic temperature has a lowest point, but no scale of the vocabulary declared one, so the
+suite held points below absolute zero (I28). Each temperature scale now declares `lowest`, absolute zero in kelvins;
+an argument or a result below it is `out-of-domain`, an argument being read before it is combined (so `-300 °C + 20 °C`
+is `out-of-domain`, not `refused`: the property `affine` concerns points). A point is written by its coordinate on a
+scale, its value less the scale's origin over the scale's factor, never by its value in the base unit; `pointText` is
+its canonical text (D59): that coordinate exact, in plain digits or `p/q` in lowest terms, then the scale's symbol
+(`0 °F` on `°C` is `-160/9 °C`). Within a writing policy a coordinate with no finite decimal is `non-terminating`, as
+any amount (I9), and so is a point converted, at `decimal-amounts`, to a scale where its coordinate has none
+(`0 °F` in `°C`); its text is still written, depending on the value only. Points of two scales subtract and compare,
+and the order predicates take points.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

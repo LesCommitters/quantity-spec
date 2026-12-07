@@ -346,6 +346,15 @@ def affine (env : Env) (suite : Array Json) : Verdict := Id.run do
     let some rule := affineRule env.voc c | continue
     r := { r with support := r.support + 1 }
     let e := c.getObjValD "expect"
+    -- an argument is read before it is combined: one that is no point of its scale (below its lowest point, D52)
+    -- answers with its reason first
+    let .ok args := (c.getObjValD "args").getArr?
+      | r := { r with violations := r.violations.push s!"{about c}: a sum or difference without args" }; continue
+    let unread := args.any fun a =>
+      match value env.voc none a with | .error m => m.startsWith "reason:" | .ok _ => false
+    if unread then
+      if !isReason e then r := { r with violations := r.violations.push s!"{about c}: an argument is no point, yet {e.compress}" }
+      continue
     if e != Json.str "refused" && e != Json.str "malformed" then
       r := { r with violations := r.violations.push s!"{about c}: {rule} gives {e.compress}, not refused" }
   r

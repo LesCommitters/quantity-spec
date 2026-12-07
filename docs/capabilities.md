@@ -74,7 +74,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 
 | Class | Varies | Generator | Tests | Cases |
 | --- | --- | --- | --- | --- |
-| `affine-combinations` | point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, max, multiply; temperature scales converted | families affine-sum, affine-subtract, affine-compare, affine-min, affine-max, affine-multiply, temperature-scales | 13 | 459 |
+| `affine-combinations` | point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, max, multiply, and the order predicates; points of two scales and below absolute zero; temperature scales converted | families affine-sum, affine-subtract, affine-compare, affine-min, affine-max, affine-isLessThan, affine-isLessThanOrEqualTo, affine-isGreaterThan, affine-isGreaterThanOrEqualTo, affine-multiply, temperature-scales | 13 | 813 |
 | `allocation-ties` | allocations whose remainders tie and ratios permuted (the tests); the Alabama paradox and the quota rule as anchors, tagged by their source | the tests F021, F022, F023, F041; anchors (Alabama, Hare quota, RubyMoney), tagged anchors:<source> | 4 | 0 |
 | `calendar-leap-years` | the end of February in years divisible by 4, 100 and 400 | families calendar-leap-years | 2 | 7 |
 | `calendar-month-ends` | the last day of every month plus months, across leap and common years and centuries | families calendar-month-ends | 2 | 96 |
@@ -115,7 +115,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 | `symbolic-equality` | values of ℚ(π) equal by different writings (degrees, radians, fractions of π) | families symbolic-equality | 5 | 24 |
 | `symbolic-order` | values of ℚ(π) compared with decimal approximations ever closer to them (180/π to growing digits, either side) | families symbolic-order | 3 | 7 |
 | `symbolic-rounding` | values of ℚ(π) rounded at growing scales | families symbolic-rounding | 2 | 767 |
-| `writing-as-given` | results written in an operand's unit (left-operand) or in a unit given (as-given), for the write operation and for results of sums and quotients; a unit of another dimension refused | families writing-as-given, writing-as-given-policy, writing-as-given-results | 4 | 26 |
+| `writing-as-given` | results written in an operand's unit (left-operand) or in a unit given (as-given), for the write operation and for results of sums and quotients; a unit of another dimension refused | families writing-as-given, writing-as-given-policy, writing-as-given-results | 4 | 27 |
 | `writing-compact` | values across prefix boundaries (1, 999, 1000, 0.001 and beyond), given in several prefixed units (the writing depends on the value only) | families writing-compact | 7 | 723 |
 | `zero-parameters` | the parameters of allocate, round and split at zero and empty: quanta zero or negative, ratios all zero or none, parts zero | families zero-parameters, zero-parameters-split; seeds (spec/seeds/operations.jsonl) with the tests F006, F007 for allocate | 5 | 292 |
 
@@ -129,13 +129,13 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 
 | Profile | Representations (hold) | Operations | Cases | Level: cases replaced (share), outcomes there |
 | --- | --- | --- | --- | --- |
-| `decimal-in-base` | any | all | 71576 | `decimal-in-base`: 3499 (4.9%), non-terminating 3492, irrational 7 |
-| `exact` | any | all | 71576 | none |
-| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 48104 | `rational-only`: 865 (1.8%), unsupported 865 |
-| `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27905 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
-| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 45382 | `decimal-amounts`: 1252 (2.8%), non-terminating 1249, irrational 3<br>`dimensions-only`: 942 (2.1%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.7%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
-| `quantity-ts` | amount-unit-factor (decimal, rational) | 56 | 60553 | `decimal-amounts`: 1289 (2.1%), non-terminating 1284, a value 2, irrational 3<br>`dimensions-only`: 942 (1.6%), a value 785, 0 157<br>`integer-exponents`: 423 (0.7%), unsupported 423<br>`rational-only`: 865 (1.4%), unsupported 865<br>`no-complex`: 776 (1.3%), unsupported 776<br>`no-calendar`: 30 (0.0%), unsupported 30<br>`no-logarithmic`: 31 (0.1%), unsupported 31 |
-| `science-exact` | reduced-fraction (rational) | all | 71786 | `rational-only`: 883 (1.2%), unsupported 883 |
+| `decimal-in-base` | any | all | 71962 | `decimal-in-base`: 3499 (4.9%), non-terminating 3492, irrational 7 |
+| `exact` | any | all | 71962 | none |
+| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 48160 | `rational-only`: 865 (1.8%), unsupported 865 |
+| `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27960 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
+| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 45438 | `decimal-amounts`: 1253 (2.8%), non-terminating 1250, irrational 3<br>`dimensions-only`: 942 (2.1%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.6%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
+| `quantity-ts` | amount-unit-factor (decimal, rational) | 57 | 60930 | `decimal-amounts`: 1290 (2.1%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.5%), a value 785, 0 157<br>`integer-exponents`: 423 (0.7%), unsupported 423<br>`rational-only`: 865 (1.4%), unsupported 865<br>`no-complex`: 776 (1.3%), unsupported 776<br>`no-calendar`: 31 (0.1%), unsupported 31<br>`no-logarithmic`: 31 (0.1%), unsupported 31 |
+| `science-exact` | reduced-fraction (rational) | all | 72164 | `rational-only`: 883 (1.2%), unsupported 883 |
 
 ## Outside the theory
 

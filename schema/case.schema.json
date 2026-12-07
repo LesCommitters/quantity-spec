@@ -25,7 +25,7 @@
     },
     "unit": {
       "type": "string",
-      "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, multiply, pow: a unit to convert the result into (`km/h`); sumAll: the unit of the sum, needed when there are no terms; write: the unit written in. level, levelRounded: the logarithmic unit."
+      "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, multiply, pow: a unit to convert the result into (`km/h`); sumAll: the unit of the sum, needed when there are no terms; write: the unit written in; pointText: the scale written on (the point's own when absent). level, levelRounded: the logarithmic unit."
     },
     "scale": {
       "anyOf": [
@@ -833,6 +833,7 @@
         "compact",
         "canonical",
         "canonicalText",
+        "pointText",
         "compare",
         "convert",
         "convertRounded",

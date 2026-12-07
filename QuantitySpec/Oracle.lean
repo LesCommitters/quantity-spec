@@ -131,6 +131,8 @@ structure Voc where
   units : Units
   kinds : Std.HashMap String String := {}
   origins : Std.HashMap String Rat := {}
+  /-- A point unit's lowest point, in its base unit, where its scale declares one (D52: 0 K for temperatures). -/
+  lowests : Std.HashMap String Rat := {}
   symbolic : Std.HashMap String (Dim × Sym) := {}
   levelUnits : Std.HashMap String (String × Dim × Rat) := {}
   gains : List String := ["dB", "B", "Np"]
@@ -197,6 +199,7 @@ def vocOf (voc kinds points angles levels currencies calendar : Json) : Except S
     for (k, v) in kv.toList do
       for sy in ← v.getArr? do ks := ks.insert (← sy.getStr?) k
   let mut os : Std.HashMap String Rat := {}
+  let mut lw : Std.HashMap String Rat := {}
   if let .ok (.obj kv) := points.getObjVal? "points" then
     for (sym, e) in kv.toList do
       let d := Dim.parse ((str? e "dimension").getD "1")
@@ -204,6 +207,9 @@ def vocOf (voc kinds points angles levels currencies calendar : Json) : Except S
       let some o := (str? e "origin").bind parseRat | throw s!"origin of {sym}"
       us := us.insert sym (d, f)
       os := os.insert sym o
+      if let some l := str? e "lowest" then
+        let some l := parseRat l | throw s!"lowest of {sym}"
+        lw := lw.insert sym l
   let mut sy : Std.HashMap String (Dim × Reals.Sym) := {}
   if let .ok (.obj kv) := angles.getObjVal? "units" then
     for (sym, e) in kv.toList do
@@ -234,7 +240,7 @@ def vocOf (voc kinds points angles levels currencies calendar : Json) : Except S
     for (sym, e) in kv.toList do
       us := us.insert sym ([((str? e "dimension").getD sym, 1)], 1)
       cal := cal ++ [sym]
-  pure { units := us, kinds := ks, origins := os, symbolic := sy, levelUnits := ls, minors := ms, calendar := cal }
+  pure { units := us, kinds := ks, origins := os, lowests := lw, symbolic := sy, levelUnits := ls, minors := ms, calendar := cal }
 
 /-- One symbol, or a symbol to an integer power (`m^3`, `s^-2`). -/
 def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
@@ -540,6 +546,12 @@ def realOut (r : Reals.Real) (rounded : Bool) (scale : Nat) (mode : String) (out
     | some x => pure (out x)
     | none => pure "irrational"
 
+/-- A value read in a unit: a point below its scale's lowest point is no point of the scale (D52), `out-of-domain`. -/
+def pointIn (voc : Voc) (sym : String) (x : Dim × Rat) : Except String (Dim × Rat) :=
+  match voc.lowests.get? sym with
+  | some l => if x.2 < l then throw "reason:out-of-domain" else pure x
+  | none => pure x
+
 mutual
 /-- An argument's value: a text `amount symbol`, or a date `YYYY-MM-DD` (a point, in seconds); `{of, in}`, that
 quantity in another unit (the same value); `{digits, exponent, unit}`, built; `{op, args, n}`, an expression, whose
@@ -556,7 +568,7 @@ partial def value (voc : Voc) (level : Option String) (a : Json) : Except String
       | [] => ("", "")
     let (d, f) ← unitOf us sym
     let some v := parseRat amount | throw s!"not an amount: {amount}"
-    pure (d, v * f + (voc.origins.get? sym).getD 0)
+    pointIn voc sym (d, v * f + (voc.origins.get? sym).getD 0)
   | j =>
     if (str? j "op").isSome then
       let out ← evaluate voc level j
@@ -579,8 +591,8 @@ partial def value (voc : Voc) (level : Option String) (a : Json) : Except String
       let .ok e := j.getObjValAs? Int "exponent" | throw "no exponent"
       let (d, f) ← unitOf us u
       -- zero is zero at every exponent: no power of ten is computed for it
-      if ds.toInt! == 0 then return (d, (voc.origins.get? u).getD 0)
-      pure (d, (ds.toInt! : Rat) * pow10 e * f + (voc.origins.get? u).getD 0)
+      if ds.toInt! == 0 then return ← pointIn voc u (d, (voc.origins.get? u).getD 0)
+      pointIn voc u (d, (ds.toInt! : Rat) * pow10 e * f + (voc.origins.get? u).getD 0)
 
 /-- An argument's value in ℚ(π). -/
 partial def valueSym (voc : Voc) (level : Option String) (a : Json) : Except String (Dim × Reals.Sym) := do
@@ -663,13 +675,15 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
       for a in args do
         let (d, v) ← value voc level a
         if d != ud then return "refused"
-        match ← writeText us policy unit v with
+        -- a point is written by its coordinate on the scale: its value less the scale's origin
+        match ← writeText us policy unit (v - (voc.origins.get? unit).getD 0) with
         | .str r => return Json.str r
         | j => texts := texts.push (j.getObjValD "text")
       return Json.mkObj [("texts", Json.arr texts)]
     let some x := args[0]? | throw "no argument"
     let (_, v) ← value voc level x
-    return ← writeText us policy ((symbolWritten x).getD "") v
+    let sym := (symbolWritten x).getD ""
+    return ← writeText us policy sym (v - (voc.origins.get? sym).getD 0)
   -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
   let kinds := if level == some "dimensions-only" then [] else args.toList.map (kindOf voc)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
@@ -728,9 +742,24 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     let nm := (total - ny * 12).toNat + 1
     let nd := min dd (daysIn ny nm)
     return Json.mkObj [("date", dateText (daysFromCivil ny nm nd))]
+  if op == "pointText" then
+    -- the canonical text of a point (D59 for points): its exact coordinate on a scale, the argument's or the one asked,
+    -- in plain digits or p/q in lowest terms, then the scale's symbol; a date or a quantity is no point of a scale
+    let some sym := (u.orElse fun _ => syms[0]?.join) | return "refused"
+    if !px || args.any isDate || !voc.origins.contains sym then return "refused"
+    let (td, tf) ← unitOf us sym
+    if td != x.1 then return "refused"
+    let coord := (x.2 - (voc.origins.get? sym).getD 0) / tf
+    return Json.mkObj [("text", s!"{(decimalText coord).getD s!"{coord.num}/{coord.den}"} {sym}")]
   if isPoint.any id then
     let anyDate := args.any isDate
-    let pt (d : Dim) (v : Rat) : Json := if anyDate then dateJson v else pointJson d v
+    -- a point's scale is its argument's; a point below the scale's lowest point is none of it (D52)
+    let pointScale : Option String := (syms.zip isPoint).findSome? fun (s, p) => if p then s else none
+    let ptOn (sym : Option String) (d : Dim) (v : Rat) : Json :=
+      if anyDate then dateJson v
+      else if (match sym.bind voc.lowests.get? with | some l => decide (v < l) | none => false) then "out-of-domain"
+      else pointJson d v
+    let pt := ptOn pointScale
     -- an affine space: point - point a difference, point ± difference a point; no other operation on points
     match op with
     | "sum" => return (if x.1 != y.1 || (px && py) then "refused" else pt x.1 (x.2 + y.2))
@@ -741,6 +770,11 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
         toJson (if x.2 > y.2 then (1 : Int) else if x.2 < y.2 then -1 else 0))
     | "min" => return (if x.1 != y.1 || px != py then "refused" else pt x.1 (if x.2 ≤ y.2 then x.2 else y.2))
     | "max" => return (if x.1 != y.1 || px != py then "refused" else pt x.1 (if x.2 ≥ y.2 then x.2 else y.2))
+    | "isLessThan" | "isLessThanOrEqualTo" | "isGreaterThan" | "isGreaterThanOrEqualTo" =>
+      if x.1 != y.1 || px != py then return "refused"
+      return toJson (match op with
+        | "isLessThan" => decide (x.2 < y.2) | "isLessThanOrEqualTo" => decide (x.2 ≤ y.2)
+        | "isGreaterThan" => decide (x.2 > y.2) | _ => decide (x.2 ≥ y.2))
     | "convert" | "convertRounded" =>
       -- a point in another scale: the same point; rounded, its coordinate in that scale rounded
       if !px then return "refused"
@@ -748,9 +782,12 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
       let (td, tf) ← unitOf us target
       if td != x.1 then return "refused"
       let origin := (voc.origins.get? target).getD 0
-      if op == "convert" then return pt x.1 x.2
+      -- decimal-amounts holds a point's coordinate on its scale as a decimal, as any amount in its unit
+      if op == "convert" then
+        if level == some "decimal-amounts" && !isDecimal ((x.2 - origin) / tf) then return "non-terminating"
+        return ptOn (some target) x.1 x.2
       let n := roundMode ((x.2 - origin) / tf * pow10 scale) mode
-      return pt x.1 ((n : Rat) * pow10 (-(scale : Int)) * tf + origin)
+      return ptOn (some target) x.1 ((n : Rat) * pow10 (-(scale : Int)) * tf + origin)
     | _ => return "refused"
   match op with
   | "sum" => pure (if x.1 == y.1 then valJson x.1 (x.2 + y.2) else "refused")

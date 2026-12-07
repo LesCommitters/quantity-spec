@@ -126,8 +126,8 @@
       ]
     },
     "affine-combinations": {
-      "varies": "point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, max, multiply; temperature scales converted",
-      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-max, affine-multiply, temperature-scales",
+      "varies": "point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, max, multiply, and the order predicates; points of two scales and below absolute zero; temperature scales converted",
+      "generator": "families affine-sum, affine-subtract, affine-compare, affine-min, affine-max, affine-isLessThan, affine-isLessThanOrEqualTo, affine-isGreaterThan, affine-isGreaterThanOrEqualTo, affine-multiply, temperature-scales",
       "every": [
         {
           "of": "op",

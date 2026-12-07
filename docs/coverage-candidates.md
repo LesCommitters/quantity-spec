@@ -63,6 +63,7 @@ Four more were revealed when the cases of the operations ran on the library (202
 | I25 | The oracle read a malformed `scale` (`-2`, `1.5` where it reads one directly) and several profile fields as `0` or empty | a field of the wrong type is malformed, never a default | **specification**: strict readers; the drift rule `no-silent-default` |
 | I26 | A number past 2^53 − 1 written as a JSON number (`scale: 1e300`, a limit of `9007199254740992`) reads as another number in a binary64 host | the case must mean what it writes to every reader (D53) | **specification**: decimal texts; the generator checks every number reads back as its writing (D58) |
 | I27 | `format` writes a quantity as held, `1 m×10^3` for `1 km` and `1 m·s^-1×5/18` for `1 km/h`, so equal values print differently; normalised, `1 km/h` is `2.5 m·s^-1×1/9` | a writing depends on the value only (TW22); ℚ's normal form is a decimal or `p/q` in lowest terms | **library**: `format` writes the canonical text, `1000 m`, `5/18 m·s^-1` (D59); the held unit is `formatUnit`'s |
+| I28 | The specification wrote a point by its value in the base unit, not its coordinate: `-40 °C` written as given was `233.15 °C`; and it held points below absolute zero (`-459.67 °C`, `-273.15 °C - 5 K`), though D52 had decided against them | a point's writing is its coordinate on its scale, value less origin over factor (NIST SP 811 4.2.1.1); D52 | **specification**: fixed (D61); the library's SI scales declare their lowest point (I11) |
 
 The proposal of hash-collision vectors for the host's own hash function was rejected: the specification follows
 theory, not one host's hash. It states the law (equal values hash alike, distinct symbols never alias), and the
@@ -113,4 +114,4 @@ simplification in the ledger.
 5. **The thresholds** in the library's CI rise with each component and end at 100%: the same rule then holds for
    any code added later.
 
-<!-- dated record, content f894af94cc28ef73 -->
+<!-- dated record, content 37484c5d296ed53c -->

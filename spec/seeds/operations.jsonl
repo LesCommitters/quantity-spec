@@ -566,3 +566,16 @@
 {"about": "100 m equals 105 m within the rate 0.049, approximately (named)", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.049"], "relation": "approximately"}
 {"about": "100 m equals 105 m within the rate 0.05, approximately (named)", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.05"], "relation": "approximately"}
 {"about": "0 m equals 1 m within the rate 1, approximately (named)", "op": "equalsWithinRelative", "args": ["0 m", "1 m", "1"], "relation": "approximately"}
+{"about": "20 °C, the text of a point", "op": "pointText", "args": ["20 °C"]}
+{"about": "68 °F, the text of a point on °C", "op": "pointText", "args": ["68 °F"], "unit": "°C"}
+{"about": "0 °F, the text of a point on °C: no finite decimal, a fraction", "op": "pointText", "args": ["0 °F"], "unit": "°C"}
+{"about": "-273.15 °C, the text of a point on °F: absolute zero", "op": "pointText", "args": ["-273.15 °C"], "unit": "°F"}
+{"about": "1 °R, the text of a point on °F", "op": "pointText", "args": ["1 °R"], "unit": "°F"}
+{"about": "100 °C, the text of a point on °R", "op": "pointText", "args": ["100 °C"], "unit": "°R"}
+{"about": "-300 °C, the text of a point: below absolute zero", "op": "pointText", "args": ["-300 °C"]}
+{"about": "300 K, the text of a point: a difference, no point", "op": "pointText", "args": ["300 K"]}
+{"about": "20 °C, the text of a point on K: no scale", "op": "pointText", "args": ["20 °C"], "unit": "K"}
+{"about": "2003-04-15, the text of a point: a date, no point of a scale", "op": "pointText", "args": ["2003-04-15"]}
+{"about": "20 °C, -40 °C, 0 °F written in °F", "op": "write", "args": ["20 °C", "-40 °C", "0 °F"], "unit": "°F", "policy": "one-unit"}
+{"about": "0 °F written in °C: no finite decimal", "op": "write", "args": ["0 °F"], "unit": "°C", "policy": "one-unit"}
+{"about": "0 °F in °C: -160/9 degrees, exact; non-terminating where amounts are decimals", "op": "convert", "args": ["0 °F"], "unit": "°C"}
