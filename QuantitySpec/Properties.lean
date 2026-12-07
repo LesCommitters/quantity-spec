@@ -200,6 +200,32 @@ def groupsMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run 
       return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("dimension", "m"), ("value", "-7/3")])))
   none
 
+/-! ## observers: equality, hash and every order agree with the value; the suite's comparisons agree with it too -/
+
+/-- Each `compare` of two quantities expects the sign of their difference: `0` exactly when the values are equal (the
+equality an implementation's observers must agree with), and the opposite sign with the operands swapped. -/
+def observers (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    if str? c "op" != some "compare" then continue
+    let .ok (e : Int) := c.getObjValAs? Int "expect" | continue
+    let [a, b] := ((c.getObjValD "args").getArr?.toOption.getD #[]).toList | continue
+    let .ok (da, va) := value env.voc none a | continue
+    let .ok (db, vb) := value env.voc none b | continue
+    if da != db then continue
+    r := { r with support := r.support + 1 }
+    let sign : Int := if va > vb then 1 else if va < vb then -1 else 0
+    if e != sign then
+      r := { r with violations := r.violations.push s!"{about c}: expects {e}, the values order as {sign}" }
+  r
+
+def observersMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if str? c "op" == some "compare" && c.getObjValD "expect" == toJson (1 : Int) then
+      return some (suite.set! i (c.setObjVal! "expect" (toJson (-1 : Int))))
+  none
+
 /-! ## profile-levels: what a profile declares is used, never parametric, and covers what its representations lack -/
 
 def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
@@ -345,7 +371,8 @@ def registry : List (String × Property) :=
    ("groups", { check := groups, mutateSuite := groupsMutant }),
    ("profile-levels", { check := profileLevels, mutateProfile := some profileLevelsProfile }),
    ("unsupported-first", { check := unsupportedFirst, mutateSuite := unsupportedFirstMutant }),
-   ("affine", { check := affine, mutateSuite := affineMutant })]
+   ("affine", { check := affine, mutateSuite := affineMutant }),
+   ("observers", { check := observers, mutateSuite := observersMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

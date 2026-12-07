@@ -580,4 +580,15 @@ dimension; a number of the dimension one is written alone (5.4.7: the unit one i
 form `q·10^e` has `|e|` past 1,000,000 has too many digits to write in time polynomial in the case (D58): its text is
 `out-of-range`.
 
+## D60. Observers are held to the axioms of an equivalence and of a total order
+
+A library observes its values through equality, a hash and orders, on which a sort, a set or a map relies; none of
+them is an operation the cases name, so a library could answer every case and still sort or deduplicate wrongly. The
+property `observers` states them: within a dimension, equal exactly when the values are, never across two; equal
+values hash alike; every order offered, on quantities or on dimensions, total, antisymmetric (a tie is equality) and
+transitive, and on quantities of one dimension it is `compare`. The specification checks its own side, each
+comparison's expectation against its operands' values (3,161 in the exact suite, a flipped one planted); a runner
+holds its library's observers to the rest on the quantities and dimensions of those comparisons, at the levels the
+library declares (at `dimensions-only` two kinds of one dimension are one).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

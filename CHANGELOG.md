@@ -9,6 +9,8 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- The property `observers` (D60): comparisons agree with their operands' values, and an implementation's equality,
+  hash and orders on quantities and dimensions are held to the axioms of an equivalence and a total order.
 - Canonical text (D59, I10, I27), new operations: `unitText` (a unit's dimension and exact factor, `m·s^-1×5/18`) and
   `canonicalText` (a quantity's value in the base unit, plain digits or `p/q`: `1 km` is `1000 m`), out of range past
   a power of ten of 1,000,000 in the normal form.
@@ -345,4 +347,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content 332922007dac7355 -->
+<!-- reviewed at spec 0.8.0, content d9cad3e5eda24627 -->

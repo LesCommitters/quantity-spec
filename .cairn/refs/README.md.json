@@ -30,7 +30,7 @@
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "ace577410393723d5819f8eaff125d40c269a5f5280ac122a495d1790cb2d9b5",
+      "hash": "dfd57b5aaf9ec38b64c5bb218f262b396f05dd0a357f9340c5c0ef082a29b647",
       "target": "CHANGELOG.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "93f956989b80063468ebca43e6f74e027fb409df4a8910f6937f8e5687627633",
+      "hash": "478beb1135c9f40e3bb62e10e82db52d239472f65e435d7fc712118ebca75c03",
       "target": "docs/decisions.md"
     },
     {
