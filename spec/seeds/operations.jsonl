@@ -541,6 +541,19 @@
 {"about": "0.000001 m in its compact unit", "op": "compact", "args": ["0.000001 m"]}
 {"about": "5 W in its compact unit", "op": "compact", "args": ["5 W"]}
 {"about": "1.5 kW in its compact unit", "op": "compact", "args": ["1.5 kW"]}
+{"about": "60 km/min in its compact unit", "op": "compact", "args": ["60 km/min"]}
+{"about": "0.5 mi/h in its compact unit", "op": "compact", "args": ["0.5 mi/h"]}
+{"about": "2.5 mol/L in its compact unit", "op": "compact", "args": ["2.5 mol/L"]}
+{"about": "5 g/cm^3 in its compact unit", "op": "compact", "args": ["5 g/cm^3"]}
+{"about": "5 hPa/kg in its compact unit", "op": "compact", "args": ["5 hPa/kg"]}
+{"about": "12 kWh/km in its compact unit", "op": "compact", "args": ["12 kWh/km"]}
+{"about": "116288 m^-1 in its compact unit", "op": "compact", "args": ["116288 m^-1"]}
+{"about": "10 V/m in its compact unit", "op": "compact", "args": ["10 V/m"]}
+{"about": "-535.68 m^3·kW in its compact unit", "op": "compact", "args": ["-535.68 m^3·kW"]}
+{"about": "5 kWh·J in its compact unit", "op": "compact", "args": ["5 kWh·J"]}
+{"about": "0.000000000001 m in its compact unit", "op": "compact", "args": ["0.000000000001 m"]}
+{"about": "1 min in its compact unit", "op": "compact", "args": ["1 min"]}
+{"about": "5280 ft in its compact unit", "op": "compact", "args": ["5280 ft"]}
 {"about": "1 km written in mi with fractions", "op": "multiply", "args": ["1 km", "1"], "unit": "mi", "write": "fractions"}
 {"about": "1 mi written in km with fractions", "op": "multiply", "args": ["1 mi", "1"], "unit": "km", "write": "fractions"}
 {"about": "1 m written in ft with fractions", "op": "multiply", "args": ["1 m", "1"], "unit": "ft", "write": "fractions"}

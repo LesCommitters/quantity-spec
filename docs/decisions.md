@@ -628,4 +628,48 @@ dimension's name in the other, or when either is malformed. No conflict is resol
 same in either order (the property `merges-commute`, its cases stated both ways), idempotent, and has the empty
 vocabulary as its identity. A codec's notation is merged in a later step with the codec options.
 
+## D64. A codec's validity is derived from its options, not flagged
+
+spec/codecs.json, vendored from units-golden, marked three codecs invalid by hand, which no rule checked. The oracle
+now decides (`codecProblem`):
+each option in its domain (the decimal mark `.` or `,`; the group marks of TW7, a space, a no-break, narrow no-break or
+thin space, a point, a comma, an apostrophe; thousands or Indian grouping; the unit after or before; a minus or
+parentheses; a space, no-break or narrow no-break space or nothing between amount and unit; known readings, each of its
+type); the group mark not the decimal one; a precision of an integer scale, a known mode and a minimum of decimals at
+most its scale, or one per dimension keyed in normal form; a compact unit not rounded coarser than units (TW21: rounded
+to zero it would be written in another unit); a preferred unit of the vocabulary and of its dimension, not starting
+like a number (TV1); reading in any case only where no two symbols differ by case alone (TR23). The generator fails
+when a codec's flag differs from the decision, in the vendored file and in the specification's own,
+spec/codec-rules.json (the vendored file is never edited here): one invalid codec per rule (23), two valid ones on the
+domains' rarer members, which the round trips now run.
+
+## D65. Compact writing is TW22's, and every text written reads back
+
+D14 had compact writing choose a prefix by steps of 10³ among every SI prefix: `123456789 m` was written
+`123.456789 Mm`, a symbol the specification's vocabulary does not declare, which no codec over it reads back (TW21), and
+`0.5 m` `500 mm` where TW22, decided for codecs, writes `5 dm`. Two rules for one word: TW22 governs, everywhere (the
+operations `compact` and `write`, the codec option). The unit is the largest of the vocabulary's declared symbols of
+the dimension whose factor is a power of ten keeping the amount at least one, else the base unit; it depends on the
+value only (D12). Where one factor is named by several symbols (`L`, `l`; `Gy`, `Sv` where kinds are not told apart),
+the symbol that writes the unit does, the first declared (D62). The base unit is its symbol where the vocabulary names
+one, else the dimension's normal form (TW23: a coherent unit is not composed). A dimension with no symbol: the base
+unit's plainest composition takes one prefix, in its numerator, and the unit is written by its own plainest
+composition (NIST SP 811 6.2.5, finding C082: `10 kV/mm` is written `10 MV/m`; `60 km/min` is `1 km/s`). `MV` joins the
+SI vocabulary: the source writes it, and a writing must read back.
+
+TW23's "plainest" is defined, after an independent review of the SI Brochure (9th ed.) and NIST SP 811, which rank no
+composition and restrict no denominator. A first definition, any two symbols, wrote `116288 m^-1` as `116.288 kN/J`
+and euros as `EUR/%^3`; the old one of the TypeScript library, symbols of one base dimension each, could not write
+NIST's `MV/m`. Decided: `a` any symbol of a dimension (at the first power when of several base dimensions), `b` a
+symbol of one base dimension at a positive power, another than `a`'s, as the denominators of the Brochure's table 6
+are; the plainest has the fewest symbols that are not coherent (one prefix, NIST 6.2.5), then the smallest exponents,
+then no prefix in the denominator (`MV/m`, not `V/µm`; `km/s`, not `m/ms`), then the most base units, then the first
+declared. The NIST 6.2.5 note that kilogram units are exempt (`0.13 mol/kg`, not `0.13 mmol/g`) holds: a prefix goes
+only on the numerator's symbol. Compact seeds pin it (`5 g/cm^3` is `5 kg/L`, `12 kWh/km` is `43.2 kN`, `-535.68
+m^3·kW` is `-535.68 kW·m^3`, `116288 m^-1` keeps its normal form); units-golden's writing follows (its commit 06615f6).
+
+A new property, texts-reread, holds every text a case expects (write, compact, canonicalText, pointText) to read back
+through the declared symbols to the value it writes; its planted error is D14's `Mm`. Every runner holds it on its own
+writings.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

@@ -205,7 +205,9 @@
           "rejectExcess",
           "short",
           "strictMinuteFractions",
-          "compactWhole"
+          "compactWhole",
+          "thinGroup",
+          "perDimension"
         ]
       },
       "class": "round-trips",

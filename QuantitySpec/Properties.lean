@@ -253,6 +253,44 @@ def mergesCommuteMutant (_ : Env) (suite : Array Json) : Option (Array Json) := 
       return some (suite.set! i (c.setObjVal! "expect" (Json.str "malformed")))
   none
 
+/-! ## texts-reread: every text a case expects reads back to the value it writes (text.md TW21) -/
+
+/-- The ops whose answer is a text of a value: each text with the argument it writes (`one-unit` writes each argument
+in turn, the others their first). -/
+def textOps : List String := ["write", "compact", "canonicalText", "pointText"]
+
+def rereadPairs (c : Json) : Array (Json × Json) := Id.run do
+  let .ok args := (c.getObjValD "args").getArr? | return #[]
+  let e := c.getObjValD "expect"
+  match e.getObjVal? "texts", e.getObjVal? "text" with
+  | .ok (.arr ts), _ => return (args.zip ts)
+  | _, .ok t => match args[0]? with | some a => return #[(a, t)] | none => return #[]
+  | _, _ => return #[]
+
+/-- A text expected of a value is read, through the vocabulary's declared symbols only, to that value: a writer
+writes only what its reader reads back (TW21). -/
+def textsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    if !textOps.contains ((str? c "op").getD "") then continue
+    for (a, t) in rereadPairs c do
+      let .ok x := value env.voc none a | continue
+      r := { r with support := r.support + 1 }
+      match value env.voc none t with
+      | .ok y => if y != x then r := { r with violations := r.violations.push s!"{about c}: {t.compress} reads as {y.2} {y.1.text}" }
+      | .error m => r := { r with violations := r.violations.push s!"{about c}: {t.compress} is not read: {m}" }
+  r
+
+/-- A text in a symbol the vocabulary does not declare (`Mm`, which D14's compact once wrote). -/
+def textsRereadMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if str? c "op" == some "write" then
+      if let .ok (.str t) := (c.getObjValD "expect").getObjVal? "text" then
+        let amount := (t.splitOn " ").headD t
+        return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("text", Json.str s!"{amount} Mm")])))
+  none
+
 /-! ## profile-levels: what a profile declares is used, never parametric, and covers what its representations lack -/
 
 def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
@@ -409,7 +447,8 @@ def registry : List (String × Property) :=
    ("unsupported-first", { check := unsupportedFirst, mutateSuite := unsupportedFirstMutant }),
    ("affine", { check := affine, mutateSuite := affineMutant }),
    ("observers", { check := observers, mutateSuite := observersMutant }),
-   ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant })]
+   ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant }),
+   ("texts-reread", { check := textsReread, mutateSuite := textsRereadMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

@@ -9,6 +9,11 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- Compact writing (D65): TW22 everywhere, declared symbols only (`5 dm`, `123456.789 km`; no longer `Mm`, undeclared),
+  a composed unit with one prefix in its numerator (`10 MV/m`); TW23's plainest composition defined; `MV` declared;
+  the property texts-reread holds every expected text to read back to its value; quantity-ts gains the op `write`.
+- Codec options (D64): a codec's validity is derived from its options and the vocabulary, and checked against the
+  flags of the codecs; 23 invalid codecs (spec/codec-rules.json), one per rule, and 2 valid ones in the round trips.
 - Merging (D63): op `merge` unites two vocabularies or refuses a conflict (TV3), the same in either order (property
   `merges-commute`).
 - Declarations (D62): op `declare` states the vocabulary a definition makes (each symbol's unit, the symbol each unit
@@ -355,4 +360,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content 8cc04274b7de0957 -->
+<!-- reviewed at spec 0.8.0, content 59e1b8fe9f6ec46b -->

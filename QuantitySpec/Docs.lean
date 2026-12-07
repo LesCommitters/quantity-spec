@@ -16,6 +16,12 @@ def readJson (p : System.FilePath) : IO Json := do
   | .ok j => pure j
   | .error e => throw (IO.userError s!"{p}: {e}")
 
+/-- Every codec, vendored and the specification's own (`codecsOf`). -/
+def readCodecs (spec : System.FilePath) : IO Json := do
+  match codecsOf (← readJson (spec / "codecs.json")) (← readJson (spec / "codec-rules.json")) with
+  | .ok j => pure j
+  | .error e => throw (IO.userError e)
+
 def readLines (p : System.FilePath) : IO (Array Json) := do
   if !(← p.pathExists) then return #[]
   let mut out := #[]
@@ -408,7 +414,7 @@ def main (args : List String) : IO UInt32 := do
   | _ => pure ()
   rule := "codec-vocabulary"
   -- the codecs speak the vocabulary of the files they come with: option keys of the default notation, defined features
-  let codecs ← readJson (spec / "codecs.json")
+  let codecs ← readCodecs spec
   let notationKeys := match ((← readJson (spec / "options.json")).getObjValD "notation") with
     | .obj kv => kv.toList.map (fun (p : String × Json) => p.1) | _ => []
   let featureNames := match ← readJson (spec / "features.json") with
@@ -602,7 +608,7 @@ def main (args : List String) : IO UInt32 := do
   rule := "every-claims"
   -- a claim of a whole set is a proposition, checked: each class or family text saying every, each or all states, in
   -- `every`, the axes it covers and the sets it covers on them, and its cases (a family: its varied values) show them
-  let codecsJ ← readJson (spec / "codecs.json")
+  let codecsJ ← readCodecs spec
   let mut validCodecs : List String := []
   if let .obj m := codecsJ then
     for (name, codec) in m.toList do
@@ -691,7 +697,7 @@ def main (args : List String) : IO UInt32 := do
   -- what profiles and cases refer to is defined: representations, codecs
   let objKeys (j : Json) : List String := match j with | .obj m => m.toList.map (fun (p : String × Json) => p.1) | _ => []
   let reps := objKeys ((← readJson (spec / "representations.json")).getObjValD "representations")
-  let codecs := (objKeys (← readJson (spec / "codecs.json"))).filter (· != "about")
+  let codecs := (objKeys (← readCodecs spec)).filter (· != "about")
   for p in ← System.FilePath.readDir "profiles" do
     for r in strs ((← readJson p.path).getObjValD "representations") do
       if !reps.contains r then drift := drift.push s!"[{rule}] profile {p.fileName}: no representation {r}"

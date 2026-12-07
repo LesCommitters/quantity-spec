@@ -139,6 +139,9 @@ structure Voc where
   minors : Std.HashMap String Nat := {}
   /-- Calendar units (spec/vocabulary/calendar.json): each its own dimension, not a multiple of the second. -/
   calendar : List String := []
+  /-- The symbols that write the units of spec/vocabulary/si.json, in declaration order: each unit's first symbol
+  (D62), with its dimension and factor. Compact writing (TW22) and composition (TW23) choose among them. -/
+  names : List (String × Dim × Rat) := []
 
 def unitsOf (voc : Json) : Except String Units := do
   let entries ← (← voc.getObjVal? "vocabulary").getArr?
@@ -157,6 +160,40 @@ def unitsOf (voc : Json) : Except String Units := do
   pure us
 
 def str? (j : Json) (k : String) : Option String := (j.getObjValAs? String k).toOption
+
+/-- `k` when `f = 10^k`. -/
+def powerOfTen? (f : Rat) : Option Int :=
+  let isPow (n : Nat) : Option Nat := Id.run do
+    let mut m := n
+    let mut k := 0
+    while m > 1 && m % 10 == 0 do
+      m := m / 10
+      k := k + 1
+    return if m == 1 then some k else none
+  if f.num == 1 then (isPow f.den).map fun k => -(k : Int)
+  else if f.den == 1 && f.num > 0 then (isPow f.num.toNat).map (fun k => (k : Int))
+  else none
+
+/-- The symbols that write a vocabulary's units (`Voc.names`): in declaration order, the first symbol of each unit. -/
+def namesOf (voc : Json) : Except String (List (String × Dim × Rat)) := do
+  let mut seen : List (Dim × Rat) := []
+  let mut out : List (String × Dim × Rat) := []
+  for e in ← (← voc.getObjVal? "vocabulary").getArr? do
+    let dimText ← (← e.getObjVal? "dimension").getStr?
+    let dim := Dim.parse dimText
+    let mut named : List (String × Rat) := if dim == [(dimText, 1)] then [(dimText, 1)] else []
+    for u in ← (← e.getObjVal? "units").getArr? do
+      let pair ← u.getArr?
+      let sym ← pair[0]!.getStr?
+      let f ← match pair[1]! with
+        | .str t => match parseRat t with | some r => pure r | none => throw s!"factor {t}"
+        | j => do let k ← j.getInt?; pure (pow10 k)
+      named := named ++ [(sym, f)]
+    for (sym, f) in named do
+      if seen.contains (dim, f) then continue
+      seen := seen ++ [(dim, f)]
+      out := out ++ [(sym, dim, f)]
+  pure out
 
 /-- A field read strictly, of any type: absent is `none`; present and not of its type is `malformed`, never a default
 (the rule no-silent-default forbids reading a field with a fallback). The caller applies a default the specification
@@ -240,7 +277,8 @@ def vocOf (voc kinds points angles levels currencies calendar : Json) : Except S
     for (sym, e) in kv.toList do
       us := us.insert sym ([((str? e "dimension").getD sym, 1)], 1)
       cal := cal ++ [sym]
-  pure { units := us, kinds := ks, origins := os, lowests := lw, symbolic := sy, levelUnits := ls, minors := ms, calendar := cal }
+  let ns ← namesOf voc
+  pure { units := us, kinds := ks, origins := os, lowests := lw, symbolic := sy, levelUnits := ls, minors := ms, calendar := cal, names := ns }
 
 /-- One symbol, or a symbol to an integer power (`m^3`, `s^-2`). -/
 def symbolOf (us : Units) (t : String) : Except String (Dim × Rat) :=
@@ -445,10 +483,6 @@ def dateJson (secs : Rat) : Json :=
 
 /-! ## Writing a value (capability presentation) -/
 
-def prefixes : List (String × Int) :=
-  [("E", 18), ("P", 15), ("T", 12), ("G", 9), ("M", 6), ("k", 3), ("", 0), ("m", -3), ("µ", -6), ("n", -9),
-   ("p", -12), ("f", -15), ("a", -18)]
-
 /-- A decimal's plain text (`2.703`, `-0.5`, `33`), when it has one. -/
 def decimalText (x : Rat) : Option String := do
   if !isDecimal x then none
@@ -472,41 +506,94 @@ def floorLg (x : Rat) : Int := Id.run do
   if pow10 (k + 1) ≤ x then k := k + 1
   return k
 
-/-- The unprefixed symbol of a prefixed one (`kW` → `W`, `mg` → `g`), checked against the vocabulary's factors. -/
-def rootOf (us : Units) (sym : String) : String × Rat := Id.run do
-  let some (d, f) := us.get? sym | return (sym, 1)
-  -- every SI prefix is recognised (centi, deci, deca, hecto too); only multiples of 3 are written
-  for (p, e) in prefixes ++ [("da", 1), ("h", 2), ("d", -1), ("c", -2)] do
-    if p.isEmpty || !sym.startsWith p then continue
-    let r := (sym.drop p.length).toString
-    if r.isEmpty then continue
-    if let some (rd, rf) := us.get? r then
-      if rd == d && rf * pow10 e == f then return (r, rf)
-  return (sym, f)
+/-- The units of dimension `d` composed of symbols that write units (TW23), each factor with its plainest writing: a
+power `a^i` (`2 ≤ i ≤ 3`) of a symbol of one base dimension, or `a^i/b^k`, `a^i·b^j` (`1 ≤ i, |j| ≤ 3`), `a` a symbol
+of a dimension (at the first power when of several base dimensions), `b` of one base dimension at a positive power,
+another than `a`'s (`V/m`, `J/kg`, `mol/L`, `kW·m^3`; never `N/J`, `m/mL`, `kN^3/L`). The plainest: the fewest symbols
+that are not coherent (`kW·m^3`, not `MW·L`), then the smallest `i + |j|`, then no prefix in the denominator (NIST SP
+811 6.2.5: `MV/m`, not `V/µm`; `km/s`, not `m/ms`), then the most base units, then the first declared. -/
+def compositions (voc : Voc) (d : Dim) : List (Rat × (String × Int) × String) := Id.run do
+  let isBase (x : String × Dim × Rat) : Bool := x.2.2 == 1 && x.2.1 == [(x.1, 1)]
+  -- a symbol of one base dimension, at a positive power (`m`, `km`, `h`, `L`, `ha`, `mol`)
+  let pure (e : Dim) : Bool := match e with | [(_, k)] => decide (k > 0) | _ => false
+  let pw (k : Nat) := if k == 1 then "" else s!"^{k}"
+  let less (x y : List Nat) : Bool := Id.run do
+    for (p, q) in x.zip y do
+      if p < q then return true
+      if p > q then return false
+    false
+  -- by factor, the best score and writing
+  let mut best : List (Rat × List Nat × (String × Int) × String) := []
+  let mut cands : Array (Rat × List Nat × (String × Int) × String) := #[]
+  let indexed := voc.names.zipIdx
+  for ((a, da, fa), ia) in indexed do
+    if da.isEmpty then continue
+    let coA := if fa == 1 then 0 else 1
+    let baseA := if isBase (a, da, fa) then 1 else 0
+    for i in ((if pure da then [1, 2, 3] else [1]) : List Int) do
+      if i ≥ 2 && pure da && Dim.pow da (i : Rat) == d then
+        cands := cands.push (ratPow fa i, [coA, i.toNat, 0, 2 - baseA, ia, 0], (a, i), s!"{a}^{i}")
+      for ((b, db, fb), ib) in indexed do
+        -- two symbols of one base dimension say nothing one alone could not (`m/mL`)
+        if db == da || !pure db || (pure da && da.map (·.1) == db.map (·.1)) then continue
+        for j in ([-3, -2, -1, 1, 2, 3] : List Int) do
+          if Dim.mul (Dim.pow da (i : Rat)) (Dim.pow db (j : Rat)) != d then continue
+          let coB := if fb == 1 then 0 else 1
+          let score := [coA + coB, i.toNat + j.natAbs, (if j < 0 then coB else 0),
+            2 - baseA - (if isBase (b, db, fb) then 1 else 0), ia, ib + 1]
+          let text := s!"{a}{pw i.toNat}" ++ (if j < 0 then s!"/{b}{pw j.natAbs}" else s!"·{b}{pw j.natAbs}")
+          cands := cands.push (ratPow fa i * ratPow fb j, score, (a, i), text)
+  for (f, score, num, text) in cands do
+    match best.find? (·.1 == f) with
+    | some (_, s', _) => if less score s' then best := best.map fun e => if e.1 == f then (f, score, num, text) else e
+    | none => best := best ++ [(f, score, num, text)]
+  best.map fun (f, _, num, t) => (f, num, t)
 
-/-- A value written under a policy: `compact` (the prefix keeping the number in [1, 1000), by steps of 10^3, of
-the symbol's unprefixed unit; for a quotient, both unprefixed and the one prefix in the numerator, NIST SP 811 6.2.5:
-the writing depends on the value only), `as-given`, `left-operand` and `one-unit` (that symbol). -/
-def writeText (us : Units) (policy : String) (sym : String) (v : Rat) : Except String Json := do
-  let (_, f) ← unitOf us sym
+/-- The unit TW22 writes a value of dimension `d` in, compact: among the units of the dimension whose factor is a power
+of ten, the largest keeping the amount at least one, else the base unit, and for zero. The units are those of the
+symbols that write them (`Voc.names`, D62). A dimension with none: the base unit's plainest composition (TW23,
+`compositions`) takes one prefix, in its numerator, among the numerator's units (NIST SP 811 6.2.5), and the unit is
+written by its own plainest composition, as any writer writes it (`10 MV/m`, `1 km/s`). The base unit is its symbol
+where the vocabulary names it, else the dimension's normal form (TW23: a coherent unit is not composed). The choice
+depends on the value only (D12), and writes only symbols the vocabulary reads (TW21). Returns the unit written and its
+factor. -/
+def compactUnit (voc : Voc) (d : Dim) (v : Rat) : String × Rat := Id.run do
+  let own : List (Rat × String) := voc.names.filterMap fun (sym, de, f) =>
+    if de == d && (powerOfTen? f).isSome then some (f, sym) else none
+  let base := match own.find? (·.1 == 1) with | some (_, sym) => sym | none => if d.isEmpty then "" else d.text
+  let cands : List (Rat × String) := Id.run do
+    if !own.isEmpty || d.isEmpty then return own
+    let comps := compositions voc d
+    let some (_, (num, i), _) := comps.find? (·.1 == 1) | return []
+    let some (_, dn, fn) := voc.names.find? (·.1 == num) | return []
+    -- the numerator's units of a power of ten, each giving the composed unit a factor; written by its composition
+    voc.names.filterMap fun (_, de, f) =>
+      if de != dn || (powerOfTen? (f / fn)).isNone then none else
+      let F := ratPow (f / fn) i
+      (comps.find? (·.1 == F)).map fun (_, _, t) => (F, t)
+  if v == 0 then return (base, 1)
+  let a := if v < 0 then -v else v
+  let mut best : Option (Rat × String) := none
+  for (f, sym) in cands do
+    if a ≥ f && (best.all fun b => decide (b.1 < f)) then best := some (f, sym)
+  -- the base unit when no unit keeps the amount at least one, or when it is the largest that does
+  match best with
+  | some (f, sym) => if f > 1 || (a < 1 && f < 1) then return (sym, f) else return (base, 1)
+  | none => return (base, 1)
+
+/-- A value written under a policy: `compact` (TW22, `compactUnit`), `as-given`, `left-operand` and `one-unit` (that
+symbol). An amount with no finite decimal is `non-terminating`, but with `fractions` (TW24). -/
+def writeText (voc : Voc) (policy : String) (sym : String) (v : Rat) : Except String Json := do
+  let (d, f) ← unitOf voc.units sym
   let (num, unit) ← match policy with
-    | "compact" =>
-      let (top, bottom) := match sym.splitOn "/" with | [n, d] => (n, some d) | _ => (sym, none)
-      let (r, rf) := rootOf us top
-      let (dr, df) := match bottom with | some d => let (dr, df) := rootOf us d; ("/" ++ dr, df) | none => ("", 1)
-      let a := v / (rf / df)
-      if a == 0 then pure (a, r ++ dr) else
-      let k := floorLg (if a < 0 then -a else a)
-      let e := 3 * (k / 3)
-      match prefixes.find? (·.2 == e) with
-      | some (p, _) => pure (a / pow10 e, p ++ r ++ dr)
-      | none => pure (a, r ++ dr)
+    | "compact" => let (u, f') := compactUnit voc d v; pure (v / f', u)
     | "as-given" | "left-operand" | "one-unit" | "fractions" => pure (v / f, sym)
     | _ => throw s!"malformed: no writing policy {policy}"
+  let text (t : String) := if unit.isEmpty then t else s!"{t} {unit}"
   match decimalText num with
-  | some t => pure (Json.mkObj [("text", s!"{t} {unit}")])
+  | some t => pure (Json.mkObj [("text", text t)])
   -- TW24: with fractions, an amount with no finite decimal is an improper fraction of integers, reduced
-  | none => pure (if policy == "fractions" then Json.mkObj [("text", s!"{ratText num} {unit}")] else "non-terminating")
+  | none => pure (if policy == "fractions" then Json.mkObj [("text", text (ratText num))] else "non-terminating")
 
 /-! ## Logarithmic levels (capability logarithmic-units): levels in dB of a reference; gains in dB, B, Np -/
 
@@ -635,7 +722,7 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
   -- a value is written only in a unit of its own dimension
   let (ud, _) ← unitOf voc.units sym
   if ud.text != dt then return "refused"
-  writeText voc.units policy sym v
+  writeText voc policy sym v
 
 partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
   let us := voc.units
@@ -676,14 +763,14 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
         let (d, v) ← value voc level a
         if d != ud then return "refused"
         -- a point is written by its coordinate on the scale: its value less the scale's origin
-        match ← writeText us policy unit (v - (voc.origins.get? unit).getD 0) with
+        match ← writeText voc policy unit (v - (voc.origins.get? unit).getD 0) with
         | .str r => return Json.str r
         | j => texts := texts.push (j.getObjValD "text")
       return Json.mkObj [("texts", Json.arr texts)]
     let some x := args[0]? | throw "no argument"
     let (_, v) ← value voc level x
     let sym := (symbolWritten x).getD ""
-    return ← writeText us policy sym (v - (voc.origins.get? sym).getD 0)
+    return ← writeText voc policy sym (v - (voc.origins.get? sym).getD 0)
   -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
   let kinds := if level == some "dimensions-only" then [] else args.toList.map (kindOf voc)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
@@ -987,7 +1074,7 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   | "compact" =>
     -- the value written in the unit TW22 chooses: observed by its writing
     let some sym := syms[0]?.join | throw "malformed: compact needs a unit written"
-    writeText us "compact" sym x.2
+    writeText voc "compact" sym x.2
   | _ => throw s!"unknown operation {op}"
 
 /-- A case in ℚ(π) (capability symbolic-factors): exact; order decided by narrowing bounds of π. -/
@@ -1393,19 +1480,6 @@ def dimOps : List String :=
   ["dimension", "exponent", "scale", "unitOf", "unitPow", "unitMultiply", "unitDivide", "unitEquals", "hasDimension",
    "refine", "refineUnit", "view", "dimensionProduct", "unitText", "canonicalText"]
 
-/-- `k` when `f = 10^k`. -/
-def powerOfTen? (f : Rat) : Option Int :=
-  let isPow (n : Nat) : Option Nat := Id.run do
-    let mut m := n
-    let mut k := 0
-    while m > 1 && m % 10 == 0 do
-      m := m / 10
-      k := k + 1
-    return if m == 1 then some k else none
-  if f.num == 1 then (isPow f.den).map fun k => -(k : Int)
-  else if f.den == 1 && f.num > 0 then (isPow f.num.toNat).map (fun k => (k : Int))
-  else none
-
 /-- The canonical text of a unit, a dimension and a positive factor (ISO 80000-1, 6.5): the dimension's normal form
 (`1` for the dimension one), then the factor: nothing when it is 1, `×10^k` for a power of ten, its decimal in plain
 digits when it has one (SI Brochure 5.4.4: no computer notation such as `e+20`), else `×p/q` in lowest terms. -/
@@ -1625,6 +1699,128 @@ def mergeDeclared (a b : Json) : Except String Json := do
   let unionJson := Json.arr (union.map fun (d, syms) =>
     Json.arr #[Json.str d, Json.arr (syms.map fun (s, v) => Json.arr #[Json.str s, v]).toArray]).toArray
   declare unionJson
+
+/-! ## Codec options (text.md, D64): what makes a codec, or why it is none -/
+
+/-- The codecs: those vendored from units-golden (spec/codecs.json) and the specification's own
+(spec/codec-rules.json), one record; a name in both files is an error, never an override. -/
+def codecsOf (vendored own : Json) : Except String Json := do
+  let .obj a := vendored | throw "spec/codecs.json: not a record"
+  let .obj b := own | throw "spec/codec-rules.json: not a record"
+  let mut out := a
+  for (k, v) in b.toList do
+    if k == "about" then continue
+    if a.contains k then throw s!"codec {k}: in spec/codecs.json and spec/codec-rules.json"
+    out := out.insert k v
+  pure (.obj out)
+
+/-- The group marks a codec may write (TW7): none, a space (U+0020, no-break U+00A0, narrow no-break U+202F, thin
+U+2009), a point, a comma, an apostrophe (U+0027, U+2019). -/
+def groupMarks : List String := ["", " ", "\u00A0", "\u202F", "\u2009", ".", ",", "'", "’"]
+
+/-- What separates an amount and its unit (TW1, TW19): nothing, a space, a no-break or narrow no-break space. -/
+def unitSpaces : List String := ["", " ", "\u00A0", "\u202F"]
+
+/-- A character's case folded, for reading in any case: Basic Latin, Greek, the micro sign (to μ), the ohm, kelvin
+and ångström signs (to ω, k, å). -/
+def foldCase (c : Char) : Char :=
+  if c.isUpper then c.toLower
+  else if inRange c 0x391 0x3A9 then Char.ofNat (c.val.toNat + 0x20)
+  else if c.val == 0xB5 then Char.ofNat 0x3BC
+  else if c.val == 0x2126 then Char.ofNat 0x3C9
+  else if c.val == 0x212A then 'k'
+  else if c.val == 0x212B then Char.ofNat 0xE5
+  else c
+
+/-- Two symbols of a vocabulary that differ only by case and name different units: read in any case, they are one
+text with two readings (TR23). -/
+def caseCollision (us : Units) : Option (String × String) := Id.run do
+  let mut seen : Std.HashMap String (String × (Dim × Rat)) := {}
+  for (t, u) in us.toList do
+    let k := t.map foldCase
+    match seen.get? k with
+    | some (o, v) => if v != u then return some (o, t)
+    | none => seen := seen.insert k (t, u)
+  none
+
+/-- Why a codec's options make no codec on a vocabulary, or `none` when they make one: each option in its domain
+(spec/options.json), the group mark not the decimal one, a precision of an integer scale, a known mode and a minimum of
+decimals at most its scale, per dimension keyed in normal form; a compact unit not rounded coarser than units (TW21: a
+value rounded to zero would be written in another unit); a preferred unit a symbol or unit of the vocabulary, of its
+dimension, not starting like a number (TV1); reading in any case only where no two symbols differ by case alone. -/
+def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option String := Id.run do
+  let str (k : String) (d : String) : Option String := match o.getObjVal? k with
+    | .ok (.str t) => some t | .ok _ => none | .error _ => some d
+  let some decimal := str "decimal" "." | return some "decimal: not a text"
+  let some group := str "group" "" | return some "group: not a text"
+  if !["." , ","].contains decimal then return some s!"decimal {decimal}"
+  if !groupMarks.contains group then return some s!"group {group}"
+  if group == decimal then return some "the group mark is the decimal one"
+  for (k, dom) in [("grouping", ["thousands", "indian"]), ("position", ["after", "before"]),
+      ("negative", ["minus", "parentheses"])] do
+    match str k dom.head! with
+    | some v => if !dom.contains v then return some s!"{k} {v}"
+    | none => return some s!"{k}: not a text"
+  match str "space" " " with
+  | some v => if !unitSpaces.contains v then return some s!"space {v}"
+  | none => return some "space: not a text"
+  match o.getObjVal? "fractions" with
+  | .ok (.bool _) | .error _ => pure ()
+  | .ok _ => return some "fractions: not a boolean"
+  -- readings: a name, or options over the lenient ones
+  match o.getObjVal? "read" with
+  | .error _ => pure ()
+  | .ok (.str r) => if !["lenient", "strict"].contains r then return some s!"read {r}"
+  | .ok (.obj kv) =>
+    for (k, v) in kv.toList do
+      if !readingKeys.contains k then return some s!"reading {k}: unknown"
+      let ok := match k, v with
+        | "excessDecimals", .str t => ["keep", "reject", "round"].contains t
+        | "maximumExponent", j | "maximumLength", j => (j.getNat?).isOk
+        | _, .bool _ => k != "excessDecimals" && k != "maximumExponent" && k != "maximumLength"
+        | _, _ => false
+      if !ok then return some s!"reading {k}: {v.compress}"
+  | .ok _ => return some "read: neither a name nor options"
+  let unitJ := o.getObjValD "unit"
+  let compact := unitJ == Json.str "compact"
+  let precisionOk (p : Json) : Option String := Id.run do
+    let .ok (scale : Int) := p.getObjValAs? Int "scale" | return some "precision scale: not an integer"
+    let some mode := str? p "mode" | return some "precision mode: not a text"
+    if !modes.contains mode then return some s!"precision mode {mode}"
+    if let .ok m := p.getObjVal? "minimum" then
+      match m.getInt? with
+      | .ok k => if k > scale then return some s!"precision minimum {k} past its scale {scale}"
+      | .error _ => return some "precision minimum: not an integer"
+    if compact && scale < 0 then return some s!"a compact unit rounded to a scale of {scale}, coarser than units"
+    none
+  match o.getObjVal? "precision" with
+  | .error _ | .ok .null => pure ()
+  | .ok p =>
+    if (p.getObjVal? "scale").isOk then
+      if let some e := precisionOk p then return some e
+    else if let .obj kv := p then
+      for (k, v) in kv.toList do
+        if k != "1" && ((readDim k).toOption.map Dim.text) != some k then return some s!"precision key {k}"
+        if let some e := precisionOk v then return some e
+    else return some "precision: neither a precision nor one per dimension"
+  match unitJ with
+  | .null => pure ()
+  | .str u => if !["as-is", "compact", "base"].contains u then return some s!"unit {u}"
+  | .obj kv =>
+    for (k, v) in kv.toList do
+      let some d := (if k == "1" then some ([] : Dim) else (readDim k).toOption.filter (fun (d : Dim) => d.text == k))
+        | return some s!"unit key {k}: not a dimension in normal form"
+      let .str t := v | return some s!"unit for {k}: not a text"
+      if let some c := t.front? then
+        if digitChar c || "+-−–.,'’()".contains c then return some s!"unit {t} starts like a number"
+      match unitOf us t with
+      | .ok (ud, _) => if ud != d then return some s!"unit {t} is not of {k}"
+      | .error _ => return some s!"unit {t}: unknown"
+  | _ => return some "unit: neither a choice nor units per dimension"
+  -- read in any case: a codec whose reading has anyCase
+  if (o.getObjValD "read").getObjValD "anyCase" == Json.bool true then
+    if let some (x, y) := caseCollision us then return some s!"read in any case, {x} and {y} differ by case alone"
+  none
 
 /-- A unit operand: a unit's writing (`km/h`), or an expression: `unitOf` of a quantity (the unit that quantity
 defines: positive only), `unitPow` (`n`), `unitMultiply`, `unitDivide`. -/

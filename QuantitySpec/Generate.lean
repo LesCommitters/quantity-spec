@@ -654,6 +654,18 @@ def main (args : List String) : IO UInt32 := do
           (if ((str? law "name").getD "").startsWith "rounding" then ["class:rounding-symmetries"] else [])))])
   -- limits: a value or out-of-range, alike in each group of writings; the value, when it is one, stated (`limit`)
   ok "spec/probes.json" (Limits.catalogueCheck (← readJson (spec / "probes.json")))
+  -- each codec is valid exactly as its options make one on the vocabulary (D64): the flag is checked, not trusted
+  let readingKeys := match ((← readJson (spec / "options.json")).getObjValD "readings").getObjValD "lenient" with
+    | .obj kv => kv.toList.map (·.1) | _ => []
+  match ← ok "codecs" (codecsOf (← readJson (spec / "codecs.json")) (← readJson (spec / "codec-rules.json"))) with
+  | .obj kv =>
+    for (name, cdc) in kv.toList do
+      if name == "about" then continue
+      let problem := codecProblem units.units readingKeys (cdc.getObjValD "options")
+      let flagged := (cdc.getObjValD "valid") != Json.bool false
+      if flagged != problem.isNone then
+        throw (IO.userError s!"codec {name}: valid is {flagged}, but {problem.getD "its options make a codec"}")
+  | _ => throw (IO.userError "spec/codecs.json: not a record")
   let limitOf (c : Json) : IO Json := do
     let l ← ok s!"limit {(str? c "about").getD "?"}" (Limits.limitOutcome ctx.units c)
     ok s!"limit {(str? c "about").getD "?"}" (Limits.agrees ctx.units c l)

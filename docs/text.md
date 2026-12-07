@@ -23,8 +23,10 @@ The editions and the dates they were read are in [text-plan.md](text-plan.md), S
 ## 2. Codecs
 
 A **codec** is a notation (how a quantity is written) and a reading (what is read besides what is written). Its
-options override the defaults of [spec/options.json](../spec/options.json); the 31 named codecs are in
-[spec/codecs.json](../spec/codecs.json), each with the features it needs ([spec/features.json](../spec/features.json)).
+options override the defaults of [spec/options.json](../spec/options.json); 31 named codecs are in
+[spec/codecs.json](../spec/codecs.json), vendored, and 25 more, 23 of them invalid, one per option rule (D64), in
+[spec/codec-rules.json](../spec/codec-rules.json), each with the features it needs
+([spec/features.json](../spec/features.json)).
 
 | Option | Values | Rules |
 | --- | --- | --- |
@@ -134,10 +136,22 @@ written again is the same text. **Decision**: a property of every writer, and of
 unit; with `"compact"`, among the vocabulary's declared symbols of the dimension whose factor is a power of ten,
 the largest keeping the amount at least one, judged on the amount as written (rounded: `999.6 m` to no decimals is
 `1 km`), the base unit when no declared symbol keeps it so (`3 km^2` is `300 ha`); with a precision coarser than
-whole units, `compact` is an invalid codec. A value rounded to zero is written in the base unit. **Decision**.
+whole units, `compact` is an invalid codec. A value rounded to zero is written in the base unit. A factor named by
+several symbols is written by the one that writes its unit (D62); the base unit by its symbol, else the dimension's
+normal form (TW23). A dimension with no symbol: the base unit's plainest composition (TW23) takes one prefix, in its
+numerator, among the units of its numerator's symbol, and the unit is written by its own plainest composition (NIST SP
+811 6.2.5: "10 MV/m is often considered preferable" to `10 kV/mm`; `60 km/min` is `1 km/s`). The same rule for the
+operations `compact` and `write` (D65). **Decision**.
 
 **TW23. Composed units.** A unit with no declared symbol is written composed of declared symbols, the plainest
-(`km/h^2`, `mol/L`), else in the base unit's normal form (`m·s^-2`), else refused; a power-of-ten unit is never
+(`km/h^2`, `mol/L`), else in the base unit's normal form (`m·s^-2`; a coherent unit always), else refused. Composed of
+the symbols that write units (D62): a power `a^i` (`km^2`) of a symbol of one base dimension, or `a^i/b^k`, `a^i·b^j`
+(`1 ≤ i, |j| ≤ 3`), `a` a symbol of a dimension (at the first power when of several base dimensions), `b` of one base
+dimension at a positive power, another than `a`'s: `V/m`, `J/kg`, `Wh/m`, `kW·m^3`; never `N/J`, `m/mL`, `kN^3/L`,
+`EUR/%^3`. The plainest: the fewest symbols that are not coherent (`kW·m^3`, not `MW·L`), then the smallest `i + |j|`,
+then no prefix in the denominator (NIST SP 811 6.2.5: `MV/m`, not `V/µm`), then the most symbols of base units, then
+the first declared. The SI Brochure (2.3.4, table 6) and NIST SP 811 rank no composition and restrict no denominator:
+the restriction follows table 6, whose denominators are base units, and the order is the specification's (D65). A power-of-ten unit is never
 written as a negative power of a prefix (`mm^-2`). A preferred unit (`{ "m·s^-1": "km/h" }`) MUST NOT start like a
 number (`1/s`). **Decision**; TW11 and TW12 for the composition.
 
@@ -242,4 +256,4 @@ name writes its base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content fe0ad7c46696465a -->
+<!-- reviewed at spec 0.8.0, content 363c0348052e3644 -->
