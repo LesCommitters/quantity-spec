@@ -1,0 +1,31 @@
+{"about": "declare a length vocabulary: prefixes as powers of ten, an inexact factor, a fraction", "op": "declare", "args": [[["m", [["km", 3], ["mm", -3], ["mi", "1609.344"], ["third", "1/3"]]]]]}
+{"about": "declare two symbols for one unit: the first declared is written (TV4)", "op": "declare", "args": [[["s", [["min", "60"], ["minute", "60"]]]]]}
+{"about": "declare a symbol for a base unit is written before the dimension's name (TV4)", "op": "declare", "args": [[["EUR", [["€", 0], ["k€", 3]]]]]}
+{"about": "declare a dimensionless vocabulary: percent and per mille", "op": "declare", "args": [[["1", [["%", -2], ["‰", -3]]]]]}
+{"about": "declare a derived dimension in normal form over declared base names", "op": "declare", "args": [[["m", []], ["s", []], ["m·s^-1", [["kn", "1852/3600"]]]]]}
+{"about": "declare two kinds of one derived dimension: Gy and Sv name one unit, the first is written", "op": "declare", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0], ["Sv", 0]]]]]}
+{"about": "declare the micro sign and the Greek mu read alike; the declared spelling is written", "op": "declare", "args": [[["m", [["µm", -6]]]]]}
+{"about": "declare a power of ten at the edge every implementation accepts (D47)", "op": "declare", "args": [[["m", [["big", 9999], ["small", -9999]]]]]}
+{"about": "declare malformed: a symbol defined twice, in two dimensions (TV1)", "op": "declare", "args": [[["m", [["x", 3]]], ["s", [["x", 3]]]]]}
+{"about": "declare malformed: a symbol that is a dimension's name (TV1)", "op": "declare", "args": [[["m", []], ["s", [["m", 3]]]]]}
+{"about": "declare malformed: a symbol holding a digit reads as part of an amount (TV1)", "op": "declare", "args": [[["m", [["e3", 3]]]]]}
+{"about": "declare malformed: a symbol holding a space (TV1)", "op": "declare", "args": [[["m", [["k m", 3]]]]]}
+{"about": "declare malformed: a symbol holding a sign (TV1)", "op": "declare", "args": [[["m", [["m-1", 3]]]]]}
+{"about": "declare malformed: a symbol holding a decimal mark (TV1)", "op": "declare", "args": [[["m", [["m.k", 3]]]]]}
+{"about": "declare malformed: a symbol holding a vulgar fraction (TV1)", "op": "declare", "args": [[["m", [["½m", 3]]]]]}
+{"about": "declare malformed: a symbol holding a superscript (TV1)", "op": "declare", "args": [[["m", [["m²", 3]]]]]}
+{"about": "declare malformed: a symbol holding a zero width space, invisible (TV1)", "op": "declare", "args": [[["m", [["k​m", 3]]]]]}
+{"about": "declare malformed: a symbol holding a product sign (TV1)", "op": "declare", "args": [[["m", [["k·m", 3]]]]]}
+{"about": "declare malformed: a symbol holding a slash (TV1)", "op": "declare", "args": [[["m", [["k/m", 3]]]]]}
+{"about": "declare malformed: an empty symbol (TV1)", "op": "declare", "args": [[["m", [["", 3]]]]]}
+{"about": "declare malformed: a dimension name holding a digit (TV1)", "op": "declare", "args": [[["m2", []]]]}
+{"about": "declare malformed: a dimension name holding a direction mark, invisible (TV1)", "op": "declare", "args": [[["m‮", []]]]}
+{"about": "declare malformed: a zero factor (TV2)", "op": "declare", "args": [[["m", [["zero", "0"]]]]]}
+{"about": "declare malformed: a zero denominator (TV2)", "op": "declare", "args": [[["m", [["bad", "1/0"]]]]]}
+{"about": "declare malformed: a negative factor (TV2)", "op": "declare", "args": [[["m", [["neg", "-2"]]]]]}
+{"about": "declare malformed: a factor in exponent notation (TV2)", "op": "declare", "args": [[["m", [["sci", "1e3"]]]]]}
+{"about": "declare malformed: a power of ten that is not an integer (TV2)", "op": "declare", "args": [[["m", [["half", 1.5]]]]]}
+{"about": "declare malformed: a derived dimension not in normal form", "op": "declare", "args": [[["m", []], ["s", []], ["s^-1·m", [["kn", 0]]]]]}
+{"about": "declare malformed: a derived dimension over an undeclared base name", "op": "declare", "args": [[["m", []], ["m·s^-1", [["kn", 0]]]]]}
+{"about": "declare malformed: a definition that is not a record of dimensions", "op": "declare", "args": ["m"]}
+{"about": "declare malformed: a dimension whose symbols are not a record", "op": "declare", "args": [[["m", "km"]]]}

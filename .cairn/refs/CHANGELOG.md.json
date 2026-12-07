@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "d5bece4ba82c6a088cfe1b5439bee068313e47364c273794ed52a0ba911e6d46",
+      "hash": "62aed1e3d4be5ea79531583850ececb5449cdaac4961589dd9a7c29faf498baa",
       "target": "docs/decisions.md"
     },
     {
@@ -9,11 +9,11 @@
       "target": "docs/coverage-candidates.md"
     },
     {
-      "hash": "88401a6497f90baf34e5d502bd0cb637708e7533dd94b17b623bcc0556c0972f",
+      "hash": "b8d562f1aef34d7971b167595c7cec4b8da42bcbdc4c6d8c4c8b896dd94e8bbe",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "50c26d5b5023074ba251af9ec116b3b31d552d363db25ecf2f9c58bb42d09ddc",
+      "hash": "b28793b9ad238d2e5868dd8178752d29c6b030f9bc5c8258fefc1bdc98751502",
       "target": "schema/case.schema.json"
     },
     {

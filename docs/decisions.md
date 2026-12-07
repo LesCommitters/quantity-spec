@@ -604,4 +604,19 @@ any amount (I9), and so is a point converted, at `decimal-amounts`, to a scale w
 (`0 °F` in `°C`); its text is still written, depending on the value only. Points of two scales subtract and compare,
 and the order predicates take points.
 
+## D62. A vocabulary is declared, or its declaration is malformed
+
+A vocabulary is what a codec reads and writes with, so what a definition makes is specified (op `declare`, text.md
+§6), not left to each library. A definition lists dimensions in order (base names, `1`, derived dimensions in normal
+form over declared base names), each with its symbols, a power of ten or an exact positive factor. It is malformed when
+a name or a symbol holds a character a number's writing uses (digits and other numbers, signs, decimal and group marks,
+spaces, `×`, parentheses) or an invisible one (controls, formats, variation selectors): next to an amount it would read
+as part of it (TV1, decided here); when a symbol names two units or is a dimension's name; when a factor is not a
+positive decimal or fraction, or a power of ten not an integer; when a derived dimension is not in normal form or uses
+an undeclared name; or when it is not a list of dimensions with lists of symbols. Every implementation accepts powers of
+ten within D47's range, `|n| ≤ 9999` (TV2, decided here). A unit is written with the first symbol declared for it, a
+dimension's name only where no symbol is (TV4, decided here: `EUR` declaring `€` writes `€`); the micro sign and the
+Greek mu read alike, U+00B5 decomposing to U+03BC (UCD). The oracle classifies the characters of listed blocks, and
+the generator refuses a declaration seed holding any other.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

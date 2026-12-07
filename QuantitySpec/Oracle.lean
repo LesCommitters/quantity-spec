@@ -1427,10 +1427,44 @@ def canonicalText (d : Dim) (v : Rat) : String :=
   let amount := (decimalText v).getD s!"{v.num}/{v.den}"
   if d.isEmpty then amount else s!"{amount} {d.text}"
 
+/-! ## Characters of declarations (text.md TV1)
+
+The oracle classifies the characters of a closed set of blocks: Basic Latin and Latin-1, Greek, General Punctuation,
+superscripts and subscripts, currency and letterlike symbols, number forms, and the variation selectors. A
+declaration seed holding another character is refused by the generator: a case states nothing the oracle cannot
+classify (UCD 18.0 general categories, for these blocks). -/
+
+def inRange (c : Char) (lo hi : Nat) : Bool := lo ≤ c.val.toNat && c.val.toNat ≤ hi
+
+def classifiedChar (c : Char) : Bool :=
+  inRange c 0 0xFF || inRange c 0x370 0x3FF || inRange c 0x2000 0x218F || inRange c 0xFE00 0xFE0F || c.val == 0xFEFF
+
+/-- Invisible characters: controls (Cc), formats (Cf: soft hyphen, zero width and direction marks, the BOM), and
+variation selectors, which would let `m` followed by one look like `m` and read as another unit. -/
+def invisibleChar (c : Char) : Bool :=
+  c.val < 0x20 || inRange c 0x7F 0x9F || c.val == 0xAD || inRange c 0x200B 0x200F || inRange c 0x202A 0x202E ||
+    inRange c 0x2060 0x2064 || inRange c 0x2066 0x206F || c.val == 0xFEFF || inRange c 0xFE00 0xFE0F
+
+/-- Space separators (Zs) and line and paragraph separators. -/
+def spaceChar (c : Char) : Bool :=
+  c.isWhitespace || c.val == 0xA0 || inRange c 0x2000 0x200A || c.val == 0x2028 || c.val == 0x2029 ||
+    c.val == 0x202F || c.val == 0x205F
+
+/-- Digits (Nd) and other numbers (No): superscripts, subscripts, vulgar fractions. -/
+def digitChar (c : Char) : Bool :=
+  c.isDigit || c.val == 0xB2 || c.val == 0xB3 || c.val == 0xB9 || inRange c 0xBC 0xBE || c.val == 0x2070 ||
+    inRange c 0x2074 0x2079 || inRange c 0x2080 0x2089 || inRange c 0x2150 0x215F || c.val == 0x2189
+
+/-- A character of a number's writing or an invisible one (TV1): next to an amount, a symbol holding one would read as
+part of it (`5e3` for 5 of `e3`): digits, signs, decimal and group marks, spaces, the exponent's `×`, the negative's
+parentheses. -/
+def numberChar (c : Char) : Bool :=
+  digitChar c || spaceChar c || invisibleChar c || ".,'’+-−–×()".contains c
+
 /-- A base dimension's name: not empty, not the identity's text `1`, and holding no separator, grouping, superscript,
 space or control character, so that every normal form reads back to itself. -/
 def dimNameOk (n : String) : Bool :=
-  !n.isEmpty && n != "1" && n.toList.all fun c => !(c.isWhitespace || c.val < 32 || "·*/^()⁰¹²³⁴⁵⁶⁷⁸⁹⁻".contains c)
+  !n.isEmpty && n != "1" && n.toList.all fun c => !(c.isWhitespace || invisibleChar c || "·*/^()⁰¹²³⁴⁵⁶⁷⁸⁹⁻".contains c)
 
 /-- An exponent's writing: an integer in decimal digits (a leading zero is not significant), or a reduced fraction
 `p/q` with `q` at least 2. No sign but `-`, no decimal mark. -/
@@ -1468,6 +1502,92 @@ def hasFractionalExponent (t : String) : Bool :=
 def dimJson (d : Dim) : Json := Json.mkObj [("dimension", d.text)]
 
 def unitJson (u : Dim × Rat) : Json := Json.mkObj [("dimension", u.1.text), ("factor", ratText u.2)]
+
+/-! ## Declarations (text.md TV1, TV2, TV4, TV6): a vocabulary from its definition
+
+A definition lists dimensions in order, each with its symbols in order: a dimension is a base name (also its base
+unit's symbol), `1` (the dimensionless one), or a derived dimension in normal form over declared base names; a symbol
+maps to a power of ten (an integer) or an exact positive factor (`"1609.344"`, `"1/3"`). It is written as pairs, to keep
+the order of declaration. -/
+
+/-- The power of ten a declaration accepts at least (D47's range of exponents); past it a limit case. -/
+def declaredPowerBound : Nat := 9999
+
+/-- A declared factor: a positive decimal or fraction of digits. -/
+def declaredFactor (t : String) : Option Rat :=
+  let digits (u : String) : Bool := !u.isEmpty && u.all Char.isDigit
+  let r : Option Rat := match t.splitOn "/" with
+    | [p, q] => if digits p && digits q && q.toNat! > 0 then some ((p.toNat! : Rat) / (q.toNat! : Rat)) else none
+    | [d] => match d.splitOn "." with
+      | [i] => if digits i then some (i.toNat! : Rat) else none
+      | [i, f] => if digits i && digits f then some (((i ++ f).toNat! : Rat) / pow10 f.length) else none
+      | _ => none
+    | _ => none
+  r.bind fun v => if v > 0 then some v else none
+
+/-- A symbol or a base name: a dimension's valid name holding no character of numbers (TV1). -/
+def tokenOk (t : String) : Bool := dimNameOk t && !t.toList.any numberChar
+
+/-- The micro sign and the Greek small mu are one character to a reader: U+00B5 decomposes to U+03BC (UCD). -/
+def otherMu (t : String) : String :=
+  if t.contains 'µ' then t.map (fun c => if c == 'µ' then 'μ' else c) else t.map (fun c => if c == 'μ' then 'µ' else c)
+
+/-- The characters of a JSON value's texts. -/
+partial def jsonChars (j : Json) : List Char := match j with
+  | .str t => t.toList | .arr xs => xs.toList.flatMap jsonChars | _ => []
+
+/-- A vocabulary's units from its definition: each symbol read, as its unit's canonical text, and the symbol each unit
+is written with, the first declared for it, a dimension's name only where none is (TV4); `malformed` when a name, a
+symbol or a factor breaks TV1, TV2 or TV6, or a symbol names two units. -/
+def declare (defn : Json) : Except String Json := do
+  -- a definition of another shape (untyped code may pass one) is malformed
+  let some ds := defn.getArr?.toOption | return Json.str "malformed"
+  -- the seed's own characters: only those the oracle classifies
+  if let some c := (jsonChars defn).find? (!classifiedChar ·) then
+    throw s!"malformed seed: U+{(Nat.toDigits 16 c.val.toNat).asString} is outside the classified blocks"
+  let mut entries : List (String × List (String × Json)) := []
+  for d in ds do
+    let .arr #[.str name, .arr syms] := d | return Json.str "malformed"
+    let mut ss : List (String × Json) := []
+    for e in syms do
+      let .arr #[.str sym, v] := e | return Json.str "malformed"
+      if ss.any (·.1 == sym) then throw s!"malformed seed: {sym} twice in one dimension, which a record cannot hold"
+      ss := ss ++ [(sym, v)]
+    entries := entries ++ [(name, ss)]
+  let malformed : Except String Json := pure (Json.str "malformed")
+  let isDerived (n : String) : Bool := n.contains '·' || n.contains '^'
+  let bases := (entries.map (·.1)).filter fun n => n != "1" && !isDerived n
+  if bases.any (!tokenOk ·) then return ← malformed
+  let mut tokens : List (String × (Dim × Rat)) := []
+  for b in bases do tokens := tokens ++ [(b, ([(b, 1)], 1))]
+  let mut names : List (String × (Dim × Rat)) := []
+  for (name, syms) in entries do
+    let dim : Dim ← if name == "1" then pure [] else if isDerived name then
+        match readDim name with
+        | .ok d => if d.text != name || d.any (fun (b, _) => !bases.contains b) then return ← malformed else pure d
+        | .error _ => return ← malformed
+      else pure [(name, 1)]
+    for (sym, v) in syms do
+      if !tokenOk sym || tokens.any (·.1 == sym) then return ← malformed
+      let f : Rat ← match v with
+        | .str t => match declaredFactor t with | some f => pure f | none => return ← malformed
+        | _ => match v.getInt? with
+          | .ok n => if n.natAbs ≤ declaredPowerBound then pure (pow10 n) else
+              throw "malformed seed: a power of ten past the range every implementation accepts (a limit case)"
+          | .error _ => return ← malformed
+      tokens := tokens ++ [(sym, (dim, f))]
+      names := names ++ [(sym, (dim, f))]
+  for b in bases do names := names ++ [(b, ([(b, 1)], 1))]
+  -- each spelling of a micro sign reads; the declared one is written
+  for (t, u) in names do
+    let o := otherMu t
+    if o != t && !tokens.any (·.1 == o) then tokens := tokens ++ [(o, u)]
+  let text (u : Dim × Rat) : String := unitText u.1 u.2
+  let mut writes : List (String × Json) := []
+  for (t, u) in names do
+    if !writes.any (·.1 == text u) then writes := writes ++ [(text u, Json.str t)]
+  pure (Json.mkObj [("units", Json.mkObj (tokens.map fun (t, u) => (t, Json.str (text u)))),
+    ("writes", Json.mkObj writes)])
 
 /-- A unit operand: a unit's writing (`km/h`), or an expression: `unitOf` of a quantity (the unit that quantity
 defines: positive only), `unitPow` (`n`), `unitMultiply`, `unitDivide`. -/
@@ -1618,6 +1738,9 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
     | some "result" => pure (Json.mkObj [(if reason then "failure" else "success", o)])
     | _ => throw "malformed: a view is option or result"
   else if dimOps.contains ((str? c "op").getD "") then evaluateDim voc level c
+  else if str? c "op" == some "declare" then do
+    let some d := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)) | throw "malformed: declare takes a definition"
+    declare d
   else if roundingOps.contains ((str? c "op").getD "") && (match c.getObjVal? "scale" with
       | .ok (.num _) => (c.getObjValAs? Int "scale").isOk == false | _ => false) then do
     -- a rounding's scale is a count of decimals, an integer: another number is outside the domain, after the reasons that

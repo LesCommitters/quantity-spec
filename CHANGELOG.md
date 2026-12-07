@@ -9,6 +9,8 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- Declarations (D62): op `declare` states the vocabulary a definition makes (each symbol's unit, the symbol each unit
+  is written with) or that it is malformed (TV1, TV2, TV4 and TV6 of text.md, decided).
 - Points (D61): the temperature scales declare their lowest point, absolute zero, and a point below it is
   `out-of-domain` (D52 decided it; the suite held such points, I28); `pointText`, a point's canonical text; a point is
   written by its coordinate (`-40 °C` written as given was `233.15 °C`); the affine families cross scales, and the
@@ -351,4 +353,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content fc2de3f0f6a29307 -->
+<!-- reviewed at spec 0.8.0, content 57c845aad622deda -->

@@ -555,6 +555,7 @@
     },
     "outcome": {
       "anyOf": [
+        { "$ref": "#/$defs/vocabularyOutcome" },
         {
           "$ref": "#/$defs/value"
         },
@@ -713,6 +714,7 @@
     },
     "argument": {
       "anyOf": [
+        { "$ref": "#/$defs/definition" },
         {
           "type": "string",
           "description": "A writing: an amount and a unit (`1.5 km`, `1/3 m`, `20 °C`, `2024-01-31`)."
@@ -817,6 +819,32 @@
         }
       ]
     },
+    "definition": {
+      "type": "array",
+      "description": "declare: a vocabulary's definition, in the order of declaration: each dimension (a base name, `1`, or a derived dimension in normal form) with its symbols, each a power of ten (an integer) or an exact positive factor (`\"1609.344\"`, `\"1/3\"`). Pairs, not records, to keep that order (text.md TV4).",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+          { "type": "string" },
+          {
+            "description": "The symbols, each [symbol, value]; another shape is a malformed definition.",
+            "type": ["array", "string"]
+          }
+        ]
+      }
+    },
+    "vocabularyOutcome": {
+      "type": "object",
+      "required": ["units", "writes"],
+      "additionalProperties": false,
+      "description": "declare: the vocabulary a definition makes.",
+      "properties": {
+        "units": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each symbol read, as its unit's canonical text (unitText)." },
+        "writes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each unit's canonical text, with the symbol it is written with: the first declared for it (TV4)." }
+      }
+    },
     "args": {
       "type": "array",
       "items": {
@@ -833,6 +861,7 @@
         "compact",
         "canonical",
         "canonicalText",
+        "declare",
         "pointText",
         "compare",
         "convert",

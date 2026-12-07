@@ -9,7 +9,7 @@
       "target": "tools/check.sh"
     },
     {
-      "hash": "50c26d5b5023074ba251af9ec116b3b31d552d363db25ecf2f9c58bb42d09ddc",
+      "hash": "b28793b9ad238d2e5868dd8178752d29c6b030f9bc5c8258fefc1bdc98751502",
       "target": "schema/case.schema.json"
     },
     {
@@ -17,20 +17,20 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "daeb77394b96253eb6cb6d6aa8c234208b7d8002cdfc3fd134697d66cddedd57",
+      "hash": "06c0aa724af14e309f009e6c9e85c2252e1e82e68c19c16a40f05d94432ed689",
       "target": "suites.lock"
     },
     {
-      "hash": "88401a6497f90baf34e5d502bd0cb637708e7533dd94b17b623bcc0556c0972f",
+      "hash": "b8d562f1aef34d7971b167595c7cec4b8da42bcbdc4c6d8c4c8b896dd94e8bbe",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "88401a6497f90baf34e5d502bd0cb637708e7533dd94b17b623bcc0556c0972f",
+      "hash": "b8d562f1aef34d7971b167595c7cec4b8da42bcbdc4c6d8c4c8b896dd94e8bbe",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "b9f2fe3d9d1377c276c897e271be5afa2373a5bd3dcc747391769e7298f62217",
+      "hash": "fe9fed16b63172f0249d75b6e327a03718cdc6aff8c4c52bdf818f9c68701a8b",
       "target": "CHANGELOG.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "d5bece4ba82c6a088cfe1b5439bee068313e47364c273794ed52a0ba911e6d46",
+      "hash": "62aed1e3d4be5ea79531583850ececb5449cdaac4961589dd9a7c29faf498baa",
       "target": "docs/decisions.md"
     },
     {
@@ -82,11 +82,11 @@
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "5a17114ab48ad0b808873077813e7cb539734b3544ee078fd23cddb1427e5672",
+      "hash": "c6213951ce3dfe7d7d043aba603af16dfba0d171cfaef030c2554b993a4f836a",
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "b028d0dcc3717b8640b33dff05cd27e692abe90832af8a6e7ae0421031436a44",
+      "hash": "13e0b8a7816177f7122ce482b6039edff1803ed02254221e2a3296c113e2aa9d",
       "target": "QuantitySpec/Generate.lean"
     },
     {

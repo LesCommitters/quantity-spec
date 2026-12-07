@@ -225,18 +225,21 @@ units-golden cases record a refusal as `null`).
 
 **TV1. Symbols.** A symbol names one unit, never two; symbols and base names hold no space (Zs), no invisible
 character (general categories Cc and Cf, such as U+200B ZERO WIDTH SPACE or U+202E RIGHT-TO-LEFT OVERRIDE), and
-none of `·`, `*`, `/`, `^`, parentheses or superscripts; a symbol is never read as a number (`5`, `½`). Source for
-the invisible characters: UCD 18.0 general categories; the rest is a decision.
+none of `·`, `*`, `/`, `^`, parentheses or superscripts; a symbol holds no character a number's writing uses (digits
+and other numbers, signs, decimal and group marks, `×`, parentheses), so it never reads as part of an amount (`e3`,
+`½m`). Source for the invisible characters: UCD 18.0 general categories; the rest decided in D62. The micro sign and
+the Greek mu read alike (U+00B5 decomposes to U+03BC, UCD); the declared spelling is written.
 
 **TV2. Factors.** A factor is a positive exact number within 65,536 bits; a power of ten `10^n` with `|n| ≤ 16384`,
-checked before it is computed. **Decision**, to reconcile with the specification's range (D47).
+checked before it is computed. Every implementation accepts powers of ten within D47's range, `|n| ≤ 9999` (D62).
 
 **TV3. Merging.** Two vocabularies merge when no symbol names two units across them and every unit they share is
 written with one symbol; the merge is the same in either order, or refused. **Decision**.
 
-**TV4. Aliases.** When several symbols name one unit (`Hz` and `Bq`), the first declared is written. **Decision**.
+**TV4. Aliases.** When several symbols name one unit (`Hz` and `Bq`), the first declared is written; a dimension's
+name writes its base unit only where no symbol is declared for it (D62).
 
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 377213b961161051 -->
+<!-- reviewed at spec 0.8.0, content 63abb88a04a745d9 -->

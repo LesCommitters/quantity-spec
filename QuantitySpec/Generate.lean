@@ -419,6 +419,8 @@ def main (args : List String) : IO UInt32 := do
   -- the operations on quantities, then those on dimensions, units and outcomes (spec/seeds/dimensions.jsonl)
   let mut seeds ← readLines (spec / "seeds" / "operations.jsonl")
   seeds := seeds ++ (← readLines (spec / "seeds" / "dimensions.jsonl"))
+  -- vocabularies declared from their definitions (text.md TV1, TV2, TV4, TV6)
+  seeds := seeds ++ (← readLines (spec / "seeds" / "declarations.jsonl"))
   let families ← readJson (spec / "seeds" / "families.json")
   -- the components the profile selects: the specification's families, then those of each representation it names
   -- (spec/representations.json); a representation's seeds carry its name as a feature and go through every orbit
@@ -523,7 +525,7 @@ def main (args : List String) : IO UInt32 := do
     out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields ++ anchorField))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
-    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && !dimOps.contains op &&
+    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && !dimOps.contains op &&
       (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact") &&
       (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue
