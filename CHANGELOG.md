@@ -9,6 +9,9 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- Canonical text (D59, I10, I27), new operations: `unitText` (a unit's dimension and exact factor, `m·s^-1×5/18`) and
+  `canonicalText` (a quantity's value in the base unit, plain digits or `p/q`: `1 km` is `1000 m`), out of range past
+  a power of ten of 1,000,000 in the normal form.
 - Limit values stated (D58, I24): a limit case answered with a value must give the `limit`, in the normal form
   `q · 10^e` by equality, or by its probes (spec/probes.json) where it passes a thousand digits or is a rounding to
   `10^300` decimals; integers in a limit are decimal texts. Strict reading of fields (I25, the rule
@@ -342,4 +345,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content accd0804c3035034 -->
+<!-- reviewed at spec 0.8.0, content 332922007dac7355 -->

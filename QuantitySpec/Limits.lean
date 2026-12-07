@@ -193,7 +193,7 @@ def limitOutcome (voc : Voc) (c : Json) : Except String Json := do
   let primes ← primesOf c
   let farJson := farJson primes
   let farOps := ["pow", "sum", "subtract", "compare", "divide", "multiply", "sumAll", "convertRounded", "divideRounded",
-    "ratioRounded"]
+    "ratioRounded", "canonicalText"]
   if !farOps.contains op then return ← normalForm primes (← evaluateCase voc none c)
   let args ← (← c.getObjVal? "args").getArr?
   let xs ← args.toList.mapM (farArg voc)
@@ -214,6 +214,11 @@ def limitOutcome (voc : Voc) (c : Json) : Except String Json := do
     let some y := xs[1]? | throw "no second argument"
     if !same then return "refused"
     pure (Json.str (toString (← x.2.compare y.2)))
+  | "canonicalText" =>
+    -- the text of the value: required within the bound on its power of ten, out of range past it
+    let z := x.2.norm
+    if z.e.natAbs > textExponentBound then return "out-of-range"
+    pure (Json.mkObj [("text", canonicalText x.1 (z.q * pow10 z.e))])
   | "multiply" | "divide" =>
     let some y := xs[1]? | throw "no second argument"
     if op == "divide" && y.2.q == 0 then return "division-by-zero"

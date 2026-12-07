@@ -37,3 +37,7 @@
 {"about": "1 m / 3 m to 2000000 decimals, half-even", "op": "ratioRounded", "scale": 2000000, "mode": "half-even", "writings": [["1 m", "3 m"], ["1000 mm", "3 m"]]}
 {"about": "2 m times 1e30 and times 1e30 again", "op": "times", "factor": "1000000000000000000000000000000", "writings": [["1e9990 m"], ["1000e9987 m"]]}
 {"about": "1 km/h to the power 20000", "op": "pow", "n": 20000, "writings": [["1 km/h"], ["1000 m/h"]]}
+{"about": "1e2000 m in canonical text: two thousand zeros, in plain digits", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": 2000, "unit": "m"}], ["1000e1997 m"]]}
+{"about": "1e1000001 m in canonical text: past the bound on its power of ten", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": 1000001, "unit": "m"}], [{"digits": "10", "exponent": 1000000, "unit": "m"}]]}
+{"about": "1e-1000001 m in canonical text: past the bound on its power of ten", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": -1000001, "unit": "m"}]]}
+{"about": "1e-700000000000000 m in canonical text: far past the bound", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": -700000000000000, "unit": "m"}]]}

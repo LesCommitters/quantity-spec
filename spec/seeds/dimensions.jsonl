@@ -119,3 +119,39 @@
 {"about": "ratio of 1 m to 1 s", "op": "ratio", "args": ["1 m", "1 s"]}
 {"about": "sum of ['1 m', '1 m', '1 s']", "op": "sumAll", "args": ["1 m", "1 m", "1 s"]}
 {"about": "sum of ['1 s', '1 m', '1 m']", "op": "sumAll", "args": ["1 s", "1 m", "1 m"]}
+{"about": "the text of m: the base unit, no factor", "op": "unitText", "args": ["m"]}
+{"about": "the text of km: a power of ten", "op": "unitText", "args": ["km"]}
+{"about": "the text of mm: a negative power of ten", "op": "unitText", "args": ["mm"]}
+{"about": "the text of mi: a decimal factor", "op": "unitText", "args": ["mi"]}
+{"about": "the text of ft: a decimal factor below one", "op": "unitText", "args": ["ft"]}
+{"about": "the text of km/h: a factor with no decimal, p/q", "op": "unitText", "args": ["km/h"]}
+{"about": "the text of %: the dimension one with a power of ten", "op": "unitText", "args": ["%"]}
+{"about": "the text of ha: a squared dimension", "op": "unitText", "args": ["ha"]}
+{"about": "the text of L: a cubed dimension and a negative power", "op": "unitText", "args": ["L"]}
+{"about": "the text of kWh: a derived dimension, a decimal factor", "op": "unitText", "args": ["kWh"]}
+{"about": "the text of min: a whole factor", "op": "unitText", "args": ["min"]}
+{"about": "the text of km cubed: 10^9", "op": "unitText", "args": [{"op": "unitPow", "args": ["km"], "n": 3}]}
+{"about": "the text of m divided by ft: the dimension one, p/q", "op": "unitText", "args": [{"op": "unitDivide", "args": ["m", "ft"]}]}
+{"about": "the text of km times h: a whole factor in a product", "op": "unitText", "args": [{"op": "unitMultiply", "args": ["km", "h"]}]}
+{"about": "the text of the unit of 3 m: a whole factor", "op": "unitText", "args": [{"op": "unitOf", "args": ["3 m"]}]}
+{"about": "the text of the unit of 1/3 m: p/q below one", "op": "unitText", "args": [{"op": "unitOf", "args": ["1/3 m"]}]}
+{"about": "the text of the unit of 2e30 m: plain digits, no e+30", "op": "unitText", "args": [{"op": "unitOf", "args": ["2000000000000000000000000000000 m"]}]}
+{"about": "the text of the unit of 2e-30 m: plain digits, no e-30", "op": "unitText", "args": [{"op": "unitOf", "args": ["0.000000000000000000000000000002 m"]}]}
+{"about": "the text of the unit of 1e30 m: a power of ten past 15 digits", "op": "unitText", "args": [{"op": "unitOf", "args": ["1000000000000000000000000000000 m"]}]}
+{"about": "1 km in canonical text: the base unit's amount", "op": "canonicalText", "args": ["1 km"]}
+{"about": "1000 m in canonical text: alike", "op": "canonicalText", "args": ["1000 m"]}
+{"about": "1 mi in canonical text", "op": "canonicalText", "args": ["1 mi"]}
+{"about": "1 km/h in canonical text: no decimal, p/q", "op": "canonicalText", "args": ["1 km/h"]}
+{"about": "-1 km/h in canonical text: the sign on p", "op": "canonicalText", "args": ["-1 km/h"]}
+{"about": "3 m/h in canonical text", "op": "canonicalText", "args": ["3 m/h"]}
+{"about": "12.5 % in canonical text: the dimension one, written alone", "op": "canonicalText", "args": ["12.5 %"]}
+{"about": "1e20 m in canonical text: plain digits", "op": "canonicalText", "args": ["100000000000000000000 m"]}
+{"about": "1e-21 m in canonical text: plain digits", "op": "canonicalText", "args": ["0.000000000000000000001 m"]}
+{"about": "90 min in canonical text", "op": "canonicalText", "args": ["90 min"]}
+{"about": "-0.5 m in canonical text", "op": "canonicalText", "args": ["-0.5 m"]}
+{"about": "0 km in canonical text: zero", "op": "canonicalText", "args": ["0 km"]}
+{"about": "0.50 m in canonical text: no trailing zero", "op": "canonicalText", "args": ["0.50 m"]}
+{"about": "1/3 m in canonical text", "op": "canonicalText", "args": ["1/3 m"]}
+{"about": "1 kWh in canonical text: a derived dimension", "op": "canonicalText", "args": ["1 kWh"]}
+{"about": "2 m/m in canonical text: the dimension one", "op": "canonicalText", "args": ["2 m/m"]}
+{"about": "1e20 km/h in canonical text: no decimal, the power of ten folded into p", "op": "canonicalText", "args": ["100000000000000000000 km/h"]}

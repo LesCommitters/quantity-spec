@@ -1354,7 +1354,41 @@ when both parts are. -/
 /-- The operations on a dimension, a unit, or an outcome rather than on quantities. -/
 def dimOps : List String :=
   ["dimension", "exponent", "scale", "unitOf", "unitPow", "unitMultiply", "unitDivide", "unitEquals", "hasDimension",
-   "refine", "refineUnit", "view", "dimensionProduct"]
+   "refine", "refineUnit", "view", "dimensionProduct", "unitText", "canonicalText"]
+
+/-- `k` when `f = 10^k`. -/
+def powerOfTen? (f : Rat) : Option Int :=
+  let isPow (n : Nat) : Option Nat := Id.run do
+    let mut m := n
+    let mut k := 0
+    while m > 1 && m % 10 == 0 do
+      m := m / 10
+      k := k + 1
+    return if m == 1 then some k else none
+  if f.num == 1 then (isPow f.den).map fun k => -(k : Int)
+  else if f.den == 1 && f.num > 0 then (isPow f.num.toNat).map (fun k => (k : Int))
+  else none
+
+/-- The canonical text of a unit, a dimension and a positive factor (ISO 80000-1, 6.5): the dimension's normal form
+(`1` for the dimension one), then the factor: nothing when it is 1, `×10^k` for a power of ten, its decimal in plain
+digits when it has one (SI Brochure 5.4.4: no computer notation such as `e+20`), else `×p/q` in lowest terms. -/
+def unitText (d : Dim) (f : Rat) : String :=
+  d.text ++ (if f == 1 then "" else match powerOfTen? f with
+    | some k => s!"×10^{k}"
+    | none => match decimalText f with
+      | some t => s!"×{t}"
+      | none => s!"×{f.num}/{f.den}")
+
+/-- Past this power of ten in its normal form `q·10^e`, a value's canonical text is `out-of-range`: its plain digits
+would be too many to write in time polynomial in the case (D58). -/
+def textExponentBound : Nat := 1000000
+
+/-- The canonical text of a quantity's value, which depends on the value only: the amount in the base unit of its
+dimension, its decimal in plain digits or `p/q` in lowest terms (ℚ's normal form), then the dimension's normal form;
+a number of the dimension one is written alone (SI Brochure 5.4.7: the unit one is not written). -/
+def canonicalText (d : Dim) (v : Rat) : String :=
+  let amount := (decimalText v).getD s!"{v.num}/{v.den}"
+  if d.isEmpty then amount else s!"{amount} {d.text}"
 
 /-- A base dimension's name: not empty, not the identity's text `1`, and holding no separator, grouping, superscript,
 space or control character, so that every normal form reads back to itself. -/
@@ -1486,6 +1520,14 @@ def evaluateDim (voc : Voc) (level : Option String) (c : Json) : Except String J
       p := Dim.mul p d
     pure (dimJson p)
   | "unitOf" | "unitPow" | "unitMultiply" | "unitDivide" => pure (unitJson (← unitExpr voc level c))
+  | "unitText" =>
+    let [u] := args | throw "malformed: one unit"
+    let (d, f) ← unitExpr voc level u
+    pure (Json.mkObj [("text", unitText d f)])
+  | "canonicalText" =>
+    let [q] := args | throw "malformed: one quantity"
+    let (d, v) ← value voc level q
+    pure (Json.mkObj [("text", canonicalText d v)])
   | "unitEquals" =>
     let [u, v] := args | throw "malformed: two units"
     let x ← unitExpr voc level u

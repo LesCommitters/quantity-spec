@@ -567,4 +567,17 @@ catalogue is exactly what the oracle writes (both checked by the generator). Int
 texts, and every JSON number of a suite gives back its own writing when read as a binary64 and written shortest
 (checked on rationals), so a host reads each case as written.
 
+## D59. The canonical text of a unit and of a quantity's value
+
+A unit and a quantity have one text each, the specification's, so that two libraries print alike what they hold
+alike. `unitText` writes a unit, a dimension and a positive factor (ISO 80000-1, 6.5): the dimension's normal form
+(`1` for the dimension one), then the factor, nothing when it is 1, `×10^k` for a power of ten, its decimal in plain
+digits when it has one, else `×p/q` in lowest terms (`m×10^3`, `m×1609.344`, `m·s^-1×5/18`, `1×10^-2`).
+`canonicalText` writes a quantity's value, and depends on the value only (as every writing does, TW22): the amount in
+the base unit of its dimension, in plain digits (SI Brochure 5.4.4; no computer notation such as `1e+20`, I10) or as
+`p/q` in lowest terms when it has no finite decimal (ℚ's normal form: `1 km/h` is `5/18 m·s^-1`, I27), then the
+dimension; a number of the dimension one is written alone (5.4.7: the unit one is not written). A value whose normal
+form `q·10^e` has `|e|` past 1,000,000 has too many digits to write in time polynomial in the case (D58): its text is
+`out-of-range`.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
