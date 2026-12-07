@@ -1539,22 +1539,23 @@ partial def jsonChars (j : Json) : List Char := match j with
 /-- A vocabulary's units from its definition: each symbol read, as its unit's canonical text, and the symbol each unit
 is written with, the first declared for it, a dimension's name only where none is (TV4); `malformed` when a name, a
 symbol or a factor breaks TV1, TV2 or TV6, or a symbol names two units. -/
-def declare (defn : Json) : Except String Json := do
+def declared (defn : Json) :
+    Except String (Option (List (String × List (String × Json)) × List (String × (Dim × Rat)) × List (String × (Dim × Rat)))) := do
   -- a definition of another shape (untyped code may pass one) is malformed
-  let some ds := defn.getArr?.toOption | return Json.str "malformed"
+  let some ds := defn.getArr?.toOption | return none
   -- the seed's own characters: only those the oracle classifies
   if let some c := (jsonChars defn).find? (!classifiedChar ·) then
     throw s!"malformed seed: U+{(Nat.toDigits 16 c.val.toNat).asString} is outside the classified blocks"
   let mut entries : List (String × List (String × Json)) := []
   for d in ds do
-    let .arr #[.str name, .arr syms] := d | return Json.str "malformed"
+    let .arr #[.str name, .arr syms] := d | return none
     let mut ss : List (String × Json) := []
     for e in syms do
-      let .arr #[.str sym, v] := e | return Json.str "malformed"
+      let .arr #[.str sym, v] := e | return none
       if ss.any (·.1 == sym) then throw s!"malformed seed: {sym} twice in one dimension, which a record cannot hold"
       ss := ss ++ [(sym, v)]
     entries := entries ++ [(name, ss)]
-  let malformed : Except String Json := pure (Json.str "malformed")
+  let malformed : Except String (Option _) := pure none
   let isDerived (n : String) : Bool := n.contains '·' || n.contains '^'
   let bases := (entries.map (·.1)).filter fun n => n != "1" && !isDerived n
   if bases.any (!tokenOk ·) then return ← malformed
@@ -1582,12 +1583,48 @@ def declare (defn : Json) : Except String Json := do
   for (t, u) in names do
     let o := otherMu t
     if o != t && !tokens.any (·.1 == o) then tokens := tokens ++ [(o, u)]
-  let text (u : Dim × Rat) : String := unitText u.1 u.2
-  let mut writes : List (String × Json) := []
+  pure (some (entries, tokens, names))
+
+/-- Each unit's canonical text, with the symbol it is written with: the first of `names` naming it (TV4). -/
+def writesOf (names : List (String × (Dim × Rat))) : List (String × String) := Id.run do
+  let mut writes : List (String × String) := []
   for (t, u) in names do
-    if !writes.any (·.1 == text u) then writes := writes ++ [(text u, Json.str t)]
-  pure (Json.mkObj [("units", Json.mkObj (tokens.map fun (t, u) => (t, Json.str (text u)))),
-    ("writes", Json.mkObj writes)])
+    if !writes.any (·.1 == unitText u.1 u.2) then writes := writes ++ [(unitText u.1 u.2, t)]
+  writes
+
+def vocabularyJson (tokens names : List (String × (Dim × Rat))) : Json :=
+  Json.mkObj [("units", Json.mkObj (tokens.map fun (t, u) => (t, Json.str (unitText u.1 u.2)))),
+    ("writes", Json.mkObj ((writesOf names).map fun (u, t) => (u, Json.str t)))]
+
+def declare (defn : Json) : Except String Json := do
+  match ← declared defn with
+  | some (_, tokens, names) => pure (vocabularyJson tokens names)
+  | none => pure (Json.str "malformed")
+
+/-- Two vocabularies united (TV3): every symbol of both read, never resolving a conflict silently: `malformed` when a
+symbol names two units, when the two write one unit with different symbols, or when the union is no vocabulary (a
+symbol of one is a dimension's name in the other). The same in either order. -/
+def mergeDeclared (a b : Json) : Except String Json := do
+  let some (ea, ta, na) ← declared a | return Json.str "malformed"
+  let some (eb, tb, nb) ← declared b | return Json.str "malformed"
+  for (t, u) in tb do
+    if let some (_, v) := ta.find? (·.1 == t) then
+      if v != u then return Json.str "malformed"
+  let wa := writesOf na
+  for (u, t) in writesOf nb do
+    if let some (_, s) := wa.find? (·.1 == u) then
+      if s != t then return Json.str "malformed"
+  -- the union: the first's dimensions, then the second's; a dimension of both, its symbols then the other's new ones
+  let mut union : List (String × List (String × Json)) := ea
+  for (d, syms) in eb do
+    match union.find? (·.1 == d) with
+    | some (_, own) =>
+      let more := syms.filter fun (s, _) => !own.any (·.1 == s)
+      union := union.map fun (k, v) => if k == d then (k, v ++ more) else (k, v)
+    | none => union := union ++ [(d, syms)]
+  let unionJson := Json.arr (union.map fun (d, syms) =>
+    Json.arr #[Json.str d, Json.arr (syms.map fun (s, v) => Json.arr #[Json.str s, v]).toArray]).toArray
+  declare unionJson
 
 /-- A unit operand: a unit's writing (`km/h`), or an expression: `unitOf` of a quantity (the unit that quantity
 defines: positive only), `unitPow` (`n`), `unitMultiply`, `unitDivide`. -/
@@ -1741,6 +1778,9 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
   else if str? c "op" == some "declare" then do
     let some d := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)) | throw "malformed: declare takes a definition"
     declare d
+  else if str? c "op" == some "merge" then do
+    let .ok #[a, b] := (c.getObjValD "args").getArr? | throw "malformed: merge takes two definitions"
+    mergeDeclared a b
   else if roundingOps.contains ((str? c "op").getD "") && (match c.getObjVal? "scale" with
       | .ok (.num _) => (c.getObjValAs? Int "scale").isOk == false | _ => false) then do
     -- a rounding's scale is a count of decimals, an integer: another number is outside the domain, after the reasons that

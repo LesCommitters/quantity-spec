@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "13e0b8a7816177f7122ce482b6039edff1803ed02254221e2a3296c113e2aa9d",
+      "hash": "53148a9a79918b887a359705b015d3d7b4cb7a52817cdfc697a6748d0c3c47c2",
       "target": "../QuantitySpec/Generate.lean"
     }
   ]

@@ -234,7 +234,7 @@ the Greek mu read alike (U+00B5 decomposes to U+03BC, UCD); the declared spellin
 checked before it is computed. Every implementation accepts powers of ten within D47's range, `|n| ≤ 9999` (D62).
 
 **TV3. Merging.** Two vocabularies merge when no symbol names two units across them and every unit they share is
-written with one symbol; the merge is the same in either order, or refused. **Decision**.
+written with one symbol; the merge is the same in either order, or refused (D63, op `merge`).
 
 **TV4. Aliases.** When several symbols name one unit (`Hz` and `Bq`), the first declared is written; a dimension's
 name writes its base unit only where no symbol is declared for it (D62).
@@ -242,4 +242,4 @@ name writes its base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 63abb88a04a745d9 -->
+<!-- reviewed at spec 0.8.0, content fe0ad7c46696465a -->

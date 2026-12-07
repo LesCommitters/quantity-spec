@@ -226,6 +226,33 @@ def observersMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.r
       return some (suite.set! i (c.setObjVal! "expect" (toJson (-1 : Int))))
   none
 
+/-! ## merges-commute: two vocabularies merge alike in either order (text.md TV3) -/
+
+/-- Each `merge` of two definitions has its case in the other order, which expects the same. -/
+def mergesCommute (_ : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  let mut byArgs : Std.HashMap String Json := {}
+  for c in suite do
+    if str? c "op" == some "merge" then byArgs := byArgs.insert (c.getObjValD "args").compress (c.getObjValD "expect")
+  for c in suite do
+    if str? c "op" != some "merge" then continue
+    let .ok #[a, b] := (c.getObjValD "args").getArr?
+      | r := { r with violations := r.violations.push s!"{about c}: a merge without two arguments" }; continue
+    r := { r with support := r.support + 1 }
+    match byArgs.get? (Json.arr #[b, a]).compress with
+    | none => r := { r with violations := r.violations.push s!"{about c}: no case in the other order" }
+    | some e =>
+      if e != c.getObjValD "expect" then
+        r := { r with violations := r.violations.push s!"{about c}: the other order expects {e.compress}" }
+  r
+
+def mergesCommuteMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if str? c "op" == some "merge" && c.getObjValD "expect" != Json.str "malformed" then
+      return some (suite.set! i (c.setObjVal! "expect" (Json.str "malformed")))
+  none
+
 /-! ## profile-levels: what a profile declares is used, never parametric, and covers what its representations lack -/
 
 def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
@@ -381,7 +408,8 @@ def registry : List (String × Property) :=
    ("profile-levels", { check := profileLevels, mutateProfile := some profileLevelsProfile }),
    ("unsupported-first", { check := unsupportedFirst, mutateSuite := unsupportedFirstMutant }),
    ("affine", { check := affine, mutateSuite := affineMutant }),
-   ("observers", { check := observers, mutateSuite := observersMutant })]
+   ("observers", { check := observers, mutateSuite := observersMutant }),
+   ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

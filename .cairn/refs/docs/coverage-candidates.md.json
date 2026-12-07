@@ -21,15 +21,15 @@
       "target": "../spec/vocabulary/currencies.json"
     },
     {
-      "hash": "62aed1e3d4be5ea79531583850ececb5449cdaac4961589dd9a7c29faf498baa",
+      "hash": "235d64a49192e301699cacc634f1caeaea66da8cba0f2caf77d084a196ebc63e",
       "target": "decisions.md"
     },
     {
-      "hash": "b22a145343635a75223325185625199c886f7350d004737438c722a968cb4e3a",
+      "hash": "26e36a93892e5e7e703b42eea836f3ecd3eb7c1e46e8874328674f7b991d5e0c",
       "target": "text.md"
     },
     {
-      "hash": "0f5af55a2fb3db4b491608ebc75275cc3ac48732455c8668a8a6e5e19f25b7ed",
+      "hash": "0ae3f02ce396ebdb74ed44fdee6183d931b51b44d6a653dd81b18c447dfe5ffa",
       "target": "text-plan.md"
     }
   ]

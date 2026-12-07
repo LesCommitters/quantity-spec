@@ -829,7 +829,7 @@ def main (args : List String) : IO UInt32 := do
   for c in cases do
     if c.getObjValD "expect" == Json.str "malformed" then continue
     -- a declaration names its own symbols: they are its subject, not the vocabulary's
-    if str? c "op" == some "declare" then continue
+    if str? c "op" == some "declare" || str? c "op" == some "merge" then continue
     let inputs := (Spec.Properties.inputTexts (c.getObjValD "args") ++ (str? c "unit").toList).filter (!Spec.Properties.isDate ·)
     for sym in inputs.flatMap Spec.Properties.symbolsOf do
       let lead := sym.front

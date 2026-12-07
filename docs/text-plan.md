@@ -13,7 +13,7 @@ claim, and the two libraries that pass the cases share a design.
 | --- | --- | --- | --- |
 | 1 | Inventory: every rule the codecs, options and readings imply, each sourced, deviating, or a decision to make | done 2026-12-06 | the inventory below; sources read 2026-12-06 |
 | 2 | Normative description: [text.md](text.md) and a grammar, one section per rule, the rule identifiers below | in progress | text.md drafted 2026-12-06: the 55 rules, a reading grammar (W3C EBNF), sources quoted; cairn coverage ties text.md and this plan, and any oracle source `QuantitySpec/Text*.lean` to text.md (file granularity: a rule's own consistency is the oracle's tests, step 4) |
-| 3 | Decisions: each open decision below recorded in docs/decisions.md, each deviation kept or corrected | in progress | D62 (2026-12-07): TV1, TV2, TV4, with op `declare` and its cases; TV3 (merging) next |
+| 3 | Decisions: each open decision below recorded in docs/decisions.md, each deviation kept or corrected | in progress | D62 (2026-12-07): TV1, TV2, TV4, with op `declare`; D63: TV3, op `merge`; codec options next |
 | 4 | Oracle: a reader and a writer derived from the description (QuantitySpec), with properties: what it writes it reads back to the value; it reads or refuses by a named reason | to do | |
 | 5 | Anchors: texts and readings quoted from the sources (NIST SP 811 examples, CLDR patterns) | to do | |
 | 6 | Triage: the units-golden text cases against the oracle; each disagreement settled by the description and its sources | to do | |
@@ -143,4 +143,6 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 
 - 2026-12-07: step 3 begun with vocabularies (D62): op `declare`, 31 cases (8 vocabularies, 23 malformed), the TypeScript
   library agreeing with all; TV1, TV2 and TV4 decided.
-<!-- reviewed at spec 0.8.0, content c5625025469d62ea -->
+- 2026-12-07: TV3 decided (D63): op `merge`, 19 cases stated in both orders, the property `merges-commute`; the
+  TypeScript library agreeing with all.
+<!-- reviewed at spec 0.8.0, content c1140c7da51fdc10 -->

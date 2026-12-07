@@ -525,7 +525,7 @@ def main (args : List String) : IO UInt32 := do
     out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields ++ anchorField))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
-    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && !dimOps.contains op &&
+    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && op != "merge" && !dimOps.contains op &&
       (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact") &&
       (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue

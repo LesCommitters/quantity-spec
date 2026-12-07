@@ -29,3 +29,22 @@
 {"about": "declare malformed: a derived dimension over an undeclared base name", "op": "declare", "args": [[["m", []], ["m·s^-1", [["kn", 0]]]]]}
 {"about": "declare malformed: a definition that is not a record of dimensions", "op": "declare", "args": ["m"]}
 {"about": "declare malformed: a dimension whose symbols are not a record", "op": "declare", "args": [[["m", "km"]]]}
+{"about": "merge finance and physics: every symbol of both", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3]]]]]}
+{"about": "merge finance and physics: every symbol of both, the other way", "op": "merge", "args": [[["m", [["km", 3]]]], [["EUR", [["€", 0], ["k€", 3]]]]]}
+{"about": "merge a symbol both declare for one unit", "op": "merge", "args": [[["m", [["km", 3]]]], [["m", [["km", 3], ["mm", -3]]]]]}
+{"about": "merge a symbol both declare for one unit, the other way", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["m", [["km", 3]]]]]}
+{"about": "merge a vocabulary with itself: idempotent", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["EUR", [["€", 0], ["k€", 3]]]]]}
+{"about": "merge a vocabulary with the empty one: its identity", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], []]}
+{"about": "merge a vocabulary with the empty one: its identity, the other way", "op": "merge", "args": [[], [["EUR", [["€", 0], ["k€", 3]]]]]}
+{"about": "merge a derived dimension in one, its base names in both", "op": "merge", "args": [[["m", []], ["s", [["min", "60"]]]], [["m", []], ["s", []], ["m·s^-1", [["kn", "1852/3600"]]]]]}
+{"about": "merge a derived dimension in one, its base names in both, the other way", "op": "merge", "args": [[["m", []], ["s", []], ["m·s^-1", [["kn", "1852/3600"]]]], [["m", []], ["s", [["min", "60"]]]]]}
+{"about": "merge malformed: a symbol naming two units, k€ as 10^3 and 10^6 EUR", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["EUR", [["k€", 6]]]]]}
+{"about": "merge malformed: a symbol naming two units, k€ as 10^3 and 10^6 EUR, the other way", "op": "merge", "args": [[["EUR", [["k€", 6]]]], [["EUR", [["€", 0], ["k€", 3]]]]]}
+{"about": "merge malformed: a symbol of one is a dimension's name in the other", "op": "merge", "args": [[["m", [["x", 3]]]], [["x", []]]]}
+{"about": "merge malformed: a symbol of one is a dimension's name in the other, the other way", "op": "merge", "args": [[["x", []]], [["m", [["x", 3]]]]]}
+{"about": "merge malformed: one unit written with two symbols, min and minute", "op": "merge", "args": [[["s", [["min", "60"]]]], [["s", [["minute", "60"]]]]]}
+{"about": "merge malformed: one unit written with two symbols, min and minute, the other way", "op": "merge", "args": [[["s", [["minute", "60"]]]], [["s", [["min", "60"]]]]]}
+{"about": "merge malformed: a base unit written by its name in one, by a symbol in the other", "op": "merge", "args": [[["EUR", []]], [["EUR", [["€", 0], ["k€", 3]]]]]}
+{"about": "merge malformed: a base unit written by its name in one, by a symbol in the other, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["EUR", []]]]}
+{"about": "merge malformed: a malformed side", "op": "merge", "args": [[["m", [["km", 3]]]], [["m", [["e3", 3]]]]]}
+{"about": "merge malformed: a malformed side, the other way", "op": "merge", "args": [[["m", [["e3", 3]]]], [["m", [["km", 3]]]]]}

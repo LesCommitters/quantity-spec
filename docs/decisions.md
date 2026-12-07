@@ -619,4 +619,13 @@ dimension's name only where no symbol is (TV4, decided here: `EUR` declaring `â‚
 Greek mu read alike, U+00B5 decomposing to U+03BC (UCD). The oracle classifies the characters of listed blocks, and
 the generator refuses a declaration seed holding any other.
 
+## D63. Two vocabularies merge without resolving a conflict
+
+Vocabularies are made apart, a finance one and a physics one, and united (op `merge`, text.md TV3, decided here). The
+union reads every symbol of both and writes each unit as both do; it is malformed when a symbol names two units, when
+the two write one unit with different symbols (`min` and `minute`, or `EUR` and `â‚¬`), when a symbol of one is a
+dimension's name in the other, or when either is malformed. No conflict is resolved by an order, so the merge is the
+same in either order (the property `merges-commute`, its cases stated both ways), idempotent, and has the empty
+vocabulary as its identity. A codec's notation is merged in a later step with the codec options.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
