@@ -593,7 +593,7 @@ def main (args : List String) : IO UInt32 := do
     let about := (str? g "about").getD ""
     for (w, i) in (← ok "writings" ((g.getObjValD "writings").getArr?)).toList.zipIdx do
       let c := withFields (Json.mkObj [("about", if i == 0 then about else s!"{about}, written {i}"),
-        ("op", g.getObjValD "op"), ("args", w)]) ((["n", "unit", "scale", "mode", "text", "base", "dimension", "exponents"].filterMap fun k =>
+        ("op", g.getObjValD "op"), ("args", w)]) ((["n", "unit", "scale", "mode", "text", "base", "dimension", "exponents", "factor"].filterMap fun k =>
           if (g.getObjVal? k).isOk then some (k, g.getObjValD k) else none) ++
         (if i == 0 then [] else [("group", Json.str about)]))
       if !selected ctx c then continue

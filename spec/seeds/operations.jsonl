@@ -167,3 +167,402 @@
 {"about": "sum of ['1 m', '9007199254740991 km'], in every order", "op": "sumAll", "args": ["1 m", "9007199254740991 km"]}
 {"about": "sum of ['9007199254740991 m', '9007199254740991 m'], in every order", "op": "sumAll", "args": ["9007199254740991 m", "9007199254740991 m"]}
 {"about": "sum of ['1 m', '1 km', '9007199254740991 mm'], in every order", "op": "sumAll", "args": ["1 m", "1 km", "9007199254740991 mm"]}
+{"about": "sign of -3 m", "op": "sign", "args": ["-3 m"]}
+{"about": "sign of 0 m", "op": "sign", "args": ["0 m"]}
+{"about": "sign of 0.000 km", "op": "sign", "args": ["0.000 km"]}
+{"about": "sign of 5 km", "op": "sign", "args": ["5 km"]}
+{"about": "sign of -1e-900 m", "op": "sign", "args": ["-1e-900 m"]}
+{"about": "sign of 1e9999 m", "op": "sign", "args": ["1e9999 m"]}
+{"about": "sign of -1/3 m", "op": "sign", "args": ["-1/3 m"]}
+{"about": "sign of 1/3 m", "op": "sign", "args": ["1/3 m"]}
+{"about": "0 m is zero", "op": "isZero", "args": ["0 m"]}
+{"about": "0.000 km is zero", "op": "isZero", "args": ["0.000 km"]}
+{"about": "1e-900 m is zero", "op": "isZero", "args": ["1e-900 m"]}
+{"about": "-1/3 m is zero", "op": "isZero", "args": ["-1/3 m"]}
+{"about": "5 km is positive", "op": "isPositive", "args": ["5 km"]}
+{"about": "5 km is negative", "op": "isNegative", "args": ["5 km"]}
+{"about": "-5 km is positive", "op": "isPositive", "args": ["-5 km"]}
+{"about": "-5 km is negative", "op": "isNegative", "args": ["-5 km"]}
+{"about": "0 m is positive", "op": "isPositive", "args": ["0 m"]}
+{"about": "0 m is negative", "op": "isNegative", "args": ["0 m"]}
+{"about": "1e-900 m is positive", "op": "isPositive", "args": ["1e-900 m"]}
+{"about": "1e-900 m is negative", "op": "isNegative", "args": ["1e-900 m"]}
+{"about": "absolute value of -3 m", "op": "abs", "args": ["-3 m"]}
+{"about": "absolute value of 3 m", "op": "abs", "args": ["3 m"]}
+{"about": "absolute value of 0 m", "op": "abs", "args": ["0 m"]}
+{"about": "absolute value of -0.5 km", "op": "abs", "args": ["-0.5 km"]}
+{"about": "absolute value of -1e-900 m", "op": "abs", "args": ["-1e-900 m"]}
+{"about": "absolute value of -1/3 m", "op": "abs", "args": ["-1/3 m"]}
+{"about": "1 km < 999 m", "op": "isLessThan", "args": ["1 km", "999 m"]}
+{"about": "999 m < 1 km", "op": "isLessThan", "args": ["999 m", "1 km"]}
+{"about": "1 km < 1000 m", "op": "isLessThan", "args": ["1 km", "1000 m"]}
+{"about": "-1 m < 1 m", "op": "isLessThan", "args": ["-1 m", "1 m"]}
+{"about": "0 m < -0.000 km", "op": "isLessThan", "args": ["0 m", "-0.000 km"]}
+{"about": "1 m < 1 s", "op": "isLessThan", "args": ["1 m", "1 s"]}
+{"about": "1/3 m < 0.333333 m", "op": "isLessThan", "args": ["1/3 m", "0.333333 m"]}
+{"about": "1 km <= 999 m", "op": "isLessThanOrEqualTo", "args": ["1 km", "999 m"]}
+{"about": "999 m <= 1 km", "op": "isLessThanOrEqualTo", "args": ["999 m", "1 km"]}
+{"about": "1 km <= 1000 m", "op": "isLessThanOrEqualTo", "args": ["1 km", "1000 m"]}
+{"about": "-1 m <= 1 m", "op": "isLessThanOrEqualTo", "args": ["-1 m", "1 m"]}
+{"about": "0 m <= -0.000 km", "op": "isLessThanOrEqualTo", "args": ["0 m", "-0.000 km"]}
+{"about": "1 m <= 1 s", "op": "isLessThanOrEqualTo", "args": ["1 m", "1 s"]}
+{"about": "1/3 m <= 0.333333 m", "op": "isLessThanOrEqualTo", "args": ["1/3 m", "0.333333 m"]}
+{"about": "1 km > 999 m", "op": "isGreaterThan", "args": ["1 km", "999 m"]}
+{"about": "999 m > 1 km", "op": "isGreaterThan", "args": ["999 m", "1 km"]}
+{"about": "1 km > 1000 m", "op": "isGreaterThan", "args": ["1 km", "1000 m"]}
+{"about": "-1 m > 1 m", "op": "isGreaterThan", "args": ["-1 m", "1 m"]}
+{"about": "0 m > -0.000 km", "op": "isGreaterThan", "args": ["0 m", "-0.000 km"]}
+{"about": "1 m > 1 s", "op": "isGreaterThan", "args": ["1 m", "1 s"]}
+{"about": "1/3 m > 0.333333 m", "op": "isGreaterThan", "args": ["1/3 m", "0.333333 m"]}
+{"about": "1 km >= 999 m", "op": "isGreaterThanOrEqualTo", "args": ["1 km", "999 m"]}
+{"about": "999 m >= 1 km", "op": "isGreaterThanOrEqualTo", "args": ["999 m", "1 km"]}
+{"about": "1 km >= 1000 m", "op": "isGreaterThanOrEqualTo", "args": ["1 km", "1000 m"]}
+{"about": "-1 m >= 1 m", "op": "isGreaterThanOrEqualTo", "args": ["-1 m", "1 m"]}
+{"about": "0 m >= -0.000 km", "op": "isGreaterThanOrEqualTo", "args": ["0 m", "-0.000 km"]}
+{"about": "1 m >= 1 s", "op": "isGreaterThanOrEqualTo", "args": ["1 m", "1 s"]}
+{"about": "1/3 m >= 0.333333 m", "op": "isGreaterThanOrEqualTo", "args": ["1/3 m", "0.333333 m"]}
+{"about": "2 m times 3", "op": "times", "args": ["2 m"], "factor": "3"}
+{"about": "2 m times 100000000000000000000", "op": "times", "args": ["2 m"], "factor": "100000000000000000000"}
+{"about": "2 m times 1.5", "op": "times", "args": ["2 m"], "factor": "1.5"}
+{"about": "2 m times 9007199254740993", "op": "times", "args": ["2 m"], "factor": "9007199254740993"}
+{"about": "1 km times -2", "op": "times", "args": ["1 km"], "factor": "-2"}
+{"about": "1/3 m times 3", "op": "times", "args": ["1/3 m"], "factor": "3"}
+{"about": "2 m times 0", "op": "times", "args": ["2 m"], "factor": "0"}
+{"about": "1 mi times 0.5", "op": "times", "args": ["1 mi"], "factor": "0.5"}
+{"about": "2 m times NaN", "op": "times", "args": ["2 m"], "factor": "NaN"}
+{"about": "2 m times Infinity", "op": "times", "args": ["2 m"], "factor": "Infinity"}
+{"about": "2 m times -Infinity", "op": "times", "args": ["2 m"], "factor": "-Infinity"}
+{"about": "0 m times 1.5", "op": "times", "args": ["0 m"], "factor": "1.5"}
+{"about": "2 m times the number 3", "op": "times", "args": ["2 m"], "factor": 3}
+{"about": "2 m times the number 1.5", "op": "times", "args": ["2 m"], "factor": 1.5}
+{"about": "3 m times the number 0.1", "op": "times", "args": ["3 m"], "factor": 0.1}
+{"about": "2 m times the number 9007199254740992", "op": "times", "args": ["2 m"], "factor": 9007199254740992}
+{"about": "1 km times the number -2", "op": "times", "args": ["1 km"], "factor": -2}
+{"about": "2 m times the number 0", "op": "times", "args": ["2 m"], "factor": 0}
+{"about": "1/3 m times the number 3", "op": "times", "args": ["1/3 m"], "factor": 3}
+{"about": "1 m / 3 m to 2 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "3 m"], "scale": 2, "mode": "half-even"}
+{"about": "1 km / 3 m to 0 decimals, half-even", "op": "ratioRounded", "args": ["1 km", "3 m"], "scale": 0, "mode": "half-even"}
+{"about": "2 m / 3 m to 2 decimals, floor", "op": "ratioRounded", "args": ["2 m", "3 m"], "scale": 2, "mode": "floor"}
+{"about": "2 m / 3 m to 2 decimals, ceil", "op": "ratioRounded", "args": ["2 m", "3 m"], "scale": 2, "mode": "ceil"}
+{"about": "-1 m / 3 m to 2 decimals, half-even", "op": "ratioRounded", "args": ["-1 m", "3 m"], "scale": 2, "mode": "half-even"}
+{"about": "1 m / 2 m to 0 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "2 m"], "scale": 0, "mode": "half-even"}
+{"about": "1 m / 2 m to 0 decimals, half-from-zero", "op": "ratioRounded", "args": ["1 m", "2 m"], "scale": 0, "mode": "half-from-zero"}
+{"about": "1 m / 3 m to 5 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "3 m"], "scale": 5, "mode": "half-even"}
+{"about": "-1 m / -3 m to 2 decimals, to-zero", "op": "ratioRounded", "args": ["-1 m", "-3 m"], "scale": 2, "mode": "to-zero"}
+{"about": "1 m / 0 m to 2 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "0 m"], "scale": 2, "mode": "half-even"}
+{"about": "1 m / 3 s to 2 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "3 s"], "scale": 2, "mode": "half-even"}
+{"about": "1 m / 3 m to 1.5 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "3 m"], "scale": 1.5, "mode": "half-even"}
+{"about": "1 m in ft to 1.5 decimals, half-even", "op": "convertRounded", "args": ["1 m"], "unit": "ft", "scale": 1.5, "mode": "half-even"}
+{"about": "1 m ÷ 3 m to 1.5 decimals of one, half-even", "op": "divideRounded", "args": ["1 m", "3 m"], "unit": "", "scale": 1.5, "mode": "half-even"}
+{"about": "1 m ÷ 3 m to 1.5 decimals, half-even, no unit asked", "op": "divideRounded", "args": ["1 m", "3 m"], "scale": 1.5, "mode": "half-even"}
+{"about": "1 m / 3 s to 1.5 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "3 s"], "scale": 1.5, "mode": "half-even"}
+{"about": "1 m / 0 m to 1.5 decimals, half-even", "op": "ratioRounded", "args": ["1 m", "0 m"], "scale": 1.5, "mode": "half-even"}
+{"about": "1 m in s to 1.5 decimals, half-even", "op": "convertRounded", "args": ["1 m"], "unit": "s", "scale": 1.5, "mode": "half-even"}
+{"about": "remainder of 7 m by 2 m", "op": "remainder", "args": ["7 m", "2 m"]}
+{"about": "remainder of 7 m by 2 m, truncated", "op": "remainder", "args": ["7 m", "2 m"], "convention": "truncated"}
+{"about": "remainder of 7 m by 2 m, floored", "op": "remainder", "args": ["7 m", "2 m"], "convention": "floored"}
+{"about": "remainder of 7 m by 2 m, euclidean", "op": "remainder", "args": ["7 m", "2 m"], "convention": "euclidean"}
+{"about": "remainder of -7 m by 2 m", "op": "remainder", "args": ["-7 m", "2 m"]}
+{"about": "remainder of -7 m by 2 m, truncated", "op": "remainder", "args": ["-7 m", "2 m"], "convention": "truncated"}
+{"about": "remainder of -7 m by 2 m, floored", "op": "remainder", "args": ["-7 m", "2 m"], "convention": "floored"}
+{"about": "remainder of -7 m by 2 m, euclidean", "op": "remainder", "args": ["-7 m", "2 m"], "convention": "euclidean"}
+{"about": "remainder of 7 m by -2 m", "op": "remainder", "args": ["7 m", "-2 m"]}
+{"about": "remainder of 7 m by -2 m, truncated", "op": "remainder", "args": ["7 m", "-2 m"], "convention": "truncated"}
+{"about": "remainder of 7 m by -2 m, floored", "op": "remainder", "args": ["7 m", "-2 m"], "convention": "floored"}
+{"about": "remainder of 7 m by -2 m, euclidean", "op": "remainder", "args": ["7 m", "-2 m"], "convention": "euclidean"}
+{"about": "remainder of -7 m by -2 m", "op": "remainder", "args": ["-7 m", "-2 m"]}
+{"about": "remainder of -7 m by -2 m, truncated", "op": "remainder", "args": ["-7 m", "-2 m"], "convention": "truncated"}
+{"about": "remainder of -7 m by -2 m, floored", "op": "remainder", "args": ["-7 m", "-2 m"], "convention": "floored"}
+{"about": "remainder of -7 m by -2 m, euclidean", "op": "remainder", "args": ["-7 m", "-2 m"], "convention": "euclidean"}
+{"about": "remainder of 17.5 kg by 4 kg", "op": "remainder", "args": ["17.5 kg", "4 kg"]}
+{"about": "remainder of 17.5 kg by 4 kg, truncated", "op": "remainder", "args": ["17.5 kg", "4 kg"], "convention": "truncated"}
+{"about": "remainder of 17.5 kg by 4 kg, floored", "op": "remainder", "args": ["17.5 kg", "4 kg"], "convention": "floored"}
+{"about": "remainder of 17.5 kg by 4 kg, euclidean", "op": "remainder", "args": ["17.5 kg", "4 kg"], "convention": "euclidean"}
+{"about": "remainder of 1 km by 300 m", "op": "remainder", "args": ["1 km", "300 m"]}
+{"about": "remainder of 1 km by 300 m, truncated", "op": "remainder", "args": ["1 km", "300 m"], "convention": "truncated"}
+{"about": "remainder of 1 km by 300 m, floored", "op": "remainder", "args": ["1 km", "300 m"], "convention": "floored"}
+{"about": "remainder of 1 km by 300 m, euclidean", "op": "remainder", "args": ["1 km", "300 m"], "convention": "euclidean"}
+{"about": "remainder of 1 m by 3 m", "op": "remainder", "args": ["1 m", "3 m"]}
+{"about": "remainder of 1 m by 3 m, truncated", "op": "remainder", "args": ["1 m", "3 m"], "convention": "truncated"}
+{"about": "remainder of 1 m by 3 m, floored", "op": "remainder", "args": ["1 m", "3 m"], "convention": "floored"}
+{"about": "remainder of 1 m by 3 m, euclidean", "op": "remainder", "args": ["1 m", "3 m"], "convention": "euclidean"}
+{"about": "remainder of 0 m by 2 m", "op": "remainder", "args": ["0 m", "2 m"]}
+{"about": "remainder of 0 m by 2 m, truncated", "op": "remainder", "args": ["0 m", "2 m"], "convention": "truncated"}
+{"about": "remainder of 0 m by 2 m, floored", "op": "remainder", "args": ["0 m", "2 m"], "convention": "floored"}
+{"about": "remainder of 0 m by 2 m, euclidean", "op": "remainder", "args": ["0 m", "2 m"], "convention": "euclidean"}
+{"about": "remainder of 6 m by 2 m", "op": "remainder", "args": ["6 m", "2 m"]}
+{"about": "remainder of 6 m by 2 m, truncated", "op": "remainder", "args": ["6 m", "2 m"], "convention": "truncated"}
+{"about": "remainder of 6 m by 2 m, floored", "op": "remainder", "args": ["6 m", "2 m"], "convention": "floored"}
+{"about": "remainder of 6 m by 2 m, euclidean", "op": "remainder", "args": ["6 m", "2 m"], "convention": "euclidean"}
+{"about": "remainder of -6 m by 2 m", "op": "remainder", "args": ["-6 m", "2 m"]}
+{"about": "remainder of -6 m by 2 m, truncated", "op": "remainder", "args": ["-6 m", "2 m"], "convention": "truncated"}
+{"about": "remainder of -6 m by 2 m, floored", "op": "remainder", "args": ["-6 m", "2 m"], "convention": "floored"}
+{"about": "remainder of -6 m by 2 m, euclidean", "op": "remainder", "args": ["-6 m", "2 m"], "convention": "euclidean"}
+{"about": "remainder of 7.5 m by -2 m", "op": "remainder", "args": ["7.5 m", "-2 m"]}
+{"about": "remainder of 7.5 m by -2 m, truncated", "op": "remainder", "args": ["7.5 m", "-2 m"], "convention": "truncated"}
+{"about": "remainder of 7.5 m by -2 m, floored", "op": "remainder", "args": ["7.5 m", "-2 m"], "convention": "floored"}
+{"about": "remainder of 7.5 m by -2 m, euclidean", "op": "remainder", "args": ["7.5 m", "-2 m"], "convention": "euclidean"}
+{"about": "remainder of 1/3 m by 1/7 m", "op": "remainder", "args": ["1/3 m", "1/7 m"]}
+{"about": "remainder of 1/3 m by 1/7 m, truncated", "op": "remainder", "args": ["1/3 m", "1/7 m"], "convention": "truncated"}
+{"about": "remainder of 1/3 m by 1/7 m, floored", "op": "remainder", "args": ["1/3 m", "1/7 m"], "convention": "floored"}
+{"about": "remainder of 1/3 m by 1/7 m, euclidean", "op": "remainder", "args": ["1/3 m", "1/7 m"], "convention": "euclidean"}
+{"about": "remainder of 1 m by 0 m", "op": "remainder", "args": ["1 m", "0 m"]}
+{"about": "remainder of 1 m by 0 m, truncated", "op": "remainder", "args": ["1 m", "0 m"], "convention": "truncated"}
+{"about": "remainder of 1 m by 0 m, floored", "op": "remainder", "args": ["1 m", "0 m"], "convention": "floored"}
+{"about": "remainder of 1 m by 0 m, euclidean", "op": "remainder", "args": ["1 m", "0 m"], "convention": "euclidean"}
+{"about": "remainder of 1 m by 3 s", "op": "remainder", "args": ["1 m", "3 s"]}
+{"about": "remainder of 1 m by 0 s", "op": "remainder", "args": ["1 m", "0 s"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 7 m by 2 m", "op": "divideAndRemainder", "args": ["7 m", "2 m"]}
+{"about": "divideAndRemainder of 7 m by 2 m, truncated", "op": "divideAndRemainder", "args": ["7 m", "2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 7 m by 2 m, floored", "op": "divideAndRemainder", "args": ["7 m", "2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 7 m by 2 m, euclidean", "op": "divideAndRemainder", "args": ["7 m", "2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of -7 m by 2 m", "op": "divideAndRemainder", "args": ["-7 m", "2 m"]}
+{"about": "divideAndRemainder of -7 m by 2 m, truncated", "op": "divideAndRemainder", "args": ["-7 m", "2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of -7 m by 2 m, floored", "op": "divideAndRemainder", "args": ["-7 m", "2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of -7 m by 2 m, euclidean", "op": "divideAndRemainder", "args": ["-7 m", "2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 7 m by -2 m", "op": "divideAndRemainder", "args": ["7 m", "-2 m"]}
+{"about": "divideAndRemainder of 7 m by -2 m, truncated", "op": "divideAndRemainder", "args": ["7 m", "-2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 7 m by -2 m, floored", "op": "divideAndRemainder", "args": ["7 m", "-2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 7 m by -2 m, euclidean", "op": "divideAndRemainder", "args": ["7 m", "-2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of -7 m by -2 m", "op": "divideAndRemainder", "args": ["-7 m", "-2 m"]}
+{"about": "divideAndRemainder of -7 m by -2 m, truncated", "op": "divideAndRemainder", "args": ["-7 m", "-2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of -7 m by -2 m, floored", "op": "divideAndRemainder", "args": ["-7 m", "-2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of -7 m by -2 m, euclidean", "op": "divideAndRemainder", "args": ["-7 m", "-2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 17.5 kg by 4 kg", "op": "divideAndRemainder", "args": ["17.5 kg", "4 kg"]}
+{"about": "divideAndRemainder of 17.5 kg by 4 kg, truncated", "op": "divideAndRemainder", "args": ["17.5 kg", "4 kg"], "convention": "truncated"}
+{"about": "divideAndRemainder of 17.5 kg by 4 kg, floored", "op": "divideAndRemainder", "args": ["17.5 kg", "4 kg"], "convention": "floored"}
+{"about": "divideAndRemainder of 17.5 kg by 4 kg, euclidean", "op": "divideAndRemainder", "args": ["17.5 kg", "4 kg"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 1 km by 300 m", "op": "divideAndRemainder", "args": ["1 km", "300 m"]}
+{"about": "divideAndRemainder of 1 km by 300 m, truncated", "op": "divideAndRemainder", "args": ["1 km", "300 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 1 km by 300 m, floored", "op": "divideAndRemainder", "args": ["1 km", "300 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 1 km by 300 m, euclidean", "op": "divideAndRemainder", "args": ["1 km", "300 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 1 m by 3 m", "op": "divideAndRemainder", "args": ["1 m", "3 m"]}
+{"about": "divideAndRemainder of 1 m by 3 m, truncated", "op": "divideAndRemainder", "args": ["1 m", "3 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 1 m by 3 m, floored", "op": "divideAndRemainder", "args": ["1 m", "3 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 1 m by 3 m, euclidean", "op": "divideAndRemainder", "args": ["1 m", "3 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 0 m by 2 m", "op": "divideAndRemainder", "args": ["0 m", "2 m"]}
+{"about": "divideAndRemainder of 0 m by 2 m, truncated", "op": "divideAndRemainder", "args": ["0 m", "2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 0 m by 2 m, floored", "op": "divideAndRemainder", "args": ["0 m", "2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 0 m by 2 m, euclidean", "op": "divideAndRemainder", "args": ["0 m", "2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 6 m by 2 m", "op": "divideAndRemainder", "args": ["6 m", "2 m"]}
+{"about": "divideAndRemainder of 6 m by 2 m, truncated", "op": "divideAndRemainder", "args": ["6 m", "2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 6 m by 2 m, floored", "op": "divideAndRemainder", "args": ["6 m", "2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 6 m by 2 m, euclidean", "op": "divideAndRemainder", "args": ["6 m", "2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of -6 m by 2 m", "op": "divideAndRemainder", "args": ["-6 m", "2 m"]}
+{"about": "divideAndRemainder of -6 m by 2 m, truncated", "op": "divideAndRemainder", "args": ["-6 m", "2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of -6 m by 2 m, floored", "op": "divideAndRemainder", "args": ["-6 m", "2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of -6 m by 2 m, euclidean", "op": "divideAndRemainder", "args": ["-6 m", "2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 7.5 m by -2 m", "op": "divideAndRemainder", "args": ["7.5 m", "-2 m"]}
+{"about": "divideAndRemainder of 7.5 m by -2 m, truncated", "op": "divideAndRemainder", "args": ["7.5 m", "-2 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 7.5 m by -2 m, floored", "op": "divideAndRemainder", "args": ["7.5 m", "-2 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 7.5 m by -2 m, euclidean", "op": "divideAndRemainder", "args": ["7.5 m", "-2 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 1/3 m by 1/7 m", "op": "divideAndRemainder", "args": ["1/3 m", "1/7 m"]}
+{"about": "divideAndRemainder of 1/3 m by 1/7 m, truncated", "op": "divideAndRemainder", "args": ["1/3 m", "1/7 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 1/3 m by 1/7 m, floored", "op": "divideAndRemainder", "args": ["1/3 m", "1/7 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 1/3 m by 1/7 m, euclidean", "op": "divideAndRemainder", "args": ["1/3 m", "1/7 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 1 m by 0 m", "op": "divideAndRemainder", "args": ["1 m", "0 m"]}
+{"about": "divideAndRemainder of 1 m by 0 m, truncated", "op": "divideAndRemainder", "args": ["1 m", "0 m"], "convention": "truncated"}
+{"about": "divideAndRemainder of 1 m by 0 m, floored", "op": "divideAndRemainder", "args": ["1 m", "0 m"], "convention": "floored"}
+{"about": "divideAndRemainder of 1 m by 0 m, euclidean", "op": "divideAndRemainder", "args": ["1 m", "0 m"], "convention": "euclidean"}
+{"about": "divideAndRemainder of 1 m by 3 s", "op": "divideAndRemainder", "args": ["1 m", "3 s"]}
+{"about": "divideAndRemainder of 1 m by 0 s", "op": "divideAndRemainder", "args": ["1 m", "0 s"], "convention": "euclidean"}
+{"about": "5400 s decomposed in h, min, s", "op": "decompose", "args": ["5400 s"], "units": ["h", "min", "s"]}
+{"about": "5430 s decomposed in h, min, s", "op": "decompose", "args": ["5430 s"], "units": ["h", "min", "s"]}
+{"about": "-5400 s decomposed in h, min, s", "op": "decompose", "args": ["-5400 s"], "units": ["h", "min", "s"]}
+{"about": "-5430 s decomposed in h, min, s", "op": "decompose", "args": ["-5430 s"], "units": ["h", "min", "s"]}
+{"about": "3661.5 s decomposed in h, min, s", "op": "decompose", "args": ["3661.5 s"], "units": ["h", "min", "s"]}
+{"about": "0 s decomposed in h, min, s", "op": "decompose", "args": ["0 s"], "units": ["h", "min", "s"]}
+{"about": "1 h decomposed in h, min", "op": "decompose", "args": ["1 h"], "units": ["h", "min"]}
+{"about": "1 h decomposed in min", "op": "decompose", "args": ["1 h"], "units": ["min"]}
+{"about": "1 h decomposed in h", "op": "decompose", "args": ["1 h"], "units": ["h"]}
+{"about": "70 in decomposed in ft, in", "op": "decompose", "args": ["70 in"], "units": ["ft", "in"]}
+{"about": "1 m decomposed in km, m", "op": "decompose", "args": ["1 m"], "units": ["km", "m"]}
+{"about": "1 h decomposed in min, h", "op": "decompose", "args": ["1 h"], "units": ["min", "h"]}
+{"about": "1 h decomposed in h, h", "op": "decompose", "args": ["1 h"], "units": ["h", "h"]}
+{"about": "1 h decomposed in h, min, min", "op": "decompose", "args": ["1 h"], "units": ["h", "min", "min"]}
+{"about": "1 h decomposed in h, m", "op": "decompose", "args": ["1 h"], "units": ["h", "m"]}
+{"about": "1 h decomposed in min, h, m", "op": "decompose", "args": ["1 h"], "units": ["min", "h", "m"]}
+{"about": "1 h decomposed in m", "op": "decompose", "args": ["1 h"], "units": ["m"]}
+{"about": "1 m decomposed in mi, ft", "op": "decompose", "args": ["1 m"], "units": ["mi", "ft"]}
+{"about": "1 m decomposed in yd", "op": "decompose", "args": ["1 m"], "units": ["yd"]}
+{"about": "1 km decomposed in km", "op": "decompose", "args": ["1 km"], "units": ["km"]}
+{"about": "1 m decomposed in mi, km", "op": "decompose", "args": ["1 m"], "units": ["mi", "km"]}
+{"about": "5430 s decomposed in h, s", "op": "decompose", "args": ["5430 s"], "units": ["h", "s"]}
+{"about": "1 m decomposed in ft, in, mi", "op": "decompose", "args": ["1 m"], "units": ["ft", "in", "mi"]}
+{"about": "250 m partitioned at [100 m, 200 m]", "op": "partition", "args": ["250 m", "100 m", "200 m"]}
+{"about": "50 m partitioned at [100 m, 200 m]", "op": "partition", "args": ["50 m", "100 m", "200 m"]}
+{"about": "-250 m partitioned at [100 m, 200 m]", "op": "partition", "args": ["-250 m", "100 m", "200 m"]}
+{"about": "100 m partitioned at [100 m, 200 m]", "op": "partition", "args": ["100 m", "100 m", "200 m"]}
+{"about": "0 m partitioned at [100 m, 200 m]", "op": "partition", "args": ["0 m", "100 m", "200 m"]}
+{"about": "150 m partitioned at [0.2 km, 0.1 km]", "op": "partition", "args": ["150 m", "0.2 km", "0.1 km"]}
+{"about": "150 m partitioned at [0 m]", "op": "partition", "args": ["150 m", "0 m"]}
+{"about": "150 m partitioned at [-1 m]", "op": "partition", "args": ["150 m", "-1 m"]}
+{"about": "100 m partitioned at [100 m, 100 m]", "op": "partition", "args": ["100 m", "100 m", "100 m"]}
+{"about": "1 m partitioned at [1/3 m]", "op": "partition", "args": ["1 m", "1/3 m"]}
+{"about": "250 m partitioned at []", "op": "partition", "args": ["250 m"]}
+{"about": "250 m partitioned at [100 m, 1 s]", "op": "partition", "args": ["250 m", "100 m", "1 s"]}
+{"about": "250 m partitioned at [200 m, 100 m, 1 s]", "op": "partition", "args": ["250 m", "200 m", "100 m", "1 s"]}
+{"about": "1 s partitioned at [1 m]", "op": "partition", "args": ["1 s", "1 m"]}
+{"about": "2.5 km partitioned at [1 km, 2000 m]", "op": "partition", "args": ["2.5 km", "1 km", "2000 m"]}
+{"about": "-1 m partitioned at [1/3 m, 2/3 m]", "op": "partition", "args": ["-1 m", "1/3 m", "2/3 m"]}
+{"about": "250 m partitioned at [0.1 km]", "op": "partition", "args": ["250 m", "0.1 km"]}
+{"about": "30 m prorated 10/31 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": 31, "mode": "half-even"}
+{"about": "30 m prorated 10/31 to 0.01 m, floor", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": 31, "mode": "floor"}
+{"about": "30 m prorated 10/31 to 0.01 m, ceil", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": 31, "mode": "ceil"}
+{"about": "30 m prorated -10/31 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": -10, "whole": 31, "mode": "half-even"}
+{"about": "30 m prorated 10/-31 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": -31, "mode": "half-even"}
+{"about": "30 m prorated 0.5/3 to 1 m, half-even", "op": "prorate", "args": ["30 m", "1 m"], "part": "0.5", "whole": 3, "mode": "half-even"}
+{"about": "30 m prorated 0.5/3 to 1 m, half-even (a number)", "op": "prorate", "args": ["30 m", "1 m"], "part": 0.5, "whole": 3, "mode": "half-even"}
+{"about": "1 m prorated 1/8 to 0.25 m, half-even", "op": "prorate", "args": ["1 m", "0.25 m"], "part": 1, "whole": 8, "mode": "half-even"}
+{"about": "1 m prorated 1/8 to 0.25 m, half-from-zero", "op": "prorate", "args": ["1 m", "0.25 m"], "part": 1, "whole": 8, "mode": "half-from-zero"}
+{"about": "30 m prorated 10/31 to 10 m, half-even", "op": "prorate", "args": ["30 m", "10 m"], "part": 10, "whole": 31, "mode": "half-even"}
+{"about": "30 km prorated 10/31 to 10 m, half-even", "op": "prorate", "args": ["30 km", "10 m"], "part": 10, "whole": 31, "mode": "half-even"}
+{"about": "30 m prorated 10/0 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": 0, "mode": "half-even"}
+{"about": "30 m prorated NaN/3 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": "NaN", "whole": 3, "mode": "half-even"}
+{"about": "30 m prorated 1/Infinity to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 1, "whole": "Infinity", "mode": "half-even"}
+{"about": "30 m prorated -Infinity/1 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": "-Infinity", "whole": 1, "mode": "half-even"}
+{"about": "30 m prorated 0/3 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 0, "whole": 3, "mode": "half-even"}
+{"about": "30 m prorated 1/3 to 0 m, half-even", "op": "prorate", "args": ["30 m", "0 m"], "part": 1, "whole": 3, "mode": "half-even"}
+{"about": "30 m prorated 1/3 to -0.01 m, half-even", "op": "prorate", "args": ["30 m", "-0.01 m"], "part": 1, "whole": 3, "mode": "half-even"}
+{"about": "30 m prorated 1/0 to 0 m, half-even", "op": "prorate", "args": ["30 m", "0 m"], "part": 1, "whole": 0, "mode": "half-even"}
+{"about": "30 m prorated NaN/0 to 0.01 m, half-even", "op": "prorate", "args": ["30 m", "0.01 m"], "part": "NaN", "whole": 0, "mode": "half-even"}
+{"about": "30 m prorated 1/3 to 0.01 s, half-even", "op": "prorate", "args": ["30 m", "0.01 s"], "part": 1, "whole": 3, "mode": "half-even"}
+{"about": "30 m prorated 1/NaN to 0 s, half-even", "op": "prorate", "args": ["30 m", "0 s"], "part": 1, "whole": "NaN", "mode": "half-even"}
+{"about": "5 m clamped to [1 m, 3 m]", "op": "clamp", "args": ["5 m", "1 m", "3 m"]}
+{"about": "5 m between 1 m and 3 m", "op": "between", "args": ["5 m", "1 m", "3 m"]}
+{"about": "0 m clamped to [1 m, 3 m]", "op": "clamp", "args": ["0 m", "1 m", "3 m"]}
+{"about": "0 m between 1 m and 3 m", "op": "between", "args": ["0 m", "1 m", "3 m"]}
+{"about": "2 m clamped to [1 m, 3 m]", "op": "clamp", "args": ["2 m", "1 m", "3 m"]}
+{"about": "2 m between 1 m and 3 m", "op": "between", "args": ["2 m", "1 m", "3 m"]}
+{"about": "1500 m clamped to [1 km, 2 km]", "op": "clamp", "args": ["1500 m", "1 km", "2 km"]}
+{"about": "1500 m between 1 km and 2 km", "op": "between", "args": ["1500 m", "1 km", "2 km"]}
+{"about": "1 m clamped to [1 m, 3 m]", "op": "clamp", "args": ["1 m", "1 m", "3 m"]}
+{"about": "1 m between 1 m and 3 m", "op": "between", "args": ["1 m", "1 m", "3 m"]}
+{"about": "3 m clamped to [1 m, 3 m]", "op": "clamp", "args": ["3 m", "1 m", "3 m"]}
+{"about": "3 m between 1 m and 3 m", "op": "between", "args": ["3 m", "1 m", "3 m"]}
+{"about": "2 m clamped to [2 m, 2 m]", "op": "clamp", "args": ["2 m", "2 m", "2 m"]}
+{"about": "2 m between 2 m and 2 m", "op": "between", "args": ["2 m", "2 m", "2 m"]}
+{"about": "1 m clamped to [2 m, 2 m]", "op": "clamp", "args": ["1 m", "2 m", "2 m"]}
+{"about": "1 m between 2 m and 2 m", "op": "between", "args": ["1 m", "2 m", "2 m"]}
+{"about": "2 m clamped to [3 m, 1 m]", "op": "clamp", "args": ["2 m", "3 m", "1 m"]}
+{"about": "2 m between 3 m and 1 m", "op": "between", "args": ["2 m", "3 m", "1 m"]}
+{"about": "0 m clamped to [3 m, 1 m]", "op": "clamp", "args": ["0 m", "3 m", "1 m"]}
+{"about": "0 m between 3 m and 1 m", "op": "between", "args": ["0 m", "3 m", "1 m"]}
+{"about": "5 m clamped to [3 m, 1 m]", "op": "clamp", "args": ["5 m", "3 m", "1 m"]}
+{"about": "5 m between 3 m and 1 m", "op": "between", "args": ["5 m", "3 m", "1 m"]}
+{"about": "-5 m clamped to [-3 m, -1 m]", "op": "clamp", "args": ["-5 m", "-3 m", "-1 m"]}
+{"about": "-5 m between -3 m and -1 m", "op": "between", "args": ["-5 m", "-3 m", "-1 m"]}
+{"about": "1 s clamped to [1 m, 3 m]", "op": "clamp", "args": ["1 s", "1 m", "3 m"]}
+{"about": "1 s between 1 m and 3 m", "op": "between", "args": ["1 s", "1 m", "3 m"]}
+{"about": "1 m clamped to [1 s, 3 m]", "op": "clamp", "args": ["1 m", "1 s", "3 m"]}
+{"about": "1 m between 1 s and 3 m", "op": "between", "args": ["1 m", "1 s", "3 m"]}
+{"about": "1 m clamped to [1 m, 3 s]", "op": "clamp", "args": ["1 m", "1 m", "3 s"]}
+{"about": "1 m between 1 m and 3 s", "op": "between", "args": ["1 m", "1 m", "3 s"]}
+{"about": "0.5 km clamped to [1 m, 1 km]", "op": "clamp", "args": ["0.5 km", "1 m", "1 km"]}
+{"about": "0.5 km between 1 m and 1 km", "op": "between", "args": ["0.5 km", "1 m", "1 km"]}
+{"about": "1/3 m clamped to [0.3 m, 0.4 m]", "op": "clamp", "args": ["1/3 m", "0.3 m", "0.4 m"]}
+{"about": "1/3 m between 0.3 m and 0.4 m", "op": "between", "args": ["1/3 m", "0.3 m", "0.4 m"]}
+{"about": "1 m equals 1002 mm within 1 mm", "op": "equalsWithin", "args": ["1 m", "1002 mm", "1 mm"]}
+{"about": "1 m equals 1000.5 mm within 1 mm", "op": "equalsWithin", "args": ["1 m", "1000.5 mm", "1 mm"]}
+{"about": "1 m equals 1001 mm within 1 mm", "op": "equalsWithin", "args": ["1 m", "1001 mm", "1 mm"]}
+{"about": "1 m equals 1 m within 0 mm", "op": "equalsWithin", "args": ["1 m", "1 m", "0 mm"]}
+{"about": "1 m equals 1.0000001 m within 0 m", "op": "equalsWithin", "args": ["1 m", "1.0000001 m", "0 m"]}
+{"about": "1 m equals 1 m within -1 mm", "op": "equalsWithin", "args": ["1 m", "1 m", "-1 mm"]}
+{"about": "1 m equals 1 s within 1 m", "op": "equalsWithin", "args": ["1 m", "1 s", "1 m"]}
+{"about": "1 m equals 1 m within 1 s", "op": "equalsWithin", "args": ["1 m", "1 m", "1 s"]}
+{"about": "-1 m equals 1 m within 2 m", "op": "equalsWithin", "args": ["-1 m", "1 m", "2 m"]}
+{"about": "1/3 m equals 0.3333 m within 0.0001 m", "op": "equalsWithin", "args": ["1/3 m", "0.3333 m", "0.0001 m"]}
+{"about": "1 km equals 999.9 m within 0.1 m", "op": "equalsWithin", "args": ["1 km", "999.9 m", "0.1 m"]}
+{"about": "1 m equals 1.001 m within the rate 0.01", "op": "equalsWithinRelative", "args": ["1 m", "1.001 m", "0.01"]}
+{"about": "100 m equals 101 m within the rate 0.01", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "0.01"]}
+{"about": "100 m equals 101 m within the rate 0.01, essentially", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "0.01"], "relation": "essentially"}
+{"about": "100 m equals 101 m within the rate 0.0099", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "0.0099"]}
+{"about": "100 m equals 101 m within the rate 0.0099, essentially", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "0.0099"], "relation": "essentially"}
+{"about": "100 m equals 105 m within the rate 0.049", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.049"]}
+{"about": "100 m equals 105 m within the rate 0.049, essentially", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.049"], "relation": "essentially"}
+{"about": "100 m equals 105 m within the rate 0.05, essentially", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.05"], "relation": "essentially"}
+{"about": "0 m equals 0 m within the rate 0.01", "op": "equalsWithinRelative", "args": ["0 m", "0 m", "0.01"]}
+{"about": "0 m equals 0 m within the rate 0.01, essentially", "op": "equalsWithinRelative", "args": ["0 m", "0 m", "0.01"], "relation": "essentially"}
+{"about": "0 m equals 1 m within the rate 1", "op": "equalsWithinRelative", "args": ["0 m", "1 m", "1"]}
+{"about": "0 m equals 1 m within the rate 1, essentially", "op": "equalsWithinRelative", "args": ["0 m", "1 m", "1"], "relation": "essentially"}
+{"about": "-100 m equals -101 m within the rate 0.01", "op": "equalsWithinRelative", "args": ["-100 m", "-101 m", "0.01"]}
+{"about": "-100 m equals 101 m within the rate 1", "op": "equalsWithinRelative", "args": ["-100 m", "101 m", "1"]}
+{"about": "1 km equals 1001 m within the rate 0.001", "op": "equalsWithinRelative", "args": ["1 km", "1001 m", "0.001"]}
+{"about": "1 km equals 1001 m within the rate 0.001, essentially", "op": "equalsWithinRelative", "args": ["1 km", "1001 m", "0.001"], "relation": "essentially"}
+{"about": "100 m equals 101 m within the rate -0.01", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "-0.01"]}
+{"about": "100 m equals 101 m within the rate -0.01, essentially", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "-0.01"], "relation": "essentially"}
+{"about": "100 m equals 101 m within the rate 1 m", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "1 m"]}
+{"about": "100 m equals 101 s within the rate 0.01", "op": "equalsWithinRelative", "args": ["100 m", "101 s", "0.01"]}
+{"about": "100 m equals 101 m within the rate 0", "op": "equalsWithinRelative", "args": ["100 m", "101 m", "0"]}
+{"about": "100 m equals 100 m within the rate 0, essentially", "op": "equalsWithinRelative", "args": ["100 m", "100 m", "0"], "relation": "essentially"}
+{"about": "sums by dimension of [1 m, 2 s, 3 km, 4 min, 0 m]", "op": "sumByDimension", "args": ["1 m", "2 s", "3 km", "4 min", "0 m"]}
+{"about": "sums by dimension of []", "op": "sumByDimension", "args": []}
+{"about": "sums by dimension of [1 m]", "op": "sumByDimension", "args": ["1 m"]}
+{"about": "sums by dimension of [1 m, 2 m, 3 m]", "op": "sumByDimension", "args": ["1 m", "2 m", "3 m"]}
+{"about": "sums by dimension of [1 s, 1 m, 1 s, 1 m]", "op": "sumByDimension", "args": ["1 s", "1 m", "1 s", "1 m"]}
+{"about": "sums by dimension of [1 m, 1 m^2, 2 m, 3 m^2]", "op": "sumByDimension", "args": ["1 m", "1 m^2", "2 m", "3 m^2"]}
+{"about": "sums by dimension of [1.5 km, -1500 m]", "op": "sumByDimension", "args": ["1.5 km", "-1500 m"]}
+{"about": "sums by dimension of [1 N, 1 kg·m/s^2]", "op": "sumByDimension", "args": ["1 N", "1 kg·m/s^2"]}
+{"about": "product of [2 m, 3 s]", "op": "product", "args": ["2 m", "3 s"]}
+{"about": "product of [2 m]", "op": "product", "args": ["2 m"]}
+{"about": "product of [2 m, 3 km]", "op": "product", "args": ["2 m", "3 km"]}
+{"about": "product of [2 m, 3 s, 4 m]", "op": "product", "args": ["2 m", "3 s", "4 m"]}
+{"about": "product of [0 m, 3 s]", "op": "product", "args": ["0 m", "3 s"]}
+{"about": "product of [1 m, 1 m^-1]", "op": "product", "args": ["1 m", "1 m^-1"]}
+{"about": "product of [1/3 m, 3 s, 1/3 m]", "op": "product", "args": ["1/3 m", "3 s", "1/3 m"]}
+{"about": "product of [2 m, 3 s, 4 kg, -5 A]", "op": "product", "args": ["2 m", "3 s", "4 kg", "-5 A"]}
+{"about": "product of the dimensions []", "op": "dimensionProduct", "args": []}
+{"about": "product of the dimensions [m]", "op": "dimensionProduct", "args": ["m"]}
+{"about": "product of the dimensions [m, s^-1, m, s]", "op": "dimensionProduct", "args": ["m", "s^-1", "m", "s"]}
+{"about": "product of the dimensions [m, m^-1]", "op": "dimensionProduct", "args": ["m", "m^-1"]}
+{"about": "product of the dimensions [m, s, kg]", "op": "dimensionProduct", "args": ["m", "s", "kg"]}
+{"about": "product of the dimensions [m^2, m^-2]", "op": "dimensionProduct", "args": ["m^2", "m^-2"]}
+{"about": "product of the dimensions [m·s^-1, s]", "op": "dimensionProduct", "args": ["m·s^-1", "s"]}
+{"about": "product of the dimensions [m, m^1.5]", "op": "dimensionProduct", "args": ["m", "m^1.5"]}
+{"about": "product of the dimensions [m^1/2, m^1/2]", "op": "dimensionProduct", "args": ["m^1/2", "m^1/2"]}
+{"about": "product of the dimensions [m, 1]", "op": "dimensionProduct", "args": ["m", "1"]}
+{"about": "1 km in its canonical form", "op": "canonical", "args": ["1 km"]}
+{"about": "90 min in its canonical form", "op": "canonical", "args": ["90 min"]}
+{"about": "0.50 m in its canonical form", "op": "canonical", "args": ["0.50 m"]}
+{"about": "-1000 mm in its canonical form", "op": "canonical", "args": ["-1000 mm"]}
+{"about": "1/3 m in its canonical form", "op": "canonical", "args": ["1/3 m"]}
+{"about": "0 km in its canonical form", "op": "canonical", "args": ["0 km"]}
+{"about": "5 mi in its canonical form", "op": "canonical", "args": ["5 mi"]}
+{"about": "1 m ÷ 3 s in its canonical form", "op": "canonical", "args": [{"op": "divide", "args": ["1 m", "3 s"]}]}
+{"about": "1 km ÷ 4 h in its canonical form", "op": "canonical", "args": [{"op": "divide", "args": ["1 km", "4 h"]}]}
+{"about": "1 km ÷ 1 h in its canonical form", "op": "canonical", "args": [{"op": "divide", "args": ["1 km", "1 h"]}]}
+{"about": "1500 m in its compact unit", "op": "compact", "args": ["1500 m"]}
+{"about": "0 m in its compact unit", "op": "compact", "args": ["0 m"]}
+{"about": "0 km in its compact unit", "op": "compact", "args": ["0 km"]}
+{"about": "999 m in its compact unit", "op": "compact", "args": ["999 m"]}
+{"about": "1000 m in its compact unit", "op": "compact", "args": ["1000 m"]}
+{"about": "0.5 mm in its compact unit", "op": "compact", "args": ["0.5 mm"]}
+{"about": "-2703 m in its compact unit", "op": "compact", "args": ["-2703 m"]}
+{"about": "0.000001 m in its compact unit", "op": "compact", "args": ["0.000001 m"]}
+{"about": "5 W in its compact unit", "op": "compact", "args": ["5 W"]}
+{"about": "1.5 kW in its compact unit", "op": "compact", "args": ["1.5 kW"]}
+{"about": "1 km written in mi with fractions", "op": "multiply", "args": ["1 km", "1"], "unit": "mi", "write": "fractions"}
+{"about": "1 mi written in km with fractions", "op": "multiply", "args": ["1 mi", "1"], "unit": "km", "write": "fractions"}
+{"about": "1 m written in ft with fractions", "op": "multiply", "args": ["1 m", "1"], "unit": "ft", "write": "fractions"}
+{"about": "-1 m written in ft with fractions", "op": "multiply", "args": ["-1 m", "1"], "unit": "ft", "write": "fractions"}
+{"about": "1 m written in m with fractions", "op": "multiply", "args": ["1 m", "1"], "unit": "m", "write": "fractions"}
+{"about": "1 m written in mm with fractions", "op": "multiply", "args": ["1 m", "1"], "unit": "mm", "write": "fractions"}
+{"about": "1 h written in min with fractions", "op": "multiply", "args": ["1 h", "1"], "unit": "min", "write": "fractions"}
+{"about": "1 m written in yd with fractions", "op": "multiply", "args": ["1 m", "1"], "unit": "yd", "write": "fractions"}
+{"about": "1250 m written in in with fractions", "op": "multiply", "args": ["1250 m", "1"], "unit": "in", "write": "fractions"}
+{"about": "1 m allocated by [1, -1] in quanta of 1 mm", "op": "allocate", "args": ["1 m", "1 mm"], "ratios": [1, -1]}
+{"about": "1 m allocated by [1, 1.5] in quanta of 1 mm", "op": "allocate", "args": ["1 m", "1 mm"], "ratios": [1, 1.5]}
+{"about": "1 m allocated by [\"1\", \"-1\"] in quanta of 1 mm", "op": "allocate", "args": ["1 m", "1 mm"], "ratios": ["1", "-1"]}
+{"about": "1 m allocated by [\"-1000000000000000000000000000000\", \"1\"] in quanta of 1 mm", "op": "allocate", "args": ["1 m", "1 mm"], "ratios": ["-1000000000000000000000000000000", "1"]}
+{"about": "1 m allocated by [-1, -1] in quanta of 1 mm", "op": "allocate", "args": ["1 m", "1 mm"], "ratios": [-1, -1]}
+{"about": "1 m allocated by [1, -1] in quanta of 1 s", "op": "allocate", "args": ["1 m", "1 s"], "ratios": [1, -1]}
+{"about": "30 m prorated 10/31 to 0.01 m, half-even, as digits", "op": "prorate", "args": ["30 m", "0.01 m"], "part": "10", "whole": "31", "mode": "half-even"}
+{"about": "30 m prorated 100000000000000000000/310000000000000000000 to 0.01 m, half-even, as digits", "op": "prorate", "args": ["30 m", "0.01 m"], "part": "100000000000000000000", "whole": "310000000000000000000", "mode": "half-even"}
+{"about": "30 m prorated -10/31 to 0.01 m, half-even, as digits", "op": "prorate", "args": ["30 m", "0.01 m"], "part": "-10", "whole": "31", "mode": "half-even"}
+{"about": "30 m prorated 0.30000000000000004/1 to 0.01 m, half-even (a number)", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 0.30000000000000004, "whole": 1, "mode": "half-even"}
+{"about": "3 m times the number 0.30000000000000004", "op": "times", "args": ["3 m"], "factor": 0.30000000000000004}
+{"about": "3 m times the number 1e-07", "op": "times", "args": ["3 m"], "factor": 1e-07}
+{"about": "3 m times the number 1e-06", "op": "times", "args": ["3 m"], "factor": 1e-06}
+{"about": "100 m equals 105 m within the rate 0.049, approximately (named)", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.049"], "relation": "approximately"}
+{"about": "100 m equals 105 m within the rate 0.05, approximately (named)", "op": "equalsWithinRelative", "args": ["100 m", "105 m", "0.05"], "relation": "approximately"}
+{"about": "0 m equals 1 m within the rate 1, approximately (named)", "op": "equalsWithinRelative", "args": ["0 m", "1 m", "1"], "relation": "approximately"}

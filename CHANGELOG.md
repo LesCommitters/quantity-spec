@@ -29,6 +29,17 @@ component (D48). Reading will admit the whole range (D49), which changes outcome
   specification's `compare` refuses them (the runner called the wrong function), `toScale` of an integer past the safe
   integers answered `out-of-domain` for `out-of-range`, and a dimension's text with an exponent past them was
   `invalid` where a sum past them was out of range.
+- Operations the specification states for the first time (D57), new operations: `sign`, `isZero`, `isPositive`,
+  `isNegative`, `abs` (cases), `isLessThan`, `isLessThanOrEqualTo`, `isGreaterThan`, `isGreaterThanOrEqualTo`, `times`
+  (a scalar as an integer of any size, a decimal in text, or a host number), `ratioRounded`, `remainder` and
+  `divideAndRemainder` with a `convention` (floored unless given: D50), `decompose` (mixed radix), `partition`,
+  `prorate`, `clamp`, `between`, `equalsWithin`, `equalsWithinRelative` with a `relation` (Knuth's approximately and
+  essentially equal: D51), `sumByDimension`, `product` (the reducer), `dimensionProduct`, `canonical` (the canonical
+  form of a value) and `compact` (the writing in the compact unit); a write policy `fractions` (TW24); a rounding's
+  scale may be a number with a fraction, which is `out-of-domain` (schema `scale` is a number). The boundary
+  classes cross nine more templates. Run on the TypeScript library they revealed inconsistencies I20 to I22, and
+  I5, I6 and I7 judged earlier (a remainder's sign, an empty range, a relative tolerance): all the library's, and
+  fixed there; I23 is the specification's own, left to the text component.
 
 ## 0.7.1
 
@@ -327,4 +338,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content 2e6987ac1f854269 -->
+<!-- reviewed at spec 0.8.0, content e183cfdb437cd9de -->

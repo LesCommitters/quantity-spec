@@ -51,6 +51,15 @@ library (2026-12-06):
 | I18 | `toScale(2 ** 53)` answered `out-of-domain` | the reasons of the theory: a power of ten with an integer exponent is a unit (the domain is the integers), and an integer a number cannot hold exactly is `out-of-range`; `out-of-domain` is for `1.5`, NaN and infinity | **library**: `toScale` answers `out-of-range` for an integer past the safe integers |
 | I19 | `Dimension.parse("m^9007199254740992")` failed with `invalid exponent "9007199254740992"`, naming a well-written integer as malformed, where the sum `m^9007199254740991·m` said the exponent must be a safe integer | the same: a well-written integer past the range a host holds is out of range, not malformed | **library**: the message names the range, and the specification's `out-of-range` is mapped from it |
 
+Four more were revealed when the cases of the operations ran on the library (2026-12-07):
+
+| # | Inconsistency | Standard | Verdict |
+| --- | --- | --- | --- |
+| I20 | A rounding's scale of `1.5` answered `out-of-range` (`divideRounded`, `ratioRounded`) or threw (`convertRounded` before I8), as a scale of `1e300` does | the reasons of the theory: a parameter outside the operation's domain is `out-of-domain`, a whole number past what is held `out-of-range` | **library**: a scale that is no whole number is `out-of-domain`, before a zero divisor; a whole number past the safe integers `out-of-range`. [decisions.md](decisions.md) D57 |
+| I21 | `equalsWithin` and `equalsWithinRelative` read a negative tolerance or rate as its magnitude | the same: Knuth's relations (TAOCP 4.2.2) are defined for a non-negative ε; reading `-ε` as `ε` answers a question nobody asked | **library**: `out-of-domain`. D51, D57 |
+| I22 | `decompose`, `partition` and `prorate` answered `out-of-domain` or `division-by-zero` before a mismatch of dimensions in a later unit, breakpoint or quantum, and `prorate` a zero whole before a quantum that is not positive | the reasons' order, one for every operation: `refused`, then `out-of-domain`, then `division-by-zero` | **library**: the dimensions of every operand first, then the domain, then the zero |
+| I23 | The `compact` writing of the oracle takes the unit from the symbol a value was written in (`5 kWh/km` is `5 Wh/m`) and prefixes the vocabulary does not declare (`1500 km` is `1.5 Mm`, `123456789 m` is `123.456789 Mm`) | TW22 chooses among the vocabulary's declared symbols of the dimension, and the writing of a value depends on the value only | **specification**, in the text component: the `write` suites say otherwise today, so the cases of `compact` here keep to values where both agree |
+
 The proposal of hash-collision vectors for the host's own hash function was rejected: the specification follows
 theory, not one host's hash. It states the law (equal values hash alike, distinct symbols never alias), and the
 adapter finds its own collisions to exercise it.
@@ -100,4 +109,4 @@ simplification in the ledger.
 5. **The thresholds** in the library's CI rise with each component and end at 100%: the same rule then holds for
    any code added later.
 
-<!-- dated record, content 948a6f221a57b598 -->
+<!-- dated record, content 6928328f3da8e74c -->

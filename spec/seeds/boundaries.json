@@ -273,6 +273,78 @@
       ],
       "codec": "plain",
       "about": "{v} written with plain and read back"
+    },
+    {
+      "op": "sign",
+      "args": [
+        "$v"
+      ],
+      "about": "sign of {v}"
+    },
+    {
+      "op": "abs",
+      "args": [
+        "$v"
+      ],
+      "about": "absolute value of {v}"
+    },
+    {
+      "op": "isZero",
+      "args": [
+        "$v"
+      ],
+      "about": "{v} is zero"
+    },
+    {
+      "op": "isLessThanOrEqualTo",
+      "args": [
+        "$v",
+        "1 m"
+      ],
+      "about": "{v} <= 1 m"
+    },
+    {
+      "op": "clamp",
+      "args": [
+        "$v",
+        "-1 m",
+        "1 m"
+      ],
+      "about": "{v} clamped to [-1 m, 1 m]"
+    },
+    {
+      "op": "between",
+      "args": [
+        "$v",
+        "0 m",
+        "1 m"
+      ],
+      "about": "{v} between 0 m and 1 m"
+    },
+    {
+      "op": "times",
+      "args": [
+        "$v"
+      ],
+      "factor": "3",
+      "about": "{v} times 3"
+    },
+    {
+      "op": "remainder",
+      "args": [
+        "$v",
+        "3 m"
+      ],
+      "about": "remainder of {v} by 3 m"
+    },
+    {
+      "op": "equalsWithin",
+      "args": [
+        "$v",
+        "0 m",
+        "1 m"
+      ],
+      "about": "{v} equals 0 m within 1 m"
     }
   ]
 }

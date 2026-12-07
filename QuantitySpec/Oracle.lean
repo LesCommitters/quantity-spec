@@ -266,9 +266,9 @@ def largestRemainder (size : Nat) (ws : List Nat) : List Nat :=
 
 /-- An allocation by the largest remainder. All-zero weights and zero parts are parameters: out-of-domain (the order of
 reasons is `reasons`). -/
-def allocation (x q : Dim × Rat) (ratios : List Nat) : Json :=
+def allocation (x q : Dim × Rat) (ratios : List Nat) (bad : Bool := false) : Json :=
   if x.1 != q.1 then "refused"
-  else if q.2 ≤ 0 then "out-of-domain"
+  else if bad || q.2 ≤ 0 then "out-of-domain"
   else if ratios.foldl (· + ·) 0 == 0 then "out-of-domain"
   else
     let n := x.2 / q.2
@@ -281,8 +281,33 @@ def allocation (x q : Dim × Rat) (ratios : List Nat) : Json :=
 def modes : List String := ["ceil", "floor", "to-zero", "from-zero", "half-ceil", "half-floor", "half-to-zero",
   "half-from-zero", "half-even", "half-odd"]
 
-def roundingOps : List String := ["round", "convertRounded", "divideRounded", "roundMinor", "levelRounded",
-  "levelSumRounded", "levelDifferenceRounded", "levelMeanRounded"]
+def roundingOps : List String := ["round", "convertRounded", "divideRounded", "ratioRounded", "prorate", "roundMinor",
+  "levelRounded", "levelSumRounded", "levelDifferenceRounded", "levelMeanRounded"]
+
+/-- A division of `a` by `b ≠ 0` into a whole quotient and a remainder, by a convention (Boute 1992, ACM TOPLAS 14(2);
+Knuth, TAOCP 1.2.4): `a = q·b + r`, truncated (`q` toward zero, `r` the sign of `a`), floored (`q = ⌊a/b⌋`, `r` the sign of
+`b`: Knuth's `a mod b`) or Euclidean (`0 ≤ r < |b|`). -/
+def divMod (convention : String) (a b : Rat) : Int × Rat :=
+  let t := a / b
+  let q : Int := match convention with
+    | "truncated" => if t ≥ 0 then floorRat t else -(floorRat (-t))
+    | "euclidean" => if b > 0 then floorRat t else -(floorRat (-t))
+    | _ => floorRat t
+  (q, a - (q : Rat) * b)
+
+def rmin (a b : Rat) : Rat := if a ≤ b then a else b
+def rmax (a b : Rat) : Rat := if a ≥ b then a else b
+
+def conventions : List String := ["truncated", "floored", "euclidean"]
+
+/-- A scalar given as a JSON number, or as a decimal text: `none` for `NaN` and the infinities (no rational), the
+decimal's value otherwise. A host's binary number means its shortest decimal (D53), which is the number's own writing. -/
+def scalarOf (j : Json) : Except String (Option Rat) :=
+  match j with
+  | .num n => pure (some ((n.mantissa : Rat) / ((10 : Rat) ^ n.exponent)))
+  | .str t => if ["NaN", "Infinity", "-Infinity"].contains t then pure none else
+    match parseRat t with | some r => pure (some r) | none => throw s!"malformed: {t} is no scalar"
+  | _ => throw "malformed: a scalar is a number or a text"
 
 /-- The unit symbol an argument is written in, when it is written with one. -/
 partial def symbolWritten (a : Json) : Option String :=
@@ -422,11 +447,12 @@ def writeText (us : Units) (policy : String) (sym : String) (v : Rat) : Except S
       match prefixes.find? (·.2 == e) with
       | some (p, _) => pure (a / pow10 e, p ++ r ++ dr)
       | none => pure (a, r ++ dr)
-    | "as-given" | "left-operand" | "one-unit" => pure (v / f, sym)
+    | "as-given" | "left-operand" | "one-unit" | "fractions" => pure (v / f, sym)
     | _ => throw s!"malformed: no writing policy {policy}"
   match decimalText num with
   | some t => pure (Json.mkObj [("text", s!"{t} {unit}")])
-  | none => pure "non-terminating"
+  -- TW24: with fractions, an amount with no finite decimal is an improper fraction of integers, reduced
+  | none => pure (if policy == "fractions" then Json.mkObj [("text", s!"{ratText num} {unit}")] else "non-terminating")
 
 /-! ## Logarithmic levels (capability logarithmic-units): levels in dB of a reference; gains in dB, B, Np -/
 
@@ -599,7 +625,9 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
   let kinds := if level == some "dimensions-only" then [] else args.toList.map (kindOf voc)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
-  let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll"]
+  let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll", "ratioRounded",
+    "remainder", "divideAndRemainder", "isLessThan", "isLessThanOrEqualTo", "isGreaterThan", "isGreaterThanOrEqualTo",
+    "clamp", "between", "equalsWithin"]
   if kindsDiffer && sameKind.contains op then return "refused"
   if usesLog then return ← evaluateLog voc level c
   if usesSym then
@@ -632,6 +660,13 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     match u with
     | some u => let (d, _) ← unitOf us u; return valJson d 0
     | none => return "out-of-domain"
+  if op == "sumByDimension" then
+    -- the direct sum of the grades: each dimension's terms summed on their own, in order of first appearance
+    let mut totals : List (Dim × Rat) := []
+    for z in xs do
+      totals := if totals.any (·.1 == z.1) then totals.map (fun t => if t.1 == z.1 then (t.1, t.2 + z.2) else t)
+        else totals ++ [z]
+    return Json.arr (totals.map fun t => valJson t.1 t.2).toArray
   let some x := xs[0]? | throw "no argument"
   let y := xs[1]?.getD ([], 0)
   let px := isPoint[0]?.getD false
@@ -749,15 +784,18 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   | "allocate" =>
     -- a ratio is a natural number, written as a JSON number or, of any size, as a string of digits
     let .ok raw := c.getObjValAs? (List Json) "ratios" | throw "no ratios"
+    -- a negative or fractional ratio is outside the domain (a weight is a natural number), after a refusal
     let rs ← raw.mapM fun (r : Json) => match r with
-      | .num _ => match r.getNat? with | .ok n => pure n | .error _ => throw "malformed: a ratio is a natural number"
-      | .str t => match t.toNat? with | some n => pure n | none => throw "malformed: a ratio is a natural number"
-      | _ => throw "malformed: a ratio is a natural number"
-    pure (allocation x y rs)
+      | .num _ => match r.getNat? with | .ok n => pure (some n) | .error _ => pure none
+      | .str t => match t.toInt? with
+        | some i => pure (if i < 0 then none else some i.toNat)
+        | none => throw "malformed: a ratio is a whole number"
+      | _ => throw "malformed: a ratio is a whole number"
+    pure (allocation x y (rs.map (·.getD 0)) (rs.any (·.isNone)))
   | "split" =>
     let .ok n := c.getObjValAs? Nat "parts" | throw "no parts"
     pure (allocation x y (List.replicate n 1))
-  | "normalise" =>
+  | "normalise" | "canonical" =>
     -- the value map alone: a writing read, its value in the one canonical form
     pure (valJson x.1 x.2)
   | "roundTrip" =>
@@ -766,6 +804,105 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   | "sumAll" =>
     if !xs.all (·.1 == x.1) then return "refused"
     pure (valJson x.1 (xs.foldl (fun s z => s + z.2) 0))
+  | "sign" => pure (toJson (if x.2 > 0 then (1 : Int) else if x.2 < 0 then -1 else 0))
+  | "isZero" => pure (Json.bool (x.2 == 0))
+  | "isPositive" => pure (Json.bool (x.2 > 0))
+  | "isNegative" => pure (Json.bool (x.2 < 0))
+  | "isLessThan" | "isLessThanOrEqualTo" | "isGreaterThan" | "isGreaterThanOrEqualTo" =>
+    if x.1 != y.1 then return "refused"
+    pure (Json.bool (match op with
+      | "isLessThan" => x.2 < y.2 | "isLessThanOrEqualTo" => x.2 ≤ y.2
+      | "isGreaterThan" => x.2 > y.2 | _ => x.2 ≥ y.2))
+  | "times" =>
+    -- a multiple by a scalar: an integer of any size, a decimal, a host number (NaN and the infinities are no rational)
+    match ← scalarOf (c.getObjValD "factor") with
+    | none => pure "out-of-domain"
+    | some f => pure (valJson x.1 (x.2 * f))
+  | "ratioRounded" =>
+    if x.1 != y.1 then return "refused"
+    if y.2 == 0 then return "division-by-zero"
+    -- a number: the units cancel, the decimals are those of the dimensionless unit
+    pure (valJson [] ((roundMode (x.2 / y.2 * pow10 scale) mode : Rat) * pow10 (-(scale : Int))))
+  | "remainder" | "divideAndRemainder" =>
+    let convention := (str? c "convention").getD "floored"
+    if !conventions.contains convention then throw s!"malformed: no convention {convention}"
+    if x.1 != y.1 then return "refused"
+    if y.2 == 0 then return "division-by-zero"
+    let (q, r) := divMod convention x.2 y.2
+    pure (if op == "remainder" then valJson x.1 r
+      else Json.mkObj [("quotient", toString q), ("remainder", valJson x.1 r)])
+  | "decompose" =>
+    -- the mixed radix of Knuth, TAOCP 4.1: whole parts of every unit but the last, toward zero, the rest in the last
+    let .ok names := c.getObjValAs? (List String) "units" | throw "malformed: no units"
+    let fs ← names.mapM (unitOf us)
+    if fs.isEmpty then return "out-of-domain"
+    if fs.any (·.1 != x.1) then return "refused"
+    if !((fs.zip fs.tail).all fun (a, b) => a.2 > b.2) then return "out-of-domain"
+    let mut rest := x.2
+    let mut parts : Array Json := #[]
+    for ((_, f), i) in fs.zipIdx do
+      if i + 1 == fs.length then
+        if level == some "decimal-amounts" && !isDecimal (rest / f) then return "non-terminating"
+        parts := parts.push (valJson x.1 rest)
+      else
+        let t := rest / f
+        let whole : Int := if t ≥ 0 then floorRat t else -(floorRat (-t))
+        parts := parts.push (valJson x.1 ((whole : Rat) * f))
+        rest := rest - (whole : Rat) * f
+    pure (Json.arr parts)
+  | "partition" =>
+    -- progressive bands [0, b1], [b1, b2], …, above the last, applied to the magnitude, the sign kept: the parts sum to the value
+    let bs := xs.tail
+    if bs.any (·.1 != x.1) then return "refused"
+    let vs := bs.map (·.2)
+    if !(vs.all (· > 0) && (vs.zip vs.tail).all fun (a, b) => a < b) then return "out-of-domain"
+    let m : Rat := if x.2 < 0 then -x.2 else x.2
+    let s : Rat := if x.2 < 0 then -1 else 1
+    let mut lower : Rat := 0
+    let mut parts : Array Json := #[]
+    for b in vs do
+      parts := parts.push (valJson x.1 (s * rmax 0 ((rmin m b) - lower)))
+      lower := b
+    parts := parts.push (valJson x.1 (s * rmax 0 (m - lower)))
+    pure (Json.arr parts)
+  | "prorate" =>
+    -- x·part/whole rounded once to a multiple of the quantum
+    if x.1 != y.1 then return "refused"
+    let part ← scalarOf (c.getObjValD "part")
+    let whole ← scalarOf (c.getObjValD "whole")
+    let (some p, some w) := (part, whole) | return "out-of-domain"
+    if y.2 ≤ 0 then return "out-of-domain"
+    if w == 0 then return "division-by-zero"
+    pure (valJson x.1 ((roundMode (x.2 * p / w / y.2) mode : Rat) * y.2))
+  | "clamp" | "between" =>
+    let lo := y
+    let hi := xs[2]?.getD ([], 0)
+    if x.1 != lo.1 || x.1 != hi.1 then return "refused"
+    if op == "between" then return Json.bool (lo.2 ≤ x.2 && x.2 ≤ hi.2)
+    -- an empty interval has no point to clamp to (I6)
+    if hi.2 < lo.2 then return "out-of-domain"
+    pure (valJson x.1 (rmin hi.2 (rmax lo.2 x.2)))
+  | "equalsWithin" | "equalsWithinRelative" =>
+    let z := xs[2]?.getD ([], 0)
+    if x.1 != y.1 then return "refused"
+    let diff := if x.2 - y.2 < 0 then y.2 - x.2 else x.2 - y.2
+    let mag (a : Rat) : Rat := if a < 0 then -a else a
+    if op == "equalsWithin" then
+      if z.1 != x.1 then return "refused"
+      -- a tolerance is non-negative
+      if z.2 < 0 then return "out-of-domain"
+      return Json.bool (diff ≤ z.2)
+    -- Knuth, TAOCP 4.2.2: approximately equal |u - v| ≤ ε·max(|u|, |v|), essentially equal with min
+    let relation := (str? c "relation").getD "approximately"
+    if !["approximately", "essentially"].contains relation then throw s!"malformed: no relation {relation}"
+    if !z.1.isEmpty then return "refused"
+    if z.2 < 0 then return "out-of-domain"
+    let ref := if relation == "approximately" then rmax (mag x.2) (mag y.2) else rmin (mag x.2) (mag y.2)
+    return Json.bool (diff ≤ z.2 * ref)
+  | "compact" =>
+    -- the value written in the unit TW22 chooses: observed by its writing
+    let some sym := syms[0]?.join | throw "malformed: compact needs a unit written"
+    writeText us "compact" sym x.2
   | _ => throw s!"unknown operation {op}"
 
 /-- A case in ℚ(π) (capability symbolic-factors): exact; order decided by narrowing bounds of π. -/
@@ -926,7 +1063,7 @@ def Cx.inv (a : Cx) : Option Cx :=
   if n == 0 then none else some ⟨Dim.pow a.d (-1), a.re / n, -a.im / n⟩
 
 /-- The formats `validate` checks (QuantitySpec/Schema.lean): each schema `pattern` stands beside or under one. -/
-def schemaFormats : List String := ["rational", "exact-value", "positive-rational", "integer-digits", "natural-digits", "regression-id", "date"]
+def schemaFormats : List String := ["rational", "exact-value", "positive-rational", "integer-digits", "natural-digits", "regression-id", "date", "scalar-text"]
 
 /-- The reasons in their precedence order, the first wins: `unsupported` (a level answers before the operation),
 then the theory's. schema/case.schema.json lists them in this order (a drift check). -/
@@ -1169,7 +1306,7 @@ when both parts are. -/
 /-- The operations on a dimension, a unit, or an outcome rather than on quantities. -/
 def dimOps : List String :=
   ["dimension", "exponent", "scale", "unitOf", "unitPow", "unitMultiply", "unitDivide", "unitEquals", "hasDimension",
-   "refine", "refineUnit", "view"]
+   "refine", "refineUnit", "view", "dimensionProduct"]
 
 /-- A base dimension's name: not empty, not the identity's text `1`, and holding no separator, grouping, superscript,
 space or control character, so that every normal form reads back to itself. -/
@@ -1290,6 +1427,16 @@ def evaluateDim (voc : Voc) (level : Option String) (c : Json) : Except String J
     match t.toInt? with
     | some n => pure (toJson n)
     | none => throw "out-of-domain"
+  | "dimensionProduct" =>
+    -- the product of any number of dimensions, the empty one the identity: the group's own fold
+    let mut p : Dim := []
+    for a in args do
+      let .str t := a | throw "malformed: a dimension is a text"
+      let d ← readDim t
+      -- a fractional exponent is what a level of integer exponents lacks, as for `dimension`
+      if level == some "integer-exponents" && d.any (·.2.den != 1) then throw "unsupported"
+      p := Dim.mul p d
+    pure (dimJson p)
   | "unitOf" | "unitPow" | "unitMultiply" | "unitDivide" => pure (unitJson (← unitExpr voc level c))
   | "unitEquals" =>
     let [u, v] := args | throw "malformed: two units"
@@ -1344,6 +1491,12 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
     | some "result" => pure (Json.mkObj [(if reason then "failure" else "success", o)])
     | _ => throw "malformed: a view is option or result"
   else if dimOps.contains ((str? c "op").getD "") then evaluateDim voc level c
+  else if roundingOps.contains ((str? c "op").getD "") && (match c.getObjVal? "scale" with
+      | .ok (.num _) => (c.getObjValAs? Int "scale").isOk == false | _ => false) then do
+    -- a rounding's scale is a count of decimals, an integer: another number is outside the domain, after the reasons that
+    -- precede it (a refusal), and with no value in view the other reasons give way to it
+    let o ← evaluateCase voc level (c.setObjVal! "scale" (toJson (0 : Nat)))
+    pure (if o == Json.str "refused" || o == Json.str "unsupported" then o else Json.str "out-of-domain")
   else
     let args := (c.getObjValD "args").getArr?.toOption.getD #[]
     (if extOps.contains ((str? c "op").getD "") || args.any isComplexArg then evaluateExt voc level c

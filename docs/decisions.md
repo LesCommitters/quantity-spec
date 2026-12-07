@@ -518,4 +518,30 @@ A mismatch of dimensions is refused by the library itself: a runner does not ans
 A total order over quantities of every dimension, offered to sort a mixed collection, is a host's utility and not the
 specification's `compare`, which refuses two dimensions (I17).
 
+## D57. The operations beyond arithmetic are stated, each from its theory
+
+A library offers more than sum, quotient and rounding; each operation it offers is specified, by the standard it
+follows, so that two libraries agree on it. `sign` (the order on ℚ; zero in any writing is zero), `abs` (`max(x, −x)`)
+and the predicates `isZero`, `isPositive`, `isNegative`, `isLessThan` and its three companions (a total order within
+one dimension, two dimensions refused). `times` multiplies by a scalar, the Z-module and ℚ-space structure: an integer
+of any size or a decimal as text, a host number as its shortest decimal (D53), `NaN` and the infinities
+`out-of-domain`. `ratioRounded` rounds a ratio, a number of the dimensionless unit. `remainder` and
+`divideAndRemainder` take a `convention` (D50), floored when a case gives none, and `a = quotient × b + remainder`
+holds under each. `decompose` is the mixed-radix representation (Knuth, TAOCP 4.1; SI Brochure 5.4.3 for `h min s`):
+whole parts toward zero in every unit but the last, which holds the exact rest, each part of the sign of the
+quantity; the units must be of the dimension (`refused`) and strictly decreasing (`out-of-domain`). `partition`
+cuts a magnitude into progressive bands `[0, b1]`, `[b1, b2]`, … above the last, the breakpoints positive and
+strictly increasing (`out-of-domain`); a negative quantity fills the same bands with negative parts (the odd
+extension: bands apply to the magnitude, the sign is kept), and the parts sum to the quantity. `prorate` scales by
+`part ÷ whole` and rounds the exact product once to a multiple of the quantum, so no double rounding. `clamp` and
+`between` act on the closed interval `[minimum, maximum]`: `between` on an empty interval is false, `clamp` has no
+point to answer with and refuses (I6). `equalsWithin` is `|a − b| ≤ tolerance`; `equalsWithinRelative` is Knuth's
+`approximately` (`max`) or `essentially` (`min`) equal (D51); a negative tolerance or rate is `out-of-domain`
+(Knuth's relations are defined for a non-negative ε, and a library that reads it as its magnitude answers a question
+nobody asked). `sumByDimension` sums each grade on its own, in order of first appearance (the direct sum of the
+grades), and the product of any number of quantities or dimensions folds, the empty product being the identity. A
+rounding's scale is a whole number of decimals: another number is `out-of-domain`, a whole number past the range
+`out-of-range` (I20). When several reasons apply the first of the schema's order is answered, so a mismatch of
+dimensions is `refused` before any other (I22).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

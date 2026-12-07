@@ -3,7 +3,7 @@
 the specification's schemas use: type, enum, const, anyOf, $ref to $defs, required, properties, additionalProperties,
 minProperties, maxProperties, items, minItems, minimum, and formats checked with the oracle's own parsers:
 `rational` (an integer or a reduced fraction) and `exact-value` (that, or a value of ℚ(π)), each in its canonical text.
-`positive-rational`, `integer-digits`, `natural-digits`, `regression-id` and `date` (a proleptic Gregorian YYYY-MM-DD). `pattern` itself is not read: every pattern stands beside a
+`positive-rational`, `integer-digits`, `natural-digits`, `regression-id`, `scalar-text` (a decimal, or NaN or an infinity) and `date` (a proleptic Gregorian YYYY-MM-DD). `pattern` itself is not read: every pattern stands beside a
 format that checks it, or under one (lake exe docs refuses a pattern with none). An unknown format fails. Exit 1 if
 a line fails.
 -/
@@ -39,6 +39,11 @@ def integerDigits (t : String) : Bool :=
 /-- Digits alone: a natural number of any size. -/
 def naturalDigits (t : String) : Bool :=
   !t.isEmpty && t.all Char.isDigit
+
+/-- A scalar's text: a decimal (digits, a fraction after a point, a minus sign), or `NaN`, `Infinity`, `-Infinity`. -/
+def scalarText (t : String) : Bool :=
+  ["NaN", "Infinity", "-Infinity"].contains t ||
+    ((parseRat t).isSome && t.all fun c => c.isDigit || c == '-' || c == '.')
 
 /-- `R` and four digits. -/
 def regressionId (t : String) : Bool :=
@@ -81,6 +86,7 @@ partial def check (root : Json) (s : Json) (j : Json) (path : String) : List Str
         | "natural-digits" => naturalDigits t
         | "regression-id" => regressionId t
         | "date" => (dateOf t).isSome && t.length == 10
+        | "scalar-text" => scalarText t
         | _ => false
       if !fine then errs := errs ++ [s!"{path}: {t} is not a canonical {f}"]
   if let .obj kv := j then

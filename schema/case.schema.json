@@ -21,16 +21,16 @@
     },
     "args": {
       "$ref": "#/$defs/args",
-      "description": "Quantities: an amount as the plain codec reads it, then a unit in the grammar of NIST SP 811 6.1.5 and 6.1.6 (SI Brochure 5.2): symbols multiplied by a half-high dot or a space, over at most one solidus, a denominator of more than one symbol in parentheses (`m·kg/(s^3·A)`, `m s^-1`); or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied; also divideRounded, convert and ratio, which a view takes the outcome of. For the operations on units, a unit operand is a unit's writing (`km/h`) or an expression unitOf (the unit a quantity defines), unitPow, unitMultiply or unitDivide. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
+      "description": "Quantities: an amount as the plain codec reads it, then a unit in the grammar of NIST SP 811 6.1.5 and 6.1.6 (SI Brochure 5.2): symbols multiplied by a half-high dot or a space, over at most one solidus, a denominator of more than one symbol in parentheses (`m·kg/(s^3·A)`, `m s^-1`); or `{of, in}`: that quantity converted into the unit `in` × the base unit of its dimension, exactly; or `{digits, exponent, unit}`: `digits × 10^exponent` in the unit of that symbol, built, not read. For round, allocate and split: the quantity, then the quantum. For prorate: the quantity, then the quantum; for partition: the quantity, then its breakpoints; for clamp and between: the quantity, then the minimum and the maximum; for equalsWithin: the two quantities, then the tolerance; for equalsWithinRelative: the two quantities, then the rate, a dimensionless quantity. For the operations on dimensions, dimensionProduct takes dimensions, each a text. For sumByDimension, product and sumAll: any number of quantities. Or an expression `{op, args}` with its own parameters (`n`, `mode`, `logic`): sum, subtract, multiply, divide, pow, round, less or not, applied; also divideRounded, convert and ratio, which a view takes the outcome of. For the operations on units, a unit operand is a unit's writing (`km/h`) or an expression unitOf (the unit a quantity defines), unitPow, unitMultiply or unitDivide. Also `{re, im}` a complex value, `{value, kind}` a value of a declared kind, a boolean in logic."
     },
     "unit": {
       "type": "string",
       "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, multiply, pow: a unit to convert the result into (`km/h`); sumAll: the unit of the sum, needed when there are no terms; write: the unit written in. level, levelRounded: the logarithmic unit."
     },
     "scale": {
-      "type": "integer",
+      "type": "number",
       "minimum": 0,
-      "description": "convertRounded, divideRounded, levelRounded, levelSumRounded, levelDifferenceRounded, levelMeanRounded: decimals of the unit kept."
+      "description": "convertRounded, divideRounded, ratioRounded, levelRounded, levelSumRounded, levelDifferenceRounded, levelMeanRounded: decimals of the unit kept, a whole number; a number with a fraction is out-of-domain, a whole number past the range out-of-range."
     },
     "mode": {
       "type": "string",
@@ -51,11 +51,55 @@
       "type": "array",
       "items": {
         "anyOf": [
-          { "type": "integer", "minimum": 0 },
-          { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }
+          { "type": "number" },
+          { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" },
+          { "type": "string", "pattern": "^-[0-9]+$", "format": "integer-digits" }
         ]
       },
-      "description": "allocate: the integer ratios, each a natural number, or a string of its digits when it is past what a binary floating-point number holds exactly (2^53)."
+      "description": "allocate: the ratios, each a natural number, or a string of its digits when it is past what a binary floating-point number holds exactly (2^53); a negative or fractional ratio is out-of-domain."
+    },
+    "factor": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^(-?[0-9]+(\\.[0-9]+)?|NaN|-?Infinity)$",
+          "format": "scalar-text"
+        }
+      ],
+      "description": "times: the scalar the quantity is multiplied by: a decimal in text (an integer of any size, `1.5`), a number (its shortest decimal, D53), or the text `NaN`, `Infinity`, `-Infinity`, which are no rational (out-of-domain)."
+    },
+    "part": {
+      "$ref": "#/$defs/scalar",
+      "description": "prorate: the numerator of the fraction of the quantity kept."
+    },
+    "whole": {
+      "$ref": "#/$defs/scalar",
+      "description": "prorate: the denominator of the fraction of the quantity kept."
+    },
+    "convention": {
+      "enum": [
+        "truncated",
+        "floored",
+        "euclidean"
+      ],
+      "description": "remainder, divideAndRemainder: the sign of the remainder (D50), floored when none is given: truncated (the sign of the dividend, C and ECMAScript), floored (the sign of the divisor, Knuth), Euclidean (never negative, Boute)."
+    },
+    "relation": {
+      "enum": [
+        "approximately",
+        "essentially"
+      ],
+      "description": "equalsWithinRelative: Knuth's relation (D51), approximately equal when none is given: the tolerance is a rate of the larger magnitude (approximately) or of the smaller (essentially)."
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "decompose: the units of the parts, a symbol each, decreasing in size; the last holds the rest."
     },
     "parts": {
       "type": "integer",
@@ -145,7 +189,8 @@
         "compact",
         "as-given",
         "left-operand",
-        "one-unit"
+        "one-unit",
+        "fractions"
       ],
       "description": "write: the writing policy."
     },
@@ -154,7 +199,8 @@
         "compact",
         "as-given",
         "left-operand",
-        "one-unit"
+        "one-unit",
+        "fractions"
       ],
       "description": "Any operation with a value: write the value by this policy, in the unit `unit` (as-given, one-unit) or the left operand's (left-operand); a unit of another dimension is refused."
     },
@@ -227,6 +273,19 @@
         }
       ],
       "description": "An exact value: an integer or a reduced fraction, or in ℚ(π) the canonical text (1/180·π + 1, 180·π^-1, 180/(π + 180))."
+    },
+    "scalar": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^(-?[0-9]+(\\.[0-9]+)?|NaN|-?Infinity)$",
+          "format": "scalar-text"
+        }
+      ],
+      "description": "A scalar: a number, or a decimal in text, or `NaN`, `Infinity`, `-Infinity`."
     },
     "rational": {
       "type": "string",
@@ -354,6 +413,26 @@
       },
       "description": "Writings of a set of values in one unit (policy one-unit)."
     },
+    "division": {
+      "type": "object",
+      "required": [
+        "quotient",
+        "remainder"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "quotient": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)$",
+          "format": "rational",
+          "description": "The whole quotient, an integer of any size."
+        },
+        "remainder": {
+          "$ref": "#/$defs/value"
+        }
+      },
+      "description": "A division into a whole quotient and a remainder (divideAndRemainder): the dividend is quotient × divisor + remainder."
+    },
     "dimensionOutcome": {
       "type": "object",
       "required": [
@@ -448,6 +527,9 @@
         },
         {
           "$ref": "#/$defs/texts"
+        },
+        {
+          "$ref": "#/$defs/division"
         },
         {
           "$ref": "#/$defs/dimensionOutcome"
@@ -698,15 +780,31 @@
         "abs",
         "allocate",
         "and",
+        "between",
+        "clamp",
+        "compact",
+        "canonical",
         "compare",
         "convert",
         "convertRounded",
+        "decompose",
         "dimension",
+        "dimensionProduct",
         "divide",
+        "divideAndRemainder",
         "divideRounded",
         "equal",
+        "equalsWithin",
+        "equalsWithinRelative",
         "exponent",
         "hasDimension",
+        "isGreaterThan",
+        "isGreaterThanOrEqualTo",
+        "isLessThan",
+        "isLessThanOrEqualTo",
+        "isNegative",
+        "isPositive",
+        "isZero",
         "less",
         "level",
         "levelDifferenceRounded",
@@ -721,23 +819,30 @@
         "not",
         "or",
         "parallel",
+        "partition",
         "plusMonths",
         "pow",
         "product",
+        "prorate",
         "ratio",
+        "ratioRounded",
         "refine",
         "refineUnit",
+        "remainder",
         "round",
         "roundMinor",
         "roundTrip",
         "sampleVariance",
         "scale",
         "sequence",
+        "sign",
         "split",
         "stdev",
         "subtract",
         "sum",
         "sumAll",
+        "sumByDimension",
+        "times",
         "unitDivide",
         "unitEquals",
         "unitMultiply",
