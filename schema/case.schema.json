@@ -28,9 +28,11 @@
       "description": "convert, convertRounded, divideRounded: the unit's symbol (empty for the dimensionless one); divide, multiply, pow: a unit to convert the result into (`km/h`); sumAll: the unit of the sum, needed when there are no terms; write: the unit written in. level, levelRounded: the logarithmic unit."
     },
     "scale": {
-      "type": "number",
-      "minimum": 0,
-      "description": "convertRounded, divideRounded, ratioRounded, levelRounded, levelSumRounded, levelDifferenceRounded, levelMeanRounded: decimals of the unit kept, a whole number; a number with a fraction is out-of-domain, a whole number past the range out-of-range."
+      "anyOf": [
+        { "type": "number", "minimum": 0 },
+        { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }
+      ],
+      "description": "convertRounded, divideRounded, ratioRounded, levelRounded, levelSumRounded, levelDifferenceRounded, levelMeanRounded: decimals of the unit kept, a whole number; a number with a fraction is out-of-domain, a whole number past the range out-of-range. A whole number past 2^53 − 1 is written as its decimal text (and only such a number)."
     },
     "mode": {
       "type": "string",
@@ -140,6 +142,48 @@
     },
     "expect": {
       "$ref": "#/$defs/expected"
+    },
+    "limit": {
+      "description": "A limit case's outcome by the oracle, stated beyond the range an implementation must hold; every integer in it a decimal text (no JSON number holds 10^300). A reason, or an integer outcome as its text; a value in its normal form q·10^e (dimension and far: sign, num, den, exponent) when its terms are within a thousand digits; else the value's probes (sign, order ⌊log₁₀|v|⌋, the 30 leading digits, the 2- and 5-adic valuations, the unit parts modulo 2^64 and 5^28, the lengths of numerator and denominator, residues modulo the case's two published primes, ∞ at a prime of the denominator); a dimension or a unit when the outcome is one. The cases of a group have one.",
+      "anyOf": [
+        { "type": "string" },
+        {
+          "type": "object", "required": ["dimension", "far"], "additionalProperties": false,
+          "properties": {
+            "dimension": { "type": "string" },
+            "far": {
+              "type": "object", "required": ["sign", "num", "den", "exponent"], "additionalProperties": false,
+              "properties": { "sign": { "type": "string", "pattern": "^-?[0-9]+$", "format": "integer-digits" }, "num": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }, "den": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }, "exponent": { "type": "string", "pattern": "^-?[0-9]+$", "format": "integer-digits" } }
+            }
+          }
+        },
+        {
+          "type": "object", "required": ["dimension", "probes"], "additionalProperties": false,
+          "properties": {
+            "dimension": { "type": "string" },
+            "probes": {
+              "type": "object",
+              "required": ["sign", "order", "leading", "nu2", "nu5", "unit2", "unit5", "lengthNum", "lengthDen", "residues"],
+              "additionalProperties": false,
+              "properties": {
+                "sign": { "type": "string", "pattern": "^-?[0-9]+$", "format": "integer-digits" }, "order": { "type": "string", "pattern": "^-?[0-9]+$", "format": "integer-digits" }, "leading": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }, "nu2": { "type": "string", "pattern": "^-?[0-9]+$", "format": "integer-digits" }, "nu5": { "type": "string", "pattern": "^-?[0-9]+$", "format": "integer-digits" }, "unit2": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }, "unit5": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" },
+                "lengthNum": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }, "lengthDen": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" },
+                "residues": {
+                  "type": "array", "minItems": 2,
+                  "items": {
+                    "type": "object", "required": ["prime", "residue"], "additionalProperties": false,
+                    "properties": { "prime": { "type": "string", "pattern": "^[0-9]+$", "format": "natural-digits" }, "residue": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "required": ["dimension"], "additionalProperties": false,
+          "properties": { "dimension": { "type": "string" }, "factor": { "type": "string" } }
+        }
+      ]
     },
     "group": {
       "type": "string",

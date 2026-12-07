@@ -18,6 +18,19 @@ structure Env where
   profile : Json
   reps : Json
 
+/-- The string lists an `Env` holds, each present and well-typed or absent: `validate` is run before any checker, so
+`listOf` never meets a malformed one (it is `[]` for an absent field only). -/
+def listOf (j : Json) (k : String) : List String :=
+  match field? j k with | .ok (some l) => l | _ => []
+
+/-- The `Env`'s lists read strictly: a field present of another type is an error, never an empty list. -/
+def Env.validate (env : Env) (repNames : List String) : Except String Unit := do
+  let _ ← field? (α := List String) (env.entry.getObjValD "domains") "quotients"
+  let _ ← field? (α := List String) env.profile "levels"
+  let _ ← field? (α := List String) env.profile "representations"
+  for rep in repNames do
+    let _ ← field? (α := List String) ((env.reps.getObjValD "representations").getObjValD rep) "holds"
+
 /-- A checker's verdict: the instances examined and the violations found. -/
 structure Verdict where
   support : Nat := 0
@@ -31,7 +44,9 @@ def isReason (j : Json) : Bool := match j with
 
 /-- A case's outcome at a level: the level's, else the theory's. -/
 def atLevel (c : Json) (l : String) : Json :=
-  ((c.getObjValD "levels").getObjVal? l).toOption.getD (c.getObjValD "expect")
+  match (c.getObjValD "levels").getObjVal? l with
+  | .ok v => v
+  | .error _ => c.getObjValD "expect"
 
 /-- The value objects in an outcome: itself, a sequence's steps, an allocation's shares. -/
 partial def valuesIn (o : Json) : List Json := match o with
@@ -73,7 +88,7 @@ def holds (env : Env) (l : String) (c : Json) (v : Json) : Option Bool :=
       | some u => some (((amountText env.voc u v).map decimalText).getD false)
       | none => if op == "ratio" || op == "sequence" then some (decimalText t) else none
   | "decimal-in-base" =>
-    let ops := ((env.entry.getObjValD "domains").getObjValAs? (List String) "quotients").toOption.getD []
+    let ops := listOf (env.entry.getObjValD "domains") "quotients"
     if hasValue && unit.isNone && ops.contains op then some (decimalText t) else none
   | "rational-only" => if hasValue then some (!hasPi t) else none
   | "integer-exponents" =>
@@ -189,17 +204,17 @@ def groupsMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run 
 
 def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
   let mut r : Verdict := {}
-  let declared := (env.profile.getObjValAs? (List String) "levels").toOption.getD []
+  let declared := listOf env.profile "levels"
   for l in declared do
     r := { r with support := r.support + 1 }
     if parametricLevels.contains l then
       r := { r with violations := r.violations.push s!"the profile declares {l}, parametric: never declared" }
     else if !suite.any (fun c => ((c.getObjValD "levels").getObjVal? l).toOption.isSome) then
       r := { r with violations := r.violations.push s!"the profile declares {l}, which no case of its suite has" }
-  let profileReps := (env.profile.getObjValAs? (List String) "representations").toOption.getD []
+  let profileReps := listOf env.profile "representations"
   if profileReps.isEmpty then return r
   let held (k : String) : Bool := profileReps.any fun rep =>
-    ((((env.reps.getObjValD "representations").getObjValD rep).getObjValAs? (List String) "holds").toOption.getD []).contains k
+    (listOf ((env.reps.getObjValD "representations").getObjValD rep) "holds").contains k
   match env.entry.getObjValD "needs" with
   | .obj kv =>
     for (l, k) in kv.toList do
@@ -212,7 +227,7 @@ def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
 
 /-- Its mutant is in the profile: a needed level forgotten (or, with none, a parametric level declared). -/
 def profileLevelsProfile (env : Env) : Json :=
-  let declared := (env.profile.getObjValAs? (List String) "levels").toOption.getD []
+  let declared := listOf env.profile "levels"
   match declared with
   | l :: _ => env.profile.setObjVal! "levels" (toJson (declared.erase l))
   | [] => env.profile.setObjVal! "levels" (toJson (parametricLevels.take 1))

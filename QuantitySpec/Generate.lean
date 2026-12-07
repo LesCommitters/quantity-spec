@@ -1,4 +1,5 @@
 import QuantitySpec.Oracle
+import QuantitySpec.Limits
 import QuantitySpec.Properties
 
 /-!
@@ -229,6 +230,67 @@ def elements (ctx : Ctx) (n : Nat) (rng : Rng) : List (String × List String) ×
 def withFields (c : Json) (fields : List (String × Json)) : Json :=
   fields.foldl (fun acc (k, v) => acc.setObjVal! k v) c
 
+/-- `2^k` as a rational, for any integer `k`. -/
+def pow2 (k : Int) : Rat := if k ≥ 0 then ((2 ^ k.toNat : Nat) : Rat) else 1 / ((2 ^ k.natAbs : Nat) : Rat)
+
+/-- `⌊x⌋` and `⌈x⌉` of a rational. -/
+def floorQ (x : Rat) : Int := x.num / (x.den : Int)
+def ceilQ (x : Rat) : Int := -floorQ (-x)
+
+/-- Whether the decimal `sig · 10^z` (sig > 0, not a multiple of 10) is what a binary64 reader gives back: it rounds
+(half to even) to a normal double `d`, and it is `d`'s shortest decimal, the nearest to `d` of its length (the writing
+of ECMAScript Number::toString, of Ryū, of Java's and Python's repr). Exact, on rationals. -/
+def roundTrips (sig : Nat) (z : Int) : Bool := Id.run do
+  let p10 (k : Int) : Rat := if k ≥ 0 then ((10 ^ k.toNat : Nat) : Rat) else 1 / ((10 ^ k.natAbs : Nat) : Rat)
+  let a : Rat := (sig : Rat) * p10 z
+  -- e2 = ⌊log₂ a⌋, by the lengths of the terms, corrected
+  let mut e2 : Int := (Nat.log2 a.num.natAbs : Int) - Nat.log2 a.den
+  if pow2 e2 > a then e2 := e2 - 1
+  if pow2 (e2 + 1) ≤ a then e2 := e2 + 1
+  if e2 < -1022 || e2 > 1023 then return false
+  let ulp := pow2 (e2 - 52)
+  let t := a / ulp
+  let fl := floorQ t
+  let r := t - fl
+  let mut m : Int := if r > 1/2 || (r == 1/2 && fl % 2 == 1) then fl + 1 else fl
+  let mut u := ulp
+  if m == 2 ^ 53 then
+    m := 2 ^ 52
+    u := ulp * 2
+    if e2 + 1 > 1023 then return false
+  let d : Rat := (m : Rat) * u
+  -- the doubles rounding to d: [d − below/2, d + u/2], inclusive when m is even
+  let below := if m == 2 ^ 52 then u / 2 else u
+  let lo := d - below / 2
+  let hi := d + u / 2
+  let inside (x : Rat) : Bool := if m % 2 == 0 then lo ≤ x && x ≤ hi else lo < x && x < hi
+  -- shortest: no decimal with fewer significant digits (a multiple of 10^(z+1)) rounds to d
+  let q := p10 (z + 1)
+  let c := (ceilQ (lo / q) : Rat) * q
+  if inside c || inside (c + q) then return false
+  -- nearest of its length: no other multiple of 10^z inside is strictly nearer to d, nor as near (a tie)
+  let step := p10 z
+  for x in [a - step, a + step] do
+    if inside x && (x - d).abs ≤ (a - d).abs then return false
+  return true
+
+/-- The first JSON number in `j` that a binary64 reader does not give back as its own writing, if any. -/
+partial def inexactNumber (j : Json) : Option JsonNumber :=
+  match j with
+  | .num n =>
+    -- n = mantissa · 10^-exponent: its significant digits, trailing zeros moved into the power of ten
+    let rec strip (m : Nat) (z : Int) (fuel : Nat) : Nat × Int :=
+      match fuel with
+      | 0 => (m, z)
+      | f + 1 => if m % 10 == 0 then strip (m / 10) (z + 1) f else (m, z)
+    let m := n.mantissa.natAbs
+    if m == 0 then none else
+    let (sig, z) := strip m (-(n.exponent : Int)) 400
+    if roundTrips sig z then none else some n
+  | .arr a => a.toList.findSome? inexactNumber
+  | .obj kv => kv.toArray.toList.findSome? (fun (_, v) => inexactNumber v)
+  | _ => none
+
 def main (args : List String) : IO UInt32 := do
   let (profilePath, outPath) ← match args with
     | [p, o] => pure (p, o)
@@ -256,9 +318,9 @@ def main (args : List String) : IO UInt32 := do
   let gen := profile.getObjValD "generation"
   let ctx : Ctx := {
     units, ordered, generators
-    ops := (profile.getObjValAs? (List String) "operations").toOption
-    samples := (gen.getObjValAs? Nat "samples").toOption.getD 0
-    seed := ((gen.getObjValAs? Nat "seed").toOption.getD 0).toUInt64 }
+    ops := ← ok "profile operations" (field? profile "operations")
+    samples := (← ok "generation samples" (field? gen "samples")).getD 0
+    seed := ((← ok "generation seed" (field? gen "seed")).getD (0 : Nat)).toUInt64 }
   let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluateCase ctx.units none c)
   -- `--findings`: the captured tests (spec/findings), test-first: a pending one not met is reported, a binding one
   -- not met fails; a malformed case must be rejected
@@ -322,8 +384,8 @@ def main (args : List String) : IO UInt32 := do
     for f in ← ok "families" (((← readJson (spec / "seeds" / "families.json")).getObjValD "families").getArr?) do
       let .ok cost := f.getObjVal? "cost" | continue
       -- the operation's bound and the reading's (a change of base): a whole case is bounded by the larger
-      let opBound := (cost.getObjValAs? Float "bound").toOption.getD 2
-      let read := (cost.getObjValAs? Float "read").toOption.getD 0
+      let opBound := (← ok "cost bound" (field? cost "bound")).getD (2 : Float)
+      let read := (← ok "cost read" (field? cost "read")).getD (0 : Float)
       let bound := if read > opBound then read else opBound
       let sizes := ((f.getObjValD "vary").getObjValD "n").getArr?.toOption.getD #[]
       let mut times : Array (Float × Float) := #[]
@@ -360,7 +422,7 @@ def main (args : List String) : IO UInt32 := do
   let families ← readJson (spec / "seeds" / "families.json")
   -- the components the profile selects: the specification's families, then those of each representation it names
   -- (spec/representations.json); a representation's seeds carry its name as a feature and go through every orbit
-  let reps := (profile.getObjValAs? (List String) "representations").toOption.getD []
+  let reps := (← ok "profile representations" (field? profile "representations")).getD ([] : List String)
   let catalogue ← readJson (spec / "representations.json")
   let mut allFamilies : Array (Json × Option String) :=
     (← ok "families" ((families.getObjValD "families").getArr?)).map (·, none)
@@ -502,8 +564,8 @@ def main (args : List String) : IO UInt32 := do
       let amounts := strs "amounts"
       let quanta := strs "quanta"
       let modesM := strs "modes"
-      let count := (m.getObjValAs? Nat "count").toOption.getD 0
-      let length := (m.getObjValAs? Nat "length").toOption.getD 0
+      let count := (← ok "sequence count" (field? m "count")).getD (0 : Nat)
+      let length := (← ok "sequence length" (field? m "length")).getD (0 : Nat)
       for i in [0:count] do
         let mut steps : Array Json := #[]
         for _ in [0:length] do
@@ -588,16 +650,28 @@ def main (args : List String) : IO UInt32 := do
         else first := some e
         out := out.push (withFields c [("expect", e), ("features", features "sumAll" (["composition"] ++ edge ++
           (if ((str? law "name").getD "").startsWith "rounding" then ["class:rounding-symmetries"] else [])))])
-  -- limits: a value or out-of-range, alike in each group of writings
+  -- limits: a value or out-of-range, alike in each group of writings; the value, when it is one, stated (`limit`)
+  ok "spec/probes.json" (Limits.catalogueCheck (← readJson (spec / "probes.json")))
+  let limitOf (c : Json) : IO Json := do
+    let l ← ok s!"limit {(str? c "about").getD "?"}" (Limits.limitOutcome ctx.units c)
+    ok s!"limit {(str? c "about").getD "?"}" (Limits.agrees ctx.units c l)
+    pure l
   for g in ← readLines (spec / "seeds" / "limits.jsonl") do
     let about := (str? g "about").getD ""
+    let mut first : Option Json := none
     for (w, i) in (← ok "writings" ((g.getObjValD "writings").getArr?)).toList.zipIdx do
       let c := withFields (Json.mkObj [("about", if i == 0 then about else s!"{about}, written {i}"),
         ("op", g.getObjValD "op"), ("args", w)]) ((["n", "unit", "scale", "mode", "text", "base", "dimension", "exponents", "factor"].filterMap fun k =>
           if (g.getObjVal? k).isOk then some (k, g.getObjValD k) else none) ++
         (if i == 0 then [] else [("group", Json.str about)]))
+      -- every writing of the group has one value: the normal form is checked here
+      let l ← limitOf c
+      if let some f := first then
+        if f != l then throw (IO.userError s!"limit {about}: writing {i} has {l.compress}, writing 0 {f.compress}")
+      else first := some l
       if !selected ctx c then continue
-      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("features", features ((str? c "op").getD "") ["limits", "class:range"])])
+      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("limit", l),
+        ("features", features ((str? c "op").getD "") ["limits", "class:range"])])
   -- regressions: every breaking sample ever found, never removed
   for r in ← readLines (spec / "regressions" / "operations.jsonl") do
     let c := r.getObjValD "case"
@@ -605,8 +679,9 @@ def main (args : List String) : IO UInt32 := do
     let e ← match (str? r "expect") with
       | some "value-or-out-of-range" => pure (Json.str "value-or-out-of-range")
       | _ => eval c
-    out := out.push (withFields c [("expect", e), ("regression", r.getObjValD "id"),
-      ("features", features ((str? c "op").getD "") ["regressions"])])
+    let l ← if e == Json.str "value-or-out-of-range" then (some ·) <$> limitOf c else pure none
+    out := out.push (withFields c ([("expect", e), ("regression", r.getObjValD "id")] ++ l.toList.map (("limit", ·)) ++ [
+      ("features", features ((str? c "op").getD "") ["regressions"])]))
   -- each case with the levels where another outcome is accepted (a declared partial support)
   out := out.map fun c =>
     if c.getObjValD "expect" == Json.str "value-or-out-of-range" then c else
@@ -640,7 +715,7 @@ def main (args : List String) : IO UInt32 := do
       for r in ← readLines (spec / "findings" / f) do
         if str? r "status" != some "binding" then continue
         let id := (str? r "id").getD ""
-        let flag := ((r.getObjValD "generation").getObjValAs? Bool "generated").toOption.getD false
+        let flag := (← ok s!"{id} generation.generated" (field? (r.getObjValD "generation") "generated")).getD (false : Bool)
         if flag != generatedIds.contains id then wrong := wrong.push s!"{id}={!flag}"
     unless wrong.isEmpty do
       throw (IO.userError s!"generation.generated, wrong for (id=the suite's answer): {" ".intercalate wrong.toList}")
@@ -667,6 +742,8 @@ def main (args : List String) : IO UInt32 := do
   let mut summary : List (String × Json) := []
   for (id, p) in Properties.registry do
     let env : Properties.Env := { voc := ctx.units, entry := catalogue.getObjValD id, profile, reps }
+    let profileReps ← ok "profile representations" (field? (α := List String) profile "representations")
+    ok s!"property {id}" (env.validate (profileReps.getD []))
     let v := p.check env out
     unless v.violations.isEmpty do
       IO.FS.writeFile ((outPath.dropEnd 6).toString ++ s!".{id}.violations") (String.join (v.violations.toList.map (· ++ "\n")))
@@ -674,6 +751,11 @@ def main (args : List String) : IO UInt32 := do
     let caught : Json := match Properties.caught p env out with | some b => Json.bool b | none => Json.null
     summary := summary ++ [(id, Json.mkObj [("support", toJson v.support), ("caught", caught)])]
   IO.FS.writeFile ((outPath.dropEnd 6).toString ++ ".properties.json") ((Json.mkObj summary).pretty ++ "\n")
+  -- every JSON number means its own writing to every reader (D53: a host number is its shortest decimal): read as the
+  -- nearest binary64 and written back shortest, it gives its own writing; another is written as its decimal text
+  for c in out do
+    if let some n := inexactNumber c then
+      throw (IO.userError s!"case {(str? c "about").getD "?"}: the JSON number {n} is not read exactly by a binary64 reader: write it as its decimal text")
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
   return 0

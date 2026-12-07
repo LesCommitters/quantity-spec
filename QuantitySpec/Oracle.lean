@@ -43,10 +43,24 @@ def Dim.parse (t : String) : Dim :=
 def pow10 (e : Int) : Rat :=
   if e ≥ 0 then (((10 : Int) ^ e.toNat : Int) : Rat) else 1 / (((10 : Int) ^ (-e).toNat : Int) : Rat)
 
-/-- A rational to an integer power. -/
+/-- A rational to a natural power, by squaring: about log₂ n products (a unit raised to 2^40 is one product of 1). -/
+def ratPowNat (x : Rat) (n : Nat) : Rat := Id.run do
+  if n == 0 || x == 1 then return 1
+  if x == 0 then return 0
+  if x == -1 then return (if n % 2 == 0 then 1 else -1)
+  let mut acc : Rat := 1
+  let mut b := x
+  let mut k := n
+  while k > 0 do
+    if k % 2 == 1 then acc := acc * b
+    k := k / 2
+    if k > 0 then b := b * b
+  return acc
+
+/-- A rational to an integer power (`0` to a negative power is `0`: callers refuse it first). -/
 def ratPow (x : Rat) : Int → Rat
-  | .ofNat n => (List.replicate n x).foldl (· * ·) 1
-  | .negSucc n => 1 / (List.replicate (n + 1) x).foldl (· * ·) 1
+  | .ofNat n => ratPowNat x n
+  | .negSucc n => 1 / ratPowNat x (n + 1)
 
 /-- A decimal text (`-2.5`, `1e-900`, `1.5e3`) or a fraction (`1/3`) as a rational. -/
 def parseRat (t : String) : Option Rat := do
@@ -142,6 +156,39 @@ def unitsOf (voc : Json) : Except String Units := do
 
 def str? (j : Json) (k : String) : Option String := (j.getObjValAs? String k).toOption
 
+/-- A field read strictly, of any type: absent is `none`; present and not of its type is `malformed`, never a default
+(the rule no-silent-default forbids reading a field with a fallback). The caller applies a default the specification
+states, on `none` only. -/
+def field? {α} [FromJson α] (j : Json) (k : String) : Except String (Option α) :=
+  match j.getObjVal? k with
+  | .error _ => pure none
+  | .ok v => match fromJson? v with
+    | .ok (a : α) => pure (some a)
+    | .error _ => throw s!"malformed: {k} is not of its type: {v.compress}"
+
+/-- A natural-number field, read strictly (`field?`). -/
+def natField? (j : Json) (k : String) : Except String (Option Nat) := field? j k
+
+/-- The largest integer every JSON reader holds exactly (binary64): 2^53 − 1. -/
+def maxSafe : Nat := 2 ^ 53 - 1
+
+/-- A rounding's scale: the decimals kept, a natural number (another number is out of the domain before this reads it,
+evaluateCase); `0` only where the operation rounds nothing. -/
+def scaleOf (c : Json) : Except String Nat := do
+  match c.getObjVal? "scale" with
+  | .ok (.str t) =>
+    -- a whole number past 2^53 − 1 is written as its decimal text, and only such a number (one writing per value)
+    let some s := (if t.all Char.isDigit && !t.isEmpty then t.toNat? else none) | throw s!"malformed: scale {t}"
+    if s ≤ maxSafe then throw s!"malformed: scale {t} is a safe integer, written as a number"
+    pure s
+  | .ok _ =>
+    let some s ← natField? c "scale" | throw "malformed: scale"
+    if s > maxSafe then throw s!"malformed: scale {s} past 2^53 − 1, a JSON number no reader holds exactly"
+    pure s
+  | .error _ =>
+    let op := (str? c "op").getD ""
+    if op.endsWith "Rounded" then throw s!"malformed: {op} with no scale" else pure 0
+
 /-- The vocabulary and the capability files (spec/vocabulary): kinds, points, angles, levels, currencies. -/
 def vocOf (voc kinds points angles levels currencies calendar : Json) : Except String Voc := do
   let mut us ← unitsOf voc
@@ -179,7 +226,8 @@ def vocOf (voc kinds points angles levels currencies calendar : Json) : Except S
   if let .ok (.obj kv) := currencies.getObjVal? "currencies" then
     for (code, e) in kv.toList do
       us := us.insert code ([(code, 1)], 1)
-      ms := ms.insert code ((e.getObjValAs? Nat "minor").toOption.getD 2)
+      -- ISO 4217: two minor digits unless the vocabulary states others
+      ms := ms.insert code ((← natField? e "minor").getD 2)
   -- calendar units: each its own dimension, not a multiple of the second
   let mut cal : List String := []
   if let .ok (.obj kv) := calendar.getObjVal? "units" then
@@ -587,7 +635,7 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     | none => throw "malformed: a rounding with no mode"
     | some m => if !modes.contains m then throw s!"malformed: no rounding mode {m}"
   let mode := (str? c "mode").getD ""
-  let scale := (c.getObjValAs? Nat "scale").toOption.getD 0
+  let scale ← scaleOf c
   let syms := args.toList.map symbolWritten
   let text := (Json.arr args).compress ++ (u.getD "")
   -- the capabilities a case uses, and the levels that do not support them
@@ -911,7 +959,7 @@ partial def evaluateSym (voc : Voc) (level : Option String) (c : Json) : Except 
   let args ← (← c.getObjVal? "args").getArr?
   let u := str? c "unit"
   let mode := (str? c "mode").getD ""
-  let scale := (c.getObjValAs? Nat "scale").toOption.getD 0
+  let scale ← scaleOf c
   let xs ← match args.toList.mapM (valueSym voc level) with
     | .ok xs => pure xs
     | .error e => if e.startsWith "reason:" then return Json.str (e.drop 7).toString else throw e
@@ -959,7 +1007,7 @@ partial def evaluateLog (voc : Voc) (level : Option String) (c : Json) : Except 
   let args ← (← c.getObjVal? "args").getArr?
   let u := str? c "unit"
   let mode := (str? c "mode").getD ""
-  let scale := (c.getObjValAs? Nat "scale").toOption.getD 0
+  let scale ← scaleOf c
   let rounded := op.endsWith "Rounded"
   let base := if rounded then (op.dropEnd 7).toString else op
   -- each argument: a level (unit, dB), a gain (unit, amount), or a quantity

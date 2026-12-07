@@ -90,8 +90,10 @@ partial def check (root : Json) (s : Json) (j : Json) (path : String) : List Str
         | _ => false
       if !fine then errs := errs ++ [s!"{path}: {t} is not a canonical {f}"]
   if let .obj kv := j then
-    for r in ((s.getObjValAs? (List String) "required").toOption.getD []) do
-      if !kv.contains r then errs := errs ++ [s!"{path}: no {r}"]
+    match field? (α := List String) s "required" with
+    | .error e => errs := errs ++ [s!"{path}: the schema's required: {e}"]
+    | .ok req => for r in req.getD [] do
+        if !kv.contains r then errs := errs ++ [s!"{path}: no {r}"]
     let props := s.getObjValD "properties"
     for (k, v) in kv.toList do
       match props.getObjVal? k with

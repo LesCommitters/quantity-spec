@@ -544,4 +544,27 @@ rounding's scale is a whole number of decimals: another number is `out-of-domain
 `out-of-range` (I20). When several reasons apply the first of the schema's order is answered, so a mismatch of
 dimensions is `refused` before any other (I22).
 
+## D58. A limit value is stated: by equality, or by probes past what can be written
+
+A limit case accepted any value (D47), so a library answering a wrong value past its range passed: the specification
+did not say what the value is. It says it now, in a second representation beside ℚ: a value is `q · 10^e`, `q`
+rational and `e` an integer, in one normal form (`q`'s denominator coprime to 10, its numerator not a multiple of 10),
+never expanded; the two agree wherever ℚ can hold the case (the generator compares them). A value whose terms pass a
+thousand digits, or a rounding to `10^300` decimals, cannot be written; it is stated by probes, functions fixed by
+mathematics that the oracle computes without building the value and a runner computes from its library's own form:
+the sign, the order `⌊log₁₀|v|⌋`, the 30 leading digits, the valuations at 2 and 5 (the places of ℚ that a decimal
+writing involves) with the unit parts modulo 2^64 and 5^28, the lengths of numerator and denominator, and the residues
+modulo two primes of about 127 bits published with the case (derived from its `about`, never 2^127 − 1, under which a
+factor 2^127 is invisible). Agreement on every probe is necessary, not sufficient: errors in the leading digits, the
+order, the lengths and the 2- and 5-adic expansions are excluded deterministically, others with probability below
+2^-90 over the primes. A rounding `k = round(A · 10^T / B)` is held as `k · B = A · 10^T − ρ` and probed by modular
+arithmetic; its order and leading digits need `10^(T+L−29) ≥ X′ · den`, and its valuations `ν(ρ) < T + ν(A)`
+(found by review; the oracle refuses where they fail, and checks the modular path against exact arithmetic on the
+case's own `A`, `B`, mode and factor at sizes where `k` can be built). Complexity bounds both sides: a value is
+required only where its writing or its probes can be computed in time polynomial in the case's size, and checking
+an answer is too. Every catalogued probe has a planted error that changes it on every reference value, and the
+catalogue is exactly what the oracle writes (both checked by the generator). Integers past 2^53 − 1 are decimal
+texts, and every JSON number of a suite gives back its own writing when read as a binary64 and written shortest
+(checked on rationals), so a host reads each case as written.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

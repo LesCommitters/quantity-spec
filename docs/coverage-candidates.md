@@ -59,6 +59,9 @@ Four more were revealed when the cases of the operations ran on the library (202
 | I21 | `equalsWithin` and `equalsWithinRelative` read a negative tolerance or rate as its magnitude | the same: Knuth's relations (TAOCP 4.2.2) are defined for a non-negative ε; reading `-ε` as `ε` answers a question nobody asked | **library**: `out-of-domain`. D51, D57 |
 | I22 | `decompose`, `partition` and `prorate` answered `out-of-domain` or `division-by-zero` before a mismatch of dimensions in a later unit, breakpoint or quantum, and `prorate` a zero whole before a quantum that is not positive | the reasons' order, one for every operation: `refused`, then `out-of-domain`, then `division-by-zero` | **library**: the dimensions of every operand first, then the domain, then the zero |
 | I23 | The `compact` writing of the oracle takes the unit from the symbol a value was written in (`5 kWh/km` is `5 Wh/m`) and prefixes the vocabulary does not declare (`1500 km` is `1.5 Mm`, `123456789 m` is `123.456789 Mm`) | TW22 chooses among the vocabulary's declared symbols of the dimension, and the writing of a value depends on the value only | **specification**, in the text component: the `write` suites say otherwise today, so the cases of `compact` here keep to values where both agree |
+| I24 | A limit case accepted any value: `(1 mi)^4000` answered with any quantity passed | the cases state the outcome (D47 states the range, not the value) | **specification**: the `limit` field states the value, by equality or by probes (D58) |
+| I25 | The oracle read a malformed `scale` (`-2`, `1.5` where it reads one directly) and several profile fields as `0` or empty | a field of the wrong type is malformed, never a default | **specification**: strict readers; the drift rule `no-silent-default` |
+| I26 | A number past 2^53 − 1 written as a JSON number (`scale: 1e300`, a limit of `9007199254740992`) reads as another number in a binary64 host | the case must mean what it writes to every reader (D53) | **specification**: decimal texts; the generator checks every number reads back as its writing (D58) |
 
 The proposal of hash-collision vectors for the host's own hash function was rejected: the specification follows
 theory, not one host's hash. It states the law (equal values hash alike, distinct symbols never alias), and the
@@ -109,4 +112,4 @@ simplification in the ledger.
 5. **The thresholds** in the library's CI rise with each component and end at 100%: the same rule then holds for
    any code added later.
 
-<!-- dated record, content 6928328f3da8e74c -->
+<!-- dated record, content bb6295d9d1a251ce -->

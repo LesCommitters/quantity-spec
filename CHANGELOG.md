@@ -9,6 +9,10 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- Limit values stated (D58, I24): a limit case answered with a value must give the `limit`, in the normal form
+  `q · 10^e` by equality, or by its probes (spec/probes.json) where it passes a thousand digits or is a rounding to
+  `10^300` decimals; integers in a limit are decimal texts. Strict reading of fields (I25, the rule
+  `no-silent-default`), and every JSON number reads back as its writing (I26): the scale `1e300` is now its digits.
 - Operations, cases in existing components: rounding ties past 2^53 (half-even, half-odd, half-ceil), quanta zero
   and negative, floor, ceiling and toward zero; divideRounded of digits past 2^53 by a negative divisor, and with
   no unit asked, which rounds in the base unit (D55); comparisons of negative amounts orders of magnitude apart;
@@ -338,4 +342,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content e183cfdb437cd9de -->
+<!-- reviewed at spec 0.8.0, content accd0804c3035034 -->

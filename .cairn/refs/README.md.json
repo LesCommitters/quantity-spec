@@ -9,7 +9,7 @@
       "target": "tools/check.sh"
     },
     {
-      "hash": "1c6e4a6bdfd553c6712896187bf75eaea927dbd9d7223b10987bd811a5c5a504",
+      "hash": "9f53c24ef3017f9a63f7cc484d1f090a503096c94a44300d8b8886a9d77ff3a8",
       "target": "schema/case.schema.json"
     },
     {
@@ -17,7 +17,7 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "7fa9c9646c9df16d747243f11f3a106b5d2d661f03dc273ac901e0ffe155b3fe",
+      "hash": "9304e9fb5415879182f17d8948b21c6b32a7d47c7f4669893f6d9d3947ecfd54",
       "target": "suites.lock"
     },
     {
@@ -30,7 +30,7 @@
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "5b5ecfa2c0d1d6410df0f7cf857f672cff5217a7a91dfa343ddabde7764f810e",
+      "hash": "91a798aad31ef597ff979c87b86c59f465d22d574f82add128662c78a8403f82",
       "target": "CHANGELOG.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "b32e55627ea2edc3eb7a86b25e404d37ce427ca5de7ae242cb5ff8444cd0e79e",
+      "hash": "54cf09e49c435926ef6a0bea757ed06f6a0bc55b0db349ec7b8bd2fd0e1b4045",
       "target": "docs/decisions.md"
     },
     {
@@ -82,11 +82,11 @@
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "9b52bcc0104978af10e80dd3af92dc78d34389e11d6224b00baa485010544cf8",
+      "hash": "ed1e66c629cd3a50f82398db0ea40022542e60224d1bb09fd389acebff152d75",
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "01687c828cb6ffa673e590eab1e4c26e322d751d269d940ec549df29dfa7f580",
+      "hash": "b028d0dcc3717b8640b33dff05cd27e692abe90832af8a6e7ae0421031436a44",
       "target": "QuantitySpec/Generate.lean"
     },
     {

@@ -193,6 +193,14 @@
         "new": "{}\n"
       }
     },
+    "no-silent-default": {
+      "statement": "no Lean source of the specification reads a JSON field with a silent fallback (a field read followed by a default on failure); fields are read with field?, absent and malformed told apart",
+      "planted": {
+        "file": "QuantitySpec/Oracle.lean",
+        "old": "def str? (j : Json) (k : String) : Option String := (j.getObjValAs? String k).toOption\n",
+        "new": "def str? (j : Json) (k : String) : String := (j.getObjValAs? String k).toOption.getD \"\"\n"
+      }
+    },
     "units-named": {
       "statement": "every unit symbol an input uses is named in spec/vocabulary",
       "planted": {
