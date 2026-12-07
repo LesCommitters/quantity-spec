@@ -142,6 +142,8 @@ structure Voc where
   /-- The symbols that write the units of spec/vocabulary/si.json, in declaration order: each unit's first symbol
   (D62), with its dimension and factor. Compact writing (TW22) and composition (TW23) choose among them. -/
   names : List (String × Dim × Rat) := []
+  /-- The reader of `read` cases (QuantitySpec/Read.lean, D66), given the codecs: set by the generator. -/
+  reader : Json → Except String Json := fun _ => .error "malformed: no reader"
 
 def unitsOf (voc : Json) : Except String Units := do
   let entries ← (← voc.getObjVal? "vocabulary").getArr?
@@ -1977,6 +1979,7 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
   else if str? c "op" == some "merge" then do
     let .ok #[a, b] := (c.getObjValD "args").getArr? | throw "malformed: merge takes two definitions"
     mergeDeclared a b
+  else if str? c "op" == some "read" then voc.reader c
   else if roundingOps.contains ((str? c "op").getD "") && (match c.getObjVal? "scale" with
       | .ok (.num _) => (c.getObjValAs? Int "scale").isOk == false | _ => false) then do
     -- a rounding's scale is a count of decimals, an integer: another number is outside the domain, after the reasons that

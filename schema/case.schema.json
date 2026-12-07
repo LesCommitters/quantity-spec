@@ -222,7 +222,7 @@
     },
     "codec": {
       "type": "string",
-      "description": "roundTrip: the codec (spec/codecs.json)."
+      "description": "roundTrip, read: the codec (spec/codecs.json, spec/codec-rules.json)."
     },
     "refusable": {
       "type": "boolean",
@@ -541,6 +541,10 @@
       },
       "description": "An outcome seen as an option or as a result: it keeps the value, or the reason."
     },
+    "readingReason": {
+      "enum": ["scientific", "timesTen", "plus", "unicodeMinus", "bareFraction", "trailingPoint", "leadingZeros", "extraSpace", "attachedUnit", "lookalikes", "ungrouped", "unitless", "unitBefore", "parentheses", "anyCase", "compound", "fractions", "spaceProduct", "range", "digits", "unknownSymbol", "noAmount", "syntax", "ambiguous", "zeroDenominator", "improperFraction", "compoundOrder", "excessDecimals"],
+      "description": "read: why a text is refused (text.md TR25, D66): the first reading flag, in the order TR1 to TR18, that the closest parses need; else range, digits, unknownSymbol, noAmount, syntax (no production admits it); for a text the codec admits, ambiguous (TR23), zeroDenominator, improperFraction, compoundOrder, excessDecimals."
+    },
     "reason": {
       "enum": [
         "unsupported",
@@ -645,6 +649,9 @@
             "$ref": "#/$defs/step"
           },
           "description": "A sequence: each step's outcome, in order."
+        },
+        {
+          "$ref": "#/$defs/readingReason"
         },
         {
           "const": "malformed",
@@ -854,6 +861,7 @@
     "op": {
       "enum": [
         "abs",
+        "read",
         "allocate",
         "and",
         "between",

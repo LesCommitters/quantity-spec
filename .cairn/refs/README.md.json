@@ -9,7 +9,7 @@
       "target": "tools/check.sh"
     },
     {
-      "hash": "20d0552c92ad1b2cde877412f573c6bdf8525695fe549839873c793c8e464751",
+      "hash": "ac90ad4322e8a8bfa96477586aa91adac04052159cb37233d5581a559e0b7bf9",
       "target": "schema/case.schema.json"
     },
     {
@@ -17,16 +17,16 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "04e7a43729a831815f75da1dbc07deb658b7c0b059ffaf4cad945f096ef839e8",
+      "hash": "e7100897504887d8d3e4e73e65a1cafaac1cd6b2493481b88280557805a492e6",
       "target": "suites.lock"
     },
     {
-      "hash": "a7e3086129846a2dd66154bbc7139b2a269a3220be10bfa8897c9c593b80082e",
+      "hash": "ea856fd8d095b1f84aa8e89ac980759e2ade59d7c4eca45aad37bf70b4eee861",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "a7e3086129846a2dd66154bbc7139b2a269a3220be10bfa8897c9c593b80082e",
+      "hash": "ea856fd8d095b1f84aa8e89ac980759e2ade59d7c4eca45aad37bf70b4eee861",
       "target": "docs/capabilities.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "d854c0a062ac59c686d09a5306d0c510b43fa5c062aca556a56026be42a802a0",
+      "hash": "3658c81ecc8f101e4405cab239e596fa37630bfd9e7a64d52e84934236900eb3",
       "target": "docs/decisions.md"
     },
     {
@@ -82,11 +82,11 @@
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "e89edda3876b8312c45efe13b61bd21855d8dcd9163dd4991f5a7c9f753cb665",
+      "hash": "f3fd8d93a2c7078976e0f498feb5c150f1023bbd645a86d202772abd75ea5e99",
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "1c67aff80ac15d2568c512dfa0e1f2a1fcbab3dfd2e6c653025a8db46e0b3b33",
+      "hash": "f78ba2b3d3675cc74746f745efe7a960bb864b19be18e73505240a4968656b22",
       "target": "QuantitySpec/Generate.lean"
     },
     {

@@ -291,6 +291,40 @@ def textsRereadMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id
         return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("text", Json.str s!"{amount} Mm")])))
   none
 
+/-! ## readings-named: a text is read to a value or refused for a named reason (TR25, D66) -/
+
+def readingReasons : List String :=
+  ["scientific", "timesTen", "plus", "unicodeMinus", "bareFraction", "trailingPoint", "leadingZeros", "extraSpace",
+   "attachedUnit", "lookalikes", "ungrouped", "unitless", "unitBefore", "parentheses", "anyCase", "compound",
+   "fractions", "spaceProduct", "range", "digits", "unknownSymbol", "noAmount", "syntax", "ambiguous",
+   "zeroDenominator", "improperFraction", "compoundOrder", "excessDecimals"]
+
+/-- Every `read` case expects a value, or a reason of TR25, and that reason is the oracle's for its text and codec:
+a refusal that says what would have read it, never one guessed or left unnamed. -/
+def readingsNamed (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    if str? c "op" != some "read" then continue
+    r := { r with support := r.support + 1 }
+    let e := c.getObjValD "expect"
+    match e with
+    | .str t => if !readingReasons.contains t then
+        r := { r with violations := r.violations.push s!"{about c}: {t} is no reason of TR25" }
+    | _ => if (str? e "dimension").isNone then
+        r := { r with violations := r.violations.push s!"{about c}: {e.compress} is neither a value nor a reason" }
+    match env.voc.reader c with
+    | .ok o => if o != e then r := { r with violations := r.violations.push s!"{about c}: {e.compress}, the reader {o.compress}" }
+    | .error m => r := { r with violations := r.violations.push s!"{about c}: not read: {m}" }
+  r
+
+/-- A refusal unnamed, as units-golden recorded it (`null`). -/
+def readingsNamedMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if str? c "op" == some "read" && (c.getObjValD "expect").getStr?.isOk then
+      return some (suite.set! i (c.setObjVal! "expect" (Json.str "refused")))
+  none
+
 /-! ## profile-levels: what a profile declares is used, never parametric, and covers what its representations lack -/
 
 def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
@@ -351,7 +385,8 @@ def isDate (t : String) : Bool :=
 
 /-- Whether a case uses the capability a level lacks: `none` for a level that lacks none. -/
 def uses (voc : Voc) (l : String) (c : Json) : Option Bool :=
-  let texts := inputTexts (c.getObjValD "args") ++ (str? c "unit").toList
+  -- a `read` case's text is input to a codec, not a value: no level acts on it (D66)
+  let texts := if str? c "op" == some "read" then [] else inputTexts (c.getObjValD "args") ++ (str? c "unit").toList
   let syms := texts.flatMap symbolsOf
   -- a power with a fractional exponent, of a quantity or of a unit; a dimension written with one
   let rationalPower (j : Json) : Bool := ((str? j "op" == some "pow" || str? j "op" == some "unitPow") &&
@@ -448,7 +483,8 @@ def registry : List (String × Property) :=
    ("affine", { check := affine, mutateSuite := affineMutant }),
    ("observers", { check := observers, mutateSuite := observersMutant }),
    ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant }),
-   ("texts-reread", { check := textsReread, mutateSuite := textsRereadMutant })]
+   ("texts-reread", { check := textsReread, mutateSuite := textsRereadMutant }),
+   ("readings-named", { check := readingsNamed, mutateSuite := readingsNamedMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

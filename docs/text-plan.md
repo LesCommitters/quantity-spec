@@ -14,10 +14,10 @@ claim, and the two libraries that pass the cases share a design.
 | 1 | Inventory: every rule the codecs, options and readings imply, each sourced, deviating, or a decision to make | done 2026-12-06 | the inventory below; sources read 2026-12-06 |
 | 2 | Normative description: [text.md](text.md) and a grammar, one section per rule, the rule identifiers below | in progress | text.md drafted 2026-12-06: the 55 rules, a reading grammar (W3C EBNF), sources quoted; cairn coverage ties text.md and this plan, and any oracle source `QuantitySpec/Text*.lean` to text.md (file granularity: a rule's own consistency is the oracle's tests, step 4) |
 | 3 | Decisions: each open decision below recorded in docs/decisions.md, each deviation kept or corrected | in progress | D62 (2026-12-07): TV1, TV2, TV4, with op `declare`; D63: TV3, op `merge`; D64: codec options, validity derived; D65: compact by TW22, texts-reread |
-| 4 | Oracle: a reader and a writer derived from the description (QuantitySpec), with properties: what it writes it reads back to the value; it reads or refuses by a named reason | to do | |
+| 4 | Oracle: a reader and a writer derived from the description (QuantitySpec), with properties: what it writes it reads back to the value; it reads or refuses by a named reason | done 2026-12-07 | QuantitySpec/Read.lean, op `read`, TR25 (D66); the writer: D65 |
 | 5 | Anchors: texts and readings quoted from the sources (NIST SP 811 examples, CLDR patterns) | to do | |
-| 6 | Triage: the units-golden text cases against the oracle; each disagreement settled by the description and its sources | to do | |
-| 7 | Fold: the text cases in the suites (0.8.0), refusal reasons named, levels for the optional readings | to do | |
+| 6 | Triage: the units-golden text cases against the oracle; each disagreement settled by the description and its sources | decode done 2026-12-07 | 4,760 decode cases, 272 disagreements settled in D66; encode: D65 |
+| 7 | Fold: the text cases in the suites (0.8.0), refusal reasons named, levels for the optional readings | in progress | spec/seeds/reads.jsonl: the decode texts, reasons named (D66) |
 | 8 | Libraries: both run the text cases from their profile suite and drop units-golden; units-golden archived | to do | |
 
 ## Sources read
@@ -149,4 +149,8 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
   codecs, one per rule, and 2 valid ones in the round trips; the TypeScript library makes and refuses exactly these.
 - 2026-12-07: compact (D65): the oracle wrote D14's steps of 10³ (`Mm`, undeclared) against TW22; TW22 governs, and
   the property texts-reread holds every expected text to read back; `write` joins the quantity-ts profile.
-<!-- reviewed at spec 0.8.0, content 23167b6fcad3dc00 -->
+- 2026-12-07: reading (D66): op `read` and the oracle's reader, every parse kept with its flags; a refusal names the
+  reading it needs or a structural reason (TR25); the units-golden decode texts folded in, its 272 disagreements
+  settled: grammar gains (`-m 5`, `5 1/m`), three ambiguities refused (`0,500`, `1 0/3`, `m2`), one dataset error
+  (`5·10^3`), one bound stated by the dataset (1000).
+<!-- reviewed at spec 0.8.0, content f95712ae3cf874cc -->

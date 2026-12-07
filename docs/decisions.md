@@ -672,4 +672,27 @@ A new property, texts-reread, holds every text a case expects (write, compact, c
 through the declared symbols to the value it writes; its planted error is D14's `Mm`. Every runner holds it on its own
 writings.
 
+## D66. A refused reading names its reason; the reader is the specification's
+
+The specification read texts only as its own cases write them (`amount symbol`); the readings TR1 to TR24, and the
+units-golden decode cases that test them, had no oracle, and a refusal was `null`: a reader refusing for the wrong
+reason passed. Decided: op `read` (a text, a codec) gives the value read or a reason, and the reason is the reading
+the text needs where it has one, the first flag in TR order of the closest parses (TR25), so that a refusal says
+what would have read it; otherwise a structural reason. The oracle (QuantitySpec/Read.lean) keeps every parse of the
+grammar of text.md 5.1, each with its flags, so ambiguity (TR23) is a fact of the grammar, not a guess.
+
+The units-golden decode texts are folded in as read seeds (text plan steps 6 and 7), each case's outcome the
+oracle's. Triage, 4,760 cases, 272 disagreements, settled:
+- The grammar gains a sign before a unit written first (`-m 5`, CLDR 49 `-¤#,##0.00`) and the unit `1/m` (`5 1/m`,
+  TR23's own example, ambiguous where spaces group digits).
+- A group mark never follows a leading zero (`0,500 m` is no grouping of 500); a whole part comes only before a
+  fraction strictly between 0 and 1 (`1 0/3 m`, `10 000/3 m` refused); a unit attached before its amount, ending in a
+  letter, is read only where the codec writes no space (`m2`, `cm3` are never 2 m and 3 cm: they read as powers);
+  ending in another character, it is (`€12`, CLDR 49 `¤#,##0.00`).
+- units-golden reads `5·10^3 m` as 5000: TR2 refuses the half-high dot (SI Brochure 5.4.6), the dataset is corrected
+  (units-golden 5fe491a).
+- White space around `×` is read with extraSpace, as the SI Brochure writes `25 × 60.5`; units-golden has no such text.
+- units-golden's codecs read under bounds of 1000 (its options.json); the specification's readings under TR20's
+  (D49): `1e1001 m` is read here.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

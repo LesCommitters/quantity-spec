@@ -207,7 +207,8 @@
           "strictMinuteFractions",
           "compactWhole",
           "thinGroup",
-          "perDimension"
+          "perDimension",
+          "noUnitless"
         ]
       },
       "class": "round-trips",

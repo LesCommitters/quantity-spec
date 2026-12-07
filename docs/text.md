@@ -176,7 +176,7 @@ codec option. `DIGIT` is U+0030 to U+0039; `DECIMAL` and `GROUP` are the codec's
 text          ::= WS* body WS*                                   /* WS* only with extraSpace (TR8) */
 body          ::= quantity | compound | "(" quantity ")"         /* "(" … ")": parentheses (TR14) or negative = parentheses */
 quantity      ::= amount ( gap unit )?                           /* no unit: unitless (TR12) */
-                | unit gap amount                                /* unitBefore (TR13), or position = before */
+                | sign? unit gap amount                          /* unitBefore (TR13), or position = before; gap "" after a letter only with space = "" */
 compound      ::= amount gap unit ( WS+ magnitude gap unit )+    /* compound (TR16) */
 gap           ::= SPACE | WS+ | ""                               /* WS+ with extraSpace; "" with attachedUnit (TR9) or space = "" */
 amount        ::= sign? magnitude | "(" magnitude ")"            /* "(" magnitude ")" then a unit: TR14 */
@@ -186,12 +186,13 @@ number        ::= integer ( DECIMAL DIGIT+ )?
                 | DECIMAL DIGIT+                                 /* bareFraction (TR5) */
                 | integer DECIMAL                                /* trailingPoint (TR6) */
 integer       ::= DIGIT+ | grouped                               /* DIGIT+ of more than three digits where the codec groups: ungrouped (TR11) */
-grouped       ::= DIGIT DIGIT? DIGIT? ( GROUP DIGIT DIGIT DIGIT )+                     /* thousands */
-                | DIGIT DIGIT? ( GROUP DIGIT DIGIT )* GROUP DIGIT DIGIT DIGIT          /* indian (TW10) */
+grouped       ::= NZDIGIT DIGIT? DIGIT? ( GROUP DIGIT DIGIT DIGIT )+                   /* thousands; NZDIGIT: 1 to 9 */
+                | NZDIGIT DIGIT? ( GROUP DIGIT DIGIT )* GROUP DIGIT DIGIT DIGIT        /* indian (TW10) */
 exponent      ::= ( "e" | "E" ) ( "+" | "-" )? DIGIT+                                  /* scientific (TR1) */
-                | ( "×" | "*" ) "10" ( "^" "-"? DIGIT+ | SUPER-MINUS? SUPER-DIGIT+ )   /* timesTen (TR2) */
+                | WS* ( "×" | "*" ) WS* "10" ( "^" "-"? DIGIT+ | SUPER-MINUS? SUPER-DIGIT+ )  /* timesTen (TR2); WS: extraSpace */
 fraction      ::= ( DIGIT+ WS? )? ( DIGIT+ "/" DIGIT+ | VULGAR )                       /* fractions (TR17) */
 unit          ::= product ( "/" ( factor | "(" product ")" ) )?                        /* TW12 */
+                | "1" "/" ( factor | "(" product ")" )                                 /* 5 1/m (TR23) */
 product       ::= factor ( ( "·" | "*" | " " ) factor )*                              /* " ": spaceProduct (TR18) */
 factor        ::= SYMBOL power?
 power         ::= "^" "-"? DIGIT+ | SUPER-MINUS? SUPER-DIGIT+
@@ -200,18 +201,29 @@ power         ::= "^" "-"? DIGIT+ | SUPER-MINUS? SUPER-DIGIT+
 `SUPER-DIGIT` is U+2070, U+00B9, U+00B2, U+00B3, U+2074 to U+2079; `SUPER-MINUS` U+207B; `VULGAR` a character of
 general category No with a numeric value of the form `n/d` in the Unicode Character Database (U+00BC to U+00BE,
 U+2150 to U+215E, U+2189); `SYMBOL` a symbol of the codec's vocabulary (TV1); `WS` white space: the characters of
-general category Zs and the tab U+0009 at least (the readings in use accept the tab, a Cc character); the exact
-set is a decision of step 3.
+general category Zs and the tab U+0009, a Cc character the readings in use accept (D66).
 
 ### 5.2 Meaning and refusals
 
-**TR1 to TR24** give each flag's meaning. A refusal names its reason; the reasons are decided in step 3 (the
-units-golden cases record a refusal as `null`).
+**TR1 to TR24** give each flag's meaning. A codec reads what it writes (TW21): `negative: "parentheses"` reads
+parentheses, `position: "before"` a unit before, `fractions: true` fractions, whatever its reading. A codec reads its
+vocabulary's units; points are read by their own writing (`pointText`). The named readings take their flags from
+[spec/options.json](../spec/options.json) and their bounds from TR20; units-golden's codecs state bounds of 1000.
+
+**TR25. Refusals.** A refused text names its reason (D66, op `read`). Every parse of the grammar with every
+production is kept, each with the flags it uses. First, a text longer than `maximumLength` is `range`, and one
+holding a digit of another script `digits`. Where the codec allows no parse: a symbol position holding no symbol of
+the vocabulary, `unknownSymbol` (a token of symbol characters, TV1: `5 x`; `5 e3` is `syntax`); a unit alone,
+`noAmount`; a text no production admits, `syntax`; else the first flag, in the order TR1 to TR18, that the parses
+missing the fewest flags need (`compound` for `1 h 30 min` where the reading lacks it). Where it allows some: their
+values, the same, read; different, `ambiguous` (TR23); none, the first of `range` (an exponent past
+`maximumExponent`, a unit's power past 1000), `zeroDenominator`, `improperFraction` (a whole part before a fraction
+`n/d` not `0 < n < d`), `compoundOrder` (TR16's order and dimension), `excessDecimals` (TR19 `reject`).
 
 | Id | Flag or rule | Reads | Status |
 | --- | --- | --- | --- |
 | TR1 | `scientific` | `5e10`, `5E-2`, `1.5e+2` | source: CLDR 49 `exponential` `E` |
-| TR2 | `timesTen` | `1.5×10^3`, `1.5×10³`, `5*10^3`; never the half-high dot (`1.5·10^3` refused) | source: SI Brochure 5.4.6, "When multiplying numbers only the multiplication sign × should be used. For example, 25 × 60.5 but not 25 ⋅ 60.5"; `*` is a decision |
+| TR2 | `timesTen` | `1.5×10^3`, `1.5×10³`, `5*10^3`, `1.5 × 10^3` with extraSpace (SI Brochure 5.4.6 writes `25 × 60.5`); never the half-high dot (`1.5·10^3` refused, where units-golden reads it) | source: SI Brochure 5.4.6, "When multiplying numbers only the multiplication sign × should be used. For example, 25 × 60.5 but not 25 ⋅ 60.5"; `*` is a decision |
 | TR3 | `plus` | `+5 m` | source: CLDR 49 `plusSign` |
 | TR4 | `unicodeMinus` | `−5 m` (U+2212) | decision: the Unicode MINUS SIGN; CLDR writes U+002D |
 | TR5 | `bareFraction` | `.5 m` | decision: read although TW6 writes `0.5` |
@@ -226,7 +238,7 @@ units-golden cases record a refusal as `null`).
 | TR14 | `parentheses` | `(5 m)`, `(5) m`: negative | source for `(5 m)`: CLDR 49 accounting patterns; decision for `(5) m` |
 | TR15 | `anyCase` | units in any letter case | **deviation**: NIST SP 811 6.1.2, case is significant; an invalid codec for a vocabulary whose symbols differ only by case |
 | TR16 | `compound` | `1 h 30 min`, `5 ft 10 in`, `1 km 200 m`: one dimension, units decreasing, each later part less than one of the unit before, a sign only in front; decimals are read in any part (`1.5 h 30 min` is 2 h), open in step 3 | source: SI Brochure 5.4.3 excepts time and plane angle from TW4: `22° 12′` is read where the vocabulary declares `°` and `′`, though their dimension is one; reading other dimensions is a decision |
-| TR17 | `fractions` | `1/3 h`, `4/3 h`, `1 1/2 h`, `½ h`, `1½ h`: a whole part only before a proper fraction; a zero denominator refused | values: UCD 18.0 numeric values (`½` is `1/2`); the forms are a decision |
+| TR17 | `fractions` | `1/3 h`, `4/3 h`, `1 1/2 h`, `½ h`, `1½ h`: a whole part only before a fraction `0 < n/d < 1` (`1 0/3 h` refused); a zero denominator refused | values: UCD 18.0 numeric values (`½` is `1/2`); the forms are a decision |
 | TR18 | `spaceProduct` | `9.81 m s^-2` | source: NIST SP 811 6.1.5, "a halfhigh (that is, centered) dot or a space" |
 | TR19 | `excessDecimals` | `keep`, `reject` or `round` decimals beyond the precision | decision |
 | TR20 | `maximumExponent`, `maximumLength` | the largest exponent read (`e`, `×10`, and a unit's power of ten past its vocabulary's), the longest text; by default 10000 and 16384, so that every value of the range is read ([decisions.md](decisions.md) D49) | decision; a unit's exponents are at most 1000 whatever the reading, in the unit read once its factors are combined (`m^1000·m^1000` refused) |
@@ -256,4 +268,4 @@ name writes its base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 363c0348052e3644 -->
+<!-- reviewed at spec 0.8.0, content 3894a3838f81157f -->

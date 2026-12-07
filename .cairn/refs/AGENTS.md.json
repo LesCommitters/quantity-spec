@@ -5,7 +5,7 @@
       "target": "docs/choosing.md"
     },
     {
-      "hash": "a7e3086129846a2dd66154bbc7139b2a269a3220be10bfa8897c9c593b80082e",
+      "hash": "ea856fd8d095b1f84aa8e89ac980759e2ade59d7c4eca45aad37bf70b4eee861",
       "target": "docs/capabilities.md"
     },
     {
@@ -41,15 +41,15 @@
       "target": "spec/version.json"
     },
     {
-      "hash": "d854c0a062ac59c686d09a5306d0c510b43fa5c062aca556a56026be42a802a0",
+      "hash": "3658c81ecc8f101e4405cab239e596fa37630bfd9e7a64d52e84934236900eb3",
       "target": "docs/decisions.md"
     },
     {
-      "hash": "a3a3807b849903f906db24602755a4caac288cffc3cc77fdc22987c171eb324f",
+      "hash": "32cab9206a7660de7fec9ae4748404babd931c5435556e67d11907676decb7c1",
       "target": "spec/properties.json"
     },
     {
-      "hash": "ab2a9137b557f694306fc5e242ee651ffb4ba6f905ad2cef5e3b231e5ac69973",
+      "hash": "cd7c92f57af3ca5d1cd4d12b1db7533a8f7518886f6f7084765a653cf6145c45",
       "target": "QuantitySpec/Properties.lean"
     },
     {
