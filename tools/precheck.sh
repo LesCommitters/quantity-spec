@@ -10,6 +10,8 @@ fail() { echo "precheck: $*"; problems=$((problems + 1)); }
 lake build generate validate docs >/dev/null || { echo "precheck: the build fails"; exit 1; }
 [ -f .cache/gda/anchors.jsonl ] || tools/fetch-gda.sh >/dev/null
 mkdir -p out
+# the oracle's memory cap (tools/watchdog.sh): a generator past it is killed, and named here
+sh tools/watchdog.sh $$ out/memory.log &
 # every suite: the capabilities page and the properties' drift sum over all of them
 for p in profiles/*.json; do echo "$p out/$(basename "$p" .json).jsonl"; done |
   xargs -P "${CHECK_JOBS:-0}" -n 2 sh -c '
@@ -30,5 +32,6 @@ cmp -s out/capabilities.md docs/capabilities.md || fail "docs/capabilities.md is
   fail "units-golden's operation cases disagree with the oracle (out/agree.log)"
 shasum -a 256 -c spec/vendored.sha256 >/dev/null 2>&1 || fail "a vendored file was edited (spec/vendored.json)"
 npx -y @sledorze/cairn@0.14.0 check --refs >out/cairn.log 2>&1 || { tail -5 out/cairn.log; fail "links (out/cairn.log)"; }
+[ -s out/memory.log ] && fail "the memory cap (out/memory.log): $(head -1 out/memory.log)"
 if [ "$problems" -gt 0 ]; then echo "precheck: $problems problem(s)"; exit 1; fi
 echo "precheck: clean; tools/check.sh --update next"

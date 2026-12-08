@@ -25,7 +25,7 @@
       "target": "docs/failure-classes.md"
     },
     {
-      "hash": "e16a618fd5d5ef47b91108c2a7fa31e73209d6428643fd9889d1b8822636b19d",
+      "hash": "465875716b9b3c9d33b229950ad7b2bc0f79016b5d92f51073ed1f3baab519a7",
       "target": "tools/check.sh"
     },
     {
@@ -33,7 +33,7 @@
       "target": "spec/groups.json"
     },
     {
-      "hash": "24cd11eefd0db216de3b70ace3dd9c87c306392a12644ab96b165abd65b30d0b",
+      "hash": "03102dbb647b30ffde869968e0a52fe7a33c5600d9eba890f9b24763a045c97b",
       "target": "tools/precheck.sh"
     },
     {

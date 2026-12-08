@@ -116,6 +116,8 @@ tools/precheck.sh # minutes: the exact suite once, then every cheap check (schem
 tools/check.sh   # every profile generated twice (in parallel; CHECK_JOBS limits it), byte-identical, valid against the schema
                  # and as locked; the captured tests met; the capabilities page current, no drift; regressions
                  # append-only; a clean pass is recorded (out/passed.tree), and pre-push does not repeat it
+                 # (both cap the oracle's memory, tools/watchdog.sh: a generator past SPEC_MEMORY_KB, 3 GB by
+                 # default, is killed and the run fails naming it, out/memory.log)
 tools/release.sh # the release assets: gzipped suites and their SHA-256, matching suites.lock
 tools/install-hooks.sh # once per clone: pre-push runs cairn, then tools/check.sh (Node required)
 ```
@@ -130,4 +132,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.8.0, content 59d260c587033988 -->
+<!-- reviewed at spec 0.8.0, content 7a5dbd3c29d32075 -->

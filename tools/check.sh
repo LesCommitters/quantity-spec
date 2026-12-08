@@ -12,6 +12,10 @@ tree=""
 if [ "$1" != "--update" ] && clean; then tree=$(git rev-parse 'HEAD^{tree}'); fi
 rm -f out/passed.tree
 lake build generate >/dev/null
+mkdir -p out
+# the oracle's memory cap (tools/watchdog.sh): a generator past it is killed, and the check fails naming it
+sh tools/watchdog.sh $$ out/memory.log &
+trap '[ -s out/memory.log ] && echo "the memory cap (out/memory.log):" && cat out/memory.log' EXIT
 # the decimal arithmetic testcases (anchors), fetched once and pinned by checksum, never committed
 [ -f .cache/gda/anchors.jsonl ] || tools/fetch-gda.sh >/dev/null
 mkdir -p out
@@ -76,5 +80,6 @@ if git rev-parse "$base" >/dev/null 2>&1; then
     done
   done
 fi
+if [ -s out/memory.log ]; then exit 1; fi
 # passed on a clean tree, unchanged while it ran: recorded for the pre-push hook
 if [ -n "$tree" ] && clean && [ "$(git rev-parse 'HEAD^{tree}')" = "$tree" ]; then echo "$tree" > out/passed.tree; fi
