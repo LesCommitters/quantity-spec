@@ -131,13 +131,13 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 
 | Profile | Representations (hold) | Operations | Cases | Level: cases replaced (share), outcomes there |
 | --- | --- | --- | --- | --- |
-| `decimal-in-base` | any | all | 77540 | `decimal-in-base`: 3499 (4.5%), non-terminating 3492, irrational 7 |
-| `exact` | any | all | 77540 | none |
+| `decimal-in-base` | any | all | 82474 | `decimal-in-base`: 3499 (4.2%), non-terminating 3492, irrational 7 |
+| `exact` | any | all | 82474 | none |
 | `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 48692 | `rational-only`: 865 (1.8%), unsupported 865 |
 | `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27960 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
 | `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 45970 | `decimal-amounts`: 1253 (2.7%), non-terminating 1250, irrational 3<br>`dimensions-only`: 942 (2.0%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.6%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
-| `quantity-ts` | amount-unit-factor (decimal, rational) | 61 | 67236 | `decimal-amounts`: 1290 (1.9%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.4%), a value 785, 0 157<br>`integer-exponents`: 423 (0.6%), unsupported 423<br>`rational-only`: 865 (1.3%), unsupported 865<br>`no-complex`: 776 (1.2%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
-| `science-exact` | reduced-fraction (rational) | all | 77746 | `rational-only`: 883 (1.1%), unsupported 883 |
+| `quantity-ts` | amount-unit-factor (decimal, rational) | 62 | 72170 | `decimal-amounts`: 1290 (1.8%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.3%), a value 785, 0 157<br>`integer-exponents`: 423 (0.6%), unsupported 423<br>`rational-only`: 865 (1.2%), unsupported 865<br>`no-complex`: 776 (1.1%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
+| `science-exact` | reduced-fraction (rational) | all | 82680 | `rational-only`: 883 (1.1%), unsupported 883 |
 
 ## Outside the theory
 

@@ -1,0 +1,173 @@
+import QuantitySpec.Read
+
+/-!
+# Writing a value under a codec (text.md section 4, TW1 to TW25)
+
+The writer of `encode` cases: a quantity, read as the plain codec reads it and held in its unit, written by a codec:
+its unit chosen (TW22) and named (TW23), its amount rounded only by the precision (TW20) or written as a fraction
+(TW24), its digits grouped (TW7 to TW10), and laid out with the unit after or before it and its sign (TW1, TW17 to
+TW19). A text longer than the codec reads is refused (TW25).
+-/
+
+open Lean
+
+namespace Spec.Write
+
+open Spec.Read
+
+/-- A unit's writing (TW23): the symbol that writes it (D62), else its plainest composition, else, coherent, the
+normal form; none for a unit nothing writes. -/
+def unitName (voc : Voc) (d : Dim) (f : Rat) : Option String := Id.run do
+  if d.isEmpty && f == 1 then
+    if let some (s, _, _) := voc.names.find? (fun (_, de, fe) => de.isEmpty && fe == 1) then return some s
+    return some ""
+  if let some (s, _, _) := voc.names.find? (fun (_, de, fe) => de == d && fe == f) then return some s
+  if f == 1 then return some d.text
+  if let some (_, _, t) := (compositions voc d).find? (·.1 == f) then return some t
+  none
+
+/-- The precision a codec writes a dimension with (`precision`, one or per dimension). -/
+def precisionOf (c : Codec) (d : Dim) : Option (Int × String × Option Int) := do
+  let p := if (c.precision.getObjVal? "scale").isOk then c.precision else c.precision.getObjValD d.text
+  let .ok (s : Int) := p.getObjValAs? Int "scale" | none
+  let m := (p.getObjValAs? Int "minimum").toOption
+  some (s, (str? p "mode").getD "half-even", m)
+
+/-- An amount rounded to `s` decimals by a mode. -/
+def roundTo (a : Rat) (s : Int) (mode : String) : Rat := (roundMode (a * pow10 s) mode : Rat) / pow10 s
+
+/-- Integer digits grouped by the codec's mark (TW7, TW9, TW10). -/
+def grouped (c : Codec) (ds : String) : String := Id.run do
+  let some g := c.group | return ds
+  let cs := ds.toList
+  if cs.length ≤ 3 then return ds
+  let n := cs.length
+  -- a mark before the digit at `i`, counting from the right: thousands every three; indian, the last three then twos
+  let mut out : List Char := []
+  let mut i := 0
+  for ch in cs do
+    let boundary := if c.indian then i == n - 3 || (i < n - 3 && (n - 3 - i) % 2 == 0)
+      else (n - i) % 3 == 0
+    if i > 0 && boundary then out := out ++ [g]
+    out := out ++ [ch]
+    i := i + 1
+  String.ofList out
+
+/-- A non-negative decimal amount's digits: grouped integer, the codec's decimal mark, `decimals` digits at least
+(TW5 to TW8, TW20). -/
+def decimalDigits (c : Codec) (a : Rat) (atLeast : Nat) : Option String := Id.run do
+  -- the decimals of the amount: the least `k` with `a · 10^k` an integer
+  let mut places := 0
+  let mut x := a
+  while x.den != 1 do
+    if places > 100000 then return none
+    x := x * 10
+    places := places + 1
+  let k := max places atLeast
+  let n := (a * pow10 k).num.natAbs
+  let digits := toString n
+  let digits := String.ofList (List.replicate (k + 1 - min (k + 1) digits.length) '0') ++ digits
+  let cut := digits.length - k
+  let intPart := String.ofList (digits.toList.take cut)
+  let decPart := String.ofList (digits.toList.drop cut)
+  return some (grouped c intPart ++ (if k == 0 then "" else String.singleton c.decimal ++ decPart))
+
+/-- Whether `a` has a finite decimal. -/
+def finite (a : Rat) : Bool := Id.run do
+  let mut q := a.den
+  while q % 2 == 0 do q := q / 2
+  while q % 5 == 0 do q := q / 5
+  q == 1
+
+/-- The amount's text, unsigned: rounded by the precision, exact, or a reduced fraction; or why it has none. -/
+def amountText (c : Codec) (d : Dim) (a : Rat) : Except String String := do
+  let a := if a < 0 then -a else a
+  match precisionOf c d with
+  | some (s, mode, minimum) =>
+    let r := roundTo a s mode
+    -- `scale` decimals written, trailing zeros kept, or down to `minimum` decimals
+    let keep : Nat := match minimum with
+      | some m => if m < 0 then 0 else m.toNat
+      | none => if s < 0 then 0 else s.toNat
+    let some t := decimalDigits c r keep | throw "out-of-range"
+    pure t
+  | none =>
+    if finite a then
+      let some t := decimalDigits c a 0 | throw "out-of-range"
+      pure t
+    else if c.fractions then pure s!"{a.num.natAbs}/{a.den}"
+    else throw "non-terminating"
+
+/-- A quantity held in a unit, written by a codec (TW1 to TW25): the text, or why there is none. -/
+def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Rat) : Except String String := do
+  -- the unit (TW22): as held, the base unit, compact, or the one preferred for the dimension
+  let unitJ := o.getObjValD "unit"
+  let (f, name) ← match unitJ with
+    | .str "base" => pure (1, unitName voc d 1)
+    | .str "compact" =>
+      -- judged on the amount as written: rounded, the unit chosen again until it holds (`999.6 m` is `1 km`)
+      let first := compactUnit voc d v
+      let mut u := first.1
+      let mut f := first.2
+      for _ in [0:4] do
+        let a := match precisionOf c d with | some (s, m, _) => roundTo (v / f) s m | none => v / f
+        let next := compactUnit voc d (a * f)
+        if next.2 == f then break
+        u := next.1
+        f := next.2
+      pure (f, some u)
+    | .obj kv => match kv.toList.find? (·.1 == d.text) with
+      | some (_, .str t) => match unitOf voc.units t with
+        | .ok (_, f) => pure (f, some t)
+        | .error _ => pure (held, unitName voc d held)
+      | _ => pure (held, unitName voc d held)
+    | _ => pure (held, unitName voc d held)
+  -- a unit nothing writes: the value in the base unit, written in its normal form (TW23)
+  let (f, unit) := match name with
+    | some u => (f, u)
+    | none => (1, (unitName voc d 1).getD d.text)
+  let a := v / f
+  let amount ← amountText c d a
+  -- a value rounded to zero has no sign
+  let negative := a < 0 && amount.any (fun ch => ch.isDigit && ch != '0')
+  let space := (c.space.map String.singleton).getD ""
+  let core := if unit.isEmpty then amount else if c.before then unit ++ space ++ amount else amount ++ space ++ unit
+  let text := if !negative then core else if c.negParens then "(" ++ core ++ ")" else "-" ++ core
+  if text.length > c.maxLen then throw "out-of-range"
+  pure text
+
+/-- The value a text holds and the unit it is held in, read as a codec reads it. -/
+def heldOf (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat × Rat) := do
+  let s := t.toList.toArray
+  let syms := symbolsOf voc
+  let exact : Std.HashMap String String := syms.foldl (fun m x => m.insert (micro x) x) {}
+  let r : Reader := { s, c, exact, folded := {} }
+  let parses := r.text.filter fun (_, f, ps) => !f.contains "unknownSymbol" && ps.length == 1 &&
+    f.all (fun g => c.on.contains g || c.free.contains g)
+  let some (_, _, [p]) := parses.head? | throw s!"malformed: {t} is no quantity its codec reads"
+  let m ← p.mag
+  let a := if p.neg then -m else m
+  match p.unit with
+  | none => pure ([], a, 1)
+  | some u =>
+    let (d, f) ← resolve voc u
+    pure (d, a * f, f)
+
+/-- An `encode` case: the quantity, the codec named; the text written, or the reason there is none. The quantity is
+read by the plain codec, or by the codec `from` names (the property encodings-reread writes a text again). -/
+def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Json := do
+  let some t := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)).bind (·.getStr?.toOption)
+    | throw "malformed: encode takes a quantity's text"
+  let some name := str? c "codec" | throw "malformed: encode names a codec"
+  let .ok o := codecs.getObjVal? name | throw s!"malformed: no codec {name}"
+  if (o.getObjValD "valid") == Json.bool false then throw s!"malformed: codec {name} is invalid"
+  let opts := o.getObjValD "options"
+  let fromOpts := match str? c "from" with
+    | some k => (codecs.getObjValD k).getObjValD "options"
+    | none => Json.mkObj []
+  let (d, v, held) ← heldOf voc (codecOf readings fromOpts) t
+  match encodeText voc (codecOf readings opts) opts d v held with
+  | .ok text => pure (Json.mkObj [("text", Json.str text)])
+  | .error e => pure (Json.str e)
+
+end Spec.Write

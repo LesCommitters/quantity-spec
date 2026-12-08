@@ -144,6 +144,10 @@ structure Voc where
   names : List (String × Dim × Rat) := []
   /-- The reader of `read` cases (QuantitySpec/Read.lean, D66), given the codecs: set by the generator. -/
   reader : Json → Except String Json := fun _ => .error "malformed: no reader"
+  /-- The writer of `encode` cases (QuantitySpec/Write.lean, TW1 to TW25), given the codecs: set by the generator. -/
+  encoder : Json → Except String Json := fun _ => .error "malformed: no writer"
+  /-- The codecs `read` and `encode` cases name (spec/codecs.json): set by the generator. -/
+  codecs : Json := Json.null
 
 def unitsOf (voc : Json) : Except String Units := do
   let entries ← (← voc.getObjVal? "vocabulary").getArr?
@@ -501,6 +505,15 @@ def decimalText (x : Rat) : Option String := do
     (digits.take (digits.length - s)).toString ++ "." ++ (digits.drop (digits.length - s)).toString
   pure ((if neg then "-" else "") ++ body)
 
+/-- Whether a factor is a power of ten. -/
+def isPow10 (x : Rat) : Bool := Id.run do
+  if x ≤ 0 then return false
+  let y := if x.num == 1 then (x.den : Rat) else x
+  if y.den != 1 then return false
+  let mut n := y.num.natAbs
+  while n % 10 == 0 && n > 1 do n := n / 10
+  n == 1
+
 /-- `⌊lg x⌋` for `x > 0`. -/
 def floorLg (x : Rat) : Int := Id.run do
   let mut k : Int := (toString x.num.natAbs).length - (toString x.den).length
@@ -535,11 +548,20 @@ def compositions (voc : Voc) (d : Dim) : List (Rat × (String × Int) × String)
     for i in ((if pure da then [1, 2, 3] else [1]) : List Int) do
       if i ≥ 2 && pure da && Dim.pow da (i : Rat) == d then
         cands := cands.push (ratPow fa i, [coA, i.toNat, 0, 2 - baseA, ia, 0], (a, i), s!"{a}^{i}")
+      -- D67: a negative power of a symbol of one base dimension whose factor is no power of ten (`h^-1`, `min^-2`;
+      -- never `mm^-2`, `L^-1`), ranked as every composition (`min^-2`, not `Hz/h`)
+      if pure da && !isPow10 fa && Dim.pow da (-(i : Rat)) == d then
+        cands := cands.push (ratPow fa (-i), [coA, i.toNat, 0, 2 - baseA, ia, 0], (a, -i), s!"{a}^-{i}")
+      -- what `a^i` leaves of `d` is one base dimension `x^e`, written by a symbol of `x` alone: only those are tried
+      let rest := Dim.mul d (Dim.pow da (-(i : Rat)))
+      let some (x, e) := (match rest with | [(x, e)] => some (x, e) | _ => none) | continue
       for ((b, db, fb), ib) in indexed do
+        let [(y, k)] := db | continue
+        if y != x then continue
         -- two symbols of one base dimension say nothing one alone could not (`m/mL`)
         if db == da || !pure db || (pure da && da.map (·.1) == db.map (·.1)) then continue
         for j in ([-3, -2, -1, 1, 2, 3] : List Int) do
-          if Dim.mul (Dim.pow da (i : Rat)) (Dim.pow db (j : Rat)) != d then continue
+          if k * (j : Rat) != e then continue
           let coB := if fb == 1 then 0 else 1
           let score := [coA + coB, i.toNat + j.natAbs, (if j < 0 then coB else 0),
             2 - baseA - (if isBase (b, db, fb) then 1 else 0), ia, ib + 1]
@@ -1983,6 +2005,7 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
     let .ok #[a, b] := (c.getObjValD "args").getArr? | throw "malformed: merge takes two definitions"
     mergeDeclared a b
   else if str? c "op" == some "read" then voc.reader c
+  else if str? c "op" == some "encode" then voc.encoder c
   else if roundingOps.contains ((str? c "op").getD "") && (match c.getObjVal? "scale" with
       | .ok (.num _) => (c.getObjValAs? Int "scale").isOk == false | _ => false) then do
     -- a rounding's scale is a count of decimals, an integer: another number is outside the domain, after the reasons that

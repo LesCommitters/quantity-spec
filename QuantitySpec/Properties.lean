@@ -325,6 +325,50 @@ def readingsNamedMutant (_ : Env) (suite : Array Json) : Option (Array Json) := 
       return some (suite.set! i (c.setObjVal! "expect" (Json.str "refused")))
   none
 
+/-! ## encodings-reread: what a codec writes, it reads back to the value, and writes again the same (TW21) -/
+
+/-- Every `encode` case expects a text or a reason of the writer; a text, read by the case's codec, is a value, the
+quantity's own where no precision rounds it, and written again by the codec it is the same text: a fixed point. -/
+def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    if str? c "op" != some "encode" then continue
+    r := { r with support := r.support + 1 }
+    let bad (m : String) := r.violations.push s!"{about c}: {m}"
+    let e := c.getObjValD "expect"
+    let some t := (str? e "text") | do
+      if !(["non-terminating", "out-of-range"].contains ((e.getStr?.toOption).getD "")) then
+        r := { r with violations := bad s!"{e.compress} is neither a text nor a writer's reason" }
+      continue
+    let some k := str? c "codec" | continue
+    let readAs (text codec : String) := env.voc.reader (Json.mkObj [("op", "read"), ("args", Json.arr #[Json.str text]), ("codec", Json.str codec)])
+    match readAs t k with
+    | .ok (.str why) => r := { r with violations := bad s!"{t} is refused by its codec: {why}" }
+    | .error m => r := { r with violations := bad s!"{t} not read: {m}" }
+    | .ok v =>
+      let rounds := (env.voc.codecs.getObjValD k |>.getObjValD "options" |>.getObjValD "precision") != Json.null
+      if !rounds then
+        let q := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)).bind (·.getStr?.toOption) |>.getD ""
+        match readAs q "plain" with
+        | .ok v' => if v != v' then r := { r with violations := bad s!"{t} reads {v.compress}, the quantity is {v'.compress}" }
+        | .error m => r := { r with violations := bad s!"the quantity not read: {m}" }
+      let again := env.voc.encoder (Json.mkObj [("op", "encode"), ("args", Json.arr #[Json.str t]), ("codec", Json.str k), ("from", Json.str k)])
+      match again with
+      | .ok o => if o != e then r := { r with violations := bad s!"{t} written again is {o.compress}" }
+      | .error m => r := { r with violations := bad s!"{t} not written again: {m}" }
+  r
+
+/-- A writer that writes another value: a digit before the amount, where no precision rounds. -/
+def encodingsRereadMutant (env : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    let some t := str? (c.getObjValD "expect") "text" | continue
+    let k := (str? c "codec").getD ""
+    if str? c "op" != some "encode" || !(t.front.isDigit) then continue
+    if (env.voc.codecs.getObjValD k |>.getObjValD "options" |>.getObjValD "precision") != Json.null then continue
+    return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("text", Json.str ("1" ++ t))])))
+  none
+
 /-! ## profile-levels: what a profile declares is used, never parametric, and covers what its representations lack -/
 
 def profileLevels (env : Env) (suite : Array Json) : Verdict := Id.run do
@@ -386,7 +430,7 @@ def isDate (t : String) : Bool :=
 /-- Whether a case uses the capability a level lacks: `none` for a level that lacks none. -/
 def uses (voc : Voc) (l : String) (c : Json) : Option Bool :=
   -- a `read` case's text is input to a codec, not a value: no level acts on it (D66)
-  let texts := if str? c "op" == some "read" then [] else inputTexts (c.getObjValD "args") ++ (str? c "unit").toList
+  let texts := if str? c "op" == some "read" || str? c "op" == some "encode" then [] else inputTexts (c.getObjValD "args") ++ (str? c "unit").toList
   let syms := texts.flatMap symbolsOf
   -- a power with a fractional exponent, of a quantity or of a unit; a dimension written with one
   let rationalPower (j : Json) : Bool := ((str? j "op" == some "pow" || str? j "op" == some "unitPow") &&
@@ -484,7 +528,8 @@ def registry : List (String × Property) :=
    ("observers", { check := observers, mutateSuite := observersMutant }),
    ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant }),
    ("texts-reread", { check := textsReread, mutateSuite := textsRereadMutant }),
-   ("readings-named", { check := readingsNamed, mutateSuite := readingsNamedMutant })]
+   ("readings-named", { check := readingsNamed, mutateSuite := readingsNamedMutant }),
+   ("encodings-reread", { check := encodingsReread, mutateSuite := encodingsRereadMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

@@ -837,7 +837,7 @@ def main (args : List String) : IO UInt32 := do
     -- a declaration names its own symbols: they are its subject, not the vocabulary's
     if str? c "op" == some "declare" || str? c "op" == some "merge" then continue
     -- a text read under a codec may hold what no vocabulary names: refusing it is the case (D66)
-    if str? c "op" == some "read" then continue
+    if str? c "op" == some "read" || str? c "op" == some "encode" then continue
     let inputs := (Spec.Properties.inputTexts (c.getObjValD "args") ++ (str? c "unit").toList).filter (!Spec.Properties.isDate ·)
     for sym in inputs.flatMap Spec.Properties.symbolsOf do
       let lead := sym.front

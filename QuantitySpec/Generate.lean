@@ -1,5 +1,6 @@
 import QuantitySpec.Oracle
 import QuantitySpec.Read
+import QuantitySpec.Write
 import QuantitySpec.Limits
 import QuantitySpec.Properties
 
@@ -323,7 +324,7 @@ def main (args : List String) : IO UInt32 := do
   -- texts read under the codecs (D66)
   let codecsJ ← ok "codecs" (codecsOf (← readJson (spec / "codecs.json")) (← readJson (spec / "codec-rules.json")))
   let readings := (← readJson (spec / "options.json")).getObjValD "readings"
-  let units := { units with reader := Read.readCase units codecsJ readings }
+  let units := { units with reader := Read.readCase units codecsJ readings, encoder := Write.encodeCase units codecsJ readings, codecs := codecsJ }
   let mut ordered := #[]
   for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do
     let d := Dim.parse ((str? e "dimension").getD "1")
@@ -452,6 +453,7 @@ def main (args : List String) : IO UInt32 := do
   seeds := seeds ++ (← readLines (spec / "seeds" / "declarations.jsonl"))
   -- texts read under codecs (text.md 5, D66): units-golden's decode texts, folded in (text plan step 7)
   seeds := seeds ++ (← readLines (spec / "seeds" / "reads.jsonl"))
+  seeds := seeds ++ (← readLines (spec / "seeds" / "encodes.jsonl"))
   let families ← readJson (spec / "seeds" / "families.json")
   -- the components the profile selects: the specification's families, then those of each representation it names
   -- (spec/representations.json); a representation's seeds carry its name as a feature and go through every orbit
@@ -555,13 +557,13 @@ def main (args : List String) : IO UInt32 := do
       (classOf.get? about).toList.map (s!"class:{·}") ++ (if op == "normalise" then ["normalisation"] else [])
     -- a round trip: the codec as a morphism; it may refuse (a declared observer), so its orbits form no group
     let codecFields : List (String × Json) := if op == "roundTrip" then [("refusable", Json.bool true)] else []
-    let codecFeature := if op == "roundTrip" then ["codecs"] else if op != "read" then [] else
+    let codecFeature := if op == "roundTrip" then ["codecs"] else if op != "read" && op != "encode" then [] else
       "codecs" :: ((codecsJ.getObjValD ((str? s "codec").getD "")).getObjValD "features" |>.getArr?.toOption.getD #[]).toList.filterMap (·.getStr?.toOption)
     let anchorField : List (String × Json) := (anchorOf.get? about).toList.map (fun id => ("anchor", Json.str id))
     out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields ++ anchorField))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
     -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
-    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && op != "merge" && op != "read" && !dimOps.contains op &&
+    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && op != "merge" && op != "read" && op != "encode" && !dimOps.contains op &&
       (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact") &&
       (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue

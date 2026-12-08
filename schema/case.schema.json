@@ -222,7 +222,7 @@
     },
     "codec": {
       "type": "string",
-      "description": "roundTrip, read: the codec (spec/codecs.json, spec/codec-rules.json)."
+      "description": "roundTrip, read, encode: the codec (spec/codecs.json, spec/codec-rules.json)."
     },
     "refusable": {
       "type": "boolean",
@@ -862,6 +862,7 @@
       "enum": [
         "abs",
         "read",
+        "encode",
         "allocate",
         "and",
         "between",

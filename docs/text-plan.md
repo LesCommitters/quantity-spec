@@ -17,7 +17,7 @@ claim, and the two libraries that pass the cases share a design.
 | 4 | Oracle: a reader and a writer derived from the description (QuantitySpec), with properties: what it writes it reads back to the value; it reads or refuses by a named reason | done 2026-12-07 | QuantitySpec/Read.lean, op `read`, TR25 (D66); the writer: D65 |
 | 5 | Anchors: texts and readings quoted from the sources (NIST SP 811 examples, CLDR patterns) | to do | |
 | 6 | Triage: the units-golden text cases against the oracle; each disagreement settled by the description and its sources | decode done 2026-12-07 | 4,760 decode cases, 272 disagreements settled in D66; encode: D65 |
-| 7 | Fold: the text cases in the suites (0.8.0), refusal reasons named, levels for the optional readings | in progress | spec/seeds/reads.jsonl: the decode texts, reasons named (D66) |
+| 7 | Fold: the text cases in the suites (0.8.0), refusal reasons named, levels for the optional readings | in progress | spec/seeds/reads.jsonl: the decode texts, reasons named (D66); spec/seeds/encodes.jsonl: the encode cases (D67) |
 | 8 | Libraries: both run the text cases from their profile suite and drop units-golden; units-golden archived | to do | |
 
 ## Sources read
@@ -153,4 +153,7 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
   reading it needs or a structural reason (TR25); the units-golden decode texts folded in, its 272 disagreements
   settled: grammar gains (`-m 5`, `5 1/m`), three ambiguities refused (`0,500`, `1 0/3`, `m2`), one dataset error
   (`5·10^3`), one bound stated by the dataset (1000).
-<!-- reviewed at spec 0.8.0, content f95712ae3cf874cc -->
+- 2026-12-08: step 7, writing: op `encode`, the specification's writer (QuantitySpec/Write.lean, TW1 to TW25); the
+  units-golden encode cases folded in, all agreeing but nine `compact` choices of `dm` and `Gal`, which its
+  vocabulary lacks; negative powers compose (`h^-1`, D67); encodings-reread holds TW21 on every written text.
+<!-- reviewed at spec 0.8.0, content 369673a7104b8995 -->

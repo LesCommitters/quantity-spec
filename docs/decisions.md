@@ -695,4 +695,29 @@ oracle's. Triage, 4,760 cases, 272 disagreements, settled:
 - units-golden's codecs read under bounds of 1000 (its options.json); the specification's readings under TR20's
   (D49): `1e1001 m` is read here.
 
+## D67. A quantity is written by a codec as the specification's writer writes it; negative powers compose
+
+Op `encode` writes a quantity, read by the plain codec and held in its unit, with a named codec: the text, or why
+there is none (`non-terminating`: no finite decimal in the unit written, no precision, no fractions, TW20;
+`out-of-range`: longer than the codec reads, TW25). The writer (QuantitySpec/Write.lean) chooses the unit (TW22),
+names it (TW23), rounds only by the precision (TW20) or writes a fraction (TW24), groups the integer digits (TW7 to
+TW10) and lays out the unit and the sign (TW1, TW17 to TW19). A unit nothing writes, held as is (`5 km/L`), is
+written in the base unit's normal form (`5000000 m^-2`), as TW23 says.
+
+units-golden's 4,928 encode cases are folded in as encode seeds (spec/seeds/encodes.jsonl); the oracle agrees with
+every one but nine `compact` choices, where the specification's SI declares `dm` and `Gal` (0.7.0) and units-golden's
+vocabulary does not: `0.5 m` is `5 dm` here, `50 cm` there. Each is right for its vocabulary; the cases are the
+specification's.
+
+TW23 is amended: a negative power `a^-i` (`1 ≤ i ≤ 3`) of a symbol of one base dimension whose factor is no power of
+ten composes, ranked as every composition: `1 h^-1` is written (no finite decimal in `s^-1`), `2 min^-2` rather than
+`2 Hz/h` (the same value: `Hz/h` has a non-coherent symbol in its denominator). A power-of-ten unit is still never a
+negative power (`mm^-2`, `L^-1`): it is written exactly in the base unit. Source: NIST SP 811 6.1.6, negative
+exponents for quotients (TW12).
+
+A new property, encodings-reread, holds TW21 on every written text: read by its codec, it is a value, the quantity's
+own where no precision rounds it, and written again by the codec it is the same text. Its planted error is a digit
+written before the amount. It found the writer's first draft reading a written text without the readings its codec
+holds freely (parentheses, a unit before).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

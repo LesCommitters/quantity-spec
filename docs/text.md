@@ -152,7 +152,8 @@ dimension at a positive power, another than `a`'s: `V/m`, `J/kg`, `Wh/m`, `kW·m
 then no prefix in the denominator (NIST SP 811 6.2.5: `MV/m`, not `V/µm`), then the most symbols of base units, then
 the first declared. The SI Brochure (2.3.4, table 6) and NIST SP 811 rank no composition and restrict no denominator:
 the restriction follows table 6, whose denominators are base units, and the order is the specification's (D65). A power-of-ten unit is never
-written as a negative power of a prefix (`mm^-2`). A preferred unit (`{ "m·s^-1": "km/h" }`) MUST NOT start like a
+written as a negative power of a prefix (`mm^-2`); a symbol of one base dimension whose factor is no power of ten
+composes at a negative power too (`h^-1`, `min^-2`), ranked as every composition (D67). A preferred unit (`{ "m·s^-1": "km/h" }`) MUST NOT start like a
 number (`1/s`). **Decision**; TW11 and TW12 for the composition.
 
 **TW24. Fractions.** With `fractions: true`, an amount with a finite decimal is written as a decimal; one with none
@@ -268,4 +269,4 @@ name writes its base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 3894a3838f81157f -->
+<!-- reviewed at spec 0.8.0, content 2a0526eb74fb197d -->
