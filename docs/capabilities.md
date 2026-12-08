@@ -132,13 +132,13 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 
 | Profile | Representations (hold) | Operations | Cases | Level: cases replaced (share), outcomes there |
 | --- | --- | --- | --- | --- |
-| `decimal-in-base` | any | all | 85015 | `decimal-in-base`: 3499 (4.1%), non-terminating 3492, irrational 7 |
-| `exact` | any | all | 85015 | none |
-| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 51044 | `rational-only`: 865 (1.7%), unsupported 865 |
-| `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27977 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
-| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 48322 | `decimal-amounts`: 1253 (2.6%), non-terminating 1250, irrational 3<br>`dimensions-only`: 942 (1.9%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.8%), unsupported 865<br>`no-complex`: 749 (1.6%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
-| `quantity-ts` | amount-unit-factor (decimal, rational) | 62 | 74706 | `decimal-amounts`: 1290 (1.7%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.3%), a value 785, 0 157<br>`integer-exponents`: 423 (0.6%), unsupported 423<br>`rational-only`: 865 (1.2%), unsupported 865<br>`no-complex`: 776 (1.0%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
-| `science-exact` | reduced-fraction (rational) | all | 85226 | `rational-only`: 883 (1.0%), unsupported 883 |
+| `decimal-in-base` | any | all | 85071 | `decimal-in-base`: 3499 (4.1%), non-terminating 3492, irrational 7 |
+| `exact` | any | all | 85071 | none |
+| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 51101 | `rational-only`: 865 (1.7%), unsupported 865 |
+| `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 28033 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
+| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 48379 | `decimal-amounts`: 1253 (2.6%), non-terminating 1250, irrational 3<br>`dimensions-only`: 942 (1.9%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.8%), unsupported 865<br>`no-complex`: 749 (1.5%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
+| `quantity-ts` | amount-unit-factor (decimal, rational) | 62 | 74763 | `decimal-amounts`: 1290 (1.7%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.3%), a value 785, 0 157<br>`integer-exponents`: 423 (0.6%), unsupported 423<br>`rational-only`: 865 (1.2%), unsupported 865<br>`no-complex`: 776 (1.0%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
+| `science-exact` | reduced-fraction (rational) | all | 85281 | `rational-only`: 883 (1.0%), unsupported 883 |
 
 ## Outside the theory
 
