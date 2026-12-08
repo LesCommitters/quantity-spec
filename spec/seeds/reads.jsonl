@@ -4797,3 +4797,24 @@
 {"about": "read \"5 (m·s)\" with plain", "op": "read", "args": ["5 (m·s)"], "codec": "plain"}
 {"about": "read \"5 m/(s·)\" with plain", "op": "read", "args": ["5 m/(s·)"], "codec": "plain"}
 {"about": "read \"5 m^2/(s^2·kg)\" with plain", "op": "read", "args": ["5 m^2/(s^2·kg)"], "codec": "plain"}
+{"about": "read \"5 m \" with plain", "op": "read", "args": ["5 m "], "codec": "plain"}
+{"about": "read \"5 m⁴\" with plain", "op": "read", "args": ["5 m⁴"], "codec": "plain"}
+{"about": "read \"5 s⁻⁹\" with plain", "op": "read", "args": ["5 s⁻⁹"], "codec": "plain"}
+{"about": "read \"m 5 km\" with plain", "op": "read", "args": ["m 5 km"], "codec": "plain"}
+{"about": "read \"1e99999999 m\" with plain", "op": "read", "args": ["1e99999999 m"], "codec": "plain"}
+{"about": "read \"5×10⁻³ m\" with plain", "op": "read", "args": ["5×10⁻³ m"], "codec": "plain"}
+{"about": "read \"5 Qm^40\" with plain", "op": "read", "args": ["5 Qm^40"], "codec": "plain"}
+{"about": "read \"5 m^99999\" with plain", "op": "read", "args": ["5 m^99999"], "codec": "plain"}
+{"about": "read \"-5×10⁻³ m\" with plain", "op": "read", "args": ["-5×10⁻³ m"], "codec": "plain"}
+{"about": "read \"12,34,567 m\" with inStrict", "op": "read", "args": ["12,34,567 m"], "codec": "inStrict"}
+{"about": "read \"1234567 m\" with inStrict", "op": "read", "args": ["1234567 m"], "codec": "inStrict"}
+{"about": "read \"567 m\" with inStrict", "op": "read", "args": ["567 m"], "codec": "inStrict"}
+{"about": "read \"1,234 m\" with inStrict", "op": "read", "args": ["1,234 m"], "codec": "inStrict"}
+{"about": "read \"0 m\" with inStrict", "op": "read", "args": ["0 m"], "codec": "inStrict"}
+{"about": "read \"1,00,000.5 m\" with inStrict", "op": "read", "args": ["1,00,000.5 m"], "codec": "inStrict"}
+{"about": "read \"1.234 m\" with roundExcess", "op": "read", "args": ["1.234 m"], "codec": "roundExcess"}
+{"about": "read \"1.235 m\" with roundExcess", "op": "read", "args": ["1.235 m"], "codec": "roundExcess"}
+{"about": "read \"1.2 m\" with roundExcess", "op": "read", "args": ["1.2 m"], "codec": "roundExcess"}
+{"about": "read \"-1.005 m\" with roundExcess", "op": "read", "args": ["-1.005 m"], "codec": "roundExcess"}
+{"about": "read \"1.234 m\" with keepExcess", "op": "read", "args": ["1.234 m"], "codec": "keepExcess"}
+{"about": "read \"1.2 m\" with keepExcess", "op": "read", "args": ["1.2 m"], "codec": "keepExcess"}

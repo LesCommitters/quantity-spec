@@ -216,7 +216,10 @@
           "tensEn",
           "beforeTight",
           "beforeStrict",
-          "enShort"
+          "enShort",
+          "inStrict",
+          "roundExcess",
+          "keepExcess"
         ]
       },
       "class": "round-trips",

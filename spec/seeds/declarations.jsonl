@@ -96,3 +96,4 @@
 {"about": "merge codecs, a pair kept: plain yields, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "enStrict"]}
 {"about": "merge codecs, a pair and its writer refused: the readings differ", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["enStrict", "en"]}
 {"about": "merge codecs, a pair and its writer refused: the readings differ, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["en", "enStrict"]}
+{"about": "declare a factor of 10^999", "op": "declare", "args": [[["m", [["big", 999]]]]]}

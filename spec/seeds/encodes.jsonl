@@ -4981,3 +4981,6 @@
 {"about": "encode \"1e-15 m\" with enShort", "op": "encode", "args": ["1e-15 m"], "codec": "enShort"}
 {"about": "encode \"123456 m\" with enShort", "op": "encode", "args": ["123456 m"], "codec": "enShort"}
 {"about": "encode \"1234567890 m\" with enShort", "op": "encode", "args": ["1234567890 m"], "codec": "enShort"}
+{"about": "encode \"1234.5 m·kg^3\" with compactWhole", "op": "encode", "args": ["1234.5 m·kg^3"], "codec": "compactWhole"}
+{"about": "encode \"0.0004 m·kg^3\" with compactWhole", "op": "encode", "args": ["0.0004 m·kg^3"], "codec": "compactWhole"}
+{"about": "encode \"0.4 m\" with compactWhole", "op": "encode", "args": ["0.4 m"], "codec": "compactWhole"}
