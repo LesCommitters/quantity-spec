@@ -612,3 +612,40 @@
 {"about": "7.5 °Rø in °C", "op": "convert", "args": ["7.5 °Rø"], "unit": "°C"}
 {"about": "0.01 °C, the text of a point on °Rø", "op": "pointText", "args": ["0.01 °C"], "unit": "°Rø"}
 {"about": "60 °Rø, the text of a point on °C", "op": "pointText", "args": ["60 °Rø"], "unit": "°C"}
+{"about": "dimensions equal: m·s and s·m, one normal form", "op": "dimensionEquals", "args": ["m·s", "s·m"]}
+{"about": "dimensions equal: m·m^-1 and 1", "op": "dimensionEquals", "args": ["m·m^-1", "1"]}
+{"about": "dimensions differ: m and m^2", "op": "dimensionEquals", "args": ["m", "m^2"]}
+{"about": "dimensions differ: m and m·s, one name more", "op": "dimensionEquals", "args": ["m", "m·s"]}
+{"about": "dimensions differ though a host's hash may take them for one: K^-9·cd^4·kg^-4·m^8·mol^-14 and A^-10·K^9·cd^-3·kg^-15·m^-2·s^10", "op": "dimensionEquals", "args": ["K^-9·cd^4·kg^-4·m^8·mol^-14", "A^-10·K^9·cd^-3·kg^-15·m^-2·s^10"]}
+{"about": "dimensions equal: A^-10·K^9·cd^-3·kg^-15·m^-2·s^10 and s^10·m^-2·kg^-15·cd^-3·K^9·A^-10, one normal form", "op": "dimensionEquals", "args": ["A^-10·K^9·cd^-3·kg^-15·m^-2·s^10", "s^10·m^-2·kg^-15·cd^-3·K^9·A^-10"]}
+{"about": "dimensions differ: K^-9·cd^4·kg^-4·m^8·mol^-14 and K^-9·cd^4·kg^-4·m^8·mol^-14·s, one name more", "op": "dimensionEquals", "args": ["K^-9·cd^4·kg^-4·m^8·mol^-14", "K^-9·cd^4·kg^-4·m^8·mol^-14·s"]}
+{"about": "a duration of 1.5 s, as a host's time type holds it", "op": "fromDuration", "args": ["1.5 s"]}
+{"about": "a duration of 0 s, as a host's time type holds it", "op": "fromDuration", "args": ["0 s"]}
+{"about": "a duration of 1 min, as a host's time type holds it", "op": "fromDuration", "args": ["1 min"]}
+{"about": "a duration of 9223372036.854775807 s, as a host's time type holds it", "op": "fromDuration", "args": ["9223372036.854775807 s"]}
+{"about": "a duration of -2.5 s, as a host's time type holds it", "op": "fromDuration", "args": ["-2.5 s"]}
+{"about": "a duration of unbounded length, as a host's time type may hold it: no value", "op": "fromDuration", "args": [{"duration": "unbounded"}]}
+{"about": "values generated: any quantity", "op": "generate", "args": [{}]}
+{"about": "values generated: from 1.5 m", "op": "generate", "args": [{"minimum": "1.5 m"}]}
+{"about": "values generated: below -2 m", "op": "generate", "args": [{"maximum": "-2 m", "exclusiveMaximum": true}]}
+{"about": "values generated: above 0.001 km, up to 100 m", "op": "generate", "args": [{"minimum": "0.001 km", "maximum": "100 m", "exclusiveMinimum": true}]}
+{"about": "values generated: from 1/3 m to 10/3 m, no finite decimal in metres", "op": "generate", "args": [{"minimum": "1/3 m", "maximum": "10/3 m"}]}
+{"about": "values generated: in metres", "op": "generate", "args": [{"unit": "m"}]}
+{"about": "values generated: from 1.5 m, in kilometres", "op": "generate", "args": [{"minimum": "1.5 m", "unit": "km"}]}
+{"about": "values generated: from 1/3 m to 10/3 m excluded, in metres", "op": "generate", "args": [{"minimum": "1/3 m", "maximum": "10/3 m", "exclusiveMaximum": true, "unit": "m"}]}
+{"about": "values generated: any quantity plain writes", "op": "generate", "args": [{"codec": "plain"}]}
+{"about": "values generated: any quantity en writes", "op": "generate", "args": [{"codec": "en"}]}
+{"about": "values generated: any quantity fr writes", "op": "generate", "args": [{"codec": "fr"}]}
+{"about": "values generated: any quantity compact writes", "op": "generate", "args": [{"codec": "compact"}]}
+{"about": "values generated: any quantity compactWhole writes", "op": "generate", "args": [{"codec": "compactWhole"}]}
+{"about": "values generated: any quantity fractions writes", "op": "generate", "args": [{"codec": "fractions"}]}
+{"about": "values generated: any quantity strict writes", "op": "generate", "args": [{"codec": "strict"}]}
+{"about": "values generated: any quantity tight writes", "op": "generate", "args": [{"codec": "tight"}]}
+{"about": "values generated: any quantity before writes", "op": "generate", "args": [{"codec": "before"}]}
+{"about": "values generated: any quantity cents writes", "op": "generate", "args": [{"codec": "cents"}]}
+{"about": "values generated: any quantity short writes", "op": "generate", "args": [{"codec": "short"}]}
+{"about": "values generated: any quantity base writes", "op": "generate", "args": [{"codec": "base"}]}
+{"about": "values generated: any quantity ladder writes", "op": "generate", "args": [{"codec": "ladder"}]}
+{"about": "values generated: any quantity metresOnly writes", "op": "generate", "args": [{"codec": "metresOnly"}]}
+{"about": "values generated: any quantity preferredKm writes", "op": "generate", "args": [{"codec": "preferredKm"}]}
+{"about": "values generated: any quantity noSymbols writes, a codec whose vocabulary names no unit", "op": "generate", "args": [{"codec": "noSymbols"}]}

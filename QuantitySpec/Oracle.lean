@@ -1511,7 +1511,8 @@ when both parts are. -/
 /-- The operations on a dimension, a unit, or an outcome rather than on quantities. -/
 def dimOps : List String :=
   ["dimension", "exponent", "scale", "unitOf", "unitPow", "unitMultiply", "unitDivide", "unitEquals", "hasDimension",
-   "refine", "refineUnit", "view", "dimensionProduct", "unitText", "canonicalText"]
+   "refine", "refineUnit", "view", "dimensionProduct", "dimensionEquals", "unitText", "canonicalText", "fromDuration",
+   "generate"]
 
 /-- The canonical text of a unit, a dimension and a positive factor (ISO 80000-1, 6.5): the dimension's normal form
 (`1` for the dimension one), then the factor: nothing when it is 1, `×10^k` for a power of ten, its decimal in plain
@@ -1855,12 +1856,27 @@ def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option St
     for (k, v) in kv.toList do
       let some d := (if k == "1" then some ([] : Dim) else (readDim k).toOption.filter (fun (d : Dim) => d.text == k))
         | return some s!"unit key {k}: not a dimension in normal form"
-      let .str t := v | return some s!"unit for {k}: not a text"
-      if let some c := t.front? then
-        if digitChar c || "+-−–.,'’()".contains c then return some s!"unit {t} starts like a number"
-      match unitOf us t with
-      | .ok (ud, _) => if ud != d then return some s!"unit {t} is not of {k}"
-      | .error _ => return some s!"unit {t}: unknown"
+      -- a symbol, or a ladder of them (D73): not empty, each unit named once
+      let ts ← match v with
+        | .str t => pure [t]
+        | .arr js =>
+          if js.isEmpty then return some s!"unit for {k}: an empty list"
+          let mut ts : List String := []
+          for j in js do
+            let .str t := j | return some s!"unit for {k}: a list of texts"
+            ts := ts ++ [t]
+          pure ts
+        | _ => return some s!"unit for {k}: neither a text nor a list"
+      let mut factors : List Rat := []
+      for t in ts do
+        if let some c := t.front? then
+          if digitChar c || "+-−–.,'’()".contains c then return some s!"unit {t} starts like a number"
+        match unitOf us t with
+        | .ok (ud, f) =>
+          if ud != d then return some s!"unit {t} is not of {k}"
+          if factors.contains f then return some s!"unit {t}: a unit the list names already"
+          factors := factors ++ [f]
+        | .error _ => return some s!"unit {t}: unknown"
   | _ => return some "unit: neither a choice nor units per dimension"
   -- read in any case: a codec whose reading has anyCase
   if (o.getObjValD "read").getObjValD "anyCase" == Json.bool true then
@@ -1954,6 +1970,53 @@ def evaluateDim (voc : Voc) (level : Option String) (c : Json) : Except String J
       if level == some "integer-exponents" && d.any (·.2.den != 1) then throw "unsupported"
       p := Dim.mul p d
     pure (dimJson p)
+  | "dimensionEquals" =>
+    -- two dimensions are one when their normal forms are: the free abelian group has one normal form per element,
+    -- whatever a host's hash says of two distinct ones
+    let [.str a, .str b] := args | throw "malformed: two dimensions, as texts"
+    let x ← readDim a
+    let y ← readDim b
+    if level == some "integer-exponents" && (x ++ y).any (·.2.den != 1) then throw "unsupported"
+    pure (toJson (x == y))
+  | "fromDuration" =>
+    -- a host's duration (D75): its time, in seconds; one of unbounded length, which a host's time type may hold, has
+    -- no value
+    let [a] := args | throw "malformed: one duration"
+    match a with
+    | .str _ =>
+      let (d, v) ← value voc level a
+      if d != [("s", 1)] then throw "malformed: a duration is a time"
+      pure (valJson d v)
+    | _ => if str? a "duration" == some "unbounded" then throw "out-of-range" else throw "malformed: a duration"
+  | "generate" =>
+    -- values generated for a range (D75): the range, exact, which a runner holds each value it generates to; in a
+    -- fixed unit, or written by a codec, when the case names one
+    let [g] := args | throw "malformed: one range"
+    let bound (k : String) : Except String (Option (Dim × Rat)) := match g.getObjVal? k with
+      | .ok (.str t) => do pure (some (← value voc level (.str t)))
+      | _ => pure none
+    let lo ← bound "minimum"
+    let hi ← bound "maximum"
+    let fixed ← match str? g "unit" with
+      | some u => do pure (some (← unitExpr voc level (.str u)))
+      | none => pure none
+    let dims := [lo.map (·.1), hi.map (·.1), fixed.map (·.1)].filterMap id
+    if dims.any (· != dims.headD []) then throw "malformed: a range of two dimensions"
+    let exclusive (k : String) : Bool := g.getObjValD k == Json.bool true
+    if let (some (_, a), some (_, b)) := (lo, hi) then
+      if a > b || (a == b && (exclusive "exclusiveMinimum" || exclusive "exclusiveMaximum")) then
+        throw "malformed: an empty range"
+    let mut out : List (String × Json) := []
+    if let some (d, v) := lo then
+      out := out ++ [("minimum", valJson d v), ("exclusiveMinimum", toJson (exclusive "exclusiveMinimum"))]
+    if let some (d, v) := hi then
+      out := out ++ [("maximum", valJson d v), ("exclusiveMaximum", toJson (exclusive "exclusiveMaximum"))]
+    if let some u := str? g "unit" then out := out ++ [("unit", Json.str u)]
+    if let some k := str? g "codec" then
+      let .ok e := voc.codecs.getObjVal? k | throw s!"malformed: no codec {k}"
+      if e.getObjValD "valid" == Json.bool false then throw s!"malformed: codec {k} is invalid"
+      out := out ++ [("codec", Json.str k)]
+    pure (Json.mkObj [("within", Json.mkObj out)])
   | "unitOf" | "unitPow" | "unitMultiply" | "unitDivide" => pure (unitJson (← unitExpr voc level c))
   | "unitText" =>
     let [u] := args | throw "malformed: one unit"
@@ -2003,6 +2066,12 @@ def inBase (level : Option String) (c : Json) (r : Json) : Json :=
 /-- The operations `evaluateCase` evaluates without the level: a declaration, a merge, a reading under a codec. -/
 def levelFree : List String := ["declare", "merge", "read", "encode"]
 
+/-- Whether a definition holds a value its host fails to read: `{"host": "fails"}`, anywhere in it (D75). -/
+partial def hostFails : Json → Bool
+  | .obj kv => kv.toList.any (fun (k, v) => (k == "host" && v == Json.str "fails") || hostFails v)
+  | .arr xs => xs.any hostFails
+  | _ => false
+
 /-- Any case: a sequence on its model, or an operation. -/
 partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
   if str? c "op" == some "sequence" then
@@ -2021,6 +2090,9 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
   else if dimOps.contains ((str? c "op").getD "") then evaluateDim voc level c
   else if str? c "op" == some "declare" then do
     let some d := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)) | throw "malformed: declare takes a definition"
+    -- a definition the host fails to read (D75: a property that fails when read): the host's failure is the outcome,
+    -- as it is, never a refusal of the specification's
+    if hostFails d then return Json.mkObj [("propagates", Json.str "the host's own failure")]
     declare d
   else if str? c "op" == some "merge" then do
     if (c.getObjVal? "codecs").isOk then voc.merger c else

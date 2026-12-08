@@ -4836,3 +4836,4 @@
 {"about": "read \" 5 m\" with strict", "op": "read", "args": [" 5 m"], "codec": "strict"}
 {"about": "read \"1 m  20 cm\" with compound: two spaces between the parts", "op": "read", "args": ["1 m  20 cm"], "codec": "compound"}
 {"about": "read \"1 m 20 cm\" with compound", "op": "read", "args": ["1 m 20 cm"], "codec": "compound"}
+{"about": "a unit of 130 factors, a text longer than any a reader keeps: m^130", "op": "read", "args": ["1 m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m"], "codec": "plain"}

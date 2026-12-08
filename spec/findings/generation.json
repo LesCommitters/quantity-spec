@@ -402,6 +402,10 @@
     "result-conversions": {
       "varies": "results of products, quotients and powers converted into a unit given: of their dimension, the value kept; of another, refused",
       "generator": "the tests F044, F045"
+    },
+    "volume": {
+      "varies": "how much was read before: past five thousand distinct dimensions, more than a reader's tables keep, a product read and written as itself",
+      "generator": "family many-dimensions"
     }
   }
 }

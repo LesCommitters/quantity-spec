@@ -709,7 +709,13 @@ def main (args : List String) : IO UInt32 := do
   | .obj kv =>
     for (name, cdc) in kv.toList do
       if name == "about" then continue
-      let problem := codecProblem units.units readingKeys (cdc.getObjValD "options")
+      -- on its own vocabulary where it has one (D74); over a definition no vocabulary declares, none (D75)
+      let problem ← match cdc.getObjValD "vocabulary" with
+        | .null => pure (codecProblem units.units readingKeys (cdc.getObjValD "options"))
+        | defn => match ← ok s!"codec {name}" (declared defn) with
+          | some (_, ts, _) =>
+            pure (codecProblem (ts.foldl (fun (m : Units) (t, u) => m.insert t u) {}) readingKeys (cdc.getObjValD "options"))
+          | none => pure (some "a codec over a definition no vocabulary declares")
       let flagged := (cdc.getObjValD "valid") != Json.bool false
       if flagged != problem.isNone then
         throw (IO.userError s!"codec {name}: valid is {flagged}, but {problem.getD "its options make a codec"}")

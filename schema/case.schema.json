@@ -576,6 +576,33 @@
       "anyOf": [
         { "$ref": "#/$defs/vocabularyOutcome" },
         {
+          "type": "object",
+          "required": ["within"],
+          "additionalProperties": false,
+          "properties": {
+            "within": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "minimum": { "$ref": "#/$defs/value" },
+                "maximum": { "$ref": "#/$defs/value" },
+                "exclusiveMinimum": { "type": "boolean" },
+                "exclusiveMaximum": { "type": "boolean" },
+                "unit": { "type": "string" },
+                "codec": { "type": "string" }
+              }
+            }
+          },
+          "description": "generate (D75): the range, exact, each generated value is held to."
+        },
+        {
+          "type": "object",
+          "required": ["propagates"],
+          "additionalProperties": false,
+          "properties": { "propagates": { "type": "string" } },
+          "description": "declare (D75): a value the host fails to read; the host's failure is the outcome, as it is."
+        },
+        {
           "$ref": "#/$defs/value"
         },
         {
@@ -837,6 +864,26 @@
           "description": "unitEquals: something that is not a unit, to compare a unit with: a text, a number, or a quantity (1 of the first unit)."
         },
         {
+          "type": "object",
+          "required": ["duration"],
+          "additionalProperties": false,
+          "properties": { "duration": { "enum": ["unbounded"] } },
+          "description": "fromDuration (D75): a host's duration of unbounded length."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minimum": { "type": "string" },
+            "maximum": { "type": "string" },
+            "exclusiveMinimum": { "type": "boolean" },
+            "exclusiveMaximum": { "type": "boolean" },
+            "unit": { "type": "string" },
+            "codec": { "type": "string" }
+          },
+          "description": "generate (D75): a range of values, its bounds inclusive or exclusive, in a unit or written by a codec when named."
+        },
+        {
           "$ref": "#/$defs/expression"
         },
         {
@@ -905,6 +952,9 @@
         "decompose",
         "dimension",
         "dimensionProduct",
+        "dimensionEquals",
+        "fromDuration",
+        "generate",
         "divide",
         "divideAndRemainder",
         "divideRounded",

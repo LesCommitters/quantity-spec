@@ -774,4 +774,43 @@ its base unit. Such a value's text is refused as D69 refuses a text its codec wo
 reason the reader gives: past the codec's range, as a text past its length is, `out-of-range`; any other refusal stays
 `unreadable`. No earlier expectation changes.
 
+## D73. A ladder of units replaces a chooser
+
+A writing that picks its unit by the value is, in practice, a ladder: millimetres, metres, kilometres by size; seconds,
+minutes, hours, days. Locale and field choices are not per value (a codec per locale, a unit per field), and a choice
+across a series (one unit for a table's column) is the caller's, who converts. A function given the value to name a
+symbol is no specification: it sees the value, may name a symbol the codec does not read, a unit of another dimension,
+or fail, each refused only when writing; and a host function cannot be stated as a case.
+
+So a preferred unit may be a list: `{ "m": ["mm", "m", "km"] }` writes in the largest listed unit keeping the amount
+at least one, judged on the amount as written (rounded, the unit chosen again, as for `compact`, TW22), the smallest
+listed when none does; zero in the base unit when the list names it, else in the smallest. A list is checked when the
+codec is made: not empty, each a unit of the dimension the codec reads, none named twice (two symbols of one factor
+are one unit). Factors need not be powers of ten (`["in", "ft", "yd", "mi"]`): a ladder keeps a value in its own system,
+which `compact`, among powers of ten, cannot. The cases are the codecs `ladder…`.
+
+## D74. A codec over a vocabulary of its own; a pair whose decoder has one
+
+D68 paired an encoder and a decoder of one vocabulary. A system writing for another reads with that other's
+vocabulary, which may read a symbol as another unit (`km` as 1001 m) or lack it. A codec may now name its own
+vocabulary (`vocabulary`, a definition as `declare` takes it), and a pair its decoder's (`decoderVocabulary`). The
+writer writes only the symbols its decoder reads as the very unit: a preferred symbol the decoder reads otherwise, or
+lacks, is not written, the value is written as if none were preferred (`1 km` is `1000 m`); what has no text the
+decoder reads (a time, for a vocabulary of metres) is `unreadable`, as any writing its own reader refuses (TW21). A
+codec's options are valid or not on its own vocabulary. The cases are the codecs `metresOnly` and `pair…`.
+
+## D75. What a host adds, stated
+
+A library runs in a host, whose own values and failures meet the specification's at its edges. Four are stated, as
+cases a runner maps to its host:
+
+- `fromDuration`: a host's duration is its time, in seconds; one of unbounded length, which a host's time type may
+  hold, has no value, `out-of-range`.
+- `generate`: values a host generates for a range lie within it, its bounds inclusive or exclusive, in the unit asked
+  or any, and are written by the codec named; the outcome is the range, exact, which the runner holds each value to.
+  A bound with no finite decimal in the unit asked bounds the values as it is (`1/3 m`), never rounded outwards.
+- `declare` with a value the host fails to read (`{"host": "fails"}`, a property that fails when read): the host's
+  failure is the outcome, as it is, never one of the specification's refusals.
+- a codec over a definition no vocabulary declares (`overDefinition`) is no codec.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

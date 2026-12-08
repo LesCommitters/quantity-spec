@@ -98,8 +98,22 @@ def amountText (c : Codec) (d : Dim) (a : Rat) : Except String String := do
     else if c.fractions then pure s!"{a.num.natAbs}/{a.den}"
     else throw "non-terminating"
 
+/-- A ladder of units (D73): the largest listed keeping the amount at least one, the smallest listed when none does;
+zero in the base unit when the list names it, as `compact` writes it, else in the smallest listed. -/
+def ladderUnit (cands : List (Rat × String)) (v : Rat) : Rat × String := Id.run do
+  let a := if v < 0 then -v else v
+  let some first := cands.head? | return (1, "")
+  if v == 0 then if let some b := cands.find? (·.1 == 1) then return b
+  let mut smallest := first
+  let mut best : Option (Rat × String) := none
+  for c in cands do
+    if c.1 < smallest.1 then smallest := c
+    if a ≥ c.1 && (best.all fun b => decide (b.1 < c.1)) then best := some c
+  return best.getD smallest
+
 /-- A quantity held in a unit, written by a codec (TW1 to TW25): the text, or why there is none. -/
-def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Rat) : Except String String := do
+def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Rat) (reader : Option Voc := none) :
+    Except String String := do
   -- the unit (TW22): as held, the base unit, compact, or the one preferred for the dimension
   let unitJ := o.getObjValD "unit"
   let (f, name) ← match unitJ with
@@ -120,6 +134,24 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
       | some (_, .str t) => match unitOf voc.units t with
         | .ok (_, f) => pure (f, some t)
         | .error _ => pure (held, unitName voc d held)
+      | some (_, .arr ts) => do
+        -- a ladder (D73), judged on the amount as written, as compact is: rounded, the unit chosen again
+        let cands := ts.toList.filterMap fun j => match j with
+          | .str t => match unitOf voc.units t with
+            | .ok (de, f) => if de == d then some (f, t) else none
+            | .error _ => none
+          | _ => none
+        if cands.isEmpty then pure (held, unitName voc d held) else
+        let first := ladderUnit cands v
+        let mut f := first.1
+        let mut u := first.2
+        for _ in [0:4] do
+          let a := match precisionOf c d with | some (s, m, _) => roundTo (v / f) s m | none => v / f
+          let next := ladderUnit cands (a * f)
+          if next.1 == f then break
+          f := next.1
+          u := next.2
+        pure (f, some u)
       | _ => pure (held, unitName voc d held)
     | _ => pure (held, unitName voc d held)
   -- a unit nothing writes: the value in the base unit, written in its normal form (TW23)
@@ -139,7 +171,7 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
   let written := (match precisionOf c d with | some (s, m, _) => roundTo a s m | none => a) * f
   -- a text refused for its range (an exponent past what the reader holds) is past the codec's range, as a text past
   -- its length is: out-of-range; any other refusal, unreadable
-  match readText voc c text with
+  match readText (reader.getD voc) c text with
   | .ok (d', v') => if valJson d' v' != valJson d written then throw "unreadable"
   | .error e => throw (if e == "range" then "out-of-range" else "unreadable")
   pure text
@@ -180,7 +212,23 @@ def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String J
       let (d, v) ← value voc none arg
       pure (d, v, (1 : Rat))
     | _ => throw "malformed: encode takes a quantity's text or an operation"
-  match encodeText voc (codecOf readings opts) opts d v held with
+  -- a codec over a vocabulary of its own; a pair whose decoder has its own (D74): written with the symbols the
+  -- decoder reads as the very unit, read back by the decoder
+  let vocabularyOf (k : String) (fallback : Voc) : Except String Voc := do
+    match o.getObjValD k with
+    | .null => pure fallback
+    | defn => match ← declared defn with
+      | some (_, ts, ns) => pure {
+          units := ts.foldl (fun (m : Units) (t, u) => m.insert t u) ((({} : Units).insert "" ([], 1)).insert "1" ([], 1))
+          names := ns.map fun (t, d, f) => (t, d, f) }
+      | none => throw s!"malformed: codec {name}: its {k} is malformed"
+  let own ← vocabularyOf "vocabulary" voc
+  let decoder ← vocabularyOf "decoderVocabulary" own
+  let readsAlike (t : String) (u : Dim × Rat) : Bool := decoder.units.get? t == some u
+  let writer : Voc := { own with
+    units := own.units.fold (fun (m : Units) t u => if readsAlike t u then m.insert t u else m) {}
+    names := own.names.filter fun (t, d, f) => readsAlike t (d, f) }
+  match encodeText writer (codecOf readings opts) opts d v held (some decoder) with
   | .ok text => pure (Json.mkObj [("text", Json.str text)])
   | .error e => pure (Json.str e)
 

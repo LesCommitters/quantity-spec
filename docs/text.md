@@ -38,7 +38,7 @@ options override the defaults of [spec/options.json](../spec/options.json); 31 n
 | `negative` | `minus`, `parentheses` | TW18 |
 | `fractions` | boolean | TW24, TR17 |
 | `precision` | `{ scale, mode, minimum? }`, or one per dimension, keyed like `unit` (D54) | TW20 |
-| `unit` | `as-is`, `base`, `compact`, `{ dimension: symbol }` | TW22, TW23 |
+| `unit` | `as-is`, `base`, `compact`, `{ dimension: symbol or [symbols] }` | TW22, TW23, D73 |
 | `read` | `lenient`, `strict`, or flags over `lenient` | TR1 to TR24 |
 
 **A codec reads what it writes**: a unit before the amount if it writes one there, negatives in parentheses if it
@@ -143,7 +143,10 @@ several symbols is written by the one that writes its unit (D62); the base unit 
 normal form (TW23). A dimension with no symbol: the base unit's plainest composition (TW23) takes one prefix, in its
 numerator, among the units of its numerator's symbol, and the unit is written by its own plainest composition (NIST SP
 811 6.2.5: "10 MV/m is often considered preferable" to `10 kV/mm`; `60 km/min` is `1 km/s`). The same rule for the
-operations `compact` and `write` (D65). **Decision**.
+operations `compact` and `write` (D65). A list of symbols for a dimension is a ladder (D73): the largest listed unit
+keeping the amount at least one, judged on the amount as written as for `compact`, the smallest listed when none does,
+zero in the base unit when listed (`{ m: ["mm", "m", "km"] }`: `999 mm`, `1 m`, `2.5 km`); a list empty, naming a
+unit twice, or naming a unit of another dimension is an invalid codec. **Decision**.
 
 **TW23. Composed units.** A unit with no declared symbol is written composed of declared symbols, the plainest
 (`km/h^2`, `mol/L`), else in the base unit's normal form (`m·s^-2`; a coherent unit always), else refused. Composed of
@@ -271,4 +274,4 @@ name writes its base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content fd5b57e389eaf105 -->
+<!-- reviewed at spec 0.8.0, content 58d118ee9ee1adf1 -->

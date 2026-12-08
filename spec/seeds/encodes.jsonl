@@ -5015,3 +5015,80 @@
 {"about": "encode \"1 min\" with fractions, read by it", "op": "encode", "args": ["1 min"], "codec": "fractions", "from": "fractions"}
 {"about": "encode \"1/8 h\" with fractions, read by it", "op": "encode", "args": ["1/8 h"], "codec": "fractions", "from": "fractions"}
 {"about": "encode \"-1/60 h\" with fractions, read by it", "op": "encode", "args": ["-1/60 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"0.5 m^3·s^-5\" with compactWhole: a dimension no unit names, compact and rounded", "op": "encode", "args": ["0.5 m^3·s^-5"], "codec": "compactWhole"}
+{"about": "encode \"0.5 m^3·s^-5\" with compact: a dimension no unit names, compact and rounded", "op": "encode", "args": ["0.5 m^3·s^-5"], "codec": "compact"}
+{"about": "encode \"1 m^40·s^-15\" with compactWhole: a dimension no unit names, compact and rounded", "op": "encode", "args": ["1 m^40·s^-15"], "codec": "compactWhole"}
+{"about": "encode \"1 m^40·s^-15\" with compact: a dimension no unit names, compact and rounded", "op": "encode", "args": ["1 m^40·s^-15"], "codec": "compact"}
+{"about": "encode \"0.5 m^40·s^15\" with compactWhole: a dimension no unit names, compact and rounded", "op": "encode", "args": ["0.5 m^40·s^15"], "codec": "compactWhole"}
+{"about": "encode \"0.5 m^40·s^15\" with compact: a dimension no unit names, compact and rounded", "op": "encode", "args": ["0.5 m^40·s^15"], "codec": "compact"}
+{"about": "encode \"2.5 m^7·s^-3\" with compactWhole: a dimension no unit names, compact and rounded", "op": "encode", "args": ["2.5 m^7·s^-3"], "codec": "compactWhole"}
+{"about": "encode \"2.5 m^7·s^-3\" with compact: a dimension no unit names, compact and rounded", "op": "encode", "args": ["2.5 m^7·s^-3"], "codec": "compact"}
+{"about": "encode \"1 km^400\" with plain: a unit whose power of ten is past what the codec reads", "op": "encode", "args": ["1 km^400"], "codec": "plain"}
+{"about": "encode \"1 km^400\" with base: a unit whose power of ten is past what the codec reads", "op": "encode", "args": ["1 km^400"], "codec": "base"}
+{"about": "encode \"0 m\" with ladder: a ladder of units", "op": "encode", "args": ["0 m"], "codec": "ladder"}
+{"about": "encode \"0.5 mm\" with ladder: a ladder of units", "op": "encode", "args": ["0.5 mm"], "codec": "ladder"}
+{"about": "encode \"1 mm\" with ladder: a ladder of units", "op": "encode", "args": ["1 mm"], "codec": "ladder"}
+{"about": "encode \"999 mm\" with ladder: a ladder of units", "op": "encode", "args": ["999 mm"], "codec": "ladder"}
+{"about": "encode \"0.999 m\" with ladder: a ladder of units", "op": "encode", "args": ["0.999 m"], "codec": "ladder"}
+{"about": "encode \"1 m\" with ladder: a ladder of units", "op": "encode", "args": ["1 m"], "codec": "ladder"}
+{"about": "encode \"999.9 m\" with ladder: a ladder of units", "op": "encode", "args": ["999.9 m"], "codec": "ladder"}
+{"about": "encode \"1000 m\" with ladder: a ladder of units", "op": "encode", "args": ["1000 m"], "codec": "ladder"}
+{"about": "encode \"-2500 m\" with ladder: a ladder of units", "op": "encode", "args": ["-2500 m"], "codec": "ladder"}
+{"about": "encode \"123456789 m\" with ladder: a ladder of units", "op": "encode", "args": ["123456789 m"], "codec": "ladder"}
+{"about": "encode \"0.000001 m\" with ladder: a ladder of units", "op": "encode", "args": ["0.000001 m"], "codec": "ladder"}
+{"about": "encode \"999.96 m\" with ladderRounded: a ladder of units", "op": "encode", "args": ["999.96 m"], "codec": "ladderRounded"}
+{"about": "encode \"0.99996 m\" with ladderRounded: a ladder of units", "op": "encode", "args": ["0.99996 m"], "codec": "ladderRounded"}
+{"about": "encode \"0.04 mm\" with ladderRounded: a ladder of units", "op": "encode", "args": ["0.04 mm"], "codec": "ladderRounded"}
+{"about": "encode \"1234.56 m\" with ladderRounded: a ladder of units", "op": "encode", "args": ["1234.56 m"], "codec": "ladderRounded"}
+{"about": "encode \"-0.00004 m\" with ladderRounded: a ladder of units", "op": "encode", "args": ["-0.00004 m"], "codec": "ladderRounded"}
+{"about": "encode \"0.0254 m\" with ladderImperial: a ladder of units", "op": "encode", "args": ["0.0254 m"], "codec": "ladderImperial"}
+{"about": "encode \"0.3048 m\" with ladderImperial: a ladder of units", "op": "encode", "args": ["0.3048 m"], "codec": "ladderImperial"}
+{"about": "encode \"0.9144 m\" with ladderImperial: a ladder of units", "op": "encode", "args": ["0.9144 m"], "codec": "ladderImperial"}
+{"about": "encode \"1609.344 m\" with ladderImperial: a ladder of units", "op": "encode", "args": ["1609.344 m"], "codec": "ladderImperial"}
+{"about": "encode \"1 m\" with ladderImperial: a ladder of units", "op": "encode", "args": ["1 m"], "codec": "ladderImperial"}
+{"about": "encode \"0.01 in\" with ladderImperial: a ladder of units", "op": "encode", "args": ["0.01 in"], "codec": "ladderImperial"}
+{"about": "encode \"2 mi\" with ladderImperial: a ladder of units", "op": "encode", "args": ["2 mi"], "codec": "ladderImperial"}
+{"about": "encode \"5280 ft\" with ladderImperial: a ladder of units", "op": "encode", "args": ["5280 ft"], "codec": "ladderImperial"}
+{"about": "encode \"1 m\" with ladderImperialFractions: a ladder of units", "op": "encode", "args": ["1 m"], "codec": "ladderImperialFractions"}
+{"about": "encode \"0.5 m\" with ladderImperialFractions: a ladder of units", "op": "encode", "args": ["0.5 m"], "codec": "ladderImperialFractions"}
+{"about": "encode \"1 km\" with ladderImperialFractions: a ladder of units", "op": "encode", "args": ["1 km"], "codec": "ladderImperialFractions"}
+{"about": "encode \"30 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["30 s"], "codec": "ladderTimes"}
+{"about": "encode \"90 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["90 s"], "codec": "ladderTimes"}
+{"about": "encode \"3600 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["3600 s"], "codec": "ladderTimes"}
+{"about": "encode \"5400 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["5400 s"], "codec": "ladderTimes"}
+{"about": "encode \"86400 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["86400 s"], "codec": "ladderTimes"}
+{"about": "encode \"0.5 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["0.5 s"], "codec": "ladderTimes"}
+{"about": "encode \"2 d\" with ladderTimes: a ladder of units", "op": "encode", "args": ["2 d"], "codec": "ladderTimes"}
+{"about": "encode \"1 km\" with ladderTimes: a ladder of units", "op": "encode", "args": ["1 km"], "codec": "ladderTimes"}
+{"about": "encode \"1200 s\" with ladderTimes: a ladder of units", "op": "encode", "args": ["1200 s"], "codec": "ladderTimes"}
+{"about": "encode \"0 m\" with ladderImperial: zero, the base unit not listed: the smallest listed", "op": "encode", "args": ["0 m"], "codec": "ladderImperial"}
+{"about": "encode \"2 L\" with ladderLitres: the symbol listed, an alias of the unit", "op": "encode", "args": ["2 L"], "codec": "ladderLitres"}
+{"about": "encode \"0.25 m^7·s^-3\" with compactTenths: rounded, below every unit named", "op": "encode", "args": ["0.25 m^7·s^-3"], "codec": "compactTenths"}
+{"about": "encode \"0.04 m^7·s^-3\" with compactTenths: rounded to zero", "op": "encode", "args": ["0.04 m^7·s^-3"], "codec": "compactTenths"}
+{"about": "encode \"1 GHz^1000·km^1000\", read by wideRange, with plain: held in a unit past what plain reads", "op": "encode", "args": ["1 GHz^1000·km^1000"], "codec": "plain", "from": "wideRange"}
+{"about": "encode \"1 GHz^1000·km^1000\", read by wideRange, with wideRange: held in a unit past what plain reads", "op": "encode", "args": ["1 GHz^1000·km^1000"], "codec": "wideRange", "from": "wideRange"}
+{"about": "encode \"1 GHz^1000·km^1000\", read by wideRange, with base: held in a unit past what plain reads", "op": "encode", "args": ["1 GHz^1000·km^1000"], "codec": "base", "from": "wideRange"}
+{"about": "encode \"1 km\" with pairKmAsAnother: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1 km"], "codec": "pairKmAsAnother"}
+{"about": "encode \"1000 m\" with pairKmAsAnother: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1000 m"], "codec": "pairKmAsAnother"}
+{"about": "encode \"2500 m\" with pairKmAsAnother: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["2500 m"], "codec": "pairKmAsAnother"}
+{"about": "encode \"3 mm\" with pairKmAsAnother: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["3 mm"], "codec": "pairKmAsAnother"}
+{"about": "encode \"5 m/s\" with pairKmAsAnother: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["5 m/s"], "codec": "pairKmAsAnother"}
+{"about": "encode \"1 km\" with pairLacksKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1 km"], "codec": "pairLacksKm"}
+{"about": "encode \"1000 m\" with pairLacksKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1000 m"], "codec": "pairLacksKm"}
+{"about": "encode \"2500 m\" with pairLacksKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["2500 m"], "codec": "pairLacksKm"}
+{"about": "encode \"3 mm\" with pairLacksKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["3 mm"], "codec": "pairLacksKm"}
+{"about": "encode \"5 m/s\" with pairLacksKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["5 m/s"], "codec": "pairLacksKm"}
+{"about": "encode \"1 km\" with pairRedeclared: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1 km"], "codec": "pairRedeclared"}
+{"about": "encode \"1000 m\" with pairRedeclared: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1000 m"], "codec": "pairRedeclared"}
+{"about": "encode \"2500 m\" with pairRedeclared: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["2500 m"], "codec": "pairRedeclared"}
+{"about": "encode \"3 mm\" with pairRedeclared: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["3 mm"], "codec": "pairRedeclared"}
+{"about": "encode \"5 m/s\" with pairRedeclared: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["5 m/s"], "codec": "pairRedeclared"}
+{"about": "encode \"1 km\" with preferredKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1 km"], "codec": "preferredKm"}
+{"about": "encode \"1000 m\" with preferredKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["1000 m"], "codec": "preferredKm"}
+{"about": "encode \"2500 m\" with preferredKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["2500 m"], "codec": "preferredKm"}
+{"about": "encode \"3 mm\" with preferredKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["3 mm"], "codec": "preferredKm"}
+{"about": "encode \"5 m/s\" with preferredKm: a pair whose decoder has its own vocabulary", "op": "encode", "args": ["5 m/s"], "codec": "preferredKm"}
+{"about": "encode \"1 s\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["1 s"], "codec": "metresOnly"}
+{"about": "encode \"1 km\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["1 km"], "codec": "metresOnly"}
+{"about": "encode \"2 m\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["2 m"], "codec": "metresOnly"}
+{"about": "encode \"5 m/s\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["5 m/s"], "codec": "metresOnly"}
