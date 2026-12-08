@@ -148,6 +148,8 @@ structure Voc where
   encoder : Json → Except String Json := fun _ => .error "malformed: no writer"
   /-- The codecs `read` and `encode` cases name (spec/codecs.json): set by the generator. -/
   codecs : Json := Json.null
+  /-- The merge of codecs (`merge` with `codecs`, D68, QuantitySpec/Write.lean): set by the generator. -/
+  merger : Json → Except String Json := fun _ => .error "malformed: no codec merge"
 
 def unitsOf (voc : Json) : Except String Units := do
   let entries ← (← voc.getObjVal? "vocabulary").getArr?
@@ -1736,6 +1738,18 @@ def codecsOf (vendored own : Json) : Except String Json := do
     if k == "about" then continue
     if a.contains k then throw s!"codec {k}: in spec/codecs.json and spec/codec-rules.json"
     out := out.insert k v
+  -- a pair (D68): the first codec's writing and the second's reading, as one codec's options
+  for (k, v) in out.toList do
+    let .ok #[.str w, .str r] := (v.getObjValD "pair").getArr? | continue
+    let some ew := out.get? w | throw s!"codec {k}: pairs {w}, which is no codec"
+    let some er := out.get? r | throw s!"codec {k}: pairs {r}, which is no codec"
+    let writing := match ew.getObjValD "options" with
+      | .obj kv => Json.obj (kv.erase "read")
+      | o => o
+    let options := match er.getObjValD "options" |>.getObjValD "read" with
+      | .null => writing
+      | read => writing.setObjVal! "read" read
+    out := out.insert k (v.setObjVal! "options" options)
   pure (.obj out)
 
 /-- The group marks a codec may write (TW7): none, a space (U+0020, no-break U+00A0, narrow no-break U+202F, thin
@@ -2002,6 +2016,7 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
     let some d := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)) | throw "malformed: declare takes a definition"
     declare d
   else if str? c "op" == some "merge" then do
+    if (c.getObjVal? "codecs").isOk then voc.merger c else
     let .ok #[a, b] := (c.getObjValD "args").getArr? | throw "malformed: merge takes two definitions"
     mergeDeclared a b
   else if str? c "op" == some "read" then voc.reader c

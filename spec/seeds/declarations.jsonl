@@ -48,3 +48,51 @@
 {"about": "merge malformed: a base unit written by its name in one, by a symbol in the other, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["EUR", []]]]}
 {"about": "merge malformed: a malformed side", "op": "merge", "args": [[["m", [["km", 3]]]], [["m", [["e3", 3]]]]]}
 {"about": "merge malformed: a malformed side, the other way", "op": "merge", "args": [[["m", [["e3", 3]]]], [["m", [["km", 3]]]]]}
+{"about": "merge codecs, a plain codec yields to the other's notation", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["plain", "en"]}
+{"about": "merge codecs, a plain codec yields to the other's notation, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["en", "plain"]}
+{"about": "merge codecs, equal notations merge", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["en", "en"]}
+{"about": "merge codecs, equal notations merge, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["en", "en"]}
+{"about": "merge codecs, two notations refused: the decimal marks differ", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["en", "de"]}
+{"about": "merge codecs, two notations refused: the decimal marks differ, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["de", "en"]}
+{"about": "merge codecs, two notations refused: the groups differ", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["en", "fr"]}
+{"about": "merge codecs, two notations refused: the groups differ, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["fr", "en"]}
+{"about": "merge codecs, defaults stated are the plain codec's", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["plain", "explicitPlain"]}
+{"about": "merge codecs, defaults stated are the plain codec's, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["explicitPlain", "plain"]}
+{"about": "merge codecs, a strict reading kept: plain yields", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["strict", "plain"]}
+{"about": "merge codecs, a strict reading kept: plain yields, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "strict"]}
+{"about": "merge codecs, two readings refused", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["fr", "frStrict"]}
+{"about": "merge codecs, two readings refused, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["frStrict", "fr"]}
+{"about": "merge codecs, reading in any case: no symbols that differ by case alone", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["anyCase", "plain"]}
+{"about": "merge codecs, reading in any case: no symbols that differ by case alone, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "anyCase"]}
+{"about": "merge codecs, reading in any case refused: mm and Mm in the union", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["m", [["Mm", 6]]]]], "codecs": ["anyCase", "plain"]}
+{"about": "merge codecs, reading in any case refused: mm and Mm in the union, the other way", "op": "merge", "args": [[["m", [["Mm", 6]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "anyCase"]}
+{"about": "merge codecs, a codec invalid on its own declaration", "op": "merge", "args": [[["m", [["mm", -3], ["Mm", 6]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["anyCase", "plain"]}
+{"about": "merge codecs, a codec invalid on its own declaration, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["mm", -3], ["Mm", 6]]]]], "codecs": ["plain", "anyCase"]}
+{"about": "merge codecs, a compact unit kept: plain yields", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["compact", "plain"]}
+{"about": "merge codecs, a compact unit kept: plain yields, the other way", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["plain", "compact"]}
+{"about": "merge codecs, a preferred unit of its declaration", "op": "merge", "args": [[["m", [["km", 3]]], ["s", [["h", "3600"]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["preferredKmh", "plain"]}
+{"about": "merge codecs, a preferred unit of its declaration, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3]]], ["s", [["h", "3600"]]]]], "codecs": ["plain", "preferredKmh"]}
+{"about": "merge codecs, a preferred unit of no symbol of its declaration", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["preferredKmh", "plain"]}
+{"about": "merge codecs, a preferred unit of no symbol of its declaration, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "preferredKmh"]}
+{"about": "merge codecs, a precision kept: plain yields", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["cents", "plain"]}
+{"about": "merge codecs, a precision kept: plain yields, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "cents"]}
+{"about": "merge codecs, two precisions refused", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["cents", "compactWhole"]}
+{"about": "merge codecs, two precisions refused, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["compactWhole", "cents"]}
+{"about": "merge codecs, a unit before the amount kept", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["before", "plain"]}
+{"about": "merge codecs, a unit before the amount kept, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "before"]}
+{"about": "merge codecs, negatives in parentheses with the unit before", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["beforeParentheses", "plain"]}
+{"about": "merge codecs, negatives in parentheses with the unit before, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "beforeParentheses"]}
+{"about": "merge codecs, no space before the unit", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["tight", "plain"]}
+{"about": "merge codecs, no space before the unit, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "tight"]}
+{"about": "merge codecs, fractions kept", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["fractions", "plain"]}
+{"about": "merge codecs, fractions kept, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "fractions"]}
+{"about": "merge codecs, symbols in conflict refuse the merge whatever the codecs", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["m", [["km", 6]]]]], "codecs": ["plain", "plain"]}
+{"about": "merge codecs, symbols in conflict refuse the merge whatever the codecs, the other way", "op": "merge", "args": [[["m", [["km", 6]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "plain"]}
+{"about": "merge codecs, the dimension one of a merge", "op": "merge", "args": [[["1", [["%", -2]]]], [["1", [["‰", -3]]]]], "codecs": ["en", "plain"]}
+{"about": "merge codecs, the dimension one of a merge, the other way", "op": "merge", "args": [[["1", [["‰", -3]]]], [["1", [["%", -2]]]]], "codecs": ["plain", "en"]}
+{"about": "merge codecs, two precisions refused: a minimum of decimals differs", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["cents", "centsMinimumOne"]}
+{"about": "merge codecs, two precisions refused: a minimum of decimals differs, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["centsMinimumOne", "cents"]}
+{"about": "merge codecs, a pair kept: plain yields", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["enStrict", "plain"]}
+{"about": "merge codecs, a pair kept: plain yields, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["plain", "enStrict"]}
+{"about": "merge codecs, a pair and its writer refused: the readings differ", "op": "merge", "args": [[["m", [["km", 3], ["mm", -3]]]], [["EUR", [["€", 0], ["k€", 3]]]]], "codecs": ["enStrict", "en"]}
+{"about": "merge codecs, a pair and its writer refused: the readings differ, the other way", "op": "merge", "args": [[["EUR", [["€", 0], ["k€", 3]]]], [["m", [["km", 3], ["mm", -3]]]]], "codecs": ["en", "enStrict"]}

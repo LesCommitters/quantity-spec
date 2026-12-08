@@ -170,4 +170,64 @@ def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String J
   | .ok text => pure (Json.mkObj [("text", Json.str text)])
   | .error e => pure (Json.str e)
 
+/-! ## Codecs merged (D68): one notation, the plain one yielding, on the union of the vocabularies -/
+
+/-- A codec's options with every default filled (spec/options.json `notation`), its reading resolved to its flags:
+two codecs write and read alike when these are equal, whatever their order or the defaults they state. -/
+def normalOptions (options : Json) (o : Json) : String := Id.run do
+  let readings := options.getObjValD "readings"
+  let mut n := options.getObjValD "notation"
+  if let .obj kv := o then
+    for (k, v) in kv.toList do
+      if v != Json.null then n := n.setObjVal! k v
+  let read := match o.getObjValD "read" with
+    | .str r => readings.getObjValD r
+    | .obj kv => kv.toList.foldl (fun (acc : Json) (k, v) => acc.setObjVal! k v) (readings.getObjValD "lenient")
+    | _ => readings.getObjValD "lenient"
+  (n.setObjVal! "read" read).compress
+
+/-- A declared vocabulary as the writer takes it: its symbols, and those that write its units (D62). -/
+def vocOf (tokens names : List (String × (Dim × Rat))) : Voc :=
+  { units := tokens.foldl (fun (m : Units) (t, u) => m.insert t u) ((({} : Units).insert "" ([], 1)).insert "1" ([], 1))
+    names := names.map fun (t, d, f) => (t, d, f) }
+
+/-- A `merge` case with `codecs`: each declaration with its named codec (valid on it), merged when their notations
+are equal or one is plain (the identity), the merged notation valid on the union (codecProblem: TR15 for reading in
+any case, a preferred unit of the union); else `malformed`, never a notation chosen silently. The outcome is the
+union's, with `probe`: `-1234.5` of the first declaration's first base unit, written by the merged codec. -/
+def mergeCodecsCase (options : Json) (codecs : Json) (readingKeys : List String) (c : Json) : Except String Json := do
+  let .ok #[a, b] := (c.getObjValD "args").getArr? | throw "malformed: merge takes two definitions"
+  let .ok #[.str k1, .str k2] := (c.getObjValD "codecs").getArr? | throw "malformed: codecs names two codecs"
+  -- a codec is valid or not on a vocabulary: here on its declaration (codecProblem), not on the SI
+  let optionsOf (k : String) : Except String Json := do
+    let .ok e := codecs.getObjVal? k | throw s!"malformed: no codec {k}"
+    pure (e.getObjValD "options")
+  let o1 ← optionsOf k1
+  let o2 ← optionsOf k2
+  let some (ea, ta, na) ← declared a | return Json.str "malformed"
+  let some (eb, tb, nb) ← declared b | return Json.str "malformed"
+  let unitsOfList (l : List (String × (Dim × Rat))) : Units := l.foldl (fun m (t, u) => m.insert t u) {}
+  if (codecProblem (unitsOfList ta) readingKeys o1).isSome || (codecProblem (unitsOfList tb) readingKeys o2).isSome then
+    return Json.str "malformed"
+  let base ← mergeDeclared a b
+  if base == Json.str "malformed" then return base
+  let plain := normalOptions options (Json.mkObj [])
+  let (n1, n2) := (normalOptions options o1, normalOptions options o2)
+  let merged ← if n1 == plain then pure o2 else if n2 == plain || n1 == n2 then pure o1 else return Json.str "malformed"
+  let union := ta ++ tb.filter (fun (t, _) => !ta.any (·.1 == t))
+  if (codecProblem (unitsOfList union) readingKeys merged).isSome then return Json.str "malformed"
+  let names := na ++ nb.filter (fun (t, _) => !na.any (·.1 == t))
+  -- the probes, alike in either order: the union's first base dimension by name, else the dimension one
+  let bases := ((ea ++ eb).map (·.1)).filter fun n => n != "1" && !n.contains '·' && !n.contains '^'
+  let first := bases.foldl (fun m n => if n < m then n else m) (bases.headD "")
+  let d : Dim := if first == "" then [] else [(first, 1)]
+  let voc := vocOf union names
+  let codec := codecOf (options.getObjValD "readings") merged
+  let probe ← encodeText voc codec merged d (-12345 / 10) 1
+  -- what it reads: a scientific amount, which a lenient reading reads and a strict one refuses (TR25)
+  let read := match readText voc codec (if first == "" then "1e3" else s!"1e3 {first}") with
+    | .ok (d', v) => valJson d' v
+    | .error e => Json.str e
+  pure ((base.setObjVal! "probe" (Json.str probe)).setObjVal! "reads" read)
+
 end Spec.Write

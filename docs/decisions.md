@@ -720,4 +720,18 @@ own where no precision rounds it, and written again by the codec it is the same 
 written before the amount. It found the writer's first draft reading a written text without the readings its codec
 holds freely (parentheses, a unit before).
 
+## D68. Codecs merge on one notation, the plain one yielding; never a notation chosen silently
+
+A merge (D63) takes a codec for each declaration when the case names them (`codecs`). Each codec is made on its own
+declaration (D64: valid there, whatever it is on the SI). The two merge when their notations are equal, compared with
+every default filled (spec/options.json) and a reading resolved to its flags, or when one is the plain notation, which
+yields: the plain codec states nothing, so it is the identity of the merge, and the merge stays commutative. Two
+notations that write or read differently make the merge `malformed`, as a symbol naming two units does: choosing one
+would depend on the order, or on a rule the caller never stated. The merged notation must make a codec on the union:
+reading in any case is refused where the union holds two symbols that differ by case alone (TR15: `mm` and `Mm`).
+
+The outcome is the union's, with what the merged codec does: `probe`, `-1234.5` of the union's first base dimension by
+name written by it, and `reads`, its reading of `1e3` of that dimension (a value under a lenient reading, `scientific`
+under a strict one). merges-commute compares each case with the other order, codecs swapped with their declarations.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

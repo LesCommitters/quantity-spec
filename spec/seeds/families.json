@@ -208,7 +208,10 @@
           "compactWhole",
           "thinGroup",
           "perDimension",
-          "noUnitless"
+          "noUnitless",
+          "explicitPlain",
+          "centsMinimumOne",
+          "enStrict"
         ]
       },
       "class": "round-trips",

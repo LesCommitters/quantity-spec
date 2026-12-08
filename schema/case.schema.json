@@ -224,6 +224,13 @@
       "type": "string",
       "description": "roundTrip, read, encode: the codec (spec/codecs.json, spec/codec-rules.json)."
     },
+    "codecs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "merge: the codec of each declaration (spec/codecs.json, spec/codec-rules.json), merged with them (D68)."
+    },
     "refusable": {
       "type": "boolean",
       "description": "roundTrip: an observer codec may refuse instead."
@@ -846,10 +853,18 @@
       "type": "object",
       "required": ["units", "writes"],
       "additionalProperties": false,
-      "description": "declare: the vocabulary a definition makes.",
+      "description": "declare, merge: the vocabulary a definition makes, or two merged.",
       "properties": {
         "units": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each symbol read, as its unit's canonical text (unitText)." },
-        "writes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each unit's canonical text, with the symbol it is written with: the first declared for it (TV4)." }
+        "writes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each unit's canonical text, with the symbol it is written with: the first declared for it (TV4)." },
+        "probe": { "type": "string", "description": "merge with codecs: -1234.5 of the union's first base dimension, written by the merged codec (D68)." },
+        "reads": {
+          "description": "merge with codecs: the merged codec's reading of 1e3 of that dimension, a value or a reason (D68).",
+          "anyOf": [
+            { "type": "object", "required": ["dimension", "value"] },
+            { "$ref": "#/$defs/readingReason" }
+          ]
+        }
       }
     },
     "args": {

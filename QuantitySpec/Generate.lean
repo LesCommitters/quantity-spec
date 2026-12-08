@@ -323,8 +323,10 @@ def main (args : List String) : IO UInt32 := do
     (← readJson (spec / "vocabulary" / "currencies.json")) (← readJson (spec / "vocabulary" / "calendar.json")))
   -- texts read under the codecs (D66)
   let codecsJ ← ok "codecs" (codecsOf (← readJson (spec / "codecs.json")) (← readJson (spec / "codec-rules.json")))
-  let readings := (← readJson (spec / "options.json")).getObjValD "readings"
-  let units := { units with reader := Read.readCase units codecsJ readings, encoder := Write.encodeCase units codecsJ readings, codecs := codecsJ }
+  let optionsJ ← readJson (spec / "options.json")
+  let readings := optionsJ.getObjValD "readings"
+  let mergeKeys := match readings.getObjValD "lenient" with | .obj kv => kv.toList.map (·.1) | _ => []
+  let units := { units with reader := Read.readCase units codecsJ readings, encoder := Write.encodeCase units codecsJ readings, codecs := codecsJ, merger := Write.mergeCodecsCase optionsJ codecsJ mergeKeys }
   let mut ordered := #[]
   for e in ← ok "vocabulary" ((← ok "vocabulary" (voc.getObjVal? "vocabulary")).getArr?) do
     let d := Dim.parse ((str? e "dimension").getD "1")

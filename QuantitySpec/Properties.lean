@@ -233,13 +233,18 @@ def mergesCommute (_ : Env) (suite : Array Json) : Verdict := Id.run do
   let mut r : Verdict := {}
   let mut byArgs : Std.HashMap String Json := {}
   for c in suite do
-    if str? c "op" == some "merge" then byArgs := byArgs.insert (c.getObjValD "args").compress (c.getObjValD "expect")
+    if str? c "op" == some "merge" then
+      byArgs := byArgs.insert (Json.arr #[c.getObjValD "args", c.getObjValD "codecs"]).compress (c.getObjValD "expect")
   for c in suite do
     if str? c "op" != some "merge" then continue
     let .ok #[a, b] := (c.getObjValD "args").getArr?
       | r := { r with violations := r.violations.push s!"{about c}: a merge without two arguments" }; continue
     r := { r with support := r.support + 1 }
-    match byArgs.get? (Json.arr #[b, a]).compress with
+    -- with codecs, each declaration keeps its own: the other order swaps both
+    let codecs := match (c.getObjValD "codecs").getArr? with
+      | .ok #[k1, k2] => Json.arr #[k2, k1]
+      | _ => c.getObjValD "codecs"
+    match byArgs.get? (Json.arr #[Json.arr #[b, a], codecs]).compress with
     | none => r := { r with violations := r.violations.push s!"{about c}: no case in the other order" }
     | some e =>
       if e != c.getObjValD "expect" then

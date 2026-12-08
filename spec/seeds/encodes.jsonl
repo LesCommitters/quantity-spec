@@ -4932,3 +4932,7 @@
 {"about": "encode \"1234 m\" with si", "op": "encode", "args": ["1234 m"], "codec": "si"}
 {"about": "encode \"0.5 m\" with cents", "op": "encode", "args": ["0.5 m"], "codec": "cents"}
 {"about": "encode \"-0.4 m\" with compactWhole", "op": "encode", "args": ["-0.4 m"], "codec": "compactWhole"}
+{"about": "encode \"-1234.5 m\" with enStrict", "op": "encode", "args": ["-1234.5 m"], "codec": "enStrict"}
+{"about": "encode \"-1234.5 m\" with centsMinimumOne", "op": "encode", "args": ["-1234.5 m"], "codec": "centsMinimumOne"}
+{"about": "encode \"1234567.25 km\" with enStrict", "op": "encode", "args": ["1234567.25 km"], "codec": "enStrict"}
+{"about": "encode \"1234567.25 km\" with centsMinimumOne", "op": "encode", "args": ["1234567.25 km"], "codec": "centsMinimumOne"}
