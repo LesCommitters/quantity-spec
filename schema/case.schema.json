@@ -954,6 +954,7 @@
         "dimensionProduct",
         "dimensionEquals",
         "fromDuration",
+        "toDuration",
         "generate",
         "divide",
         "divideAndRemainder",

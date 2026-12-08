@@ -5092,3 +5092,6 @@
 {"about": "encode \"1 km\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["1 km"], "codec": "metresOnly"}
 {"about": "encode \"2 m\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["2 m"], "codec": "metresOnly"}
 {"about": "encode \"5 m/s\" with metresOnly: a codec over a vocabulary of its own", "op": "encode", "args": ["5 m/s"], "codec": "metresOnly"}
+{"about": "encode \"1 km\" with pairLadderLacks: a ladder of symbols the decoder lacks", "op": "encode", "codec": "pairLadderLacks", "args": ["1 km"]}
+{"about": "encode \"2500 m\" with pairLadderLacks: a ladder of symbols the decoder lacks", "op": "encode", "codec": "pairLadderLacks", "args": ["2500 m"]}
+{"about": "encode \"3 mm\" with pairLadderLacks: a ladder of symbols the decoder lacks", "op": "encode", "codec": "pairLadderLacks", "args": ["3 mm"]}

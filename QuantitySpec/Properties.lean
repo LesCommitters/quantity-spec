@@ -258,6 +258,51 @@ def mergesCommuteMutant (_ : Env) (suite : Array Json) : Option (Array Json) := 
       return some (suite.set! i (c.setObjVal! "expect" (Json.str "malformed")))
   none
 
+/-! ## entries-agree: an outcome is the same through every entry point a host offers to it (D76) -/
+
+/-- What a case asks, its notes left out: the key a view's inner case is found by. -/
+def asked (c : Json) : String :=
+  match c with
+  | .obj kv => (Json.mkObj (kv.toList.filter (fun (k, _) => !["about", "expect", "features", "finding", "regression",
+      "anchor", "group", "levels", "orbit", "refusable", "cost"].contains k))).compress
+  | _ => c.compress
+
+/-- An outcome through a view: none or some, a failure or a success; `unsupported` as it is. -/
+def throughView (view : String) (o : Json) : Json :=
+  if o == Json.str "unsupported" then o
+  else
+    let reason := match o with | .str _ => true | _ => false
+    if view == "option" then Json.mkObj [("option", if reason then Json.null else o)]
+    else Json.mkObj [(if reason then "failure" else "success", o)]
+
+/-- Each view of a case the suite also asks directly carries that case's outcome, as the view states it: the host's
+entry points agree. The other entry points a host offers (its schemas, its writers however made, its throwing forms,
+its duration type, its printed and serialised forms) are held by its runner to every case. -/
+def entriesAgree (_ : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  let mut direct : Std.HashMap String Json := {}
+  for c in suite do direct := direct.insert (asked c) (c.getObjValD "expect")
+  for c in suite do
+    if str? c "op" != some "view" then continue
+    let some inner := ((c.getObjValD "args").getArr?.toOption.getD #[])[0]? | continue
+    let some o := direct.get? (asked inner) | continue
+    r := { r with support := r.support + 1 }
+    let want := throughView ((str? c "view").getD "") o
+    if c.getObjValD "expect" != want then
+      r := { r with violations := r.violations.push s!"{about c}: expects {(c.getObjValD "expect").compress}, the case itself {o.compress}" }
+  r
+
+def entriesAgreeMutant (_ : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  let mut direct : Std.HashSet String := {}
+  for c in suite do direct := direct.insert (asked c)
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    if str? c "op" != some "view" then continue
+    let some inner := ((c.getObjValD "args").getArr?.toOption.getD #[])[0]? | continue
+    if direct.contains (asked inner) then
+      return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("option", Json.str "another")])))
+  none
+
 /-! ## texts-reread: every text a case expects reads back to the value it writes (text.md TW21) -/
 
 /-- The ops whose answer is a text of a value: each text with the argument it writes (`one-unit` writes each argument
@@ -539,7 +584,8 @@ def registry : List (String × Property) :=
    ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant }),
    ("texts-reread", { check := textsReread, mutateSuite := textsRereadMutant }),
    ("readings-named", { check := readingsNamed, mutateSuite := readingsNamedMutant }),
-   ("encodings-reread", { check := encodingsReread, mutateSuite := encodingsRereadMutant })]
+   ("encodings-reread", { check := encodingsReread, mutateSuite := encodingsRereadMutant }),
+   ("entries-agree", { check := entriesAgree, mutateSuite := entriesAgreeMutant })]
 
 /-- A property's mutant, run: `none` if it applies to nothing in this suite, else whether the checker caught it. -/
 def caught (p : Property) (env : Env) (suite : Array Json) : Option Bool :=

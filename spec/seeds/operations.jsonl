@@ -649,3 +649,13 @@
 {"about": "values generated: any quantity metresOnly writes", "op": "generate", "args": [{"codec": "metresOnly"}]}
 {"about": "values generated: any quantity preferredKm writes", "op": "generate", "args": [{"codec": "preferredKm"}]}
 {"about": "values generated: any quantity noSymbols writes, a codec whose vocabulary names no unit", "op": "generate", "args": [{"codec": "noSymbols"}]}
+{"about": "1.5 s as a host's duration", "op": "toDuration", "args": ["1.5 s"]}
+{"about": "1 min as a host's duration", "op": "toDuration", "args": ["1 min"]}
+{"about": "1 ns as a host's duration", "op": "toDuration", "args": ["1 ns"]}
+{"about": "-2.5 s as a host's duration", "op": "toDuration", "args": ["-2.5 s"]}
+{"about": "9223372036.854775807 s as a host's duration", "op": "toDuration", "args": ["9223372036.854775807 s"]}
+{"about": "9223372036.854775808 s as a host's duration", "op": "toDuration", "args": ["9223372036.854775808 s"]}
+{"about": "-9223372036.854775808 s as a host's duration", "op": "toDuration", "args": ["-9223372036.854775808 s"]}
+{"about": "0.5 ns as a host's duration", "op": "toDuration", "args": ["0.5 ns"]}
+{"about": "1/3 s as a host's duration", "op": "toDuration", "args": ["1/3 s"]}
+{"about": "0 s as a host's duration", "op": "toDuration", "args": ["0 s"]}

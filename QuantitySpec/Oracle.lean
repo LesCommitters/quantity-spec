@@ -1512,7 +1512,7 @@ when both parts are. -/
 def dimOps : List String :=
   ["dimension", "exponent", "scale", "unitOf", "unitPow", "unitMultiply", "unitDivide", "unitEquals", "hasDimension",
    "refine", "refineUnit", "view", "dimensionProduct", "dimensionEquals", "unitText", "canonicalText", "fromDuration",
-   "generate"]
+   "toDuration", "generate"]
 
 /-- The canonical text of a unit, a dimension and a positive factor (ISO 80000-1, 6.5): the dimension's normal form
 (`1` for the dimension one), then the factor: nothing when it is 1, `×10^k` for a power of ten, its decimal in plain
@@ -1988,6 +1988,15 @@ def evaluateDim (voc : Voc) (level : Option String) (c : Json) : Except String J
       if d != [("s", 1)] then throw "malformed: a duration is a time"
       pure (valJson d v)
     | _ => if str? a "duration" == some "unbounded" then throw "out-of-range" else throw "malformed: a duration"
+  | "toDuration" =>
+    -- a time as a host's duration (D76): whole nanoseconds, at most 2^63 − 1 of them either way; another time has no
+    -- duration, out-of-range. The duration's time is the outcome
+    let [a] := args | throw "malformed: one time"
+    let (d, v) ← value voc level a
+    if d != [("s", 1)] then throw "malformed: a duration is a time"
+    let ns := v * 1000000000
+    if ns.den != 1 || ns.num.natAbs > 9223372036854775807 then throw "out-of-range"
+    pure (valJson d v)
   | "generate" =>
     -- values generated for a range (D75): the range, exact, which a runner holds each value it generates to; in a
     -- fixed unit, or written by a codec, when the case names one

@@ -813,4 +813,16 @@ cases a runner maps to its host:
   failure is the outcome, as it is, never one of the specification's refusals.
 - a codec over a definition no vocabulary declares (`overDefinition`) is no codec.
 
+## D76. Entry points agree
+
+A host offers an outcome through more than one entry point: an operation and its views, and the forms a host adds
+(its schemas, its writers however it makes them, its throwing forms, its duration type, its printed and serialised
+forms). The outcome is the same through each, as that entry point carries it: the property `entries-agree`. The
+specification checks it on its suite wherever a case is asked both directly and through a view; a host's runner holds
+every other entry point it offers to every case. The specification names no entry point of a host's own: what a host
+offers is its own, that its entry points agree is not.
+
+`toDuration` states the other direction of `fromDuration` (D75): a time as a host's duration, whole nanoseconds, at most
+2^63 − 1 of them either way (the range of a signed 64-bit count); another time has no duration, `out-of-range`.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
