@@ -734,4 +734,14 @@ The outcome is the union's, with what the merged codec does: `probe`, `-1234.5` 
 name written by it, and `reads`, its reading of `1e3` of that dimension (a value under a lenient reading, `scientific`
 under a strict one). merges-commute compares each case with the other order, codecs swapped with their declarations.
 
+## D69. A writing its codec would not read back is refused: `unreadable`
+
+TW21 made rereading a property of writers; the oracle now applies it to each text it writes: the text is read by the
+codec that wrote it, and one that is refused, or reads as another value than the one written (after the codec's
+rounding), is no writing. The encode outcome is the reason `unreadable`, never a text the codec cannot take back nor
+another text chosen silently. Two writings meet it: a unit ending in a digit before the amount with no space (`m^25`
+for `5 m^2`, which reads as an exponent 25 with no amount), and an amount alone, of dimension one, from a codec that
+reads no amount without a unit (`unitless: false`) where the vocabulary has no symbol for one. No earlier expectation
+changes: every text the suite wrote read back already.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

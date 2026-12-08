@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "2c412fd9d15005e045b5c0414bd0351b84f8086491a9b863b2a1cec1bf926279",
+      "hash": "82813fd6853411c8010553595341ff98e70ac62578f9911a4fb394ad3008fd05",
       "target": "decisions.md"
     },
     {
@@ -17,7 +17,7 @@
       "target": "../spec/codecs.json"
     },
     {
-      "hash": "f56b607ef9e2a0413588ed395e5af67ca42267640ccfe0473854443df44f8751",
+      "hash": "b19233269f61a702041f71128774962016595f58d33032876b70f8424ee7d987",
       "target": "../spec/codec-rules.json"
     },
     {

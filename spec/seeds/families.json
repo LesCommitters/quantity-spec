@@ -211,7 +211,10 @@
           "noUnitless",
           "explicitPlain",
           "centsMinimumOne",
-          "enStrict"
+          "enStrict",
+          "tens",
+          "tensEn",
+          "beforeTight"
         ]
       },
       "class": "round-trips",

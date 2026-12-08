@@ -130,7 +130,9 @@ to `scale` (`0.50` with `scale: 2`). An amount with no finite decimal in the uni
 `fractions` (TW24) or a precision applies. **Decision**: the specification's rule for values, applied to writing.
 
 **TW21. Fixed points.** A writer writes only what its codec's reader reads back to the same value, and that text
-written again is the same text. **Decision**: a property of every writer, and of the oracle (step 4).
+written again is the same text. **Decision**: a property of every writer, and of the oracle (step 4). A value with no
+such text is refused, `unreadable` (D69): `m^25` for `5 m^2` with the unit before and no space, an amount alone where
+the codec reads none.
 
 **TW22. Unit chosen.** With `unit: "as-is"`, the unit the value is held in; with `"base"`, the dimension's base
 unit; with `"compact"`, among the vocabulary's declared symbols of the dimension whose factor is a power of ten,
@@ -269,4 +271,4 @@ name writes its base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 2a0526eb74fb197d -->
+<!-- reviewed at spec 0.8.0, content fd5b57e389eaf105 -->

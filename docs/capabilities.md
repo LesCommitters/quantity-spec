@@ -66,6 +66,7 @@ From [schema/case.schema.json](../schema/case.schema.json), the contract.
 - **array**: Shares, in the order of the ratios.
 - **array**: A sequence: each step's outcome, in order.
 - **readingReason: "scientific", "timesTen", "plus", "unicodeMinus", "bareFraction", "trailingPoint", "leadingZeros", "extraSpace", "attachedUnit", "lookalikes", "ungrouped", "unitless", "unitBefore", "parentheses", "anyCase", "compound", "fractions", "spaceProduct", "range", "digits", "unknownSymbol", "noAmount", "syntax", "ambiguous", "zeroDenominator", "improperFraction", "compoundOrder", "excessDecimals"**: read: why a text is refused (text.md TR25, D66): the first reading flag, in the order TR1 to TR18, that the closest parses need; else range, digits, unknownSymbol, noAmount, syntax (no production admits it); for a text the codec admits, ambiguous (TR23), zeroDenominator, improperFraction, compoundOrder, excessDecimals.
+- **writingReason: "unreadable"**: encode: no text its codec would read back to the value written (TW21, D69).
 - **"malformed"**: The request is rejected before any operation.
 - **"value-or-out-of-range"**: A limit case: any value (a comparison's sign included), or out-of-range.
 - **"posted", "balanced", "added", "reset"**: A command's own outcome: posted, balanced (the trial balance: always balanced, since an unbalanced posting is refused and changes nothing), added, reset.
@@ -108,7 +109,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 | `rational-roots` | rational powers of perfect powers, of non-powers (irrational), of negatives with even roots, with rational dimensions | families rational-roots | 4 | 411 |
 | `reason-pairs` | pairs of reasons made to apply at once, the outcome the first in the order: a dimension mismatch with a zero divisor (generated), a zero parameter with another (captured as tests) | families reason-pairs, reason-pairs-rounded | 5 | 606 |
 | `result-conversions` | results of products, quotients and powers converted into a unit given: of their dimension, the value kept; of another, refused | the tests F044, F045 | 2 | 0 |
-| `round-trips` | every valid codec writing a value and reading it back, the value unchanged; an observer codec may refuse | family round-trips | 1 | 6131 |
+| `round-trips` | every valid codec writing a value and reading it back, the value unchanged; an observer codec may refuse | family round-trips | 1 | 6679 |
 | `rounding-symmetries` | the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json) | spec/laws.json (rounding laws by mode, each tagged with this class) | 1 | 120 |
 | `rounding-ties` | values exactly on a half quantum, at even and odd neighbours, both signs, under every mode | families rounding-branches | 3 | 2912 |
 | `sequences` | random command sequences on the ledger and accumulator models (spec/seeds/sequences.json), balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step; and hand-written sequences, as they are | spec/seeds/sequences.json (model-based testing) | 8 | 60 |
@@ -131,13 +132,13 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 
 | Profile | Representations (hold) | Operations | Cases | Level: cases replaced (share), outcomes there |
 | --- | --- | --- | --- | --- |
-| `decimal-in-base` | any | all | 83067 | `decimal-in-base`: 3499 (4.2%), non-terminating 3492, irrational 7 |
-| `exact` | any | all | 83067 | none |
-| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 49231 | `rational-only`: 865 (1.8%), unsupported 865 |
+| `decimal-in-base` | any | all | 83653 | `decimal-in-base`: 3499 (4.2%), non-terminating 3492, irrational 7 |
+| `exact` | any | all | 83653 | none |
+| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 49775 | `rational-only`: 865 (1.7%), unsupported 865 |
 | `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 27960 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
-| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 46509 | `decimal-amounts`: 1253 (2.7%), non-terminating 1250, irrational 3<br>`dimensions-only`: 942 (2.0%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.9%), unsupported 865<br>`no-complex`: 749 (1.6%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
-| `quantity-ts` | amount-unit-factor (decimal, rational) | 62 | 72764 | `decimal-amounts`: 1290 (1.8%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.3%), a value 785, 0 157<br>`integer-exponents`: 423 (0.6%), unsupported 423<br>`rational-only`: 865 (1.2%), unsupported 865<br>`no-complex`: 776 (1.1%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
-| `science-exact` | reduced-fraction (rational) | all | 83283 | `rational-only`: 883 (1.1%), unsupported 883 |
+| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 47053 | `decimal-amounts`: 1253 (2.7%), non-terminating 1250, irrational 3<br>`dimensions-only`: 942 (2.0%), a value 785, 0 157<br>`integer-exponents`: 420 (0.9%), unsupported 420<br>`rational-only`: 865 (1.8%), unsupported 865<br>`no-complex`: 749 (1.6%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
+| `quantity-ts` | amount-unit-factor (decimal, rational) | 62 | 73346 | `decimal-amounts`: 1290 (1.8%), non-terminating 1285, a value 2, irrational 3<br>`dimensions-only`: 942 (1.3%), a value 785, 0 157<br>`integer-exponents`: 423 (0.6%), unsupported 423<br>`rational-only`: 865 (1.2%), unsupported 865<br>`no-complex`: 776 (1.1%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
+| `science-exact` | reduced-fraction (rational) | all | 83859 | `rational-only`: 883 (1.1%), unsupported 883 |
 
 ## Outside the theory
 

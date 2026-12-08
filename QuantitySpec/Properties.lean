@@ -342,7 +342,7 @@ def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
     let bad (m : String) := r.violations.push s!"{about c}: {m}"
     let e := c.getObjValD "expect"
     let some t := (str? e "text") | do
-      if !(["non-terminating", "out-of-range"].contains ((e.getStr?.toOption).getD "")) then
+      if !(["non-terminating", "out-of-range", "unreadable"].contains ((e.getStr?.toOption).getD "")) then
         r := { r with violations := bad s!"{e.compress} is neither a text nor a writer's reason" }
       continue
     let some k := str? c "codec" | continue

@@ -548,6 +548,10 @@
       },
       "description": "An outcome seen as an option or as a result: it keeps the value, or the reason."
     },
+    "writingReason": {
+      "const": "unreadable",
+      "description": "encode: no text its codec would read back to the value written (TW21, D69)."
+    },
     "readingReason": {
       "enum": ["scientific", "timesTen", "plus", "unicodeMinus", "bareFraction", "trailingPoint", "leadingZeros", "extraSpace", "attachedUnit", "lookalikes", "ungrouped", "unitless", "unitBefore", "parentheses", "anyCase", "compound", "fractions", "spaceProduct", "range", "digits", "unknownSymbol", "noAmount", "syntax", "ambiguous", "zeroDenominator", "improperFraction", "compoundOrder", "excessDecimals"],
       "description": "read: why a text is refused (text.md TR25, D66): the first reading flag, in the order TR1 to TR18, that the closest parses need; else range, digits, unknownSymbol, noAmount, syntax (no production admits it); for a text the codec admits, ambiguous (TR23), zeroDenominator, improperFraction, compoundOrder, excessDecimals."
@@ -659,6 +663,9 @@
         },
         {
           "$ref": "#/$defs/readingReason"
+        },
+        {
+          "$ref": "#/$defs/writingReason"
         },
         {
           "const": "malformed",

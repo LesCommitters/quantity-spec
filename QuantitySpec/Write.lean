@@ -134,6 +134,12 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
   let core := if unit.isEmpty then amount else if c.before then unit ++ space ++ amount else amount ++ space ++ unit
   let text := if !negative then core else if c.negParens then "(" ++ core ++ ")" else "-" ++ core
   if text.length > c.maxLen then throw "out-of-range"
+  -- a text its own reader would not read back to the value written is no writing (TW21, D69): `m^25` for `5 m^2`
+  -- with the unit before and no space, an amount alone where the codec reads none
+  let written := (match precisionOf c d with | some (s, m, _) => roundTo a s m | none => a) * f
+  match readText voc c text with
+  | .ok (d', v') => if valJson d' v' != valJson d written then throw "unreadable"
+  | .error _ => throw "unreadable"
   pure text
 
 /-- The value a text holds and the unit it is held in, read as a codec reads it. -/
