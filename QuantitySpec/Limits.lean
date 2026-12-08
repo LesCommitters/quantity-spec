@@ -163,8 +163,15 @@ def roundedFar (primes : List Nat) (d : Dim) (V : Far) (f : Rat) (s : Nat) (mode
   let x ← Probes.Rounding.make A B T mode
   pure (probesJson d (← Probes.ofRounding x f (-(s : Int)) primes))
 
-/-- An argument as a value `q · 10^e`: a written power of ten is kept apart, never expanded. -/
-def farArg (voc : Voc) (a : Json) : Except String (Dim × Far) := do
+/-- An argument as a value `q · 10^e`: a written power of ten is kept apart, never expanded; a power of an argument
+taken in that form, never as a rational (`1 km` to the power 3·10^14 is `10^(9·10^14) m^…`, no number of its digits). -/
+partial def farArg (voc : Voc) (a : Json) : Except String (Dim × Far) := do
+  if str? a "op" == some "pow" then
+    let .ok n := a.getObjValAs? Int "n" | throw "no power"
+    let some x := (a.getObjValD "args").getArr?.toOption.bind (·[0]?) | throw "no argument"
+    let (d, z) ← farArg voc x
+    if n < 0 && z.q == 0 then throw "a power of zero below one"
+    return (Dim.pow d (n : Rat), ← z.pow n)
   if let some ds := str? a "digits" then
     let some u := str? a "unit" | throw "no unit"
     let .ok e := a.getObjValAs? Int "exponent" | throw "no exponent"

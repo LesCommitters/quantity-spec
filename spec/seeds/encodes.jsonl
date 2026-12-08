@@ -5003,3 +5003,15 @@
 {"about": "encode \"-5 GHz^2\" with en", "op": "encode", "args": ["-5 GHz^2"], "codec": "en"}
 {"about": "encode \"5 kHz^2\" with plain", "op": "encode", "args": ["5 kHz^2"], "codec": "plain"}
 {"about": "encode \"5 GHz^2\" with compact", "op": "encode", "args": ["5 GHz^2"], "codec": "compact"}
+{"about": "encode \"1/60 h\" with fractions, read by it", "op": "encode", "args": ["1/60 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"7/60 h\" with fractions, read by it", "op": "encode", "args": ["7/60 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1/3 min\" with fractions, read by it", "op": "encode", "args": ["1/3 min"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1/2 h\" with fractions, read by it", "op": "encode", "args": ["1/2 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1/3 h\" with fractions, read by it", "op": "encode", "args": ["1/3 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"90/60 h\" with fractions, read by it", "op": "encode", "args": ["90/60 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"3/2 h\" with fractions, read by it", "op": "encode", "args": ["3/2 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1/1000 km\" with fractions, read by it", "op": "encode", "args": ["1/1000 km"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1/7 min\" with fractions, read by it", "op": "encode", "args": ["1/7 min"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1 min\" with fractions, read by it", "op": "encode", "args": ["1 min"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"1/8 h\" with fractions, read by it", "op": "encode", "args": ["1/8 h"], "codec": "fractions", "from": "fractions"}
+{"about": "encode \"-1/60 h\" with fractions, read by it", "op": "encode", "args": ["-1/60 h"], "codec": "fractions", "from": "fractions"}

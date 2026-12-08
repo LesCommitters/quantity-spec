@@ -41,3 +41,5 @@
 {"about": "1e1000001 m in canonical text: past the bound on its power of ten", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": 1000001, "unit": "m"}], [{"digits": "10", "exponent": 1000000, "unit": "m"}]]}
 {"about": "1e-1000001 m in canonical text: past the bound on its power of ten", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": -1000001, "unit": "m"}]]}
 {"about": "1e-700000000000000 m in canonical text: far past the bound", "op": "canonicalText", "writings": [[{"digits": "1", "exponent": -700000000000000, "unit": "m"}]]}
+{"about": "1 km to the power 5421, times 1 ft: a small factor, past the scales a double holds", "op": "multiply", "writings": [[{"op": "pow", "args": ["1 km"], "n": 5421}, "1 ft"], [{"op": "pow", "args": ["1000 m"], "n": 5421}, "0.3048 m"]]}
+{"about": "1 km to the power 375299968947541, times 1 ft: a factor at the edge of the scales held", "op": "multiply", "writings": [[{"op": "pow", "args": ["1 km"], "n": 375299968947541}, "1 ft"]]}

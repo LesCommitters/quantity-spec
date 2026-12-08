@@ -4831,3 +4831,8 @@
 {"about": "read \"1e25 m\" with lowExponent", "op": "read", "args": ["1e25 m"], "codec": "lowExponent"}
 {"about": "read \"1e20 m\" with lowExponent", "op": "read", "args": ["1e20 m"], "codec": "lowExponent"}
 {"about": "read \"5 km^9\" with lowExponent", "op": "read", "args": ["5 km^9"], "codec": "lowExponent"}
+{"about": "read \" 5 m\" with plain: a space before the text", "op": "read", "args": [" 5 m"], "codec": "plain"}
+{"about": "read \"\\t5 m\\t\" with plain: tabs around the text", "op": "read", "args": ["\t5 m\t"], "codec": "plain"}
+{"about": "read \" 5 m\" with strict", "op": "read", "args": [" 5 m"], "codec": "strict"}
+{"about": "read \"1 m  20 cm\" with compound: two spaces between the parts", "op": "read", "args": ["1 m  20 cm"], "codec": "compound"}
+{"about": "read \"1 m 20 cm\" with compound", "op": "read", "args": ["1 m 20 cm"], "codec": "compound"}

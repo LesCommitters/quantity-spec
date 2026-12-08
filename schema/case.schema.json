@@ -224,6 +224,10 @@
       "type": "string",
       "description": "roundTrip, read, encode: the codec (spec/codecs.json, spec/codec-rules.json)."
     },
+    "from": {
+      "type": "string",
+      "description": "encode: the codec its quantity is read by (spec/codecs.json, spec/codec-rules.json); else the plain one."
+    },
     "codecs": {
       "type": "array",
       "items": {"type": "string"},

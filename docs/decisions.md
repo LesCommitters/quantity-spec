@@ -752,6 +752,20 @@ symbol of `s^-1`, was written by a pair (`Gy/nm^2`): the same factor, two symbol
 symbol of one base dimension at a negative power is now a candidate too, ranked as every composition: one symbol at
 `i` beats two symbols at a larger sum. Pairs keep their rules. No earlier expectation changes.
 
+## D71. `as-is` keeps the unit written; no writing chosen for the shortest text
+
+A text read by a fractions codec raised which unit `as-is` writes it in: `1/60 h` is the value of `1 min`, the unit
+h/60 is the minute (units are dimension × exact factor), yet the text names hours. `as-is` keeps its word, the unit
+written: a fraction reduced, and a decimal where one exists (`90/60 h` and `3/2 h` are `1.5 h`, `1/1000 km` is
+`0.001 km`, `1/7 min` stays), so that equal values in one written unit write alike whatever their notation. The
+encodings read by `fractions` itself state it (`from`).
+
+A writing chosen by the shortest exact amount (`simplest`: `30 min` before `0.5 h`) was weighed and is not an option:
+shortest is not readable (`53241.6 m` is `532416 dm`, `20.81 h` is `74916 s`). Measured on 3711 values, typed and
+computed, its amounts fell between 1 and 999 for 36 % of them, `as-is` 32 %, `compact` 72 %; its texts were 6 %
+shorter than `as-is`. Storing and exchanging keep the unit (`as-is`, `base`); display wants a readable magnitude
+(`compact`) and a precision; a writer that names its units lists them.
+
 ## D72. A value no text reads is written out of range
 
 `encode` took a quantity's text only, so it could not state the writing of a value no codec reads: `1 m` to the power
