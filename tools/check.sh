@@ -2,8 +2,8 @@
 # Every check, as the pre-push hook runs it: each profile generated twice, byte-identical, valid against the schema and
 # as locked (suites.lock); the captured tests met; the capabilities page current and the drift rules (lake exe docs);
 # vendored files unedited; links and what they point at (cairn); the decisions log, regressions and anchors append-only.
-# The generations run in parallel, CHECK_JOBS at a time (default 4: each generator spreads its cases over the cores
-# too). A run that passes without --update on a clean worktree records the tree it passed on (out/passed.tree): the
+# The generations run in parallel, all at once unless CHECK_JOBS limits them (measured on 16 cores: every generation
+# at once 45 s, four at a time 62 s; the generators' own tasks share the cores well). A run that passes without --update on a clean worktree records the tree it passed on (out/passed.tree): the
 # pre-push hook does not run it again for that tree.
 set -e
 cd "$(dirname "$0")/.."
@@ -19,7 +19,7 @@ for p in profiles/*.json; do
   name=$(basename "$p" .json)
   echo "$p out/$name.jsonl"
   echo "$p out/$name.again.jsonl"
-done | xargs -P "${CHECK_JOBS:-4}" -n 2 sh -c '
+done | xargs -P "${CHECK_JOBS:-0}" -n 2 sh -c '
   ./.lake/build/bin/generate "$0" "$1" > "$1.log" 2>&1 || { echo "$0: generation failed ($1.log):"; tail -5 "$1.log"; exit 255; }'
 for p in profiles/*.json; do
   name=$(basename "$p" .json)

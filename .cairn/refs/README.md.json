@@ -5,7 +5,7 @@
       "target": "docs/spike-mutation.md"
     },
     {
-      "hash": "be206f5822f0a39916313b2f2e26a21254d5d4f7dc2ca7e1abf33ce9e8403d15",
+      "hash": "e16a618fd5d5ef47b91108c2a7fa31e73209d6428643fd9889d1b8822636b19d",
       "target": "tools/check.sh"
     },
     {
@@ -86,7 +86,7 @@
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "912f93b8c8f60446fb862c2a4ee0e74005398fd183a09f45b9763c11aa01aac7",
+      "hash": "7a9d9c7218dd3ff70740c9582194031894f4fdf6cc18bc932455fa8da314824e",
       "target": "QuantitySpec/Generate.lean"
     },
     {

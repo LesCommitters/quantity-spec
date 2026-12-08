@@ -547,6 +547,8 @@ def main (args : List String) : IO UInt32 := do
   let timingOps := (← IO.getEnv "SPEC_TIMING").isSome
   let seedOut : Array (Except String Json) := if timingOps then #[] else
     parMap (fun s => if selected ctx s then evaluateCase ctx.units none s else .ok Json.null) seeds
+  -- the orbits' cases, in their place in the suite: evaluated after the loop, in parallel, then checked in order
+  let mut orbitJobs : Array (Nat × Json × Json × List (String × Json)) := #[]
   for (s, si) in seeds.toList.zipIdx do
     if !selected ctx s then continue
     let op := (str? s "op").getD ""
@@ -588,10 +590,16 @@ def main (args : List String) : IO UInt32 := do
         ("orbit", Json.mkObj [("strategy", strategy), ("elements", toJson ts)])] : List (String × Json)) ++
         -- a round trip's orbit is no group: its writings differ by construction
         (if op == "roundTrip" then [] else [("group", Json.str about)]))
-      let e ← eval v
-      if e != expect then
-        throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
-      out := out.push (withFields v ([("expect", e), ("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields))
+      orbitJobs := orbitJobs.push (out.size, v, expect,
+        [("features", features op (["value-normal"] ++ repFeature ++ codecFeature))] ++ codecFields)
+      out := out.push Json.null
+  let orbitOut : Array (Except String Json) := if timingOps then #[] else
+    parMap (fun (_, v, _, _) => evaluateCase ctx.units none v) orbitJobs
+  for ((at_, v, expect, fields), k) in orbitJobs.toList.zipIdx do
+    let e ← if timingOps then eval v else ok s!"case {(str? v "about").getD "?"}" orbitOut[k]!
+    if e != expect then
+      throw (IO.userError s!"not invariant: {(str? v "about").getD ""}: {e.compress}, its seed {expect.compress}")
+    out := out.set! at_ (withFields v ([("expect", e)] ++ fields))
   out := out ++ fieldCases ++ malformedCases.filter (selected ctx)
   -- state machines: random command sequences on the model, each with its outcomes; conservation after every step
   if ctx.ops.isNone || (ctx.ops.getD []).contains "sequence" then

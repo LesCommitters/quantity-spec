@@ -38,7 +38,8 @@ def digitCount (n : Nat) : Nat := Id.run do
 
 /-- The trailing zeros of a positive `n`, by halving a candidate count: `n % 10^k == 0` at each step. -/
 def trailingZeros (n : Nat) : Nat := Id.run do
-  if n == 0 then return 0
+  -- most numerators end in another digit: one small division, no digit count, no large power
+  if n == 0 || n % 10 != 0 then return 0
   let mut lo := 0
   let mut hi := digitCount n
   -- invariant: 10^lo divides n, 10^hi does not (or hi is the digit count)

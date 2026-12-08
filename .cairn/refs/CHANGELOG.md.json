@@ -17,7 +17,7 @@
       "target": "schema/case.schema.json"
     },
     {
-      "hash": "be206f5822f0a39916313b2f2e26a21254d5d4f7dc2ca7e1abf33ce9e8403d15",
+      "hash": "e16a618fd5d5ef47b91108c2a7fa31e73209d6428643fd9889d1b8822636b19d",
       "target": "tools/check.sh"
     }
   ]

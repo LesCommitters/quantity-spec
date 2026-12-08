@@ -12,7 +12,7 @@ lake build generate validate docs >/dev/null || { echo "precheck: the build fail
 mkdir -p out
 # every suite: the capabilities page and the properties' drift sum over all of them
 for p in profiles/*.json; do echo "$p out/$(basename "$p" .json).jsonl"; done |
-  xargs -P "${CHECK_JOBS:-4}" -n 2 sh -c '
+  xargs -P "${CHECK_JOBS:-0}" -n 2 sh -c '
     ./.lake/build/bin/generate "$0" "$1" > "$1.log" 2>&1 || { echo "precheck: $0: generation failed ($1.log):"; tail -5 "$1.log"; exit 255; }' ||
   exit 1
 if [ "$1" = "--timing" ]; then
