@@ -17,16 +17,16 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "3fe1d24d92c38b9d6d8670e7017e21b95e4ec71ecc346e7e850f3ee9bf66c9ce",
+      "hash": "f226f74a1c76f77c21b338f7a40986a76585a0231c1f06fb70764d4953732ced",
       "target": "suites.lock"
     },
     {
-      "hash": "9706cae5f2214ca71a608a9708edccda926197a5760e31c5c78daaf4e3263eb9",
+      "hash": "cfb308f2358a651acef02d470ed9f47c161b8c36bc50e7b7209f1312db2951c6",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "9706cae5f2214ca71a608a9708edccda926197a5760e31c5c78daaf4e3263eb9",
+      "hash": "cfb308f2358a651acef02d470ed9f47c161b8c36bc50e7b7209f1312db2951c6",
       "target": "docs/capabilities.md"
     },
     {

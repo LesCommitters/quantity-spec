@@ -592,3 +592,4 @@
 {"about": "20 °C, -40 °C, 0 °F written in °F", "op": "write", "args": ["20 °C", "-40 °C", "0 °F"], "unit": "°F", "policy": "one-unit"}
 {"about": "0 °F written in °C: no finite decimal", "op": "write", "args": ["0 °F"], "unit": "°C", "policy": "one-unit"}
 {"about": "0 °F in °C: -160/9 degrees, exact; non-terminating where amounts are decimals", "op": "convert", "args": ["0 °F"], "unit": "°C"}
+{"about": "1 m held in units of 2^-52 + 1 m", "op": "sum", "args": [{"of": "1 m", "in": "1/4503599627370496"}, "1 m"]}
