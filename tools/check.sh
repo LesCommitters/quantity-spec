@@ -2,16 +2,27 @@
 # Every check, as the pre-push hook runs it: each profile generated twice, byte-identical, valid against the schema and
 # as locked (suites.lock); the captured tests met; the capabilities page current and the drift rules (lake exe docs);
 # vendored files unedited; links and what they point at (cairn); the decisions log, regressions and anchors append-only.
+# The generations run in parallel, CHECK_JOBS at a time (default 4: each generator spreads its cases over the cores
+# too). A run that passes without --update on a clean worktree records the tree it passed on (out/passed.tree): the
+# pre-push hook does not run it again for that tree.
 set -e
 cd "$(dirname "$0")/.."
+clean() { [ -z "$(git status --porcelain 2>/dev/null)" ]; }
+tree=""
+if [ "$1" != "--update" ] && clean; then tree=$(git rev-parse 'HEAD^{tree}'); fi
+rm -f out/passed.tree
 lake build generate >/dev/null
 # the decimal arithmetic testcases (anchors), fetched once and pinned by checksum, never committed
 [ -f .cache/gda/anchors.jsonl ] || tools/fetch-gda.sh >/dev/null
 mkdir -p out
 for p in profiles/*.json; do
   name=$(basename "$p" .json)
-  ./.lake/build/bin/generate "$p" "out/$name.jsonl" >/dev/null
-  ./.lake/build/bin/generate "$p" "out/$name.again.jsonl" >/dev/null
+  echo "$p out/$name.jsonl"
+  echo "$p out/$name.again.jsonl"
+done | xargs -P "${CHECK_JOBS:-4}" -n 2 sh -c '
+  ./.lake/build/bin/generate "$0" "$1" > "$1.log" 2>&1 || { echo "$0: generation failed ($1.log):"; tail -5 "$1.log"; exit 255; }'
+for p in profiles/*.json; do
+  name=$(basename "$p" .json)
   cmp -s "out/$name.jsonl" "out/$name.again.jsonl" || { echo "$name: not deterministic"; exit 1; }
   rm "out/$name.again.jsonl"
   echo "$name $(wc -l < "out/$name.jsonl" | tr -d ' ') cases $(shasum -a 256 "out/$name.jsonl" | cut -d' ' -f1)"
@@ -65,3 +76,5 @@ if git rev-parse "$base" >/dev/null 2>&1; then
     done
   done
 fi
+# passed on a clean tree, unchanged while it ran: recorded for the pre-push hook
+if [ -n "$tree" ] && clean && [ "$(git rev-parse 'HEAD^{tree}')" = "$tree" ]; then echo "$tree" > out/passed.tree; fi

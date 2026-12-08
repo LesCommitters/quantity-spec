@@ -111,8 +111,11 @@ cairn in tools/check.sh:
 lake build
 tools/fetch-gda.sh  # once: the decimal arithmetic testcases, pinned by checksum, into .cache/ (never committed)
 ./.lake/build/bin/generate profiles/exact.json out/exact.jsonl
-tools/check.sh   # every profile generated twice, byte-identical, valid against the schema and as locked;
-                 # the captured tests met; the capabilities page current, no drift; regressions append-only
+tools/precheck.sh # minutes: the exact suite once, then every cheap check (schema, findings, capabilities, drift,
+                  # links), every problem reported; --timing names the oracle's costliest operations and cases
+tools/check.sh   # every profile generated twice (in parallel, CHECK_JOBS), byte-identical, valid against the schema
+                 # and as locked; the captured tests met; the capabilities page current, no drift; regressions
+                 # append-only; a clean pass is recorded (out/passed.tree), and pre-push does not repeat it
 tools/release.sh # the release assets: gzipped suites and their SHA-256, matching suites.lock
 tools/install-hooks.sh # once per clone: pre-push runs cairn, then tools/check.sh (Node required)
 ```
@@ -127,4 +130,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.8.0, content 8851c2ec4918838a -->
+<!-- reviewed at spec 0.8.0, content 4b429f884c283dca -->

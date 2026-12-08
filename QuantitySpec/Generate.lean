@@ -292,6 +292,20 @@ partial def inexactNumber (j : Json) : Option JsonNumber :=
   | .obj kv => kv.toArray.toList.findSome? (fun (_, v) => inexactNumber v)
   | _ => none
 
+/-- `xs.map f`, by `tasks` parallel tasks, task `i` mapping the elements at `i`, `i + tasks`, … (the costly cases come
+together: striding spreads them over the cores), put back in order: the same array. -/
+def parMap {α β} [Inhabited α] [Inhabited β] (f : α → β) (xs : Array α) (tasks : Nat := 64) : Array β :=
+  let parts : Array (Task (Array β)) := (Array.range tasks).map fun i =>
+    Task.spawn fun _ => Id.run do
+      let mut r : Array β := #[]
+      let mut k := i
+      while k < xs.size do
+        r := r.push (f xs[k]!)
+        k := k + tasks
+      return r
+  let got := parts.map Task.get
+  (Array.range xs.size).map fun k => got[k % tasks]![k / tasks]!
+
 def main (args : List String) : IO UInt32 := do
   let (profilePath, outPath) ← match args with
     | [p, o] => pure (p, o)
@@ -326,7 +340,17 @@ def main (args : List String) : IO UInt32 := do
     ops := ← ok "profile operations" (field? profile "operations")
     samples := (← ok "generation samples" (field? gen "samples")).getD 0
     seed := ((← ok "generation seed" (field? gen "seed")).getD (0 : Nat)).toUInt64 }
-  let eval (c : Json) : IO Json := ok s!"case {(str? c "about").getD "?"}" (evaluateCase ctx.units none c)
+  -- the oracle's time by operation (count, nanoseconds), and by property: reported on stderr when SPEC_TIMING is set,
+  -- so that a slow path is seen before a gate times out; the suites written do not depend on it
+  let timing ← IO.mkRef ({} : Std.HashMap String (Nat × Nat))
+  let timed {α} (key : String) (f : Unit → α) : IO α := do
+    let t0 ← IO.monoNanosNow
+    let r ← IO.lazyPure f
+    let t1 ← IO.monoNanosNow
+    timing.modify fun m => let (n, ns) := m.getD key (0, 0); m.insert key (n + 1, ns + (t1 - t0))
+    pure r
+  let eval (c : Json) : IO Json := do
+    ok s!"case {(str? c "about").getD "?"}" (← timed s!"op {(str? c "op").getD "?"}" fun _ => evaluateCase ctx.units none c)
   -- `--findings`: the captured tests (spec/findings), test-first: a pending one not met is reported, a binding one
   -- not met fails; a malformed case must be rejected
   -- `--agree <file> [level]`: another dataset's cases (one JSON a line, this format), each evaluated by the oracle,
@@ -516,12 +540,16 @@ def main (args : List String) : IO UInt32 := do
       else if selected ctx c then
         fieldCases := fieldCases.push (withFields c [("expect", got), ("anchor", Json.str id),
           ("features", features ((str? c "op").getD "") ["anchors", s!"anchors:{(str? r "source").getD ""}"])])
-  -- each seed with its expectation, then its orbit
-  for s in seeds do
+  -- each seed with its expectation, then its orbit; the expectations evaluated first, in parallel (each is pure),
+  -- read in order (unless SPEC_TIMING times them by operation)
+  let timingOps := (← IO.getEnv "SPEC_TIMING").isSome
+  let seedOut : Array (Except String Json) := if timingOps then #[] else
+    parMap (fun s => if selected ctx s then evaluateCase ctx.units none s else .ok Json.null) seeds
+  for (s, si) in seeds.toList.zipIdx do
     if !selected ctx s then continue
     let op := (str? s "op").getD ""
     let about := (str? s "about").getD ""
-    let expect ← eval s
+    let expect ← if timingOps then eval s else ok s!"case {(str? s "about").getD "?"}" seedOut[si]!
     let repFeature := (fromRep.get? about).toList.map (s!"representation:{·}") ++
       (boundaryOf.get? about).toList.map (s!"boundary:{·}") ++ (anchorOf.get? about).toList.map (fun _ => "anchors") ++
       (classOf.get? about).toList.map (s!"class:{·}") ++ (if op == "normalise" then ["normalisation"] else [])
@@ -678,22 +706,32 @@ def main (args : List String) : IO UInt32 := do
     let l ← ok s!"limit {(str? c "about").getD "?"}" (Limits.limitOutcome ctx.units c)
     ok s!"limit {(str? c "about").getD "?"}" (Limits.agrees ctx.units c l)
     pure l
+  -- the limit cases, each writing of each group; their normal forms computed in parallel (each is pure), checked in
+  -- order
+  let mut limitCases : Array (String × Nat × Json) := #[]
   for g in ← readLines (spec / "seeds" / "limits.jsonl") do
     let about := (str? g "about").getD ""
-    let mut first : Option Json := none
     for (w, i) in (← ok "writings" ((g.getObjValD "writings").getArr?)).toList.zipIdx do
       let c := withFields (Json.mkObj [("about", if i == 0 then about else s!"{about}, written {i}"),
         ("op", g.getObjValD "op"), ("args", w)]) ((["n", "unit", "scale", "mode", "text", "base", "dimension", "exponents", "factor"].filterMap fun k =>
           if (g.getObjVal? k).isOk then some (k, g.getObjValD k) else none) ++
         (if i == 0 then [] else [("group", Json.str about)]))
-      -- every writing of the group has one value: the normal form is checked here
-      let l ← limitOf c
-      if let some f := first then
-        if f != l then throw (IO.userError s!"limit {about}: writing {i} has {l.compress}, writing 0 {f.compress}")
-      else first := some l
-      if !selected ctx c then continue
-      out := out.push (withFields c [("expect", "value-or-out-of-range"), ("limit", l),
-        ("features", features ((str? c "op").getD "") ["limits", "class:range"])])
+      limitCases := limitCases.push (about, i, c)
+  let limits : Array (Except String Json × Except String Unit) := parMap (fun (_, _, c) =>
+    let l := Limits.limitOutcome ctx.units c
+    (l, match l with | .ok v => Limits.agrees ctx.units c v | .error _ => .ok ())) limitCases
+  let mut groupFirst : Option Json := none
+  for ((about, i, c), (lo, agreed)) in limitCases.toList.zip limits.toList do
+    if i == 0 then groupFirst := none
+    -- every writing of the group has one value: the normal form is checked here
+    let l ← ok s!"limit {(str? c "about").getD "?"}" lo
+    ok s!"limit {(str? c "about").getD "?"}" agreed
+    if let some f := groupFirst then
+      if f != l then throw (IO.userError s!"limit {about}: writing {i} has {l.compress}, writing 0 {f.compress}")
+    else groupFirst := some l
+    if !selected ctx c then continue
+    out := out.push (withFields c [("expect", "value-or-out-of-range"), ("limit", l),
+      ("features", features ((str? c "op").getD "") ["limits", "class:range"])])
   -- regressions: every breaking sample ever found, never removed
   for r in ← readLines (spec / "regressions" / "operations.jsonl") do
     let c := r.getObjValD "case"
@@ -705,11 +743,26 @@ def main (args : List String) : IO UInt32 := do
     out := out.push (withFields c ([("expect", e), ("regression", r.getObjValD "id")] ++ l.toList.map (("limit", ·)) ++ [
       ("features", features ((str? c "op").getD "") ["regressions"])]))
   -- each case with the levels where another outcome is accepted (a declared partial support)
-  out := out.map fun c =>
+  -- each case is pure and evaluated alone: spread over tasks, put back in order (the suite is the same bytes)
+  let withLevels (c : Json) : Json :=
     if c.getObjValD "expect" == Json.str "value-or-out-of-range" then c else
     match levelsOf ctx.units c (c.getObjValD "expect") with
     | [] => c
     | ls => withFields c [("levels", Json.mkObj ls)]
+  if (← IO.getEnv "SPEC_TIMING").isSome then
+    -- timed case by case, in order: the costliest cases are named
+    let mut costs : Array (Nat × String) := #[]
+    let mut leveled : Array Json := #[]
+    for c in out do
+      let t0 ← IO.monoNanosNow
+      let r ← IO.lazyPure fun _ => withLevels c
+      let t1 ← IO.monoNanosNow
+      leveled := leveled.push r
+      costs := costs.push (t1 - t0, (str? c "about").getD "?")
+    for (ns, about) in (costs.qsort (fun a b => a.1 > b.1)).toList.take 10 do
+      IO.eprintln s!"time {profilePath}: levels of {about.take 100}: {ns / 1000000} ms"
+    out := leveled
+  else out := parMap withLevels out
   -- `about` names a case in results: one case per name. A case reached twice (a seed that is also a test, a
   -- regression or an anchor) is one case with its tags joined; two different cases under one name stop the build
   let tags := ["finding", "regression", "anchor", "features"]
@@ -766,11 +819,13 @@ def main (args : List String) : IO UInt32 := do
     let env : Properties.Env := { voc := ctx.units, entry := catalogue.getObjValD id, profile, reps }
     let profileReps ← ok "profile representations" (field? (α := List String) profile "representations")
     ok s!"property {id}" (env.validate (profileReps.getD []))
-    let v := p.check env out
+    let v ← timed s!"property {id}" fun _ => p.check env out
     unless v.violations.isEmpty do
       IO.FS.writeFile ((outPath.dropEnd 6).toString ++ s!".{id}.violations") (String.join (v.violations.toList.map (· ++ "\n")))
       throw (IO.userError s!"property {id}: {v.violations.size} violations, the first: {" | ".intercalate (v.violations.toList.take 5)}")
-    let caught : Json := match Properties.caught p env out with | some b => Json.bool b | none => Json.null
+    let caught : Json := match ← timed s!"planted {id}" fun _ => Properties.caught p env out with
+      | some b => Json.bool b
+      | none => Json.null
     summary := summary ++ [(id, Json.mkObj [("support", toJson v.support), ("caught", caught)])]
   IO.FS.writeFile ((outPath.dropEnd 6).toString ++ ".properties.json") ((Json.mkObj summary).pretty ++ "\n")
   -- every JSON number means its own writing to every reader (D53: a host number is its shortest decimal): read as the
@@ -780,6 +835,10 @@ def main (args : List String) : IO UInt32 := do
       throw (IO.userError s!"case {(str? c "about").getD "?"}: the JSON number {n} is not read exactly by a binary64 reader: write it as its decimal text")
   IO.FS.writeFile outPath (String.join (out.toList.map fun c => c.compress ++ "\n"))
   IO.println s!"{out.size} cases"
+  if (← IO.getEnv "SPEC_TIMING").isSome then
+    let rows := (← timing.get).toList.toArray.qsort (fun a b => a.2.2 > b.2.2)
+    for (key, n, ns) in rows.toList.take 15 do
+      IO.eprintln s!"time {profilePath}: {key}: {ns / 1000000} ms over {n} ({ns / 1000 / (max n 1)} µs each)"
   return 0
 
 end Spec.Generate

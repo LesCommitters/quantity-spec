@@ -1957,6 +1957,9 @@ def inBase (level : Option String) (c : Json) (r : Json) : Json :=
         | none => r
     | none => r
 
+/-- The operations `evaluateCase` evaluates without the level: a declaration, a merge, a reading under a codec. -/
+def levelFree : List String := ["declare", "merge", "read", "encode"]
+
 /-- Any case: a sequence on its model, or an operation. -/
 partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except String Json :=
   if str? c "op" == some "sequence" then
@@ -1993,8 +1996,14 @@ partial def evaluateCase (voc : Voc) (level : Option String) (c : Json) : Except
 
 /-- The levels at which a case's outcome differs from the theory's, with the outcome accepted there. -/
 def levelsOf (voc : Voc) (c : Json) (theory : Json) : List (String × Json) :=
-  levels.filterMap fun l => match evaluateCase voc (some l) c with
-    | .ok o => if o != theory then some (l, o) else none
+  let differs (o : Except String Json) : Option Json := match o with
+    | .ok o => if o != theory then some o else none
     | .error _ => none
+  -- the operations evaluated without the level (evaluateCase): one evaluation stands for every level
+  if levelFree.contains ((str? c "op").getD "") then
+    match differs (evaluateCase voc none c) with
+    | some o => levels.map (·, o)
+    | none => []
+  else levels.filterMap fun l => (differs (evaluateCase voc (some l) c)).map (l, ·)
 
 end Spec

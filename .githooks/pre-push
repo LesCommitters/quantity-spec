@@ -1,12 +1,25 @@
 #!/bin/sh
 # Before a push: cairn first (seconds: links, heading anchors, what links point at), then every check
-# (tools/check.sh: the suites generated twice and locked, the schema, the drift rules, the review stamps).
+# (tools/check.sh: the suites generated twice and locked, the schema, the drift rules, the review stamps), unless every
+# commit pushed has the tree tools/check.sh last passed on, clean and without --update (out/passed.tree): the same
+# files, the same checks. CI runs them all on every push.
 # Installed by tools/install-hooks.sh; skipping it (git push --no-verify) skips what CI would refuse.
 set -e
 cd "$(git rev-parse --show-toplevel)"
 command -v npx >/dev/null || { echo "pre-push: Node (npx) is required for cairn"; exit 1; }
 echo "pre-push: cairn"
 npx -y @sledorze/cairn@0.14.0 check --refs
+passed=$(cat out/passed.tree 2>/dev/null || true)
+all=yes
+zero=0000000000000000000000000000000000000000
+while read -r _ local _ _; do
+  [ "$local" = "$zero" ] && continue
+  [ -n "$passed" ] && [ "$(git rev-parse "$local^{tree}")" = "$passed" ] || all=no
+done
+if [ "$all" = yes ] && [ -n "$passed" ]; then
+  echo "pre-push: tree $passed passed tools/check.sh (out/passed.tree): not run again"
+  exit 0
+fi
 echo "pre-push: tools/check.sh (a few minutes)"
 mkdir -p out
 if ./tools/check.sh > out/pre-push.log 2>&1; then

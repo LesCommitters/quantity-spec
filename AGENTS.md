@@ -32,7 +32,8 @@ review, or a user's report):
    regression that no longer applies is still kept: it protects every future implementation.
 4. If the case shows a gap rather than one bug (a kind of value no seed covers, a generator missing from
    [`spec/groups.json`](spec/groups.json)), propose the seed or the generator too.
-5. Run [`tools/check.sh`](tools/check.sh) (or install the pre-push hook once, `tools/install-hooks.sh`, which runs
+5. Run [`tools/precheck.sh`](tools/precheck.sh) first (minutes: the exact suite once, then every cheap check, every
+   problem reported; `--timing` names the oracle's costliest operations and cases), then [`tools/check.sh`](tools/check.sh) (or install the pre-push hook once, `tools/install-hooks.sh`, which runs
    cairn and then it before every push; CI runs it too, on every push and pull request and weekly,
    [`.github/workflows/check.yml`](.github/workflows/check.yml)), then open a pull request that says which implementation broke and how.
 
@@ -81,4 +82,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.8.0, content 92fd134d1401c9a3 -->
+<!-- reviewed at spec 0.8.0, content c6344e924ba88094 -->
