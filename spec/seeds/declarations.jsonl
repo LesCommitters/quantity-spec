@@ -101,3 +101,4 @@
 {"about": "merge codecs, a base unit with no symbol: the probe has no writing, the other way", "op": "merge", "args": [[["m", [["km", 3]]]], [["EUR", [["k€", 3]]]]], "codecs": ["plain", "plain"]}
 {"about": "merge codecs, a base unit with no symbol, with en", "op": "merge", "args": [[["EUR", [["k€", 3]]]], [["m", [["km", 3]]]]], "codecs": ["en", "plain"]}
 {"about": "merge codecs, a base unit with no symbol, with en, the other way", "op": "merge", "args": [[["m", [["km", 3]]]], [["EUR", [["k€", 3]]]]], "codecs": ["plain", "en"]}
+{"about": "declare nothing: a vocabulary of pure numbers", "op": "declare", "args": [[]]}
