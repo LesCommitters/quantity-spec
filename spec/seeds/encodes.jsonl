@@ -4974,3 +4974,10 @@
 {"about": "encode \"20 s\" with strictMinuteFractions", "op": "encode", "args": ["20 s"], "codec": "strictMinuteFractions"}
 {"about": "encode \"40 s\" with strictMinuteFractions", "op": "encode", "args": ["40 s"], "codec": "strictMinuteFractions"}
 {"about": "encode \"-20 s\" with strictMinuteFractions", "op": "encode", "args": ["-20 s"], "codec": "strictMinuteFractions"}
+{"about": "encode \"0.00000000000000001234 m\" with tight", "op": "encode", "args": ["0.00000000000000001234 m"], "codec": "tight"}
+{"about": "encode \"123456789012345678901.5 m\" with tight", "op": "encode", "args": ["123456789012345678901.5 m"], "codec": "tight"}
+{"about": "encode \"-98765432109876543210.0625 m\" with tight", "op": "encode", "args": ["-98765432109876543210.0625 m"], "codec": "tight"}
+{"about": "encode \"1e15 m\" with enShort", "op": "encode", "args": ["1e15 m"], "codec": "enShort"}
+{"about": "encode \"1e-15 m\" with enShort", "op": "encode", "args": ["1e-15 m"], "codec": "enShort"}
+{"about": "encode \"123456 m\" with enShort", "op": "encode", "args": ["123456 m"], "codec": "enShort"}
+{"about": "encode \"1234567890 m\" with enShort", "op": "encode", "args": ["1234567890 m"], "codec": "enShort"}

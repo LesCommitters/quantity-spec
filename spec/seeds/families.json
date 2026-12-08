@@ -214,7 +214,9 @@
           "enStrict",
           "tens",
           "tensEn",
-          "beforeTight"
+          "beforeTight",
+          "beforeStrict",
+          "enShort"
         ]
       },
       "class": "round-trips",

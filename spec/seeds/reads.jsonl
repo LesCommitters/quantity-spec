@@ -4769,3 +4769,31 @@
 {"about": "read \"1e3 m\" with enStrict", "op": "read", "args": ["1e3 m"], "codec": "enStrict"}
 {"about": "read \"1,234.5 m\" with enStrict", "op": "read", "args": ["1,234.5 m"], "codec": "enStrict"}
 {"about": "read \"+5 m\" with enStrict", "op": "read", "args": ["+5 m"], "codec": "enStrict"}
+{"about": "read \"m-5\" with before", "op": "read", "args": ["m-5"], "codec": "before"}
+{"about": "read \"km+5\" with before", "op": "read", "args": ["km+5"], "codec": "before"}
+{"about": "read \"m5\" with before", "op": "read", "args": ["m5"], "codec": "before"}
+{"about": "read \"m 5 km\" with before", "op": "read", "args": ["m 5 km"], "codec": "before"}
+{"about": "read \"m -5\" with before", "op": "read", "args": ["m -5"], "codec": "before"}
+{"about": "read \"-m 5\" with before", "op": "read", "args": ["-m 5"], "codec": "before"}
+{"about": "read \"m 5\" with before", "op": "read", "args": ["m 5"], "codec": "before"}
+{"about": "read \"m-5\" with beforeTight", "op": "read", "args": ["m-5"], "codec": "beforeTight"}
+{"about": "read \"m5\" with beforeTight", "op": "read", "args": ["m5"], "codec": "beforeTight"}
+{"about": "read \"km5.5\" with beforeTight", "op": "read", "args": ["km5.5"], "codec": "beforeTight"}
+{"about": "read \"-km5\" with beforeTight", "op": "read", "args": ["-km5"], "codec": "beforeTight"}
+{"about": "read \"m5\" with beforeStrict", "op": "read", "args": ["m5"], "codec": "beforeStrict"}
+{"about": "read \"m 5\" with beforeStrict", "op": "read", "args": ["m 5"], "codec": "beforeStrict"}
+{"about": "read \"m-5\" with beforeStrict", "op": "read", "args": ["m-5"], "codec": "beforeStrict"}
+{"about": "read \"1 m 5\" with compound", "op": "read", "args": ["1 m 5"], "codec": "compound"}
+{"about": "read \"1 m 5 s\" with compound", "op": "read", "args": ["1 m 5 s"], "codec": "compound"}
+{"about": "read \"-1 m 5 cm\" with compound", "op": "read", "args": ["-1 m 5 cm"], "codec": "compound"}
+{"about": "read \"-0 km 200 m\" with compound", "op": "read", "args": ["-0 km 200 m"], "codec": "compound"}
+{"about": "read \"1 h 70 min\" with compound", "op": "read", "args": ["1 h 70 min"], "codec": "compound"}
+{"about": "read \"1 cm 2 m\" with compound", "op": "read", "args": ["1 cm 2 m"], "codec": "compound"}
+{"about": "read \"1 km 5 m 3 cm\" with compound", "op": "read", "args": ["1 km 5 m 3 cm"], "codec": "compound"}
+{"about": "read \"5 1 m\" with compound", "op": "read", "args": ["5 1 m"], "codec": "compound"}
+{"about": "read \"5 (m)/s\" with plain", "op": "read", "args": ["5 (m)/s"], "codec": "plain"}
+{"about": "read \"5 m/()\" with plain", "op": "read", "args": ["5 m/()"], "codec": "plain"}
+{"about": "read \"5 m/(s\" with plain", "op": "read", "args": ["5 m/(s"], "codec": "plain"}
+{"about": "read \"5 (m·s)\" with plain", "op": "read", "args": ["5 (m·s)"], "codec": "plain"}
+{"about": "read \"5 m/(s·)\" with plain", "op": "read", "args": ["5 m/(s·)"], "codec": "plain"}
+{"about": "read \"5 m^2/(s^2·kg)\" with plain", "op": "read", "args": ["5 m^2/(s^2·kg)"], "codec": "plain"}
