@@ -137,9 +137,11 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
   -- a text its own reader would not read back to the value written is no writing (TW21, D69): `m^25` for `5 m^2`
   -- with the unit before and no space, an amount alone where the codec reads none
   let written := (match precisionOf c d with | some (s, m, _) => roundTo a s m | none => a) * f
+  -- a text refused for its range (an exponent past what the reader holds) is past the codec's range, as a text past
+  -- its length is: out-of-range; any other refusal, unreadable
   match readText voc c text with
   | .ok (d', v') => if valJson d' v' != valJson d written then throw "unreadable"
-  | .error _ => throw "unreadable"
+  | .error e => throw (if e == "range" then "out-of-range" else "unreadable")
   pure text
 
 /-- The value a text holds and the unit it is held in, read as a codec reads it. -/
@@ -160,10 +162,11 @@ def heldOf (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat × R
     pure (d, a * f, f)
 
 /-- An `encode` case: the quantity, the codec named; the text written, or the reason there is none. The quantity is
-read by the plain codec, or by the codec `from` names (the property encodings-reread writes a text again). -/
+read by the plain codec, or by the codec `from` names (the property encodings-reread writes a text again); or it is
+the outcome of an operation, held in its base unit (D72): a value no text reads, as `1 m` to the power 1001. -/
 def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Json := do
-  let some t := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)).bind (·.getStr?.toOption)
-    | throw "malformed: encode takes a quantity's text"
+  let some arg := (c.getObjValD "args").getArr?.toOption.bind (·[0]?)
+    | throw "malformed: encode takes a quantity's text or an operation"
   let some name := str? c "codec" | throw "malformed: encode names a codec"
   let .ok o := codecs.getObjVal? name | throw s!"malformed: no codec {name}"
   if (o.getObjValD "valid") == Json.bool false then throw s!"malformed: codec {name} is invalid"
@@ -171,7 +174,12 @@ def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String J
   let fromOpts := match str? c "from" with
     | some k => (codecs.getObjValD k).getObjValD "options"
     | none => Json.mkObj []
-  let (d, v, held) ← heldOf voc (codecOf readings fromOpts) t
+  let (d, v, held) ← match arg with
+    | .str t => heldOf voc (codecOf readings fromOpts) t
+    | .obj _ => do
+      let (d, v) ← value voc none arg
+      pure (d, v, (1 : Rat))
+    | _ => throw "malformed: encode takes a quantity's text or an operation"
   match encodeText voc (codecOf readings opts) opts d v held with
   | .ok text => pure (Json.mkObj [("text", Json.str text)])
   | .error e => pure (Json.str e)

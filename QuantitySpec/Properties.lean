@@ -353,8 +353,13 @@ def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
     | .ok v =>
       let rounds := (env.voc.codecs.getObjValD k |>.getObjValD "options" |>.getObjValD "precision") != Json.null
       if !rounds then
-        let q := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)).bind (·.getStr?.toOption) |>.getD ""
-        match readAs q "plain" with
+        -- the quantity: its text read by the plain codec, or an operation's outcome (D72)
+        let arg : Option Json := (c.getObjValD "args").getArr?.toOption.bind (·[0]?)
+        let quantity : Except String Json := match arg with
+          | some (Json.str q) => readAs q "plain"
+          | some a => (value env.voc none a).map fun (d, v) => valJson d v
+          | none => .error "no quantity"
+        match quantity with
         | .ok v' => if v != v' then r := { r with violations := bad s!"{t} reads {v.compress}, the quantity is {v'.compress}" }
         | .error m => r := { r with violations := bad s!"the quantity not read: {m}" }
       let again := env.voc.encoder (Json.mkObj [("op", "encode"), ("args", Json.arr #[Json.str t]), ("codec", Json.str k), ("from", Json.str k)])

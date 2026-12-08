@@ -752,4 +752,12 @@ symbol of `s^-1`, was written by a pair (`Gy/nm^2`): the same factor, two symbol
 symbol of one base dimension at a negative power is now a candidate too, ranked as every composition: one symbol at
 `i` beats two symbols at a larger sum. Pairs keep their rules. No earlier expectation changes.
 
+## D72. A value no text reads is written out of range
+
+`encode` took a quantity's text only, so it could not state the writing of a value no codec reads: `1 m` to the power
+1001, of an exponent past what a reader holds (TR: `range`). Its argument may now be an operation, its outcome held in
+its base unit. Such a value's text is refused as D69 refuses a text its codec would not read back, but for the
+reason the reader gives: past the codec's range, as a text past its length is, `out-of-range`; any other refusal stays
+`unreadable`. No earlier expectation changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
