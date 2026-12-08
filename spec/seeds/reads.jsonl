@@ -4818,3 +4818,16 @@
 {"about": "read \"-1.005 m\" with roundExcess", "op": "read", "args": ["-1.005 m"], "codec": "roundExcess"}
 {"about": "read \"1.234 m\" with keepExcess", "op": "read", "args": ["1.234 m"], "codec": "keepExcess"}
 {"about": "read \"1.2 m\" with keepExcess", "op": "read", "args": ["1.2 m"], "codec": "keepExcess"}
+{"about": "read \"(-5 m)\" with parentheses", "op": "read", "args": ["(-5 m)"], "codec": "parentheses"}
+{"about": "read \"(5×10⁴) m\" with parentheses", "op": "read", "args": ["(5×10⁴) m"], "codec": "parentheses"}
+{"about": "read \"(5×10⁻) m\" with parentheses", "op": "read", "args": ["(5×10⁻) m"], "codec": "parentheses"}
+{"about": "read \"(5×10³) m\" with parentheses", "op": "read", "args": ["(5×10³) m"], "codec": "parentheses"}
+{"about": "read \"(−5) m\" with parentheses", "op": "read", "args": ["(−5) m"], "codec": "parentheses"}
+{"about": "read \"5 pF^999\" with plain", "op": "read", "args": ["5 pF^999"], "codec": "plain"}
+{"about": "read \"5 km^999\" with plain", "op": "read", "args": ["5 km^999"], "codec": "plain"}
+{"about": "read \"(5×10⁴) m\" with plain", "op": "read", "args": ["(5×10⁴) m"], "codec": "plain"}
+{"about": "read \"5 m^99999\" with strict", "op": "read", "args": ["5 m^99999"], "codec": "strict"}
+{"about": "read \"5 pF^999\" with strict", "op": "read", "args": ["5 pF^999"], "codec": "strict"}
+{"about": "read \"1e25 m\" with lowExponent", "op": "read", "args": ["1e25 m"], "codec": "lowExponent"}
+{"about": "read \"1e20 m\" with lowExponent", "op": "read", "args": ["1e20 m"], "codec": "lowExponent"}
+{"about": "read \"5 km^9\" with lowExponent", "op": "read", "args": ["5 km^9"], "codec": "lowExponent"}

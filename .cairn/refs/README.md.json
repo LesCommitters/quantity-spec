@@ -17,16 +17,16 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "7f022bcb29d4aa1fd9ab4610c5e5927f744a4c9da54eb62448cea00cd617862d",
+      "hash": "3fe1d24d92c38b9d6d8670e7017e21b95e4ec71ecc346e7e850f3ee9bf66c9ce",
       "target": "suites.lock"
     },
     {
-      "hash": "fab8b5c056a19f369cb917925de22c162e559cc4c6c0dd730a0336d11b24fe97",
+      "hash": "9706cae5f2214ca71a608a9708edccda926197a5760e31c5c78daaf4e3263eb9",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "fab8b5c056a19f369cb917925de22c162e559cc4c6c0dd730a0336d11b24fe97",
+      "hash": "9706cae5f2214ca71a608a9708edccda926197a5760e31c5c78daaf4e3263eb9",
       "target": "docs/capabilities.md"
     },
     {
@@ -74,7 +74,7 @@
       "target": "docs/generators.md"
     },
     {
-      "hash": "82813fd6853411c8010553595341ff98e70ac62578f9911a4fb394ad3008fd05",
+      "hash": "7ad28111db3dce5ee2bd1b364e26bf08f8050523773b9e75048ebd2f084c1bcb",
       "target": "docs/decisions.md"
     },
     {
@@ -82,7 +82,7 @@
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "f349e131248329d4c745aad5e17c0709c1f9423c4e5a39653e1dc0981908193a",
+      "hash": "a7a09e8f1284ed2626fcff49ebdb09c9c2ea6c2a0db44968906d7df6f3566228",
       "target": "QuantitySpec/Oracle.lean"
     },
     {

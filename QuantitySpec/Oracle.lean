@@ -524,7 +524,7 @@ def floorLg (x : Rat) : Int := Id.run do
   return k
 
 /-- The units of dimension `d` composed of symbols that write units (TW23), each factor with its plainest writing: a
-power `a^i` (`2 ≤ i ≤ 3`) of a symbol of one base dimension, or `a^i/b^k`, `a^i·b^j` (`1 ≤ i, |j| ≤ 3`), `a` a symbol
+power `a^i` (`2 ≤ i ≤ 3`) of a symbol of one base dimension, at a positive or a negative power (`km^2`, `GHz^2`, D70), or `a^i/b^k`, `a^i·b^j` (`1 ≤ i, |j| ≤ 3`), `a` a symbol
 of a dimension (at the first power when of several base dimensions), `b` of one base dimension at a positive power,
 another than `a`'s (`V/m`, `J/kg`, `mol/L`, `kW·m^3`; never `N/J`, `m/mL`, `kN^3/L`). The plainest: the fewest symbols
 that are not coherent (`kW·m^3`, not `MW·L`), then the smallest `i + |j|`, then no prefix in the denominator (NIST SP
@@ -550,6 +550,13 @@ def compositions (voc : Voc) (d : Dim) : List (Rat × (String × Int) × String)
     for i in ((if pure da then [1, 2, 3] else [1]) : List Int) do
       if i ≥ 2 && pure da && Dim.pow da (i : Rat) == d then
         cands := cands.push (ratPow fa i, [coA, i.toNat, 0, 2 - baseA, ia, 0], (a, i), s!"{a}^{i}")
+      -- D70: a symbol is one symbol whatever its dimension's sign (TW13): `GHz^2`, `Hz^3` (not `Gy/nm^2`)
+      if i == 1 then
+        if let [(_, k)] := da then
+          if k < 0 then
+            for i2 in ([2, 3] : List Int) do
+              if Dim.pow da (i2 : Rat) == d then
+                cands := cands.push (ratPow fa i2, [coA, i2.toNat, 0, 2 - baseA, ia, 0], (a, i2), s!"{a}^{i2}")
       -- D67: a negative power of a symbol of one base dimension whose factor is no power of ten (`h^-1`, `min^-2`;
       -- never `mm^-2`, `L^-1`), ranked as every composition (`min^-2`, not `Hz/h`)
       if pure da && !isPow10 fa && Dim.pow da (-(i : Rat)) == d then

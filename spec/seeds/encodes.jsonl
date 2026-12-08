@@ -4984,3 +4984,22 @@
 {"about": "encode \"1234.5 m·kg^3\" with compactWhole", "op": "encode", "args": ["1234.5 m·kg^3"], "codec": "compactWhole"}
 {"about": "encode \"0.0004 m·kg^3\" with compactWhole", "op": "encode", "args": ["0.0004 m·kg^3"], "codec": "compactWhole"}
 {"about": "encode \"0.4 m\" with compactWhole", "op": "encode", "args": ["0.4 m"], "codec": "compactWhole"}
+{"about": "encode \"1 km^9\" with plain", "op": "encode", "args": ["1 km^9"], "codec": "plain"}
+{"about": "encode \"1 %^2\" with plain", "op": "encode", "args": ["1 %^2"], "codec": "plain"}
+{"about": "encode \"1 %·‰\" with plain", "op": "encode", "args": ["1 %·‰"], "codec": "plain"}
+{"about": "encode \"1234.5\" with compactWhole", "op": "encode", "args": ["1234.5"], "codec": "compactWhole"}
+{"about": "encode \"0.0004\" with compactWhole", "op": "encode", "args": ["0.0004"], "codec": "compactWhole"}
+{"about": "encode \"1234.5 %\" with compactWhole", "op": "encode", "args": ["1234.5 %"], "codec": "compactWhole"}
+{"about": "encode \"0.5\" with preferredPercent", "op": "encode", "args": ["0.5"], "codec": "preferredPercent"}
+{"about": "encode \"1\" with preferredPercent", "op": "encode", "args": ["1"], "codec": "preferredPercent"}
+{"about": "encode \"0.125 %\" with preferredPercent", "op": "encode", "args": ["0.125 %"], "codec": "preferredPercent"}
+{"about": "encode \"5 m\" with preferredPercent", "op": "encode", "args": ["5 m"], "codec": "preferredPercent"}
+{"about": "encode \"1 km^9\" with lowExponent", "op": "encode", "args": ["1 km^9"], "codec": "lowExponent"}
+{"about": "encode \"1 pF^3\" with lowExponent", "op": "encode", "args": ["1 pF^3"], "codec": "lowExponent"}
+{"about": "encode \"5 GHz^2\" with lowExponent", "op": "encode", "args": ["5 GHz^2"], "codec": "lowExponent"}
+{"about": "encode \"1 km\" with lowExponent", "op": "encode", "args": ["1 km"], "codec": "lowExponent"}
+{"about": "encode \"5 GHz^2\" with plain", "op": "encode", "args": ["5 GHz^2"], "codec": "plain"}
+{"about": "encode \"2 GHz^3\" with plain", "op": "encode", "args": ["2 GHz^3"], "codec": "plain"}
+{"about": "encode \"-5 GHz^2\" with en", "op": "encode", "args": ["-5 GHz^2"], "codec": "en"}
+{"about": "encode \"5 kHz^2\" with plain", "op": "encode", "args": ["5 kHz^2"], "codec": "plain"}
+{"about": "encode \"5 GHz^2\" with compact", "op": "encode", "args": ["5 GHz^2"], "codec": "compact"}

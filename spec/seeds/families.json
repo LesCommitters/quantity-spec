@@ -219,7 +219,9 @@
           "enShort",
           "inStrict",
           "roundExcess",
-          "keepExcess"
+          "keepExcess",
+          "preferredPercent",
+          "lowExponent"
         ]
       },
       "class": "round-trips",

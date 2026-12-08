@@ -744,4 +744,12 @@ for `5 m^2`, which reads as an exponent 25 with no amount), and an amount alone,
 reads no amount without a unit (`unitless: false`) where the vocabulary has no symbol for one. No earlier expectation
 changes: every text the suite wrote read back already.
 
+## D70. A power of one symbol, whatever its dimension's sign
+
+TW13 makes a prefixed symbol one symbol, its exponent applying to the prefix (`km^2`). The compositions of TW23
+(D65) took powers `a^i` only of a symbol of one base dimension at a positive power, so a unit like `GHz^2`, of a
+symbol of `s^-1`, was written by a pair (`Gy/nm^2`): the same factor, two symbols where one says it. A power of a
+symbol of one base dimension at a negative power is now a candidate too, ranked as every composition: one symbol at
+`i` beats two symbols at a larger sum. Pairs keep their rules. No earlier expectation changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
