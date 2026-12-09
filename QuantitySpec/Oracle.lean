@@ -1840,7 +1840,11 @@ def caseCollision (us : Units) : Option (String × String) := Id.run do
 decimals at most its scale, per dimension keyed in normal form; a compact unit not rounded coarser than units (TW21: a
 value rounded to zero would be written in another unit); a preferred unit a symbol or unit of the vocabulary, of its
 dimension, not starting like a number (TV1); reading in any case only where no two symbols differ by case alone. -/
-def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option String := Id.run do
+def codecProblem (us : Units) (readingKeys : List String) (o : Json) (optionKeys : List String) : Option String := Id.run do
+  -- a codec states only the options there are, as a reading does (D80): another key is refused, never ignored
+  if let .obj kv := o then
+    for (k, _) in kv.toList do
+      if !optionKeys.contains k then return some s!"option {k}: unknown"
   let str (k : String) (d : String) : Option String := match o.getObjVal? k with
     | .ok (.str t) => some t | .ok _ => none | .error _ => some d
   let some decimal := str "decimal" "." | return some "decimal: not a text"

@@ -387,12 +387,13 @@ def encodeRounds (env : Env) (c : Json) : Bool :=
     | w => w
   w != Json.null && w != Json.str "fraction" &&
     !(match w with | .obj kv => kv.toList.all (·.2 == Json.str "fraction") | _ => false)
-/-- Every `encode` case expects a text or a reason of the writer; a text, read by the case's codec, is a value, the
-quantity's own where no precision rounds it, and written again by the codec it is the same text: a fixed point. -/
+/-- Every `encode` case of a codec that writes expects a text or a reason of the writer (one by a codec writing nothing
+is malformed, D79: no writer's); a text, read by the case's codec, is a value, the quantity's own where no precision
+rounds it, and written again by the codec it is the same text: a fixed point. -/
 def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
   let mut r : Verdict := {}
   for c in suite do
-    if str? c "op" != some "encode" then continue
+    if str? c "op" != some "encode" || c.getObjValD "expect" == Json.str "malformed" then continue
     r := { r with support := r.support + 1 }
     let bad (m : String) := r.violations.push s!"{about c}: {m}"
     let e := c.getObjValD "expect"

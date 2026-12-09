@@ -671,3 +671,11 @@
 {"about": "encode \"12.5 km/h\" with preferredKmh, writing fractions: in km/h, a decimal (D79)", "op": "encode", "args": ["12.5 km/h"], "codec": "preferredKmh", "options": {"write": "fraction"}}
 {"about": "encode \"12.5 km/h\" with writeFallbackOnly: fractions for every dimension (D79)", "op": "encode", "args": ["12.5 km/h"], "codec": "writeFallbackOnly"}
 {"about": "encode \"12.5 km/h\" with perDimension: m·s^-1 not named, its fallback fractions (D79)", "op": "encode", "args": ["12.5 km/h"], "codec": "perDimension"}
+{"about": "1 m ÷ 3 s to 2 decimals, unnecessary: rounding needed (D79)", "op": "divideRounded", "args": ["1 m", "3 s"], "scale": 2, "mode": "unnecessary"}
+{"about": "1 m ÷ 4 s to 2 decimals, unnecessary: exact (D79)", "op": "divideRounded", "args": ["1 m", "4 s"], "scale": 2, "mode": "unnecessary"}
+{"about": "1 km ÷ 3 h to 2 decimals of km/h, unnecessary: rounding needed (D79)", "op": "divideRounded", "args": ["1 km", "3 h"], "unit": "km/h", "scale": 2, "mode": "unnecessary"}
+{"about": "1 km ÷ 4 h to 2 decimals of km/h, unnecessary: exact (D79)", "op": "divideRounded", "args": ["1 km", "4 h"], "unit": "km/h", "scale": 2, "mode": "unnecessary"}
+{"about": "1 m / 3 m to 2 decimals, unnecessary: rounding needed (D79)", "op": "ratioRounded", "args": ["1 m", "3 m"], "scale": 2, "mode": "unnecessary"}
+{"about": "1 m / 4 m to 2 decimals, unnecessary: exact (D79)", "op": "ratioRounded", "args": ["1 m", "4 m"], "scale": 2, "mode": "unnecessary"}
+{"about": "30 m prorated 10/31 to 0.01 m, unnecessary: rounding needed (D79)", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": 31, "mode": "unnecessary"}
+{"about": "30 m prorated 1/4 to 0.01 m, unnecessary: exact (D79)", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 1, "whole": 4, "mode": "unnecessary"}

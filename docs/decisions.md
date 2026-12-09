@@ -900,4 +900,13 @@ longer than the codec `short` reads (TW25). The unit is chosen by the value's ma
 D73, D67), whatever the `write`. Levels in decibels and nepers are rounded and certified as before; `write` concerns
 amounts, rational by construction.
 
+## D80. A codec states only the options there are
+
+A reading states only the reading options there are (`reading colour: unknown` is refused), but a codec's own options
+were not held so: a key no option has was ignored. After D79 that hid a codec written for 0.8.0: `precision` or
+`fractions`, withdrawn, was dropped silently, and the codec wrote otherwise than asked. A codec's options are now those
+of the notation (`spec/options.json`), as a reading's are the readings': any other key makes the codec invalid, never
+ignored (codecs `precisionWithdrawn`, `unknownOption`). The same version adds the case D79 implied and no case held:
+an encode by a codec stating no write, with no `options`, is malformed (finding F058).
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

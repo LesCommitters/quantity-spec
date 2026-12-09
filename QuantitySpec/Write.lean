@@ -249,10 +249,12 @@ def mergeCodecsCase (options : Json) (codecs : Json) (readingKeys : List String)
     pure (e.getObjValD "options")
   let o1 ← optionsOf k1
   let o2 ← optionsOf k2
+  let optionKeys := match options.getObjValD "notation" with | .obj kv => kv.toList.map (·.1) | _ => []
   let some (ea, ta, na) ← declared a | return Json.str "malformed"
   let some (eb, tb, nb) ← declared b | return Json.str "malformed"
   let unitsOfList (l : List (String × (Dim × Rat))) : Units := l.foldl (fun m (t, u) => m.insert t u) {}
-  if (codecProblem (unitsOfList ta) readingKeys o1).isSome || (codecProblem (unitsOfList tb) readingKeys o2).isSome then
+  if (codecProblem (unitsOfList ta) readingKeys o1 optionKeys).isSome ||
+      (codecProblem (unitsOfList tb) readingKeys o2 optionKeys).isSome then
     return Json.str "malformed"
   let base ← mergeDeclared a b
   if base == Json.str "malformed" then return base
@@ -266,7 +268,7 @@ def mergeCodecsCase (options : Json) (codecs : Json) (readingKeys : List String)
     else return Json.str "malformed"
   let merged := if write == .null then merged else merged.setObjVal! "write" write
   let union := ta ++ tb.filter (fun (t, _) => !ta.any (·.1 == t))
-  if (codecProblem (unitsOfList union) readingKeys merged).isSome then return Json.str "malformed"
+  if (codecProblem (unitsOfList union) readingKeys merged optionKeys).isSome then return Json.str "malformed"
   let names := na ++ nb.filter (fun (t, _) => !na.any (·.1 == t))
   -- the probes, alike in either order: the union's first base dimension by name, else the dimension one
   let bases := ((ea ++ eb).map (·.1)).filter fun n => n != "1" && !n.contains '·' && !n.contains '^'

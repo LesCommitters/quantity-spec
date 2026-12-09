@@ -44,9 +44,9 @@ options override the defaults of [spec/options.json](../spec/options.json); 31 n
 writes them so, fractions if it writes them, whatever its reading's flags (decision).
 
 A codec is **valid** when its options are consistent: `compact` with a precision coarser than whole units is not
-(TW22), a preferred unit starting like a number is not (TW23), a `write` per dimension without `*` is not (`fractions`
-and `precision` are no longer options: `write` states both, D79), and a reading in any case is not for a vocabulary whose symbols
-differ only by case (TR15). An invalid codec is refused when it is made. A codec stating no `write` reads, and is the
+(TW22), a preferred unit starting like a number is not (TW23), a `write` per dimension without `*` is not (D79), an
+option the notation has not is not, as an unknown reading is not (`fractions` and `precision` among them, withdrawn
+for `write`: D80), and a reading in any case is not for a vocabulary whose symbols differ only by case (TR15). An invalid codec is refused when it is made. A codec stating no `write` reads, and is the
 merge's identity in that (D68), but writes nothing (D79).
 
 ## 3. Values
@@ -280,4 +280,4 @@ base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.9.0, content 6544f661ca6d1f2d -->
+<!-- reviewed at spec 0.9.0, content 4754efb1c66002cd -->

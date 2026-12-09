@@ -413,7 +413,8 @@ def main (args : List String) : IO UInt32 := do
         if !w.contains o then drift := drift.push s!"[{rule}] schema: the field {field} is used by {o}, which its description does not name"
   | _ => pure ()
   rule := "codec-vocabulary"
-  -- the codecs speak the vocabulary of the files they come with: option keys of the default notation, defined features
+  -- the codecs speak the vocabulary of the files they come with: option keys of the default notation, defined features;
+  -- a codec flagged invalid may state another key, which is its refusal (D80: checked by the generator, not trusted)
   let codecs ← readCodecs spec
   let notationKeys := match ((← readJson (spec / "options.json")).getObjValD "notation") with
     | .obj kv => kv.toList.map (fun (p : String × Json) => p.1) | _ => []
@@ -426,7 +427,8 @@ def main (args : List String) : IO UInt32 := do
         if !featureNames.contains ft then drift := drift.push s!"[{rule}] codec {name}: feature {ft} is not defined in spec/features.json"
       match cdc.getObjValD "options" with
       | .obj o => for (k, _) in o.toList do
-          if !notationKeys.contains k then drift := drift.push s!"[{rule}] codec {name}: option {k} is not a key of the notation in spec/options.json"
+          if !notationKeys.contains k && cdc.getObjValD "valid" != Json.bool false then
+            drift := drift.push s!"[{rule}] codec {name}: option {k} is not a key of the notation in spec/options.json"
       | _ => pure ()
   | _ => pure ()
   rule := "vendored-list"

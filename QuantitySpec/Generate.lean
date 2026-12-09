@@ -710,16 +710,19 @@ def main (args : List String) : IO UInt32 := do
   -- each codec is valid exactly as its options make one on the vocabulary (D64): the flag is checked, not trusted
   let readingKeys := match ((← readJson (spec / "options.json")).getObjValD "readings").getObjValD "lenient" with
     | .obj kv => kv.toList.map (·.1) | _ => []
+  let optionKeys := match (← readJson (spec / "options.json")).getObjValD "notation" with
+    | .obj kv => kv.toList.map (·.1) | _ => []
   match ← ok "codecs" (codecsOf (← readJson (spec / "codecs.json")) (← readJson (spec / "codec-rules.json"))) with
   | .obj kv =>
     for (name, cdc) in kv.toList do
       if name == "about" then continue
       -- on its own vocabulary where it has one (D74); over a definition no vocabulary declares, none (D75)
       let problem ← match cdc.getObjValD "vocabulary" with
-        | .null => pure (codecProblem units.units readingKeys (cdc.getObjValD "options"))
+        | .null => pure (codecProblem units.units readingKeys (cdc.getObjValD "options") optionKeys)
         | defn => match ← ok s!"codec {name}" (declared defn) with
           | some (_, ts, _) =>
-            pure (codecProblem (ts.foldl (fun (m : Units) (t, u) => m.insert t u) {}) readingKeys (cdc.getObjValD "options"))
+            pure (codecProblem (ts.foldl (fun (m : Units) (t, u) => m.insert t u) {}) readingKeys (cdc.getObjValD "options")
+              optionKeys)
           | none => pure (some "a codec over a definition no vocabulary declares")
       let flagged := (cdc.getObjValD "valid") != Json.bool false
       if flagged != problem.isNone then

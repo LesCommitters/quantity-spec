@@ -4837,3 +4837,5 @@
 {"about": "read \"1 m  20 cm\" with compound: two spaces between the parts", "op": "read", "args": ["1 m  20 cm"], "codec": "compound"}
 {"about": "read \"1 m 20 cm\" with compound", "op": "read", "args": ["1 m 20 cm"], "codec": "compound"}
 {"about": "a unit of 130 factors, a text longer than any a reader keeps: m^130", "op": "read", "args": ["1 m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m·m"], "codec": "plain"}
+{"about": "read \"2.34 m\" with centsExactlyRounding, within its precision", "op": "read", "args": ["2.34 m"], "codec": "centsExactlyRounding"}
+{"about": "read \"2.345 m\" with centsExactlyRounding, past its precision: unnecessary rounds nothing, so refused (D79, TR19)", "op": "read", "args": ["2.345 m"], "codec": "centsExactlyRounding"}

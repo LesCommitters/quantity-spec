@@ -1065,5 +1065,42 @@
         "mode": "unnecessary"
       }
     }
+  },
+  "centsExactlyRounding": {
+    "features": [
+      "precision"
+    ],
+    "options": {
+      "write": {
+        "scale": 2,
+        "mode": "unnecessary"
+      },
+      "read": {
+        "excessDecimals": "round"
+      }
+    }
+  },
+  "precisionWithdrawn": {
+    "features": [
+      "precision"
+    ],
+    "options": {
+      "write": "fraction",
+      "precision": {
+        "scale": 2,
+        "mode": "half-even"
+      }
+    },
+    "valid": false
+  },
+  "unknownOption": {
+    "features": [
+      "precision"
+    ],
+    "options": {
+      "write": "fraction",
+      "colour": "red"
+    },
+    "valid": false
   }
 }

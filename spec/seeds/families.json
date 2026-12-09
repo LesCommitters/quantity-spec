@@ -252,6 +252,7 @@
           "compactBig",
           "compactBigBounded",
           "centsExactly",
+          "centsExactlyRounding",
           "writeFallbackOnly"
         ]
       },
