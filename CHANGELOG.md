@@ -3,11 +3,12 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
-## 0.8.0 (in progress)
+## 0.8.0
 
-A minor version, in progress: the TypeScript library's coverage under these suites alone left 871 items unreached;
-each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
-component (D48). Reading will admit the whole range (D49), which changes outcomes.
+A minor version: outcomes change. The TypeScript library's coverage under these suites alone left 871 items
+unreached; each is now reached by a case or proved unreachable ([docs/coverage-candidates.md](docs/coverage-candidates.md)),
+the cases landed component by component (D48). Reading the whole range (D49) is decided but not yet in the
+readings' defaults: it lands with the text component's options, in a later version.
 
 - A writing is a function of the value (D78): `as-is` withdrawn (a codec naming it is invalid), the default unit
   `base`; encodes have orbits, a writing differing on one is refused by the generator; a vocabulary's writings (TV4)
@@ -370,4 +371,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content 116a56d964fc137f -->
+<!-- reviewed at spec 0.8.0, content ed5ae2dac56170cb -->
