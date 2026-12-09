@@ -32,12 +32,13 @@ structure Codec where
   space : Option Char := some ' '
   before : Bool := false
   negParens : Bool := false
-  fractions : Bool := false
   on : List String := []
   excess : String := "keep"
   maxExp : Nat := 10000
   maxLen : Nat := 16384
-  precision : Json := .null
+  /-- How it writes an amount with no finite decimal (D79): `"fraction"`, a precision, or one per dimension with `*`
+  for the others; none for a notation that only reads. -/
+  write : Json := .null
 
 def charOf (t : String) : Option Char := match t.toList with | [c] => some c | _ => none
 
@@ -56,13 +57,31 @@ def codecOf (readings : Json) (o : Json) : Codec := Id.run do
     space := charOf ((str? o "space").getD " ")
     before := str? o "position" == some "before"
     negParens := str? o "negative" == some "parentheses"
-    fractions := o.getObjValD "fractions" == Json.bool true
     on := flagOrder.filter fun f => reading.getObjValD f == Json.bool true
     excess := (str? reading "excessDecimals").getD "keep"
     maxExp := natOr "maximumExponent" 10000
     maxLen := natOr "maximumLength" 16384
-    precision := o.getObjValD "precision" }
+    write := o.getObjValD "write" }
 
+/-- Whether a write is a precision: a scale, or significant digits (D77). -/
+def isPrecision (w : Json) : Bool := (w.getObjVal? "scale").isOk || (w.getObjVal? "significant").isOk
+
+/-- How a codec writes a dimension's amounts (D79): its `write`, or the one for the dimension, else for `*`. -/
+def Codec.writeFor (c : Codec) (d : Dim) : Json :=
+  if isPrecision c.write then c.write else match c.write with
+    | .obj kv => (kv.get? d.text).getD (c.write.getObjValD "*")
+    | w => w
+
+/-- The precision a codec writes a dimension's amounts with, or null when it writes them exactly. -/
+def Codec.precisionFor (c : Codec) (d : Dim) : Json :=
+  let w := c.writeFor d
+  if isPrecision w then w else .null
+
+/-- Whether a codec writes fractions, for some dimension (TW24, D79). -/
+def Codec.fractions (c : Codec) : Bool := match c.write with
+  | .str "fraction" => true
+  | .obj kv => !isPrecision c.write && kv.toList.any (·.2 == Json.str "fraction")
+  | _ => false
 /-- What a codec reads without its reading saying so: what it writes (TW21). -/
 def Codec.free (c : Codec) : List String :=
   (if c.negParens then ["parentheses"] else []) ++ (if c.before then ["unitBefore"] else []) ++
@@ -466,15 +485,15 @@ def significantScale (a : Rat) (n : Int) (mode : String) : Int :=
 /-- The amount in the unit read, after the codec's precision (TR19): kept, rejected, or rounded; at its decimals, or at
 its significant digits (D77). -/
 def excess (c : Codec) (d : Dim) (a : Rat) : Except String Rat := do
-  let whole := (c.precision.getObjVal? "scale").isOk || (c.precision.getObjVal? "significant").isOk
-  let p := if whole then c.precision else c.precision.getObjValD d.text
+  let p := c.precisionFor d
   let s : Int ← match p.getObjValAs? Int "significant", p.getObjValAs? Int "scale" with
     | .ok n, _ => pure (significantScale a n ((str? p "mode").getD "half-even"))
     | _, .ok s => pure s
     | _, _ => return a
   let x := a * pow10 s
   if x == ((floorRat x : Int) : Rat) || c.excess == "keep" then return a
-  if c.excess == "reject" then throw "excessDecimals"
+  -- `unnecessary` asks for no rounding: excess decimals are refused, as `reject` refuses them
+  if c.excess == "reject" || str? p "mode" == some "unnecessary" then throw "excessDecimals"
   pure ((roundMode x ((str? p "mode").getD "half-even") : Rat) / pow10 s)
 
 /-- A parse's value: a quantity's, or a compound's sum (one dimension, units decreasing, each part less than one of
@@ -565,6 +584,14 @@ def codecVocabulary (o : Json) (k : String) (fallback : Voc) : Except String Voc
 def readingVocabulary (voc : Voc) (o : Json) : Except String Voc := do
   codecVocabulary o "decoderVocabulary" (← codecVocabulary o "vocabulary" voc)
 
+/-- A case's codec options: the codec's, and the case's own `options` for what the codec does not state (D79: a codec
+writing nothing has its `write` there, and reads what it writes). -/
+def caseOptions (o c : Json) : Json :=
+  match o.getObjValD "options", c.getObjValD "options" with
+  | .obj a, .obj b => Json.obj (b.toList.foldl (fun m (k, v) => if (a.get? k).isSome then m else m.insert k v) a)
+  | .null, b => b
+  | a, _ => a
+
 /-- A `read` case: the text, the codec named; the value read, or the reason it is refused. -/
 def readCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Json := do
   let some t := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)).bind (·.getStr?.toOption)
@@ -572,7 +599,7 @@ def readCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Jso
   let some name := str? c "codec" | throw "malformed: read names a codec"
   let .ok o := codecs.getObjVal? name | throw s!"malformed: no codec {name}"
   if (o.getObjValD "valid") == Json.bool false then throw s!"malformed: codec {name} is invalid"
-  match readText (← readingVocabulary voc o) (codecOf readings (o.getObjValD "options")) t with
+  match readText (← readingVocabulary voc o) (codecOf readings (caseOptions o c)) t with
   | .ok (d, v) => pure (valJson d v)
   | .error e => pure (Json.str e)
 

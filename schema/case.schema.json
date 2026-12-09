@@ -36,7 +36,7 @@
     },
     "mode": {
       "type": "string",
-      "description": "A rounding mode: ceil, floor, to-zero, from-zero, half-ceil, half-floor, half-to-zero, half-from-zero, half-even, half-odd; any other is malformed (a malformed case shows one)."
+      "description": "A rounding mode: ceil, floor, to-zero, from-zero, half-ceil, half-floor, half-to-zero, half-from-zero, half-even, half-odd, unnecessary (no rounding asked: a value it would change is inexact, D79); any other is malformed (a malformed case shows one)."
     },
     "n": {
       "anyOf": [
@@ -223,6 +223,12 @@
     "codec": {
       "type": "string",
       "description": "roundTrip, read, encode: the codec (spec/codecs.json, spec/codec-rules.json)."
+    },
+    "options": {
+      "type": "object",
+      "properties": { "write": { "$ref": "#/$defs/write" } },
+      "additionalProperties": false,
+      "description": "roundTrip, encode: options for what the codec does not state, its `write` when it states none (D79)."
     },
     "from": {
       "type": "string",
@@ -560,6 +566,13 @@
       "enum": ["scientific", "timesTen", "plus", "unicodeMinus", "bareFraction", "trailingPoint", "leadingZeros", "extraSpace", "attachedUnit", "lookalikes", "ungrouped", "unitless", "unitBefore", "parentheses", "anyCase", "compound", "fractions", "spaceProduct", "range", "digits", "unknownSymbol", "noAmount", "syntax", "ambiguous", "zeroDenominator", "improperFraction", "compoundOrder", "excessDecimals"],
       "description": "read: why a text is refused (text.md TR25, D66): the first reading flag, in the order TR1 to TR18, that the closest parses need; else range, digits, unknownSymbol, noAmount, syntax (no production admits it); for a text the codec admits, ambiguous (TR23), zeroDenominator, improperFraction, compoundOrder, excessDecimals."
     },
+    "write": {
+      "description": "How a codec writes an amount with no finite decimal (D79): `fraction`, a precision, or one per dimension with `*` for the others.",
+      "oneOf": [
+        { "const": "fraction" },
+        { "type": "object" }
+      ]
+    },
     "reason": {
       "enum": [
         "unsupported",
@@ -568,9 +581,10 @@
         "division-by-zero",
         "non-terminating",
         "irrational",
+        "inexact",
         "out-of-range"
       ],
-      "description": "No value, and why; when several apply, the first in this order: unsupported (a declared level cannot answer), refused (dimensions, kinds, order), out-of-domain (a parameter or argument outside the operation's domain), division-by-zero, non-terminating (no finite decimal at a decimal level), irrational (no value in ℚ(π); at a decimal level, none rational), out-of-range."
+      "description": "No value, and why; when several apply, the first in this order: unsupported (a declared level cannot answer), refused (dimensions, kinds, order), out-of-domain (a parameter or argument outside the operation's domain), division-by-zero, non-terminating (no finite decimal at a decimal level), irrational (no value in ℚ(π); at a decimal level, none rational), inexact (rounding `unnecessary` would change the value, D79), out-of-range."
     },
     "outcome": {
       "anyOf": [
@@ -589,7 +603,8 @@
                 "exclusiveMinimum": { "type": "boolean" },
                 "exclusiveMaximum": { "type": "boolean" },
                 "unit": { "type": "string" },
-                "codec": { "type": "string" }
+                "codec": { "type": "string" },
+                "options": { "type": "object", "properties": { "write": { "$ref": "#/$defs/write" } }, "additionalProperties": false }
               }
             }
           },
@@ -744,7 +759,8 @@
             "half-to-zero",
             "half-from-zero",
             "half-even",
-            "half-odd"
+            "half-odd",
+            "unnecessary"
           ]
         },
         "logic": {
@@ -879,7 +895,8 @@
             "exclusiveMinimum": { "type": "boolean" },
             "exclusiveMaximum": { "type": "boolean" },
             "unit": { "type": "string" },
-            "codec": { "type": "string" }
+            "codec": { "type": "string" },
+            "options": { "type": "object", "properties": { "write": { "$ref": "#/$defs/write" } }, "additionalProperties": false }
           },
           "description": "generate (D75): a range of values, its bounds inclusive or exclusive, in a unit or written by a codec when named."
         },

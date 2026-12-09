@@ -98,13 +98,16 @@ def ratText (v : Rat) : String := if v.den == 1 then toString v.num else s!"{v.n
 
 def floorRat (x : Rat) : Int := x.num / (x.den : Int)
 
-/-- `x` rounded to an integer by a mode. -/
+/-- `x` rounded to an integer by a mode. `unnecessary` asks for no rounding (D79): it rounds toward zero here, and a
+caller refuses it `inexact` where that changed the value (`evaluate` by the floor and the ceiling, the writer by its
+amount). -/
 def roundMode (x : Rat) (mode : String) : Int :=
   let fl := floorRat x
   if x == (fl : Rat) then fl else
   let ce := fl + 1
   match mode with
   | "floor" => fl
+  | "unnecessary" => if x > 0 then fl else ce
   | "ceil" => ce
   | "to-zero" => if x > 0 then fl else ce
   | "from-zero" => if x > 0 then ce else fl
@@ -379,7 +382,7 @@ def allocation (x q : Dim × Rat) (ratios : List Nat) (bad : Bool := false) : Js
 
 /-- The rounding modes; a rounding with no mode, or another, is malformed. -/
 def modes : List String := ["ceil", "floor", "to-zero", "from-zero", "half-ceil", "half-floor", "half-to-zero",
-  "half-from-zero", "half-even", "half-odd"]
+  "half-from-zero", "half-even", "half-odd", "unnecessary"]
 
 def roundingOps : List String := ["round", "convertRounded", "divideRounded", "ratioRounded", "prorate", "roundMinor",
   "levelRounded", "levelSumRounded", "levelDifferenceRounded", "levelMeanRounded"]
@@ -768,7 +771,12 @@ partial def unitSym (voc : Voc) (u : String) : Except String (Dim × Reals.Sym) 
 /-- The outcome of a case: the theory's, or with `level`, the outcome at that declared partial support; written
 under the case's `write` policy when it has one. -/
 partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
-  let out ← evaluateCore voc level c
+  -- `unnecessary` (D79): the outcome when rounding down and up agree, the value then needing no rounding; else `inexact`
+  let out ← if str? c "mode" == some "unnecessary" && roundingOps.contains ((str? c "op").getD "") then do
+      let down ← evaluateCore voc level (c.setObjVal! "mode" "floor")
+      let up ← evaluateCore voc level (c.setObjVal! "mode" "ceil")
+      pure (if down == up || down.getStr?.isOk then down else Json.str "inexact")
+    else evaluateCore voc level c
   let some policy := str? c "write" | return out
   let some dt := str? out "dimension" | return out
   let some v := (str? out "value").bind parseRat | return out
@@ -1297,7 +1305,8 @@ def schemaFormats : List String := ["rational", "exact-value", "positive-rationa
 /-- The reasons in their precedence order, the first wins: `unsupported` (a level answers before the operation),
 then the theory's. schema/case.schema.json lists them in this order (a drift check). -/
 def reasons : List String :=
-  ["unsupported", "refused", "out-of-domain", "division-by-zero", "non-terminating", "irrational", "out-of-range"]
+  ["unsupported", "refused", "out-of-domain", "division-by-zero", "non-terminating", "irrational", "inexact",
+    "out-of-range"]
 
 def reasonRank (r : String) : Nat := (reasons.idxOf? r).getD reasons.length
 
@@ -1766,7 +1775,19 @@ def mergeDeclared (a b : Json) : Except String Json := do
 def codecsOf (vendored own : Json) : Except String Json := do
   let .obj a := vendored | throw "spec/codecs.json: not a record"
   let .obj b := own | throw "spec/codec-rules.json: not a record"
-  let mut out := a
+  -- units-golden's codecs state `fractions` and `precision`, withdrawn for `write` (D79): read as its write, a
+  -- precision for every dimension it names and fractions for the others; a codec stating neither writes nothing
+  let migrate (e : Json) : Json := Id.run do
+    let .obj o := e.getObjValD "options" | return e
+    let frac := o.get? "fractions" == some (Json.bool true)
+    let p := (o.get? "precision").getD .null
+    let o := (o.erase "fractions").erase "precision"
+    let w : Json :=
+      if (p.getObjVal? "scale").isOk || (p.getObjVal? "significant").isOk then p
+      else if let .obj kv := p then .obj (kv.insert "*" (Json.str "fraction"))
+      else if frac then Json.str "fraction" else .null
+    e.setObjVal! "options" (.obj (if w == .null then o else o.insert "write" w))
+  let mut out := a.toList.foldl (fun m (k, v) => m.insert k (migrate v)) a
   for (k, v) in b.toList do
     if k == "about" then continue
     if a.contains k then throw s!"codec {k}: in spec/codecs.json and spec/codec-rules.json"
@@ -1835,9 +1856,6 @@ def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option St
   match str "space" " " with
   | some v => if !unitSpaces.contains v then return some s!"space {v}"
   | none => return some "space: not a text"
-  match o.getObjVal? "fractions" with
-  | .ok (.bool _) | .error _ => pure ()
-  | .ok _ => return some "fractions: not a boolean"
   -- readings: a name, or options over the lenient ones
   match o.getObjVal? "read" with
   | .error _ => pure ()
@@ -1873,16 +1891,23 @@ def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option St
       | .error _ => return some "precision minimum: not an integer"
     if compact && scale < 0 then return some s!"a compact unit rounded to a scale of {scale}, coarser than units"
     none
-  match o.getObjVal? "precision" with
+  -- D79: `fraction` or a precision, or one per dimension keyed in normal form with `*` for every other; a notation
+  -- with none only reads
+  let oneWrite (w : Json) : Option String :=
+    if w == Json.str "fraction" then none
+    else if (w.getObjVal? "scale").isOk || (w.getObjVal? "significant").isOk then precisionOk w
+    else some s!"write {w.compress}: neither fraction nor a precision"
+  match o.getObjVal? "write" with
   | .error _ | .ok .null => pure ()
-  | .ok p =>
-    if (p.getObjVal? "scale").isOk || (p.getObjVal? "significant").isOk then
-      if let some e := precisionOk p then return some e
-    else if let .obj kv := p then
+  | .ok w =>
+    if w == Json.str "fraction" || (w.getObjVal? "scale").isOk || (w.getObjVal? "significant").isOk then
+      if let some e := oneWrite w then return some e
+    else if let .obj kv := w then
+      if !kv.contains "*" then return some "write per dimension: no `*` for the dimensions it does not name"
       for (k, v) in kv.toList do
-        if k != "1" && ((readDim k).toOption.map Dim.text) != some k then return some s!"precision key {k}"
-        if let some e := precisionOk v then return some e
-    else return some "precision: neither a precision nor one per dimension"
+        if k != "*" && k != "1" && ((readDim k).toOption.map Dim.text) != some k then return some s!"write key {k}"
+        if let some e := oneWrite v then return some e
+    else return some "write: neither fraction, a precision, nor one per dimension"
   match unitJ with
   | .null => pure ()
   -- `as-is`, the unit a value was written in, is no writing of the value (D78)
@@ -2059,7 +2084,11 @@ def evaluateDim (voc : Voc) (level : Option String) (c : Json) : Except String J
     if let some k := str? g "codec" then
       let .ok e := voc.codecs.getObjVal? k | throw s!"malformed: no codec {k}"
       if e.getObjValD "valid" == Json.bool false then throw s!"malformed: codec {k} is invalid"
-      out := out ++ [("codec", Json.str k)]
+      -- a codec writing nothing states its `write` in the range's options (D79)
+      let opts := g.getObjValD "options"
+      if (e.getObjValD "options").getObjValD "write" == .null && opts.getObjValD "write" == .null then
+        throw s!"malformed: codec {k} states no write (D79)"
+      out := out ++ [("codec", Json.str k)] ++ (if opts == .null then [] else [("options", opts)])
     pure (Json.mkObj [("within", Json.mkObj out)])
   | "unitOf" | "unitPow" | "unitMultiply" | "unitDivide" => pure (unitJson (← unitExpr voc level c))
   | "unitText" =>

@@ -29,8 +29,7 @@ def unitName (voc : Voc) (d : Dim) (f : Rat) : Option String := Id.run do
 /-- The precision a codec writes a dimension's amount `a` with (`precision`, one or per dimension): a scale, its mode,
 and a minimum of decimals; `significant` digits give the scale of each amount (D77). -/
 def precisionOf (c : Codec) (d : Dim) (a : Rat) : Option (Int × String × Option Int) := do
-  let whole := (c.precision.getObjVal? "scale").isOk || (c.precision.getObjVal? "significant").isOk
-  let p := if whole then c.precision else c.precision.getObjValD d.text
+  let p := c.precisionFor d
   let mode := (str? p "mode").getD "half-even"
   if let .ok (n : Int) := p.getObjValAs? Int "significant" then return (significantScale a n mode, mode, none)
   let .ok (s : Int) := p.getObjValAs? Int "scale" | none
@@ -86,6 +85,8 @@ def amountText (c : Codec) (d : Dim) (a : Rat) : Except String String := do
   match precisionOf c d a with
   | some (s, mode, minimum) =>
     let r := roundTo a s mode
+    -- `unnecessary` (D79): written at its scale only when no rounding is needed
+    if mode == "unnecessary" && r != a then throw "inexact"
     -- `scale` decimals written, trailing zeros kept, or down to `minimum` decimals
     let keep : Nat := match minimum with
       | some m => if m < 0 then 0 else m.toNat
@@ -96,7 +97,8 @@ def amountText (c : Codec) (d : Dim) (a : Rat) : Except String String := do
     if finite a then
       let some t := decimalDigits c a 0 | throw "out-of-range"
       pure t
-    else if c.fractions then pure s!"{a.num.natAbs}/{a.den}"
+    -- TW24, D79: a codec writing a dimension exactly writes a fraction where no decimal is finite
+    else if c.writeFor d == Json.str "fraction" then pure s!"{a.num.natAbs}/{a.den}"
     else throw "non-terminating"
 
 /-- A ladder of units (D73): the largest listed keeping the amount at least one, the smallest listed when none does;
@@ -187,12 +189,15 @@ def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String J
   let some name := str? c "codec" | throw "malformed: encode names a codec"
   let .ok o := codecs.getObjVal? name | throw s!"malformed: no codec {name}"
   if (o.getObjValD "valid") == Json.bool false then throw s!"malformed: codec {name} is invalid"
-  let opts := o.getObjValD "options"
+  -- the case's own options over the codec's: a codec writing nothing states its `write` there (D79)
+  let opts := caseOptions o c
+  if opts.getObjValD "write" == .null then throw s!"malformed: codec {name} states no write (D79)"
   -- the codec `from` names reads with its own vocabulary, its decoder's for a pair
   let (fromOpts, fromVoc) ← match str? c "from" with
     | some k => do
       let fo := codecs.getObjValD k
-      pure (fo.getObjValD "options", ← Read.readingVocabulary voc fo)
+      -- the case's options are its codec's: read by that codec, they read as it writes
+      pure (if k == name then opts else fo.getObjValD "options", ← Read.readingVocabulary voc fo)
     | none => pure (Json.mkObj [], voc)
   let (d, v) ← match arg with
     | .str t => valueRead fromVoc (codecOf readings fromOpts) t
@@ -252,8 +257,14 @@ def mergeCodecsCase (options : Json) (codecs : Json) (readingKeys : List String)
   let base ← mergeDeclared a b
   if base == Json.str "malformed" then return base
   let plain := normalOptions options (Json.mkObj [])
-  let (n1, n2) := (normalOptions options o1, normalOptions options o2)
-  let merged ← if n1 == plain then pure o2 else if n2 == plain || n1 == n2 then pure o1 else return Json.str "malformed"
+  -- the notations compared without their `write`; one stated by one codec only is the merge's (D79)
+  let noWrite (o : Json) : Json := match o with | .obj kv => .obj (kv.erase "write") | o => o
+  let (w1, w2) := (o1.getObjValD "write", o2.getObjValD "write")
+  let write ← if w1 == .null then pure w2 else if w2 == .null || w1 == w2 then pure w1 else return Json.str "malformed"
+  let (n1, n2) := (normalOptions options (noWrite o1), normalOptions options (noWrite o2))
+  let merged ← if n1 == plain then pure (noWrite o2) else if n2 == plain || n1 == n2 then pure (noWrite o1)
+    else return Json.str "malformed"
+  let merged := if write == .null then merged else merged.setObjVal! "write" write
   let union := ta ++ tb.filter (fun (t, _) => !ta.any (·.1 == t))
   if (codecProblem (unitsOfList union) readingKeys merged).isSome then return Json.str "malformed"
   let names := na ++ nb.filter (fun (t, _) => !na.any (·.1 == t))

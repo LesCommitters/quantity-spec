@@ -3,6 +3,19 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.0
+
+A minor version: outcomes change. A codec states how it writes an amount with no finite decimal (D79).
+
+- Option `write`, with no default: `fraction` (exact: a decimal where one is finite, else a reduced fraction, read
+  back) or a precision, its mode required; one per dimension with `*` for the others (amends D54). `fractions` and
+  `precision` are withdrawn, no longer options; units-golden's codecs are read as their `write`. A
+  notation stating no `write` reads and merges, and writes nothing; a case gives its codec's `write` in `options`.
+- Rounding mode `unnecessary`, for every rounding and a codec's precision: the value when no rounding is needed, else
+  the new reason `inexact` (after `irrational`). Findings F054 to F057.
+- Encode outcomes: units-golden's cases are written `fraction`; 274 refusals `non-terminating` became fractions
+  (`125/36 m·s^-1` for 12.5 km/h in the base unit), 12 `out-of-range` (TW25); every decimal unchanged.
+
 ## 0.8.0
 
 A minor version: outcomes change. The TypeScript library's coverage under these suites alone left 871 items
@@ -371,4 +384,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content ed5ae2dac56170cb -->
+<!-- reviewed at spec 0.9.0, content ce1ffe48bff4ffae -->

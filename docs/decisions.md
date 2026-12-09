@@ -869,4 +869,35 @@ as the codec `from` names, as it writes with it.
 D77's reading: an amount read with more significant digits than the codec writes is kept, refused or rounded at its
 last significant digit (TR19, `excessDecimals`), as one with more decimals is.
 
+## D79. A codec states how it writes an amount with no finite decimal: exactly, or rounded as stated
+
+D78 made `base` the default because it is "exact, always defined, canonical", but with `fractions` off by default it
+was not always defined: 12.5 km/h is 125/36 m/s, and the default codec refused 8 in 9 speeds read in km/h, every
+per-hour rate alike. No decision had chosen that default; it came with spec/options.json from units-golden. The
+specification's other writers were already total (`canonicalText` D59, `pointText` D61: `p/q` in lowest terms).
+
+Two expert panels (a metrologist, a designer of value types, billing, scientific data and interface practitioners)
+and an audit of D1 to D78 settled it. A codec states one option, `write`, with no default: `fraction`, an amount
+written exactly (a decimal where one is finite, else a reduced improper fraction, TW24), read back as the codec reads
+what it writes; or a precision, rounded as stated (TW20), its mode required. One per dimension, keyed like `unit`,
+with `*` for every dimension it does not name (this amends D54's "a dimension it does not name is written exactly").
+`fractions` and `precision` are withdrawn for it, no longer options of a notation; units-golden's
+codecs, never edited here, are read as their `write` (a precision where they state one, fractions for the dimensions
+it does not name and where they state `fractions`).
+
+A codec refusing a value for having no finite decimal was asked for (data known to terminate: money, ledgers,
+columns that hold decimals). It would refuse exactly where the exact answer exists, so by D11 it is a level, not a
+choice: `decimal-amounts` stays the place for it. What a caller asserts is that no rounding is needed, so the rounding
+modes gain `unnecessary` (the theory's mode with no rounding, as in `java.math.RoundingMode.UNNECESSARY`): the value
+when rounding down and up agree, else the new reason `inexact`, after `irrational`. It is a mode of every rounding
+operation, and of a codec's precision: `{ scale: 2, mode: "unnecessary" }` writes `0.25 m` and refuses `0.125 m`.
+
+A notation stating no `write` reads, and writes nothing: the plain notation is still the identity of a merge (D68),
+whose `write` is the one codec that states one (two different are `malformed`). A case whose codec states none gives
+its `write` in its own `options`, over the codec's: units-golden's encode cases (D67) are written `fraction`, so their
+decimals are unchanged (17,547 outcomes); 274 refusals became fractions, and 12 became `out-of-range`, a fraction
+longer than the codec `short` reads (TW25). The unit is chosen by the value's magnitude (TW22,
+D73, D67), whatever the `write`. Levels in decibels and nepers are rounded and certified as before; `write` concerns
+amounts, rational by construction.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

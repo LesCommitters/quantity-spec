@@ -25,7 +25,8 @@
           "half-to-zero",
           "half-from-zero",
           "half-even",
-          "half-odd"
+          "half-odd",
+          "unnecessary"
         ],
         "x": [
           "2",
@@ -155,13 +156,16 @@
     },
     {
       "name": "round-trips",
-      "covers": "each codec as a morphism: a value written, then read back, keeps its value; codecs that write the unit as given are declared observers and may refuse instead, never change the value; crossed with codecs that change the unit (strictMinuteFractions writes seconds in minutes) and values with no decimal there (7 s is 7/60 min), so a fraction is written; a velocity, so a preferred unit (preferredKmh: km/h) is written",
+      "covers": "each codec as a morphism: a value written, then read back, keeps its value; codecs that write the unit as given are declared observers and may refuse instead, never change the value; crossed with codecs that change the unit (strictMinuteFractions writes seconds in minutes) and values with no decimal there (7 s is 7/60 min), so a fraction is written; a velocity, so a preferred unit (preferredKmh: km/h) is written; a codec writing nothing writes fractions, stated by the case (D79)",
       "op": "roundTrip",
       "template": {
         "args": [
           "{x}"
         ],
-        "codec": "{codec}"
+        "codec": "{codec}",
+        "options": {
+          "write": "fraction"
+        }
       },
       "about": "{x} written with {codec} and read back",
       "vary": {
@@ -246,7 +250,9 @@
           "significantHours",
           "preferredThree",
           "compactBig",
-          "compactBigBounded"
+          "compactBigBounded",
+          "centsExactly",
+          "writeFallbackOnly"
         ]
       },
       "class": "round-trips",
@@ -1081,7 +1087,8 @@
           "half-to-zero",
           "half-from-zero",
           "half-even",
-          "half-odd"
+          "half-odd",
+          "unnecessary"
         ]
       },
       "every": [
@@ -1379,7 +1386,8 @@
           "half-to-zero",
           "half-from-zero",
           "half-even",
-          "half-odd"
+          "half-odd",
+          "unnecessary"
         ]
       },
       "every": [

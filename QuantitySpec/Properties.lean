@@ -377,6 +377,16 @@ def readingsNamedMutant (_ : Env) (suite : Array Json) : Option (Array Json) := 
 
 /-! ## encodings-reread: what a codec writes, it reads back to the value, and writes again the same (TW21) -/
 
+
+/-- Whether an encode case's codec rounds (D79): its `write`, the case's when it states one, is a precision for some
+dimension, not `fraction` throughout. -/
+def encodeRounds (env : Env) (c : Json) : Bool :=
+  let k := (str? c "codec").getD ""
+  let w := match (c.getObjValD "options").getObjValD "write" with
+    | .null => env.voc.codecs.getObjValD k |>.getObjValD "options" |>.getObjValD "write"
+    | w => w
+  w != Json.null && w != Json.str "fraction" &&
+    !(match w with | .obj kv => kv.toList.all (·.2 == Json.str "fraction") | _ => false)
 /-- Every `encode` case expects a text or a reason of the writer; a text, read by the case's codec, is a value, the
 quantity's own where no precision rounds it, and written again by the codec it is the same text: a fixed point. -/
 def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
@@ -387,16 +397,18 @@ def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
     let bad (m : String) := r.violations.push s!"{about c}: {m}"
     let e := c.getObjValD "expect"
     let some t := (str? e "text") | do
-      if !(["non-terminating", "out-of-range", "unreadable"].contains ((e.getStr?.toOption).getD "")) then
+      if !(["non-terminating", "inexact", "out-of-range", "unreadable"].contains ((e.getStr?.toOption).getD "")) then
         r := { r with violations := bad s!"{e.compress} is neither a text nor a writer's reason" }
       continue
     let some k := str? c "codec" | continue
-    let readAs (text codec : String) := env.voc.reader (Json.mkObj [("op", "read"), ("args", Json.arr #[Json.str text]), ("codec", Json.str codec)])
+    let readAs (text codec : String) := env.voc.reader (Json.mkObj ([("op", Json.str "read"), ("args", Json.arr #[Json.str text]),
+      ("codec", Json.str codec)] ++ (if codec == k then (match c.getObjVal? "options" with
+        | .ok o => [("options", o)] | .error _ => []) else [])))
     match readAs t k with
     | .ok (.str why) => r := { r with violations := bad s!"{t} is refused by its codec: {why}" }
     | .error m => r := { r with violations := bad s!"{t} not read: {m}" }
     | .ok v =>
-      let rounds := (env.voc.codecs.getObjValD k |>.getObjValD "options" |>.getObjValD "precision") != Json.null
+      let rounds := encodeRounds env c
       if !rounds then
         -- the quantity: its text read by the codec `from` names, else the plain one; or an operation's outcome (D72)
         let arg : Option Json := (c.getObjValD "args").getArr?.toOption.bind (·[0]?)
@@ -407,7 +419,9 @@ def encodingsReread (env : Env) (suite : Array Json) : Verdict := Id.run do
         match quantity with
         | .ok v' => if v != v' then r := { r with violations := bad s!"{t} reads {v.compress}, the quantity is {v'.compress}" }
         | .error m => r := { r with violations := bad s!"the quantity not read: {m}" }
-      let again := env.voc.encoder (Json.mkObj [("op", "encode"), ("args", Json.arr #[Json.str t]), ("codec", Json.str k), ("from", Json.str k)])
+      let stated : List (String × Json) := match c.getObjVal? "options" with | .ok o => [("options", o)] | .error _ => []
+      let again := env.voc.encoder (Json.mkObj ([("op", Json.str "encode"), ("args", Json.arr #[Json.str t]),
+        ("codec", Json.str k), ("from", Json.str k)] ++ stated))
       match again with
       | .ok o => if o != e then r := { r with violations := bad s!"{t} written again is {o.compress}" }
       | .error m => r := { r with violations := bad s!"{t} not written again: {m}" }
@@ -420,7 +434,7 @@ def encodingsRereadMutant (env : Env) (suite : Array Json) : Option (Array Json)
     let some t := str? (c.getObjValD "expect") "text" | continue
     let k := (str? c "codec").getD ""
     if str? c "op" != some "encode" || !(t.front.isDigit) then continue
-    if (env.voc.codecs.getObjValD k |>.getObjValD "options" |>.getObjValD "precision") != Json.null then continue
+    if encodeRounds env c then continue
     return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("text", Json.str ("1" ++ t))])))
   none
 

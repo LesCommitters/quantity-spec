@@ -38,4 +38,4 @@ earlier spike ([spike-mutation.md](spike-mutation.md)) was killed. Mutation stay
 - 2026-12-06: the 27 unreachable items removed from the library (effect-quantity `fad2dcd`), each proof re-checked;
   two refuted (shift's zero, attempt's defect) and reclassified. Decisions D48 to D54 recorded. Next: the components.
 
-<!-- reviewed at spec 0.8.0, content 5e2fce7d8fa75b7a -->
+<!-- reviewed at spec 0.9.0, content 5e2fce7d8fa75b7a -->

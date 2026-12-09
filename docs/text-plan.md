@@ -60,11 +60,11 @@ accepts more than a source writes is not a deviation: sources say how to write, 
 | TW17 | A unit before the amount (`€ 5`), by option | sourced | CLDR 49 currency patterns place the symbol before the amount: `en` `¤#,##0.00`, `de-CH` `¤ #,##0.00`; for SI units SI Brochure 9th ed. 5.4.3 puts it after: an option for currencies |
 | TW18 | Negatives with `-`, or in parentheses by option | sourced | CLDR 49 `minusSign` U+002D; accounting patterns `(¤#,##0.00)` (`en`, `en-IN`, `fr`): the whole text in parentheses |
 | TW19 | No space between amount and unit, by option (`tight`) | **deviates** | NIST SP 811 7.2; kept as an option for typographic conventions that omit it |
-| TW20 | Exact or refused: rounding only by an explicit precision and mode | decision | the specification's principle for values, applied to writing |
+| TW20 | Exact, or rounded as stated: a codec's `write` is `fraction` or a precision and mode, no default (D79); mode `unnecessary` refuses rounding, `inexact` | decision | the specification's principle for values, applied to writing; D11 for why no refusing choice |
 | TW21 | What a codec writes, it reads back, and writes again the same (fixed points) | decision | units-golden principle; becomes a property of the oracle |
 | TW22 | Compact unit: the largest prefix keeping the amount at least one, of the amount as written | decision | units-golden principle |
 | TW23 | Composed units from symbols, the plainest; never a negative power of a prefix | decision | units-golden principle; NIST 6.1.6 for the solidus |
-| TW24 | Amounts with no finite decimal written as fractions (`1/60 h`), by option | decision | no source read |
+| TW24 | Amounts with no finite decimal written as fractions (`1/60 h`, `125/36 m·s^-1`), with `write: "fraction"` | decision | no source read |
 | TW25 | A writer refuses a text longer than the codec reads | decision | units-golden principle |
 
 ### Reading
@@ -156,4 +156,7 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 - 2026-12-08: step 7, writing: op `encode`, the specification's writer (QuantitySpec/Write.lean, TW1 to TW25); the
   units-golden encode cases folded in, all agreeing but nine `compact` choices of `dm` and `Gal`, which its
   vocabulary lacks; negative powers compose (`h^-1`, D67); encodings-reread holds TW21 on every written text.
-<!-- reviewed at spec 0.8.0, content 369673a7104b8995 -->
+- 2026-12-09: D79, after two expert panels and an audit: a codec states its `write` (`fraction` or a precision), no
+  default; `fractions` and `precision` withdrawn; rounding mode `unnecessary` with the reason `inexact`; the
+  units-golden encode cases written `fraction` (274 refusals became fractions, 12 `out-of-range`).
+<!-- reviewed at spec 0.9.0, content 6856d99f4cb71d81 -->

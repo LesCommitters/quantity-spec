@@ -6,8 +6,7 @@
     "space": " ",
     "position": "after",
     "negative": "minus",
-    "fractions": false,
-    "precision": null,
+    "write": null,
     "unit": "base",
     "read": "lenient"
   },

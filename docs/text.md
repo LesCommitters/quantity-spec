@@ -36,8 +36,7 @@ options override the defaults of [spec/options.json](../spec/options.json); 31 n
 | `space` | `""`, U+0020, U+00A0, U+202F | TW1, TW19 |
 | `position` | `after`, `before` | TW1, TW17 |
 | `negative` | `minus`, `parentheses` | TW18 |
-| `fractions` | boolean | TW24, TR17 |
-| `precision` | `{ scale, mode, minimum? }` or `{ significant, mode }` (D77), or one per dimension, keyed like `unit` (D54) | TW20 |
+| `write` | `fraction`, or a precision `{ scale, mode, minimum? }` or `{ significant, mode }` (D77), or one per dimension keyed like `unit` with `*` for the others (D54); none stated: the notation only reads | TW20, TW24, D79 |
 | `unit` | `base` (the default), `compact`, `{ dimension: symbol or [symbols] }` | TW22, TW23, D73, D78 |
 | `read` | `lenient`, `strict`, or flags over `lenient` | TR1 to TR24 |
 
@@ -45,8 +44,10 @@ options override the defaults of [spec/options.json](../spec/options.json); 31 n
 writes them so, fractions if it writes them, whatever its reading's flags (decision).
 
 A codec is **valid** when its options are consistent: `compact` with a precision coarser than whole units is not
-(TW22), a preferred unit starting like a number is not (TW23), and a reading in any case is not for a vocabulary
-whose symbols differ only by case (TR15). An invalid codec is refused when it is made.
+(TW22), a preferred unit starting like a number is not (TW23), a `write` per dimension without `*` is not (`fractions`
+and `precision` are no longer options: `write` states both, D79), and a reading in any case is not for a vocabulary whose symbols
+differ only by case (TR15). An invalid codec is refused when it is made. A codec stating no `write` reads, and is the
+merge's identity in that (D68), but writes nothing (D79).
 
 ## 3. Values
 
@@ -124,11 +125,13 @@ accounting patterns `(¤#,##0.00)`.
 **TW19. No space.** With `space: ""`, nothing between amount and unit: `5m`. **Deviation** from TW1, kept as an
 option for typographic conventions that omit the space.
 
-**TW20. Exact or refused.** An amount is written exactly, or rounded only by the codec's `precision`: `scale`
-decimals (negative: tens, hundreds), by `mode`, keeping at least `minimum` decimals; trailing zeros are written up
-to `scale` (`0.50` with `scale: 2`). Or `significant` digits of the amount in the unit written (D77): `12300 m`,
-`0.0123 m`, `1.50 m` at three, a carry dropping a decimal (`9.996 m` is `10.0 m`), zero at `significant − 1` decimals. An amount with no finite decimal in the unit written is refused, unless
-`fractions` (TW24) or a precision applies. **Decision**: the specification's rule for values, applied to writing.
+**TW20. Exact, or rounded as stated.** A codec states how it writes (D79): exactly (`write: "fraction"`, TW24), or
+rounded by a precision: `scale` decimals (negative: tens, hundreds), by `mode`, keeping at least `minimum` decimals;
+trailing zeros are written up to `scale` (`0.50` with `scale: 2`). Or `significant` digits of the amount in the unit
+written (D77): `12300 m`, `0.0123 m`, `1.50 m` at three, a carry dropping a decimal (`9.996 m` is `10.0 m`), zero at
+`significant − 1` decimals. The mode `unnecessary` rounds nothing: an amount it would change is refused, `inexact`
+(`0.125 m` at `scale: 2`). One per dimension, keyed like `unit`, `*` for every dimension not named. **Decision**:
+the specification's rule for values, applied to writing; no writing refuses a value for having no finite decimal.
 
 **TW21. Fixed points.** A writer writes only what its codec's reader reads back to the same value, and that text
 written again is the same text. **Decision**: a property of every writer, and of the oracle (step 4). A value with no
@@ -162,8 +165,9 @@ written as a negative power of a prefix (`mm^-2`); a symbol of one base dimensio
 composes at a negative power too (`h^-1`, `min^-2`), ranked as every composition (D67). A preferred unit (`{ "m·s^-1": "km/h" }`) MUST NOT start like a
 number (`1/s`). **Decision**; TW11 and TW12 for the composition.
 
-**TW24. Fractions.** With `fractions: true`, an amount with a finite decimal is written as a decimal; one with none
-as an improper fraction of integers, reduced: `1250/1143 m^-3`, `-1250/1143 m^-3`, `1234567/60 min`. **Decision**.
+**TW24. Fractions.** With `write: "fraction"`, an amount with a finite decimal is written as a decimal; one with none
+as an improper fraction of integers, reduced, ungrouped: `1250/1143 m^-3`, `-1250/1143 m^-3`, `1234567/60 min`,
+`125/36 m·s^-1` (12.5 km/h in the base unit). **Decision**.
 
 **TW25. Length.** A writer refuses a text longer than its codec's `maximumLength` (TR20). **Decision**.
 
@@ -276,4 +280,4 @@ base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 35d18f2b92f89fc6 -->
+<!-- reviewed at spec 0.9.0, content 6544f661ca6d1f2d -->
