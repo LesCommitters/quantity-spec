@@ -608,9 +608,9 @@ symbols that write them (`Voc.names`, D62). A dimension with none: the base unit
 `compositions`) takes one prefix, in its numerator, among the numerator's units (NIST SP 811 6.2.5), and the unit is
 written by its own plainest composition, as any writer writes it (`10 MV/m`, `1 km/s`). The base unit is its symbol
 where the vocabulary names it, else the dimension's normal form (TW23: a coherent unit is not composed). The choice
-depends on the value only (D12), and writes only symbols the vocabulary reads (TW21). Returns the unit written and its
-factor. -/
-def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : String × Rat := Id.run do
+depends on the value only (D12), and writes only symbols the vocabulary reads (TW21). Returns the factor and the unit
+written. -/
+def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : Rat × String := Id.run do
   let own : List (Rat × String) := voc.names.filterMap fun (sym, de, f) =>
     if de == d && (powerOfTen? f).isSome then some (f, sym) else none
   let base := match own.find? (·.1 == 1) with | some (_, sym) => sym | none => if d.isEmpty then "" else d.text
@@ -624,7 +624,7 @@ def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : S
       if de != dn || (powerOfTen? (f / fn)).isNone then none else
       let F := ratPow (f / fn) i
       (comps.find? (·.1 == F)).map fun (_, _, t) => (F, t)
-  if v == 0 then return (base, 1)
+  if v == 0 then return (1, base)
   let a := if v < 0 then -v else v
   let mut best : Option (Rat × String) := none
   -- only units the codec reads (TW21): within its bound on a unit's power of ten (TR20)
@@ -635,15 +635,15 @@ def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : S
     if a ≥ f && (best.all fun b => decide (b.1 < f)) then best := some (f, sym)
   -- the base unit when no unit keeps the amount at least one, or when it is the largest that does
   match best with
-  | some (f, sym) => if f > 1 || (a < 1 && f < 1) then return (sym, f) else return (base, 1)
-  | none => return (base, 1)
+  | some (f, sym) => if f > 1 || (a < 1 && f < 1) then return (f, sym) else return (1, base)
+  | none => return (1, base)
 
 /-- A value written under a policy: `compact` (TW22, `compactUnit`), `as-given`, `left-operand` and `one-unit` (that
 symbol). An amount with no finite decimal is `non-terminating`, but with `fractions` (TW24). -/
 def writeText (voc : Voc) (policy : String) (sym : String) (v : Rat) : Except String Json := do
   let (d, f) ← unitOf voc.units sym
   let (num, unit) ← match policy with
-    | "compact" => let (u, f') := compactUnit voc d v; pure (v / f', u)
+    | "compact" => let (f', u) := compactUnit voc d v; pure (v / f', u)
     | "as-given" | "left-operand" | "one-unit" | "fractions" => pure (v / f, sym)
     | _ => throw s!"malformed: no writing policy {policy}"
   let text (t : String) := if unit.isEmpty then t else s!"{t} {unit}"
@@ -1677,7 +1677,7 @@ def declared (defn : Json) :
   let some ds := defn.getArr?.toOption | return none
   -- the seed's own characters: only those the oracle classifies
   if let some c := (jsonChars defn).find? (!classifiedChar ·) then
-    throw s!"malformed seed: U+{(Nat.toDigits 16 c.val.toNat).asString} is outside the classified blocks"
+    throw s!"malformed seed: U+{String.ofList (Nat.toDigits 16 c.val.toNat)} is outside the classified blocks"
   let mut entries : List (String × List (String × Json)) := []
   for d in ds do
     let .arr #[.str name, .arr syms] := d | return none

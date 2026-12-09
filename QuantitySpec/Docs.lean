@@ -88,7 +88,7 @@ def cell (s : String) : String := (s.replace "|" "\\|").replace "\n" " "
 def domains : List String := ["mathematics", "physics", "economics", "computer science"]
 
 def title (d : String) : String := match d.toList with
-  | c :: cs => String.mk (c.toUpper :: cs)
+  | c :: cs => String.ofList (c.toUpper :: cs)
   | [] => d
 
 /-- FNV-1a, 64 bits, in hex: a stable fingerprint of a reviewed text (not a security measure). -/
@@ -97,7 +97,7 @@ def fnv64 (s : String) : String := Id.run do
   for b in s.toUTF8 do
     h := (h ^^^ b.toUInt64) * 0x100000001b3
   let hex := Nat.toDigits 16 h.toNat
-  return String.mk (List.replicate (16 - hex.length) '0' ++ hex)
+  return String.ofList (List.replicate (16 - hex.length) '0' ++ hex)
 
 inductive Stamp where
   | reviewed (body version hash : String)
@@ -731,7 +731,7 @@ def main (args : List String) : IO UInt32 := do
       let parts := t.splitOn ext
       for (before, after) in parts.zip (parts.drop 1) do
         if after.length > 0 && (after.front.isAlphanum) then continue
-        let stem : String := String.mk (before.toList.reverse.takeWhile pathChar).reverse
+        let stem : String := String.ofList (before.toList.reverse.takeWhile pathChar).reverse
         let tok := stem ++ ext
         if tok.contains '*' then continue
         -- a bare file name names some file of the repository
@@ -743,9 +743,9 @@ def main (args : List String) : IO UInt32 := do
         if tok.startsWith "out/" || tok.startsWith "dist/" || tok.startsWith ".cache/" then continue
         let lead : List Char := (before.toList.reverse.drop stem.length).take 1
         if lead == ['$'] || lead == ['}'] then continue
-        let pre : String := String.mk ((before.toList.reverse.drop stem.length).take 3).reverse
+        let pre : String := String.ofList ((before.toList.reverse.drop stem.length).take 3).reverse
         if pre.endsWith ":" || pre.endsWith "//" || (pre.splitOn "://").length > 1 then continue
-        if before.length > stem.length + 2 && (String.mk ((before.toList.reverse.drop stem.length).take 8).reverse).contains ':' then continue
+        if before.length > stem.length + 2 && (String.ofList ((before.toList.reverse.drop stem.length).take 8).reverse).contains ':' then continue
         let next : String := (after.take 25).toString
         if (next.splitOn "(in units-golden)").length > 1 then continue
         let p : System.FilePath := if tok.startsWith "../" || tok.startsWith "./" then (f.parent.getD ".") / tok else tok
