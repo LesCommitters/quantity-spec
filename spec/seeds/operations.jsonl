@@ -26,6 +26,8 @@
 {"about": "1 km ÷ 4 h", "op": "divide", "args": ["1 km", "4 h"]}
 {"about": "1 m ÷ 3 s", "op": "divide", "args": ["1 m", "3 s"]}
 {"about": "1 m ÷ 0 s", "op": "divide", "args": ["1 m", "0 s"]}
+{"about": "9007199254740991 m ÷ 8 s: an exact quotient past the integers a double holds", "op": "divide", "args": ["9007199254740991 m", "8 s"]}
+{"about": "9007199254740991 m ÷ -0.008 s: exact past the doubles, the sign carried", "op": "divide", "args": ["9007199254740991 m", "-0.008 s"]}
 {"about": "0 m ÷ 2 s", "op": "divide", "args": ["0 m", "2 s"]}
 {"about": "1 mi ÷ 1 h", "op": "divide", "args": ["1 mi", "1 h"]}
 {"about": "1 km ÷ 3 min", "op": "divide", "args": ["1 km", "3 min"]}
