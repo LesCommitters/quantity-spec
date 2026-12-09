@@ -101,7 +101,7 @@
     "kinds": {
       "invariant": "the outcome is a value, a reason or a sign: equal on an orbit (sum, multiply, divide, pow, compare, ratio, round, allocate)",
       "equivariant": "the outcome is written in a unit given (convert, convertRounded, divideRounded, divide and pow with `unit`): a change of the given unit by t changes the result's writing by t, never its value or its reason",
-      "observer": "declared representation observers (encode as-is, compact): not lifted to values, outside the groups' checks"
+      "observer": "none since D78: a writing (encode) is a function of the value, invariant on an orbit like the others; only a round trip's orbit is no group, its writings differing by construction"
     },
     "composition": "Morphisms that descend compose into morphisms that descend, so composites need no new obligation; what composites add are the laws of the value structure. The composition level checks them, each law a group of expressions of one value: inverses (x·y÷y = x, x+z−z = x), the unit (x·(y÷y) = x), powers composing ((x^m)^n = x^mn) and distributing ((x·y)^n = x^n·y^n), quotients composing ((x÷y)÷y = x÷(y·y)), distributivity, and a unit change as a morphism (x in units of 1/3 = (x÷3)·3: the action itself carried by the library's operations).",
     "strategies": "Orbits and laws compose: an element of the groups acting on the leaves of a law's expression is a case again. The generators find a broken obligation alone; products and off-diagonal elements find two obligations that cancel; laws find a value wrong only after a crossing (decimal to rational and back)."

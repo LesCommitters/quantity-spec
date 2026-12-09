@@ -825,4 +825,48 @@ offers is its own, that its entry points agree is not.
 `toDuration` states the other direction of `fromDuration` (D75): a time as a host's duration, whole nanoseconds, at most
 2^63 − 1 of them either way (the range of a signed 64-bit count); another time has no duration, `out-of-range`.
 
+## D77. Significant digits
+
+A precision may count significant digits instead of decimals: `{ significant, mode }`, a whole number of at least one,
+never with a `scale` or a `minimum`. The amount in the unit written is rounded by the mode at the place of its last
+significant digit, trailing zeros written up to it: `12345 m` is `12300 m`, `0.012345 m` is `0.0123 m`, `1.5 m` is
+`1.50 m` at three. A carry adds a digit and drops a decimal: `9.996 m` is `10.0 m`, `999.6 m` is `1000 m` (no
+exponent is written, so the zeros of a whole amount stand). Zero has no leading digit: it is written at
+`significant − 1` decimals, `0.00 m` at three, as the common formatters write it. Digits count in the unit written, so
+the unit is chosen first; with `compact` or a ladder (D73) it is chosen again on the amount as rounded (`999.6 m` is
+`1.00 km`), as a scale is. A value with no finite decimal is written rounded (`0.333… m` is `0.333 m`), never refused
+as non-terminating. One precision per dimension may mix both kinds (D54).
+
+## D78. A writing is a function of the value; `as-is` withdrawn, `base` the default
+
+A quantity is a value: `1 km` and `1000 m` are one value, and equality, hash and order say so. `as-is` wrote a value
+in the unit it happened to be held in, so how it was read or computed decided its text: equal values wrote
+differently (`1 km`, `1000 m`), the unit an operation keeps (an implementation's choice) reached the text, and a
+fraction read (`1/60 h`, the minute) could only be written back by remembering the unit outside the value. In the
+terms of VIM 1.19 and ISO 80000-1 the unit a value is expressed in belongs to that expression, not to the value.
+Asked independently, a metrologist, a designer of value types and practitioners (billing, scientific data, logistics,
+interfaces) found the same: a writer is a function of the value and its codec; what someone typed is kept by whoever
+needs it (a record, a form's state, a file's schema), beside the value.
+
+So every writing depends on the value alone: `as-is` is withdrawn (a codec naming it is invalid), the default unit is
+`base` (exact, always defined, canonical: what storing and exchanging want), and display names its units (`compact`,
+a preferred unit, a ladder, D73). This supersedes D71's `as-is`; D71's other half, no writing chosen for the shortest
+text, stands. Encodes now go through orbits like the operations: each seed's other writings of its value are cases of
+its group, and the generator refuses a writing that differs on its orbit; spec/groups.json no longer declares encodes
+observers. spec/options.json, vendored from units-golden until now, is the specification's own: its default unit is
+`base`, where units-golden's, frozen (the plan folds its cases in), stays `as-is`.
+
+A vocabulary's writings (TV4) are those of the units a codec chooses without naming them: the base unit and
+`compact`'s powers of ten; `declare` lists those. A unit of another factor (`min`, `kn`) is written only by a codec
+preferring it, with the token the codec names.
+
+TR20 bounds a unit's power of ten past its vocabulary's by `maximumExponent`; the reader now applies it (it bounded
+the exponents of numbers only), the power of ten of a factor `p/q × 10^k`, neither `p` nor `q` a multiple of ten,
+being `k`. So `compact` chooses only among units its codec reads (TW21): with `big` = 10^600 m and a bound of 1000,
+`big^3` is never written. A codec reads with its own vocabulary, its decoder's for a pair (D74), in `read` cases and
+as the codec `from` names, as it writes with it.
+
+D77's reading: an amount read with more significant digits than the codec writes is kept, refused or rounded at its
+last significant digit (TR19, `excessDecimals`), as one with more decimals is.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

@@ -566,8 +566,9 @@ def main (args : List String) : IO UInt32 := do
     let anchorField : List (String × Json) := (anchorOf.get? about).toList.map (fun id => ("anchor", Json.str id))
     out := out.push (withFields s ([("expect", expect), ("features", features op (repFeature ++ codecFeature))] ++ codecFields ++ anchorField))
     let args := (← ok "args" ((s.getObjValD "args").getArr?)).toList
-    -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own
-    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && op != "merge" && op != "read" && op != "encode" && !dimOps.contains op &&
+    -- orbits only where the groups act: plain quantities, and no writing that names a unit of its own; an encode's
+    -- text is a function of the value (D78), so its orbit writes alike
+    let orbitable := args.all (plainArg ctx.units) && !op.startsWith "level" && op != "plusMonths" && op != "declare" && op != "merge" && op != "read" && !dimOps.contains op &&
       (str? s "write").isNone && (op != "write" || str? s "policy" == some "compact") &&
       (s.getObjVal? "cost").toOption.isNone
     if !orbitable then continue
@@ -583,6 +584,10 @@ def main (args : List String) : IO UInt32 := do
     for i in [0:2] do
       variants := variants ++ [("vocabulary", args.map fun _ => "symbol",
         (args.zip options).map fun (a, o) => if o.isEmpty then a else o[min i (o.length - 1)]!)]
+    -- an encode has one argument: one rewriting of each kind finds a writing that depends on it (D78), a change of
+    -- unit, of trailing zeros, of symbol; products and inverses find obligations cancelling across arguments
+    if op == "encode" then
+      variants := ["generators", "digits", "vocabulary"].filterMap fun k => variants.find? (·.1 == k)
     for (strategy, ts, vargs) in variants do
       if seen.contains vargs then continue
       seen := seen ++ [vargs]

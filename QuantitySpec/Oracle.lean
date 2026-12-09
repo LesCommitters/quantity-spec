@@ -582,6 +582,26 @@ def compositions (voc : Voc) (d : Dim) : List (Rat × (String × Int) × String)
     | none => best := best ++ [(f, score, num, text)]
   best.map fun (f, _, num, t) => (f, num, t)
 
+/-- A factor's power of ten: `k` with the factor `p/q × 10^k`, neither `p` nor `q` a multiple of ten (`km` 3, `mi`
+`1609.344` −3). -/
+def tenPart (f : Rat) : Int := Id.run do
+  let mut n := f.num.natAbs
+  let mut d := f.den
+  let mut k : Int := 0
+  for _ in [0:100000] do
+    if n == 0 || n % 10 != 0 then break
+    n := n / 10
+    k := k + 1
+  for _ in [0:100000] do
+    if d % 10 != 0 then break
+    d := d / 10
+    k := k - 1
+  k
+
+/-- The largest power of ten a codec reads in a unit (TR20): its `maximumExponent`, or its vocabulary's own largest. -/
+def unitBound (voc : Voc) (maxExp : Nat) : Nat :=
+  voc.units.fold (fun m _ (_, f) => max m (tenPart f).natAbs) maxExp
+
 /-- The unit TW22 writes a value of dimension `d` in, compact: among the units of the dimension whose factor is a power
 of ten, the largest keeping the amount at least one, else the base unit, and for zero. The units are those of the
 symbols that write them (`Voc.names`, D62). A dimension with none: the base unit's plainest composition (TW23,
@@ -590,7 +610,7 @@ written by its own plainest composition, as any writer writes it (`10 MV/m`, `1 
 where the vocabulary names it, else the dimension's normal form (TW23: a coherent unit is not composed). The choice
 depends on the value only (D12), and writes only symbols the vocabulary reads (TW21). Returns the unit written and its
 factor. -/
-def compactUnit (voc : Voc) (d : Dim) (v : Rat) : String × Rat := Id.run do
+def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : String × Rat := Id.run do
   let own : List (Rat × String) := voc.names.filterMap fun (sym, de, f) =>
     if de == d && (powerOfTen? f).isSome then some (f, sym) else none
   let base := match own.find? (·.1 == 1) with | some (_, sym) => sym | none => if d.isEmpty then "" else d.text
@@ -607,6 +627,10 @@ def compactUnit (voc : Voc) (d : Dim) (v : Rat) : String × Rat := Id.run do
   if v == 0 then return (base, 1)
   let a := if v < 0 then -v else v
   let mut best : Option (Rat × String) := none
+  -- only units the codec reads (TW21): within its bound on a unit's power of ten (TR20)
+  let cands : List (Rat × String) := match bound with
+    | some b => let m := unitBound voc b; cands.filter fun (p : Rat × String) => (tenPart p.1).natAbs ≤ m
+    | none => cands
   for (f, sym) in cands do
     if a ≥ f && (best.all fun b => decide (b.1 < f)) then best := some (f, sym)
   -- the base unit when no unit keeps the amount at least one, or when it is the largest that does
@@ -1693,11 +1717,12 @@ def declared (defn : Json) :
     if o != t && !tokens.any (·.1 == o) then tokens := tokens ++ [(o, u)]
   pure (some (entries, tokens, names))
 
-/-- Each unit's canonical text, with the symbol it is written with: the first of `names` naming it (TV4). -/
+/-- Each unit's canonical text, with the symbol it is written with: the first of `names` naming it (TV4), for each unit
+a codec chooses without naming it: the base unit and the powers of ten `compact` chooses among; a unit of another factor is written only by a codec naming it, with its own token (D78). -/
 def writesOf (names : List (String × (Dim × Rat))) : List (String × String) := Id.run do
   let mut writes : List (String × String) := []
   for (t, u) in names do
-    if !writes.any (·.1 == unitText u.1 u.2) then writes := writes ++ [(unitText u.1 u.2, t)]
+    if (powerOfTen? u.2).isSome && !writes.any (·.1 == unitText u.1 u.2) then writes := writes ++ [(unitText u.1 u.2, t)]
   writes
 
 def vocabularyJson (tokens names : List (String × (Dim × Rat))) : Json :=
@@ -1830,6 +1855,15 @@ def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option St
   let unitJ := o.getObjValD "unit"
   let compact := unitJ == Json.str "compact"
   let precisionOk (p : Json) : Option String := Id.run do
+    -- significant digits (D77): a count of at least one, by a mode, with no scale nor minimum
+    if let .ok n := p.getObjVal? "significant" then
+      let .ok (k : Int) := n.getInt? | return some "precision significant: not an integer"
+      if k < 1 then return some s!"precision significant {k}: fewer than one digit"
+      if (p.getObjVal? "scale").isOk || (p.getObjVal? "minimum").isOk then
+        return some "precision significant with a scale or a minimum"
+      let some mode := str? p "mode" | return some "precision mode: not a text"
+      if !modes.contains mode then return some s!"precision mode {mode}"
+      return none
     let .ok (scale : Int) := p.getObjValAs? Int "scale" | return some "precision scale: not an integer"
     let some mode := str? p "mode" | return some "precision mode: not a text"
     if !modes.contains mode then return some s!"precision mode {mode}"
@@ -1842,7 +1876,7 @@ def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option St
   match o.getObjVal? "precision" with
   | .error _ | .ok .null => pure ()
   | .ok p =>
-    if (p.getObjVal? "scale").isOk then
+    if (p.getObjVal? "scale").isOk || (p.getObjVal? "significant").isOk then
       if let some e := precisionOk p then return some e
     else if let .obj kv := p then
       for (k, v) in kv.toList do
@@ -1851,7 +1885,8 @@ def codecProblem (us : Units) (readingKeys : List String) (o : Json) : Option St
     else return some "precision: neither a precision nor one per dimension"
   match unitJ with
   | .null => pure ()
-  | .str u => if !["as-is", "compact", "base"].contains u then return some s!"unit {u}"
+  -- `as-is`, the unit a value was written in, is no writing of the value (D78)
+  | .str u => if !["compact", "base"].contains u then return some s!"unit {u}"
   | .obj kv =>
     for (k, v) in kv.toList do
       let some d := (if k == "1" then some ([] : Dim) else (readDim k).toOption.filter (fun (d : Dim) => d.text == k))

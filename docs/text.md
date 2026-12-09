@@ -37,8 +37,8 @@ options override the defaults of [spec/options.json](../spec/options.json); 31 n
 | `position` | `after`, `before` | TW1, TW17 |
 | `negative` | `minus`, `parentheses` | TW18 |
 | `fractions` | boolean | TW24, TR17 |
-| `precision` | `{ scale, mode, minimum? }`, or one per dimension, keyed like `unit` (D54) | TW20 |
-| `unit` | `as-is`, `base`, `compact`, `{ dimension: symbol or [symbols] }` | TW22, TW23, D73 |
+| `precision` | `{ scale, mode, minimum? }` or `{ significant, mode }` (D77), or one per dimension, keyed like `unit` (D54) | TW20 |
+| `unit` | `base` (the default), `compact`, `{ dimension: symbol or [symbols] }` | TW22, TW23, D73, D78 |
 | `read` | `lenient`, `strict`, or flags over `lenient` | TR1 to TR24 |
 
 **A codec reads what it writes**: a unit before the amount if it writes one there, negatives in parentheses if it
@@ -126,7 +126,8 @@ option for typographic conventions that omit the space.
 
 **TW20. Exact or refused.** An amount is written exactly, or rounded only by the codec's `precision`: `scale`
 decimals (negative: tens, hundreds), by `mode`, keeping at least `minimum` decimals; trailing zeros are written up
-to `scale` (`0.50` with `scale: 2`). An amount with no finite decimal in the unit written is refused, unless
+to `scale` (`0.50` with `scale: 2`). Or `significant` digits of the amount in the unit written (D77): `12300 m`,
+`0.0123 m`, `1.50 m` at three, a carry dropping a decimal (`9.996 m` is `10.0 m`), zero at `significant − 1` decimals. An amount with no finite decimal in the unit written is refused, unless
 `fractions` (TW24) or a precision applies. **Decision**: the specification's rule for values, applied to writing.
 
 **TW21. Fixed points.** A writer writes only what its codec's reader reads back to the same value, and that text
@@ -134,7 +135,7 @@ written again is the same text. **Decision**: a property of every writer, and of
 such text is refused, `unreadable` (D69): `m^25` for `5 m^2` with the unit before and no space, an amount alone where
 the codec reads none.
 
-**TW22. Unit chosen.** With `unit: "as-is"`, the unit the value is held in; with `"base"`, the dimension's base
+**TW22. Unit chosen.** A function of the value alone (D78): with `"base"`, the default, the dimension's base
 unit; with `"compact"`, among the vocabulary's declared symbols of the dimension whose factor is a power of ten,
 the largest keeping the amount at least one, judged on the amount as written (rounded: `999.6 m` to no decimals is
 `1 km`), the base unit when no declared symbol keeps it so (`3 km^2` is `300 ha`); with a precision coarser than
@@ -246,7 +247,7 @@ values, the same, read; different, `ambiguous` (TR23); none, the first of `range
 | TR16 | `compound` | `1 h 30 min`, `5 ft 10 in`, `1 km 200 m`: one dimension, units decreasing, each later part less than one of the unit before, a sign only in front; decimals are read in any part (`1.5 h 30 min` is 2 h), open in step 3 | source: SI Brochure 5.4.3 excepts time and plane angle from TW4: `22° 12′` is read where the vocabulary declares `°` and `′`, though their dimension is one; reading other dimensions is a decision |
 | TR17 | `fractions` | `1/3 h`, `4/3 h`, `1 1/2 h`, `½ h`, `1½ h`: a whole part only before a fraction `0 < n/d < 1` (`1 0/3 h` refused); a zero denominator refused | values: UCD 18.0 numeric values (`½` is `1/2`); the forms are a decision |
 | TR18 | `spaceProduct` | `9.81 m s^-2` | source: NIST SP 811 6.1.5, "a halfhigh (that is, centered) dot or a space" |
-| TR19 | `excessDecimals` | `keep`, `reject` or `round` decimals beyond the precision | decision |
+| TR19 | `excessDecimals` | `keep`, `reject` or `round` decimals beyond the precision, or digits beyond its significant ones (D77) | decision |
 | TR20 | `maximumExponent`, `maximumLength` | the largest exponent read (`e`, `×10`, and a unit's power of ten past its vocabulary's), the longest text; by default 10000 and 16384, so that every value of the range is read ([decisions.md](decisions.md) D49) | decision; a unit's exponents are at most 1000 whatever the reading, in the unit read once its factors are combined (`m^1000·m^1000` refused) |
 | TR21 | always | `µ` (U+00B5) and `μ` (U+03BC) alike | source: UCD 18.0, U+00B5 decomposes to U+03BC |
 | TR22 | always | digits other than U+0030 to U+0039 refused (`٥ m`) | decision: the `latn` numbering system of CLDR only |
@@ -268,10 +269,11 @@ checked before it is computed. Every implementation accepts powers of ten within
 **TV3. Merging.** Two vocabularies merge when no symbol names two units across them and every unit they share is
 written with one symbol; the merge is the same in either order, or refused (D63, op `merge`).
 
-**TV4. Aliases.** When several symbols name one unit (`Hz` and `Bq`), the first declared is written; a dimension's
-name writes its base unit only where no symbol is declared for it (D62).
+**TV4. Aliases.** When several symbols name one unit (`Hz` and `Bq`), the first declared is written where a codec
+chooses the unit without naming it (the base unit, and `compact`'s powers of ten, D78); a dimension's name writes its
+base unit only where no symbol is declared for it (D62).
 
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.8.0, content 58d118ee9ee1adf1 -->
+<!-- reviewed at spec 0.8.0, content 35d18f2b92f89fc6 -->

@@ -659,3 +659,4 @@
 {"about": "0.5 ns as a host's duration", "op": "toDuration", "args": ["0.5 ns"]}
 {"about": "1/3 s as a host's duration", "op": "toDuration", "args": ["1/3 s"]}
 {"about": "0 s as a host's duration", "op": "toDuration", "args": ["0 s"]}
+{"about": "0 km + 1 mm: a zero aligned to a finer unit", "op": "sum", "args": ["0 km", "1 mm"]}

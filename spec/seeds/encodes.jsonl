@@ -5095,3 +5095,86 @@
 {"about": "encode \"1 km\" with pairLadderLacks: a ladder of symbols the decoder lacks", "op": "encode", "codec": "pairLadderLacks", "args": ["1 km"]}
 {"about": "encode \"2500 m\" with pairLadderLacks: a ladder of symbols the decoder lacks", "op": "encode", "codec": "pairLadderLacks", "args": ["2500 m"]}
 {"about": "encode \"3 mm\" with pairLadderLacks: a ladder of symbols the decoder lacks", "op": "encode", "codec": "pairLadderLacks", "args": ["3 mm"]}
+{"about": "encode \"12345 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["12345 m"]}
+{"about": "encode \"0.012345 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["0.012345 m"]}
+{"about": "encode \"1.5 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["1.5 m"]}
+{"about": "encode \"9.996 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["9.996 m"]}
+{"about": "encode \"999.6 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["999.6 m"]}
+{"about": "encode \"999.4 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["999.4 m"]}
+{"about": "encode \"0 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["0 m"]}
+{"about": "encode \"-0.0012345 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["-0.0012345 m"]}
+{"about": "encode \"0.33333333333333 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["0.33333333333333 m"]}
+{"about": "encode \"0.66666666666666 s\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["0.66666666666666 s"]}
+{"about": "encode \"123456789 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["123456789 m"]}
+{"about": "encode \"0.5 km\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["0.5 km"]}
+{"about": "encode \"2.5 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["2.5 m"]}
+{"about": "encode \"3.5 m\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["3.5 m"]}
+{"about": "encode \"1 m/s\" with significant3: significant digits (D77)", "op": "encode", "codec": "significant3", "args": ["1 m/s"]}
+{"about": "encode \"12345 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["12345 m"]}
+{"about": "encode \"0.012345 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["0.012345 m"]}
+{"about": "encode \"1.5 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["1.5 m"]}
+{"about": "encode \"9.996 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["9.996 m"]}
+{"about": "encode \"999.6 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["999.6 m"]}
+{"about": "encode \"999.4 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["999.4 m"]}
+{"about": "encode \"0 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["0 m"]}
+{"about": "encode \"-0.0012345 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["-0.0012345 m"]}
+{"about": "encode \"0.33333333333333 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["0.33333333333333 m"]}
+{"about": "encode \"0.66666666666666 s\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["0.66666666666666 s"]}
+{"about": "encode \"123456789 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["123456789 m"]}
+{"about": "encode \"0.5 km\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["0.5 km"]}
+{"about": "encode \"2.5 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["2.5 m"]}
+{"about": "encode \"3.5 m\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["3.5 m"]}
+{"about": "encode \"1 m/s\" with significant1FromZero: significant digits (D77)", "op": "encode", "codec": "significant1FromZero", "args": ["1 m/s"]}
+{"about": "encode \"12345 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["12345 m"]}
+{"about": "encode \"0.012345 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["0.012345 m"]}
+{"about": "encode \"1.5 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["1.5 m"]}
+{"about": "encode \"9.996 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["9.996 m"]}
+{"about": "encode \"999.6 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["999.6 m"]}
+{"about": "encode \"999.4 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["999.4 m"]}
+{"about": "encode \"0 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["0 m"]}
+{"about": "encode \"-0.0012345 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["-0.0012345 m"]}
+{"about": "encode \"0.33333333333333 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["0.33333333333333 m"]}
+{"about": "encode \"0.66666666666666 s\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["0.66666666666666 s"]}
+{"about": "encode \"123456789 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["123456789 m"]}
+{"about": "encode \"0.5 km\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["0.5 km"]}
+{"about": "encode \"2.5 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["2.5 m"]}
+{"about": "encode \"3.5 m\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["3.5 m"]}
+{"about": "encode \"1 m/s\" with significantCompact: significant digits (D77)", "op": "encode", "codec": "significantCompact", "args": ["1 m/s"]}
+{"about": "encode \"12345 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["12345 m"]}
+{"about": "encode \"0.012345 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["0.012345 m"]}
+{"about": "encode \"1.5 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["1.5 m"]}
+{"about": "encode \"9.996 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["9.996 m"]}
+{"about": "encode \"999.6 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["999.6 m"]}
+{"about": "encode \"999.4 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["999.4 m"]}
+{"about": "encode \"0 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["0 m"]}
+{"about": "encode \"-0.0012345 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["-0.0012345 m"]}
+{"about": "encode \"0.33333333333333 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["0.33333333333333 m"]}
+{"about": "encode \"0.66666666666666 s\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["0.66666666666666 s"]}
+{"about": "encode \"123456789 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["123456789 m"]}
+{"about": "encode \"0.5 km\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["0.5 km"]}
+{"about": "encode \"2.5 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["2.5 m"]}
+{"about": "encode \"3.5 m\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["3.5 m"]}
+{"about": "encode \"1 m/s\" with significantLadder: significant digits (D77)", "op": "encode", "codec": "significantLadder", "args": ["1 m/s"]}
+{"about": "encode \"12345 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["12345 m"]}
+{"about": "encode \"0.012345 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["0.012345 m"]}
+{"about": "encode \"1.5 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["1.5 m"]}
+{"about": "encode \"9.996 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["9.996 m"]}
+{"about": "encode \"999.6 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["999.6 m"]}
+{"about": "encode \"999.4 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["999.4 m"]}
+{"about": "encode \"0 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["0 m"]}
+{"about": "encode \"-0.0012345 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["-0.0012345 m"]}
+{"about": "encode \"0.33333333333333 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["0.33333333333333 m"]}
+{"about": "encode \"0.66666666666666 s\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["0.66666666666666 s"]}
+{"about": "encode \"123456789 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["123456789 m"]}
+{"about": "encode \"0.5 km\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["0.5 km"]}
+{"about": "encode \"2.5 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["2.5 m"]}
+{"about": "encode \"3.5 m\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["3.5 m"]}
+{"about": "encode \"1 m/s\" with significantPerDimension: significant digits (D77)", "op": "encode", "codec": "significantPerDimension", "args": ["1 m/s"]}
+{"about": "encode \"0.255\" with significantPerDimension: a pure number at its own scale", "op": "encode", "codec": "significantPerDimension", "args": ["0.255"]}
+{"about": "encode \"1 min\" with significantHours: significant digits of an amount below one in a unit of another factor (D77)", "op": "encode", "codec": "significantHours", "args": ["1 min"]}
+{"about": "encode \"0.000005 s^2\" with compact: a dimension with no symbol, a power of a prefixed symbol (TW22, TW23)", "op": "encode", "codec": "compact", "args": ["0.000005 s^2"]}
+{"about": "encode \"7.2 m\" with preferredThree: a preferred unit of three symbols, written as the codec names it (TW22, D73)", "op": "encode", "codec": "preferredThree", "args": ["7.2 m"]}
+{"about": "encode \"0.001 m\" with centsMinimumOne: a value rounded to zero keeps its minimum of decimals (TW20)", "op": "encode", "codec": "centsMinimumOne", "args": ["0.001 m"]}
+{"about": "encode \"1e1800 m^3\", read by wideRange, with compactBig: compact never writes a unit its reader refuses (big^3, TW21, TW22)", "op": "encode", "codec": "compactBig", "from": "wideRange", "args": ["1e1800 m^3"]}
+{"about": "encode \"1e600 m\", read by wideRange, with compactBig: a symbol of a large power of ten (TW22)", "op": "encode", "codec": "compactBig", "from": "wideRange", "args": ["1e600 m"]}
+{"about": "encode \"1e1800 m^3\", read by wideRange, with compactBigBounded: a unit of a power of ten past the reader's exponent bound, its name within it (TR20, TW22)", "op": "encode", "codec": "compactBigBounded", "from": "wideRange", "args": ["1e1800 m^3"]}

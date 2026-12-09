@@ -427,8 +427,9 @@ def symbolsOf (voc : Voc) : List String :=
     if t.isEmpty || t == "1" || voc.origins.contains t || voc.calendar.contains t || voc.levelUnits.contains t ||
       voc.symbolic.contains t || voc.gains.contains t then none else some t
 
-/-- A unit read, resolved: its dimension and factor; past 1000 in any power, or once combined, out of range (TR20). -/
-def resolve (voc : Voc) (u : UnitRead) : Except String (Dim × Rat) := do
+/-- A unit read, resolved: its dimension and factor; past 1000 in any power, or once combined, out of range (TR20);
+with a codec's `maximumExponent`, a power of ten past it and past the vocabulary's largest is out of range too (TR20). -/
+def resolve (voc : Voc) (u : UnitRead) (maxExp : Option Nat := none) : Except String (Dim × Rat) := do
   let mut d : Dim := []
   let mut f : Rat := 1
   for (s, k) in u do
@@ -437,12 +438,40 @@ def resolve (voc : Voc) (u : UnitRead) : Except String (Dim × Rat) := do
     d := Dim.mul d (Dim.pow sd (k : Rat))
     f := f * ratPow sf k
   if d.any (fun (_, e) => e > 1000 || e < -1000) then throw "range"
+  if let some m := maxExp then
+    let k := (tenPart f).natAbs
+    if k > m && k > unitBound voc m then throw "range"
   pure (d, f)
 
-/-- The amount in the unit read, after the codec's precision (TR19): kept, rejected, or rounded. -/
+/-- An amount rounded to `s` decimals by a mode. -/
+def roundTo (a : Rat) (s : Int) (mode : String) : Rat := (roundMode (a * pow10 s) mode : Rat) / pow10 s
+
+/-- The power of ten of a nonzero amount's leading digit: `e` with `10^e ≤ |a| < 10^(e+1)`. -/
+def leadingPlace (a : Rat) : Int := Id.run do
+  let x := if a < 0 then -a else a
+  let mut e : Int := (toString x.num.natAbs).length - (toString x.den).length
+  for _ in [0:4] do
+    if x < pow10 e then e := e - 1
+    else if x ≥ pow10 (e + 1) then e := e + 1
+  e
+
+/-- The scale `n` significant digits of an amount are written at (D77): its leading digit's place, one less after a
+carry (`9.996` to three digits is `10.0`); zero at `n − 1` decimals, as `0.00`. -/
+def significantScale (a : Rat) (n : Int) (mode : String) : Int :=
+  if a == 0 then n - 1 else
+  let s := n - 1 - leadingPlace a
+  let r := roundTo a s mode
+  if (if r < 0 then -r else r) ≥ pow10 (leadingPlace a + 1) then s - 1 else s
+
+/-- The amount in the unit read, after the codec's precision (TR19): kept, rejected, or rounded; at its decimals, or at
+its significant digits (D77). -/
 def excess (c : Codec) (d : Dim) (a : Rat) : Except String Rat := do
-  let p := if (c.precision.getObjVal? "scale").isOk then c.precision else c.precision.getObjValD d.text
-  let .ok (s : Int) := p.getObjValAs? Int "scale" | return a
+  let whole := (c.precision.getObjVal? "scale").isOk || (c.precision.getObjVal? "significant").isOk
+  let p := if whole then c.precision else c.precision.getObjValD d.text
+  let s : Int ← match p.getObjValAs? Int "significant", p.getObjValAs? Int "scale" with
+    | .ok n, _ => pure (significantScale a n ((str? p "mode").getD "half-even"))
+    | _, .ok s => pure s
+    | _, _ => return a
   let x := a * pow10 s
   if x == ((floorRat x : Int) : Rat) || c.excess == "keep" then return a
   if c.excess == "reject" then throw "excessDecimals"
@@ -459,7 +488,7 @@ def valueOf (voc : Voc) (c : Codec) (ps : List Part) : Except String (Dim × Rat
     match p.unit with
     | none => let a ← excess c [] a; pure ([], a)
     | some u =>
-      let (d, f) ← resolve voc u
+      let (d, f) ← resolve voc u (some c.maxExp)
       let a ← excess c d a
       pure (d, a * f)
   | first :: _ =>
@@ -467,7 +496,7 @@ def valueOf (voc : Voc) (c : Codec) (ps : List Part) : Except String (Dim × Rat
     for p in ps do
       let m ← p.mag
       let some u := p.unit | throw "compoundOrder"
-      let (d, f) ← resolve voc u
+      let (d, f) ← resolve voc u (some c.maxExp)
       parts := parts ++ [(d, f, m)]
     let (d0, _, _) := parts.head!
     let mut prev : Option Rat := none
@@ -522,6 +551,20 @@ def readText (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat) :
     let reasons := outcomes.filterMap fun o => match o with | .error e => some e | .ok _ => none
     throw ((semanticOrder.find? reasons.contains).getD (reasons.headD "syntax"))
 
+/-- A codec's vocabulary under the key `k` (`vocabulary`, or a pair's `decoderVocabulary`, D74), else `fallback`. -/
+def codecVocabulary (o : Json) (k : String) (fallback : Voc) : Except String Voc := do
+  match o.getObjValD k with
+  | .null => pure fallback
+  | defn => match ← declared defn with
+    | some (_, ts, ns) => pure {
+        units := ts.foldl (fun (m : Units) (t, u) => m.insert t u) ((({} : Units).insert "" ([], 1)).insert "1" ([], 1))
+        names := ns.map fun (t, d, f) => (t, d, f) }
+    | none => throw s!"malformed: a codec's {k} is malformed"
+
+/-- The vocabulary a codec reads with: its own, its decoder's for a pair (D74), else the specification's. -/
+def readingVocabulary (voc : Voc) (o : Json) : Except String Voc := do
+  codecVocabulary o "decoderVocabulary" (← codecVocabulary o "vocabulary" voc)
+
 /-- A `read` case: the text, the codec named; the value read, or the reason it is refused. -/
 def readCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Json := do
   let some t := ((c.getObjValD "args").getArr?.toOption.bind (·[0]?)).bind (·.getStr?.toOption)
@@ -529,7 +572,7 @@ def readCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Jso
   let some name := str? c "codec" | throw "malformed: read names a codec"
   let .ok o := codecs.getObjVal? name | throw s!"malformed: no codec {name}"
   if (o.getObjValD "valid") == Json.bool false then throw s!"malformed: codec {name} is invalid"
-  match readText voc (codecOf readings (o.getObjValD "options")) t with
+  match readText (← readingVocabulary voc o) (codecOf readings (o.getObjValD "options")) t with
   | .ok (d, v) => pure (valJson d v)
   | .error e => pure (Json.str e)
 

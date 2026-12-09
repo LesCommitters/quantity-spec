@@ -3,8 +3,8 @@ import QuantitySpec.Read
 /-!
 # Writing a value under a codec (text.md section 4, TW1 to TW25)
 
-The writer of `encode` cases: a quantity, read as the plain codec reads it and held in its unit, written by a codec:
-its unit chosen (TW22) and named (TW23), its amount rounded only by the precision (TW20) or written as a fraction
+The writer of `encode` cases: a quantity's value, read as the plain codec reads it, written by a codec: a function of
+the value alone (D78), its unit chosen (TW22) and named (TW23), its amount rounded only by the precision (TW20) or written as a fraction
 (TW24), its digits grouped (TW7 to TW10), and laid out with the unit after or before it and its sign (TW1, TW17 to
 TW19). A text longer than the codec reads is refused (TW25).
 -/
@@ -26,15 +26,16 @@ def unitName (voc : Voc) (d : Dim) (f : Rat) : Option String := Id.run do
   if let some (_, _, t) := (compositions voc d).find? (·.1 == f) then return some t
   none
 
-/-- The precision a codec writes a dimension with (`precision`, one or per dimension). -/
-def precisionOf (c : Codec) (d : Dim) : Option (Int × String × Option Int) := do
-  let p := if (c.precision.getObjVal? "scale").isOk then c.precision else c.precision.getObjValD d.text
+/-- The precision a codec writes a dimension's amount `a` with (`precision`, one or per dimension): a scale, its mode,
+and a minimum of decimals; `significant` digits give the scale of each amount (D77). -/
+def precisionOf (c : Codec) (d : Dim) (a : Rat) : Option (Int × String × Option Int) := do
+  let whole := (c.precision.getObjVal? "scale").isOk || (c.precision.getObjVal? "significant").isOk
+  let p := if whole then c.precision else c.precision.getObjValD d.text
+  let mode := (str? p "mode").getD "half-even"
+  if let .ok (n : Int) := p.getObjValAs? Int "significant" then return (significantScale a n mode, mode, none)
   let .ok (s : Int) := p.getObjValAs? Int "scale" | none
   let m := (p.getObjValAs? Int "minimum").toOption
-  some (s, (str? p "mode").getD "half-even", m)
-
-/-- An amount rounded to `s` decimals by a mode. -/
-def roundTo (a : Rat) (s : Int) (mode : String) : Rat := (roundMode (a * pow10 s) mode : Rat) / pow10 s
+  some (s, mode, m)
 
 /-- Integer digits grouped by the codec's mark (TW7, TW9, TW10). -/
 def grouped (c : Codec) (ds : String) : String := Id.run do
@@ -82,7 +83,7 @@ def finite (a : Rat) : Bool := Id.run do
 /-- The amount's text, unsigned: rounded by the precision, exact, or a reduced fraction; or why it has none. -/
 def amountText (c : Codec) (d : Dim) (a : Rat) : Except String String := do
   let a := if a < 0 then -a else a
-  match precisionOf c d with
+  match precisionOf c d a with
   | some (s, mode, minimum) =>
     let r := roundTo a s mode
     -- `scale` decimals written, trailing zeros kept, or down to `minimum` decimals
@@ -111,21 +112,22 @@ def ladderUnit (cands : List (Rat × String)) (v : Rat) : Rat × String := Id.ru
     if a ≥ c.1 && (best.all fun b => decide (b.1 < c.1)) then best := some c
   return best.getD smallest
 
-/-- A quantity held in a unit, written by a codec (TW1 to TW25): the text, or why there is none. -/
-def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Rat) (reader : Option Voc := none) :
+/-- A value written by a codec (TW1 to TW25): the text, or why there is none. The text depends on the value alone, never
+on how it was written or computed (D78). -/
+def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (reader : Option Voc := none) :
     Except String String := do
-  -- the unit (TW22): as held, the base unit, compact, or the one preferred for the dimension
+  -- the unit (TW22): the base unit (the default), compact, or the one preferred for the dimension
   let unitJ := o.getObjValD "unit"
   let (f, name) ← match unitJ with
     | .str "base" => pure (1, unitName voc d 1)
     | .str "compact" =>
       -- judged on the amount as written: rounded, the unit chosen again until it holds (`999.6 m` is `1 km`)
-      let first := compactUnit voc d v
+      let first := compactUnit voc d v (some c.maxExp)
       let mut u := first.1
       let mut f := first.2
       for _ in [0:4] do
-        let a := match precisionOf c d with | some (s, m, _) => roundTo (v / f) s m | none => v / f
-        let next := compactUnit voc d (a * f)
+        let a := match precisionOf c d (v / f) with | some (s, m, _) => roundTo (v / f) s m | none => v / f
+        let next := compactUnit voc d (a * f) (some c.maxExp)
         if next.2 == f then break
         u := next.1
         f := next.2
@@ -133,7 +135,7 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
     | .obj kv => match kv.toList.find? (·.1 == d.text) with
       | some (_, .str t) => match unitOf voc.units t with
         | .ok (_, f) => pure (f, some t)
-        | .error _ => pure (held, unitName voc d held)
+        | .error _ => pure (1, unitName voc d 1)
       | some (_, .arr ts) => do
         -- a ladder (D73), judged on the amount as written, as compact is: rounded, the unit chosen again
         let cands := ts.toList.filterMap fun j => match j with
@@ -141,19 +143,19 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
             | .ok (de, f) => if de == d then some (f, t) else none
             | .error _ => none
           | _ => none
-        if cands.isEmpty then pure (held, unitName voc d held) else
+        if cands.isEmpty then pure (1, unitName voc d 1) else
         let first := ladderUnit cands v
         let mut f := first.1
         let mut u := first.2
         for _ in [0:4] do
-          let a := match precisionOf c d with | some (s, m, _) => roundTo (v / f) s m | none => v / f
+          let a := match precisionOf c d (v / f) with | some (s, m, _) => roundTo (v / f) s m | none => v / f
           let next := ladderUnit cands (a * f)
           if next.1 == f then break
           f := next.1
           u := next.2
         pure (f, some u)
-      | _ => pure (held, unitName voc d held)
-    | _ => pure (held, unitName voc d held)
+      | _ => pure (1, unitName voc d 1)
+    | _ => pure (1, unitName voc d 1)
   -- a unit nothing writes: the value in the base unit, written in its normal form (TW23)
   let (f, unit) := match name with
     | some u => (f, u)
@@ -168,7 +170,7 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
   if text.length > c.maxLen then throw "out-of-range"
   -- a text its own reader would not read back to the value written is no writing (TW21, D69): `m^25` for `5 m^2`
   -- with the unit before and no space, an amount alone where the codec reads none
-  let written := (match precisionOf c d with | some (s, m, _) => roundTo a s m | none => a) * f
+  let written := (match precisionOf c d a with | some (s, m, _) => roundTo a s m | none => a) * f
   -- a text refused for its range (an exponent past what the reader holds) is past the codec's range, as a text past
   -- its length is: out-of-range; any other refusal, unreadable
   match readText (reader.getD voc) c text with
@@ -176,8 +178,8 @@ def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (held : Ra
   | .error e => throw (if e == "range" then "out-of-range" else "unreadable")
   pure text
 
-/-- The value a text holds and the unit it is held in, read as a codec reads it. -/
-def heldOf (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat × Rat) := do
+/-- The value a text holds, read as a codec reads it. -/
+def valueRead (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat) := do
   let s := t.toList.toArray
   let syms := symbolsOf voc
   let exact : Std.HashMap String String := syms.foldl (fun m x => m.insert (micro x) x) {}
@@ -188,14 +190,14 @@ def heldOf (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat × R
   let m ← p.mag
   let a := if p.neg then -m else m
   match p.unit with
-  | none => pure ([], a, 1)
+  | none => pure ([], a)
   | some u =>
-    let (d, f) ← resolve voc u
-    pure (d, a * f, f)
+    let (d, f) ← resolve voc u (some c.maxExp)
+    pure (d, a * f)
 
 /-- An `encode` case: the quantity, the codec named; the text written, or the reason there is none. The quantity is
 read by the plain codec, or by the codec `from` names (the property encodings-reread writes a text again); or it is
-the outcome of an operation, held in its base unit (D72): a value no text reads, as `1 m` to the power 1001. -/
+the outcome of an operation (D72): a value no text reads, as `1 m` to the power 1001. -/
 def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String Json := do
   let some arg := (c.getObjValD "args").getArr?.toOption.bind (·[0]?)
     | throw "malformed: encode takes a quantity's text or an operation"
@@ -203,32 +205,25 @@ def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String J
   let .ok o := codecs.getObjVal? name | throw s!"malformed: no codec {name}"
   if (o.getObjValD "valid") == Json.bool false then throw s!"malformed: codec {name} is invalid"
   let opts := o.getObjValD "options"
-  let fromOpts := match str? c "from" with
-    | some k => (codecs.getObjValD k).getObjValD "options"
-    | none => Json.mkObj []
-  let (d, v, held) ← match arg with
-    | .str t => heldOf voc (codecOf readings fromOpts) t
-    | .obj _ => do
-      let (d, v) ← value voc none arg
-      pure (d, v, (1 : Rat))
+  -- the codec `from` names reads with its own vocabulary, its decoder's for a pair
+  let (fromOpts, fromVoc) ← match str? c "from" with
+    | some k => do
+      let fo := codecs.getObjValD k
+      pure (fo.getObjValD "options", ← Read.readingVocabulary voc fo)
+    | none => pure (Json.mkObj [], voc)
+  let (d, v) ← match arg with
+    | .str t => valueRead fromVoc (codecOf readings fromOpts) t
+    | .obj _ => value voc none arg
     | _ => throw "malformed: encode takes a quantity's text or an operation"
   -- a codec over a vocabulary of its own; a pair whose decoder has its own (D74): written with the symbols the
   -- decoder reads as the very unit, read back by the decoder
-  let vocabularyOf (k : String) (fallback : Voc) : Except String Voc := do
-    match o.getObjValD k with
-    | .null => pure fallback
-    | defn => match ← declared defn with
-      | some (_, ts, ns) => pure {
-          units := ts.foldl (fun (m : Units) (t, u) => m.insert t u) ((({} : Units).insert "" ([], 1)).insert "1" ([], 1))
-          names := ns.map fun (t, d, f) => (t, d, f) }
-      | none => throw s!"malformed: codec {name}: its {k} is malformed"
-  let own ← vocabularyOf "vocabulary" voc
-  let decoder ← vocabularyOf "decoderVocabulary" own
+  let own ← Read.codecVocabulary o "vocabulary" voc
+  let decoder ← Read.codecVocabulary o "decoderVocabulary" own
   let readsAlike (t : String) (u : Dim × Rat) : Bool := decoder.units.get? t == some u
   let writer : Voc := { own with
     units := own.units.fold (fun (m : Units) t u => if readsAlike t u then m.insert t u else m) {}
     names := own.names.filter fun (t, d, f) => readsAlike t (d, f) }
-  match encodeText writer (codecOf readings opts) opts d v held (some decoder) with
+  match encodeText writer (codecOf readings opts) opts d v (some decoder) with
   | .ok text => pure (Json.mkObj [("text", Json.str text)])
   | .error e => pure (Json.str e)
 
@@ -285,7 +280,7 @@ def mergeCodecsCase (options : Json) (codecs : Json) (readingKeys : List String)
   let d : Dim := if first == "" then [] else [(first, 1)]
   let voc := vocOf union names
   let codec := codecOf (options.getObjValD "readings") merged
-  let probe ← encodeText voc codec merged d (-12345 / 10) 1
+  let probe ← encodeText voc codec merged d (-12345 / 10)
   -- what it reads: a scientific amount, which a lenient reading reads and a strict one refuses (TR25)
   let read := match readText voc codec (if first == "" then "1e3" else s!"1e3 {first}") with
     | .ok (d', v) => valJson d' v

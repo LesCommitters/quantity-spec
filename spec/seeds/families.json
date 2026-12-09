@@ -237,7 +237,16 @@
           "wideRange",
           "noSymbols",
           "ladderKm",
-          "pairLadderLacks"
+          "pairLadderLacks",
+          "significant3",
+          "significant1FromZero",
+          "significantCompact",
+          "significantLadder",
+          "significantPerDimension",
+          "significantHours",
+          "preferredThree",
+          "compactBig",
+          "compactBigBounded"
         ]
       },
       "class": "round-trips",

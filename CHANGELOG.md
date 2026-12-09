@@ -9,6 +9,16 @@ A minor version, in progress: the TypeScript library's coverage under these suit
 each is placed ([docs/coverage-candidates.md](docs/coverage-candidates.md)), and the cases land component by
 component (D48). Reading will admit the whole range (D49), which changes outcomes.
 
+- A writing is a function of the value (D78): `as-is` withdrawn (a codec naming it is invalid), the default unit
+  `base`; encodes have orbits, a writing differing on one is refused by the generator; a vocabulary's writings (TV4)
+  and merge conflicts concern the units a codec chooses unnamed; a codec reads with its own vocabulary; the reader
+  bounds a unit's power of ten (TR20) and `compact` chooses only units its codec reads; spec/options.json is the
+  specification's own.
+- Significant digits (D77): `precision: { significant, mode }`, rounded in the unit written, a carry dropping a
+  decimal; read at the same digits (TR19).
+- The property entries-agree (D76): an implementation's entry points (a codec, its pair, its compiled writer, its
+  schema) answer alike.
+- Unit ladders (D73), codec vocabularies and pairs (D74), the host contract (D75).
 - Compact writing (D65): TW22 everywhere, declared symbols only (`5 dm`, `123456.789 km`; no longer `Mm`, undeclared),
   a composed unit with one prefix in its numerator (`10 MV/m`); TW23's plainest composition defined; `MV` declared;
   the property texts-reread holds every expected text to read back to its value; quantity-ts gains the op `write`.
@@ -360,4 +370,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.8.0, content 59e1b8fe9f6ec46b -->
+<!-- reviewed at spec 0.8.0, content 116a56d964fc137f -->

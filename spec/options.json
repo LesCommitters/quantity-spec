@@ -8,7 +8,7 @@
     "negative": "minus",
     "fractions": false,
     "precision": null,
-    "unit": "as-is",
+    "unit": "base",
     "read": "lenient"
   },
   "readings": {

@@ -1,10 +1,9 @@
 {
-  "about": "Files vendored verbatim from units-golden (CC0 1.0, public domain), at a pinned commit: the codecs, the default notation and readings they override, the features they name, and its operation cases (which tools/check.sh requires to agree with the oracle at decimal-amounts). Never edited here: tools/check.sh checks each against spec/vendored.sha256; to update, copy them anew from the origin at a new commit, then record the commit and the hashes.",
+  "about": "Files vendored verbatim from units-golden (CC0 1.0, public domain), at a pinned commit: the codecs, the features they name, and its operation cases (which tools/check.sh requires to agree with the oracle at decimal-amounts). Never edited here: tools/check.sh checks each against spec/vendored.sha256; to update, copy them anew from the origin at a new commit, then record the commit and the hashes. spec/options.json, the default notation and readings, was vendored too; it is the specification's own since D78 (its default unit `base`, where units-golden's is `as-is`).",
   "origin": "https://github.com/sledorze/units-golden",
   "commit": "d7f299749bd945dc3630be9b8a73059aef99ac55",
   "files": {
     "spec/codecs.json": "codecs.json",
-    "spec/options.json": "options.json",
     "spec/features.json": "conformance/features.json",
     "spec/golden-operations.jsonl": "cases/operations.jsonl"
   }
