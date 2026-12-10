@@ -3,6 +3,12 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.2
+
+A patch: no outcome changes. Points are ordered (D82): `between` and `clamp` on points of one dimension, the bounds
+included, an empty interval `out-of-domain`, a difference among them refused; families `affine-between` and
+`affine-clamp`, findings F059 to F062.
+
 ## 0.9.1
 
 A patch: no outcome changes. A round trip states how its codec writes (D81): the boundaries' round trips by `plain`
