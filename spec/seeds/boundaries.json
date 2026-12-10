@@ -272,6 +272,9 @@
         "$v"
       ],
       "codec": "plain",
+      "options": {
+        "write": "fraction"
+      },
       "about": "{v} written with plain and read back"
     },
     {

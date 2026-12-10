@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:science-exact:0.9.0",
-  "spec": "0.9.0",
+  "profile": "urn:quantity-spec:profile:science-exact:0.9.1",
+  "spec": "0.9.1",
   "about": "Exact unit engineering: every operation, quotients exact, values as reduced fractions (Lean's Rat), so a value of ℚ(π) is unsupported (the level rational-only).",
   "representations": [
     "reduced-fraction"

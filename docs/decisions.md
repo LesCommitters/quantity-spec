@@ -909,4 +909,12 @@ of the notation (`spec/options.json`), as a reading's are the readings': any oth
 ignored (codecs `precisionWithdrawn`, `unknownOption`). The same version adds the case D79 implied and no case held:
 an encode by a codec stating no write, with no `options`, is malformed (finding F058).
 
+## D81. A round trip states how its codec writes
+
+D79 has a case give its codec's `write` in `options` where the codec states none, and the oracle held that for an
+encode and a range, not for a round trip: 340 round trips by `plain` (the boundaries' and C191) stated no write, and a
+library had to choose one to run them. A round trip by a codec writing nothing, with no `write` in its options, is now
+malformed, as an encode is; the boundaries' round trips and C191 state `write: "fraction"`. No outcome changes: a
+round trip expects the value, whatever writes it.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

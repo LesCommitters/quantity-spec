@@ -3,6 +3,12 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.1
+
+A patch: no outcome changes. A round trip states how its codec writes (D81): the boundaries' round trips by `plain`
+and capability C191 give `write: "fraction"` in their options, and a round trip by a codec writing nothing with no
+`write` stated is malformed, as an encode is.
+
 ## 0.9.0
 
 A minor version: outcomes change. A codec states how it writes an amount with no finite decimal (D79).
@@ -390,4 +396,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.0, content 5c7848d145ca61f6 -->
+<!-- reviewed at spec 0.9.1, content 9e28d1ae13bd6467 -->

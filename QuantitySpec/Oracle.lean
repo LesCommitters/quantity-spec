@@ -1036,7 +1036,12 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     -- the value map alone: a writing read, its value in the one canonical form
     pure (valJson x.1 x.2)
   | "roundTrip" =>
-    -- written with a codec and read back: the same value (an observer codec may refuse instead: `refusable`)
+    -- written with a codec and read back: the same value (an observer codec may refuse instead: `refusable`); a
+    -- codec writing nothing states its `write` in the case's options, as for an encode (D79, D81)
+    let some k := str? c "codec" | throw "malformed: a round trip names a codec"
+    let .ok e := voc.codecs.getObjVal? k | throw s!"malformed: no codec {k}"
+    if (e.getObjValD "options").getObjValD "write" == .null && (c.getObjValD "options").getObjValD "write" == .null then
+      throw s!"malformed: codec {k} states no write (D79)"
     pure (valJson x.1 x.2)
   | "sumAll" =>
     if !xs.all (·.1 == x.1) then return "refused"

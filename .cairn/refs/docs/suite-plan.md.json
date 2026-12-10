@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "0de1fca45d4c4b9bf14ec78bd17b985f5c3f7a7ec0fab3e4254016179eb0eeda",
+      "hash": "5f658aa62e7ea13fb3c883d694222c7abb414fdd5405cf1a09f5f7ecea0b42bd",
       "target": "generators.md"
     },
     {
-      "hash": "6f0a2aa2fb80eaff9ae66c5609a69cc18d702c6e57307dd070937e0502f7b906",
+      "hash": "69333c7389e0e1127dc4b55ef03776e835a230d14a70d84974c11d7883fb4daa",
       "target": "text-plan.md"
     },
     {
