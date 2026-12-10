@@ -693,11 +693,14 @@ def main (args : List String) : IO UInt32 := do
       let name := (str? (substitute vars (law.getObjValD "about")) "").getD
         ((substitute vars (law.getObjValD "about")).getStr?.toOption.getD "")
       let sides ← ok "sides" ((substitute vars (law.getObjValD "sides")).getArr?)
-      let mut first : Option Json := none
-      for (side, i) in sides.toList.zipIdx do
+      let cases := sides.toList.zipIdx.map fun (side, i) =>
         let fields : List (String × Json) := [("about", Json.str (if i == 0 then name else s!"{name}, side {i + 1}")),
           ("op", Json.str "sumAll"), ("args", Json.arr #[side])]
-        let c := Json.mkObj (fields ++ (if i == 0 then [] else [("group", Json.str name)]))
+        Json.mkObj (fields ++ (if i == 0 then [] else [("group", Json.str name)]))
+      -- a group needs its first case: a profile that leaves out an operation of the first side leaves out the whole law
+      if !(cases.head?.map (selected ctx)).getD false then continue
+      let mut first : Option Json := none
+      for (c, i) in cases.zipIdx do
         if !selected ctx c then continue
         let e ← eval c
         if let some f := first then

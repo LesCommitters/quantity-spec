@@ -927,6 +927,15 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
       return toJson (match op with
         | "isLessThan" => decide (x.2 < y.2) | "isLessThanOrEqualTo" => decide (x.2 ≤ y.2)
         | "isGreaterThan" => decide (x.2 > y.2) | _ => decide (x.2 ≥ y.2))
+    | "clamp" | "between" =>
+      -- points of one dimension are totally ordered (D82): a point within two points, all three points
+      let hi := xs[2]?.getD ([], 0)
+      let pz := isPoint[2]?.getD false
+      if x.1 != y.1 || x.1 != hi.1 || !(px && py && pz) then return "refused"
+      if op == "between" then return Json.bool (y.2 ≤ x.2 && x.2 ≤ hi.2)
+      -- an empty interval has no point to clamp to (I6)
+      if hi.2 < y.2 then return "out-of-domain"
+      return pt x.1 (rmin hi.2 (rmax y.2 x.2))
     | "convert" | "convertRounded" =>
       -- a point in another scale: the same point; rounded, its coordinate in that scale rounded
       if !px then return "refused"

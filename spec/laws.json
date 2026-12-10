@@ -1190,6 +1190,963 @@
           ]
         }
       ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, half-even",
+      "about": "{x} in km to 3 decimals, half-even = {x} rounded to 1 m, half-even",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "half-even"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "half-even"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, half-even",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, half-even = ({x} ÷ {y}) rounded to 0.01 m/s, half-even",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "half-even"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "half-even"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, half-even",
+      "about": "{x} ÷ {z} to 1 decimal, half-even = ({x} ÷ {z}) rounded to 0.1, half-even",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "half-even"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "half-even"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, floor",
+      "about": "{x} in km to 3 decimals, floor = {x} rounded to 1 m, floor",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "floor"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, floor",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, floor = ({x} ÷ {y}) rounded to 0.01 m/s, floor",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "floor"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, floor",
+      "about": "{x} ÷ {z} to 1 decimal, floor = ({x} ÷ {z}) rounded to 0.1, floor",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "floor"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, half-from-zero",
+      "about": "{x} in km to 3 decimals, half-from-zero = {x} rounded to 1 m, half-from-zero",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "half-from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "half-from-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, half-from-zero",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, half-from-zero = ({x} ÷ {y}) rounded to 0.01 m/s, half-from-zero",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "half-from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "half-from-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, half-from-zero",
+      "about": "{x} ÷ {z} to 1 decimal, half-from-zero = ({x} ÷ {z}) rounded to 0.1, half-from-zero",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "half-from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "half-from-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, ceil",
+      "about": "{x} in km to 3 decimals, ceil = {x} rounded to 1 m, ceil",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "ceil"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, ceil",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, ceil = ({x} ÷ {y}) rounded to 0.01 m/s, ceil",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "ceil"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, ceil",
+      "about": "{x} ÷ {z} to 1 decimal, ceil = ({x} ÷ {z}) rounded to 0.1, ceil",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "ceil"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, to-zero",
+      "about": "{x} in km to 3 decimals, to-zero = {x} rounded to 1 m, to-zero",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "to-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, to-zero",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, to-zero = ({x} ÷ {y}) rounded to 0.01 m/s, to-zero",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "to-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, to-zero",
+      "about": "{x} ÷ {z} to 1 decimal, to-zero = ({x} ÷ {z}) rounded to 0.1, to-zero",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "to-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, from-zero",
+      "about": "{x} in km to 3 decimals, from-zero = {x} rounded to 1 m, from-zero",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "from-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, from-zero",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, from-zero = ({x} ÷ {y}) rounded to 0.01 m/s, from-zero",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "from-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, from-zero",
+      "about": "{x} ÷ {z} to 1 decimal, from-zero = ({x} ÷ {z}) rounded to 0.1, from-zero",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "from-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, half-ceil",
+      "about": "{x} in km to 3 decimals, half-ceil = {x} rounded to 1 m, half-ceil",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "half-ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "half-ceil"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, half-ceil",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, half-ceil = ({x} ÷ {y}) rounded to 0.01 m/s, half-ceil",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "half-ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "half-ceil"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, half-ceil",
+      "about": "{x} ÷ {z} to 1 decimal, half-ceil = ({x} ÷ {z}) rounded to 0.1, half-ceil",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "half-ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "half-ceil"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, half-floor",
+      "about": "{x} in km to 3 decimals, half-floor = {x} rounded to 1 m, half-floor",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "half-floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "half-floor"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, half-floor",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, half-floor = ({x} ÷ {y}) rounded to 0.01 m/s, half-floor",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "half-floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "half-floor"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, half-floor",
+      "about": "{x} ÷ {z} to 1 decimal, half-floor = ({x} ÷ {z}) rounded to 0.1, half-floor",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "half-floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "half-floor"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, half-to-zero",
+      "about": "{x} in km to 3 decimals, half-to-zero = {x} rounded to 1 m, half-to-zero",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "half-to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "half-to-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, half-to-zero",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, half-to-zero = ({x} ÷ {y}) rounded to 0.01 m/s, half-to-zero",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "half-to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "half-to-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, half-to-zero",
+      "about": "{x} ÷ {z} to 1 decimal, half-to-zero = ({x} ÷ {z}) rounded to 0.1, half-to-zero",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "half-to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "half-to-zero"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, half-odd",
+      "about": "{x} in km to 3 decimals, half-odd = {x} rounded to 1 m, half-odd",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "half-odd"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "half-odd"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, half-odd",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, half-odd = ({x} ÷ {y}) rounded to 0.01 m/s, half-odd",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "half-odd"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "half-odd"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, half-odd",
+      "about": "{x} ÷ {z} to 1 decimal, half-odd = ({x} ÷ {z}) rounded to 0.1, half-odd",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "half-odd"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "half-odd"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, convertRounded, unnecessary",
+      "about": "{x} in km to 3 decimals, unnecessary = {x} rounded to 1 m, unnecessary",
+      "sides": [
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "scale": 3,
+          "mode": "unnecessary"
+        },
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "1 m"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, divideRounded, unnecessary",
+      "about": "{x} ÷ {y} in m/s to 2 decimals, unnecessary = ({x} ÷ {y}) rounded to 0.01 m/s, unnecessary",
+      "requires": "y≠0",
+      "sides": [
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "scale": 2,
+          "mode": "unnecessary"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                "$x",
+                "$y"
+              ]
+            },
+            "0.01 m/s"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a scale is a quantum, ratioRounded, unnecessary",
+      "about": "{x} ÷ {z} to 1 decimal, unnecessary = ({x} ÷ {z}) rounded to 0.1, unnecessary",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "scale": 1,
+          "mode": "unnecessary"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "ratio",
+              "args": [
+                "$x",
+                "$z"
+              ]
+            },
+            "0.1"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
     }
   ],
   "instances": [

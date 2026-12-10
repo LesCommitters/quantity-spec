@@ -917,4 +917,22 @@ library had to choose one to run them. A round trip by a codec writing nothing, 
 malformed, as an encode is; the boundaries' round trips and C191 state `write: "fraction"`. No outcome changes: a
 round trip expects the value, whatever writes it.
 
+## D82. Points are ordered: between and clamp
+
+Points of one dimension are totally ordered, an affine line: `compare`, `min`, `max` and the four comparisons held
+that, and `between` and `clamp` were refused on points for want of a rule, not by the theory. A point is between two
+points when it is at least the first and at most the second, the bounds included; clamped, it is the nearest point of
+that interval, on its own scale. As for quantities, an empty interval is `out-of-domain` (I6); a difference among
+three points, or a point among differences, is refused, as a comparison of a point with a difference is. Families
+`affine-between` and `affine-clamp`; findings F059 to F062. No outcome changes: no case asked it before.
+
+## D83. A scale is a quantum
+
+A rounding takes its step in two shapes: `round`, `prorate` and `allocate` a quantum, a quantity; `convertRounded`,
+`divideRounded` and `ratioRounded` a scale, a count of decimals. They are one rounding: to `scale` n decimals of a
+unit is to the quantum 10^-n of that unit, by the same mode, the dimensionless unit for a ratio. No case said so, and
+an implementation offering both shapes could let them drift. Laws now state it, one per operation and mode, the
+`unnecessary` mode included: each rounded operation equals `round` of its exact operation (`convert`, `divide`,
+`ratio`) to that quantum. No outcome changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

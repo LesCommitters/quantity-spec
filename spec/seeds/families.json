@@ -849,6 +849,118 @@
       ]
     },
     {
+      "name": "affine-between",
+      "class": "affine-combinations",
+      "covers": "a point within two points, or a difference, in every position (affine space), on two scales, an empty interval, and a point below absolute zero (D52, D82)",
+      "op": "between",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}",
+          "{c}"
+        ]
+      },
+      "about": "{a} between {b} and {c}",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "68 °F",
+          "-273.15 °C",
+          "-300 °C"
+        ],
+        "b": [
+          "0 °C",
+          "30 °C",
+          "5 K"
+        ],
+        "c": [
+          "68 °F",
+          "15 °C",
+          "5 K"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "0 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "c",
+          "includes": [
+            "68 °F",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "affine-clamp",
+      "class": "affine-combinations",
+      "covers": "a point within two points, or a difference, in every position (affine space), on two scales, an empty interval, and a point below absolute zero (D52, D82)",
+      "op": "clamp",
+      "template": {
+        "args": [
+          "{a}",
+          "{b}",
+          "{c}"
+        ]
+      },
+      "about": "{a} clamped to [{b}, {c}]",
+      "vary": {
+        "a": [
+          "20 °C",
+          "5 K",
+          "68 °F",
+          "-273.15 °C",
+          "-300 °C"
+        ],
+        "b": [
+          "0 °C",
+          "30 °C",
+          "5 K"
+        ],
+        "c": [
+          "68 °F",
+          "15 °C",
+          "5 K"
+        ]
+      },
+      "every": [
+        {
+          "of": "a",
+          "includes": [
+            "20 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "b",
+          "includes": [
+            "0 °C",
+            "5 K"
+          ]
+        },
+        {
+          "of": "c",
+          "includes": [
+            "68 °F",
+            "5 K"
+          ]
+        }
+      ]
+    },
+    {
       "name": "affine-multiply",
       "class": "affine-combinations",
       "covers": "a point and a difference in every position (affine space)",

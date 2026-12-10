@@ -132,4 +132,4 @@ its seed or a law's sides disagree.
 Apache License 2.0 ([LICENSE](LICENSE)): the specification, schemas, suites, tools and documents. The General Decimal
 Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them, under their own terms.
 
-<!-- reviewed at spec 0.9.1, content 7a5dbd3c29d32075 -->
+<!-- reviewed at spec 0.9.2, content 7a5dbd3c29d32075 -->
