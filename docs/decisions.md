@@ -926,4 +926,13 @@ that interval, on its own scale. As for quantities, an empty interval is `out-of
 three points, or a point among differences, is refused, as a comparison of a point with a difference is. Families
 `affine-between` and `affine-clamp`; findings F059 to F062. No outcome changes: no case asked it before.
 
+## D83. A scale is a quantum
+
+A rounding takes its step in two shapes: `round`, `prorate` and `allocate` a quantum, a quantity; `convertRounded`,
+`divideRounded` and `ratioRounded` a scale, a count of decimals. They are one rounding: to `scale` n decimals of a
+unit is to the quantum 10^-n of that unit, by the same mode, the dimensionless unit for a ratio. No case said so, and
+an implementation offering both shapes could let them drift. Laws now state it, one per operation and mode, the
+`unnecessary` mode included: each rounded operation equals `round` of its exact operation (`convert`, `divide`,
+`ratio`) to that quantum. No outcome changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

@@ -5,9 +5,13 @@ change are in [docs/decisions.md](docs/decisions.md).
 
 ## 0.9.2
 
-A patch: no outcome changes. Points are ordered (D82): `between` and `clamp` on points of one dimension, the bounds
-included, an empty interval `out-of-domain`, a difference among them refused; families `affine-between` and
-`affine-clamp`, findings F059 to F062.
+A patch: no outcome changes.
+
+- Points are ordered (D82): `between` and `clamp` on points of one dimension, the bounds included, an empty
+  interval `out-of-domain`, a difference among them refused; families `affine-between` and `affine-clamp`, findings
+  F059 to F062.
+- A scale is a quantum (D83): laws equate `convertRounded`, `divideRounded` and `ratioRounded` to `n` decimals with
+  `round` of `convert`, `divide` and `ratio` to the quantum 10^-n of the unit, in every mode.
 
 ## 0.9.1
 
