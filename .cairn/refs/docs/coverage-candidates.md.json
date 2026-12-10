@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "5a012835e2a8d28b40365464cfecfc78e25fcc6f499e6276358a9cf1a6ca3522",
+      "hash": "1e0b3f0af4ef5e0e17d12328902461202999b8f3fa3708457bff2865b50c198a",
       "target": "suite-plan.md"
     },
     {
@@ -9,7 +9,7 @@
       "target": "../spec/findings/coverage.jsonl"
     },
     {
-      "hash": "745eee444990401f9da8390ddfa9bd1cb36aa8a06f6fc6c20c5f6f80982b49b6",
+      "hash": "0ada92fb9dcf1d44a2f50888a8b99c824c2793384a528fd25c103d8003ecffca",
       "target": "persistence.md"
     },
     {
@@ -21,15 +21,15 @@
       "target": "../spec/vocabulary/currencies.json"
     },
     {
-      "hash": "7c74e0e95b610477db954a55e074f6f48bdd82ba925c27de38a26f48795d8bd0",
+      "hash": "d6c10d7d1acedb6a26da6a6cf4f87aa439595cb3df78e33c57726c334eaace41",
       "target": "decisions.md"
     },
     {
-      "hash": "edd7527b4ccec85f4280265307fb852d4e8bad2057e2f11b018e4f0812169d55",
+      "hash": "c2b7ad7ec54c4ef6ab0ffb3ff8fb49019cf85eb8a4507ac581755a86401fa8ec",
       "target": "text.md"
     },
     {
-      "hash": "69333c7389e0e1127dc4b55ef03776e835a230d14a70d84974c11d7883fb4daa",
+      "hash": "10272c0793389e50745a1de33a0b156ad05bec2dfb000921358efb61d1e3d19f",
       "target": "text-plan.md"
     }
   ]

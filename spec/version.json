@@ -1,4 +1,4 @@
 {
-  "spec": "0.9.1",
+  "spec": "0.9.2",
   "about": "The specification's version: every profile names it, and suites.lock records the suites it generates. A change of an existing case's outcome is a minor version (0.x); cases added, merged or retagged with no outcome changed, a patch (0.x.y). CHANGELOG.md says which."
 }

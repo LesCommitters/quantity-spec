@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "7c74e0e95b610477db954a55e074f6f48bdd82ba925c27de38a26f48795d8bd0",
+      "hash": "d6c10d7d1acedb6a26da6a6cf4f87aa439595cb3df78e33c57726c334eaace41",
       "target": "decisions.md"
     },
     {
-      "hash": "69333c7389e0e1127dc4b55ef03776e835a230d14a70d84974c11d7883fb4daa",
+      "hash": "10272c0793389e50745a1de33a0b156ad05bec2dfb000921358efb61d1e3d19f",
       "target": "text-plan.md"
     },
     {

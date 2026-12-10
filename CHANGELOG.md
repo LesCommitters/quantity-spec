@@ -12,6 +12,8 @@ A patch: no outcome changes.
   F059 to F062.
 - A scale is a quantum (D83): laws equate `convertRounded`, `divideRounded` and `ratioRounded` to `n` decimals with
   `round` of `convert`, `divide` and `ratio` to the quantum 10^-n of the unit, in every mode.
+- A profile that leaves out the operation of a law's first side leaves out the whole law, never a group with no
+  first case (invoices-ts and quantity-lean have no `ratioRounded`).
 
 ## 0.9.1
 
@@ -406,4 +408,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.1, content 9e28d1ae13bd6467 -->
+<!-- reviewed at spec 0.9.2, content 7ff3b1af94df2eca -->
