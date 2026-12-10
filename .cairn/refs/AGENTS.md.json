@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "51efcb5b1a5a354128152f4f778929e24f6c8712e24418d69abb3ab5c931c02e",
+      "hash": "d88c7a65cc4181d2c2aca7eaea163ddecfa7a8c68ab23fd72cf520031409c05c",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "cf489b48dfd9ba313f5e442123686f81d06cc2f352dc1a5bcf4b3f79c127d4fa",
+      "hash": "902d8cf31bc4888a4081b0172514b5e9c70cb43047d1ef78a23f169bf561a11d",
       "target": "docs/capabilities.md"
     },
     {
@@ -13,7 +13,7 @@
       "target": "spec/choices.json"
     },
     {
-      "hash": "0ada92fb9dcf1d44a2f50888a8b99c824c2793384a528fd25c103d8003ecffca",
+      "hash": "7b0e9609056e6cc47dbf2d86dc92f099f7f6cdf86725bb10b8680a1fbf941f0c",
       "target": "docs/persistence.md"
     },
     {
@@ -21,7 +21,7 @@
       "target": "spec/regressions/operations.jsonl"
     },
     {
-      "hash": "1f9b3f4c2668541319c61abbe24c526189d9d1c8bc644948bc3d535fd28a08f8",
+      "hash": "182adfdec55b0b3f0dfbbb1b0e464c42ea557a5f62b339553429f924862969bd",
       "target": "docs/failure-classes.md"
     },
     {
@@ -41,11 +41,11 @@
       "target": ".github/workflows/check.yml"
     },
     {
-      "hash": "1e998123c7f15838c099c8d6864d331d51872d81ad7bdcc23b0f95cd042b9041",
+      "hash": "16534c679bba9a8357ec1545a8b7691c4717685116d7bfe75765c4e3fcef5430",
       "target": "spec/version.json"
     },
     {
-      "hash": "d6c10d7d1acedb6a26da6a6cf4f87aa439595cb3df78e33c57726c334eaace41",
+      "hash": "ef86fa1708bb97045857d3637c82f1ba4c7fce2d474dfeade133e676cf4071a0",
       "target": "docs/decisions.md"
     },
     {

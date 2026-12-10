@@ -935,4 +935,15 @@ an implementation offering both shapes could let them drift. Laws now state it, 
 `unnecessary` mode included: each rounded operation equals `round` of its exact operation (`convert`, `divide`,
 `ratio`) to that quantum. No outcome changes.
 
+## D84. A rounding names its step by a quantum or a scale
+
+D83 tied the two shapes by laws, but only `round`, `prorate` and `allocate` took a quantum: rounding a conversion or
+a quotient to a step that is no power of ten (cash rounding to 0.05 CHF, a price per litre to the quarter cent) took
+two operations, the exact one then `round`. `convertRounded`, `divideRounded` and `ratioRounded` now take `quantum`
+in place of `scale`: a positive quantity of the result's dimension, the dimensionless one for a ratio, and the result
+is the multiple of it the mode chooses, as `round` of the exact operation gives it, `unnecessary` included. A quantum
+of another dimension is refused and one not positive is `out-of-domain`, as for `round`; a case naming both a scale
+and a quantum is malformed. A point is rounded to a scale only: its coordinate, not the point, has decimals. Findings
+F063 to F073; the laws of D83 gain the quantum as a third side. No outcome changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
