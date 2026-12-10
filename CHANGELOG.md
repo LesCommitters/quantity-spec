@@ -3,6 +3,11 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.4
+
+A patch: no outcome changes. A conversion rounded to a quantum that is not positive is `out-of-domain` (D84), now held
+by a case for `convertRounded` as for `divideRounded` and `ratioRounded` (finding F074).
+
 ## 0.9.3
 
 A patch: no outcome changes. A rounding names its step by a quantum or a scale (D84): `convertRounded`,
@@ -414,4 +419,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.3, content 235964d9cff71173 -->
+<!-- reviewed at spec 0.9.4, content ac33aa925aea74e4 -->

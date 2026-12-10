@@ -63,4 +63,4 @@ Each was found in one of the two libraries and fixed; each is a mutant the suite
 7. quotient units whose size check counted the scale (C1, C4);
 8. unit definition checks before reduction (C1).
 
-<!-- reviewed at spec 0.9.3, content 70903a833fc6c852 -->
+<!-- reviewed at spec 0.9.4, content 70903a833fc6c852 -->
