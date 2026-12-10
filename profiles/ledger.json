@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:ledger:0.9.3",
-  "spec": "0.9.3",
+  "profile": "urn:quantity-spec:profile:ledger:0.9.4",
+  "spec": "0.9.4",
   "about": "A double-entry ledger in cents: sums, comparisons, rounding and allocation only (no quotients); stored as a count of a fixed quantum, read and written as a coefficient and exponent; it holds decimal amounts, so a rational with no finite decimal is non-terminating (the level decimal-amounts) and a value of ℚ(π) unsupported (the level rational-only).",
   "operations": [
     "sum",

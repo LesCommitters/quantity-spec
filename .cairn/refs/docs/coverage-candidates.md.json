@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "8a0cb7c22e6448eaba5c53cbba2be5799bc05f3facb4d5fa4251ecde1c2f7ad1",
+      "hash": "16fa3ee2768fb96a32e7820d06fb156501e08532c526c0a99d9bae63641a0052",
       "target": "suite-plan.md"
     },
     {
@@ -9,7 +9,7 @@
       "target": "../spec/findings/coverage.jsonl"
     },
     {
-      "hash": "7b0e9609056e6cc47dbf2d86dc92f099f7f6cdf86725bb10b8680a1fbf941f0c",
+      "hash": "6b1a374af4ae8484dc84fdb2f49084bf9aea662b6465fe416ecd014df9f15d9d",
       "target": "persistence.md"
     },
     {
@@ -25,11 +25,11 @@
       "target": "decisions.md"
     },
     {
-      "hash": "5bc03b90ec18341e54bdf746bc29d582e8fc3b1c2d92d3d85ab6c85758d0adea",
+      "hash": "62e851773e35c2574089d6100d65ef0eb7f03f6c497f78c73346f27db5b1d25f",
       "target": "text.md"
     },
     {
-      "hash": "d981b427c3be33f91473b6e48ef53dac6526dbb7075436c533e160d31398b4dc",
+      "hash": "6f65c22027e32a80ecb65398543b56615bfdcb8e1b37c20e4518270e7b08597b",
       "target": "text-plan.md"
     }
   ]
