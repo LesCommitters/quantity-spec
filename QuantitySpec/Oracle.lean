@@ -237,7 +237,9 @@ def scaleOf (c : Json) : Except String Nat := do
     pure s
   | .error _ =>
     let op := (str? c "op").getD ""
-    if op.endsWith "Rounded" then throw s!"malformed: {op} with no scale" else pure 0
+    -- a step named by its quantum instead (D84): the scale is not read
+    if op.endsWith "Rounded" && (c.getObjVal? "quantum").toOption.isNone then throw s!"malformed: {op} with no scale"
+    else pure 0
 
 /-- The vocabulary and the capability files (spec/vocabulary): kinds, points, angles, levels, currencies. -/
 def vocOf (voc kinds points angles levels currencies calendar : Json) : Except String Voc := do
@@ -817,6 +819,40 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   let pointUnit := (syms.any fun s => match s with | some s => voc.origins.contains s | none => false) ||
     (u.map voc.origins.contains).getD false
   if pointUnit && level == some "linear-only" then return "unsupported"
+  -- a rounding's step named by its quantum (D84): the multiple of the quantum the mode chooses, of the exact result
+  if let some qj := (c.getObjVal? "quantum").toOption then
+    if !["convertRounded", "divideRounded", "ratioRounded"].contains op then
+      throw s!"malformed: {op} takes no quantum field"
+    if (c.getObjVal? "scale").isOk then throw "malformed: a rounding with a scale and a quantum"
+    if pointUnit then throw "malformed: a quantum rounds quantities; a point rounds its coordinate to a scale"
+    let q ← value voc level qj
+    -- the reasons in the order of the scale's (D55): a dimension refused, then a step outside the domain, then the
+    -- exact operation's own (a zero divisor)
+    let vs ← match args.toList.mapM (value voc level) with
+      | .ok vs => pure vs
+      | .error e => if e.startsWith "reason:" then return Json.str (e.drop 7).toString else throw e
+    let some x := vs[0]? | throw "no argument"
+    let y := vs[1]?.getD ([], 1)
+    if op == "ratioRounded" && x.1 != y.1 then return "refused"
+    let d : Dim := match op with
+      | "convertRounded" => x.1 | "divideRounded" => Dim.mul x.1 y.1 (-1) | _ => []
+    -- the unit asked, when given, names the dimension of the result
+    if let some unit := u then
+      let (ud, _) ← if unit.isEmpty then pure (([] : Dim), (1 : Rat)) else unitOf us unit
+      if ud != d then return "refused"
+    if q.1 != d then return "refused"
+    if q.2 ≤ 0 then return "out-of-domain"
+    -- the exact operation, without the step
+    let exactOp := match op with | "convertRounded" => "convert" | "divideRounded" => "divide" | _ => "ratio"
+    let dropped := ["mode", "quantum"] ++ (if op == "divideRounded" then ["unit"] else [])
+    let plain := match c.setObjVal! "op" (Json.str exactOp) with
+      | .obj kv => Json.mkObj (kv.toList.filter fun (k, _) => !dropped.contains k)
+      | j => j
+    let exact ← evaluateCore voc none plain
+    let some dt := str? exact "dimension" | return exact
+    let some v := (str? exact "value").bind parseRat | throw "oracle: a quantum on a value that is no rational"
+    if Dim.parse dt != d then throw "oracle: the exact result in another dimension"
+    return valJson d ((roundMode (v / q.2) mode : Rat) * q.2)
   if op == "write" then
     let policy := (str? c "policy").getD ""
     if policy == "one-unit" then

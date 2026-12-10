@@ -34,6 +34,10 @@
       ],
       "description": "convertRounded, divideRounded, ratioRounded, levelRounded, levelSumRounded, levelDifferenceRounded, levelMeanRounded: decimals of the unit kept, a whole number; a number with a fraction is out-of-domain, a whole number past the range out-of-range. A whole number past 2^53 − 1 is written as its decimal text (and only such a number)."
     },
+    "quantum": {
+      "type": "string",
+      "description": "convertRounded, divideRounded, ratioRounded: the step of the rounding, a quantity in the text of an argument, in place of `scale` (D84): the result is the multiple of it the mode chooses; a quantum of another dimension than the result refused, one not positive out-of-domain. A case states `scale` or `quantum`, never both (malformed); a point is rounded to a scale only."
+    },
     "mode": {
       "type": "string",
       "description": "A rounding mode: ceil, floor, to-zero, from-zero, half-ceil, half-floor, half-to-zero, half-from-zero, half-even, half-odd, unnecessary (no rounding asked: a value it would change is inexact, D79); any other is malformed (a malformed case shows one)."
@@ -776,6 +780,9 @@
         "scale": {
           "type": "integer",
           "minimum": 0
+        },
+        "quantum": {
+          "type": "string"
         }
       },
       "description": "An operation applied inside another: its outcome is the argument."

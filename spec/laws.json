@@ -1211,6 +1211,15 @@
             "1 m"
           ],
           "mode": "half-even"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "half-even",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1242,6 +1251,16 @@
             "0.01 m/s"
           ],
           "mode": "half-even"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "half-even",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1275,6 +1294,15 @@
             "0.1"
           ],
           "mode": "half-even"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-even",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1298,6 +1326,15 @@
             "1 m"
           ],
           "mode": "floor"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "floor",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1329,6 +1366,16 @@
             "0.01 m/s"
           ],
           "mode": "floor"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "floor",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1362,6 +1409,15 @@
             "0.1"
           ],
           "mode": "floor"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "floor",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1385,6 +1441,15 @@
             "1 m"
           ],
           "mode": "half-from-zero"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "half-from-zero",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1416,6 +1481,16 @@
             "0.01 m/s"
           ],
           "mode": "half-from-zero"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "half-from-zero",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1449,6 +1524,15 @@
             "0.1"
           ],
           "mode": "half-from-zero"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-from-zero",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1472,6 +1556,15 @@
             "1 m"
           ],
           "mode": "ceil"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "ceil",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1503,6 +1596,16 @@
             "0.01 m/s"
           ],
           "mode": "ceil"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "ceil",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1536,6 +1639,15 @@
             "0.1"
           ],
           "mode": "ceil"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "ceil",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1559,6 +1671,15 @@
             "1 m"
           ],
           "mode": "to-zero"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "to-zero",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1590,6 +1711,16 @@
             "0.01 m/s"
           ],
           "mode": "to-zero"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "to-zero",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1623,6 +1754,15 @@
             "0.1"
           ],
           "mode": "to-zero"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "to-zero",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1646,6 +1786,15 @@
             "1 m"
           ],
           "mode": "from-zero"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "from-zero",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1677,6 +1826,16 @@
             "0.01 m/s"
           ],
           "mode": "from-zero"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "from-zero",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1710,6 +1869,15 @@
             "0.1"
           ],
           "mode": "from-zero"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "from-zero",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1733,6 +1901,15 @@
             "1 m"
           ],
           "mode": "half-ceil"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "half-ceil",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1764,6 +1941,16 @@
             "0.01 m/s"
           ],
           "mode": "half-ceil"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "half-ceil",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1797,6 +1984,15 @@
             "0.1"
           ],
           "mode": "half-ceil"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-ceil",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1820,6 +2016,15 @@
             "1 m"
           ],
           "mode": "half-floor"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "half-floor",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1851,6 +2056,16 @@
             "0.01 m/s"
           ],
           "mode": "half-floor"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "half-floor",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1884,6 +2099,15 @@
             "0.1"
           ],
           "mode": "half-floor"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-floor",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1907,6 +2131,15 @@
             "1 m"
           ],
           "mode": "half-to-zero"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "half-to-zero",
+          "quantum": "1 m"
         }
       ]
     },
@@ -1938,6 +2171,16 @@
             "0.01 m/s"
           ],
           "mode": "half-to-zero"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "half-to-zero",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -1971,6 +2214,15 @@
             "0.1"
           ],
           "mode": "half-to-zero"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-to-zero",
+          "quantum": "0.1"
         }
       ]
     },
@@ -1994,6 +2246,15 @@
             "1 m"
           ],
           "mode": "half-odd"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "half-odd",
+          "quantum": "1 m"
         }
       ]
     },
@@ -2025,6 +2286,16 @@
             "0.01 m/s"
           ],
           "mode": "half-odd"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "half-odd",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -2058,6 +2329,15 @@
             "0.1"
           ],
           "mode": "half-odd"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-odd",
+          "quantum": "0.1"
         }
       ]
     },
@@ -2081,6 +2361,15 @@
             "1 m"
           ],
           "mode": "unnecessary"
+        },
+        {
+          "op": "convertRounded",
+          "args": [
+            "$x"
+          ],
+          "unit": "km",
+          "mode": "unnecessary",
+          "quantum": "1 m"
         }
       ]
     },
@@ -2112,6 +2401,16 @@
             "0.01 m/s"
           ],
           "mode": "unnecessary"
+        },
+        {
+          "op": "divideRounded",
+          "args": [
+            "$x",
+            "$y"
+          ],
+          "unit": "m/s",
+          "mode": "unnecessary",
+          "quantum": "0.01 m/s"
         }
       ]
     },
@@ -2145,6 +2444,15 @@
             "0.1"
           ],
           "mode": "unnecessary"
+        },
+        {
+          "op": "ratioRounded",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "unnecessary",
+          "quantum": "0.1"
         }
       ]
     }

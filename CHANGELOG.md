@@ -3,6 +3,12 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.3
+
+A patch: no outcome changes. A rounding names its step by a quantum or a scale (D84): `convertRounded`,
+`divideRounded` and `ratioRounded` take `quantum`, a positive quantity of the result's dimension, in place of
+`scale`; both at once is malformed. Findings F063 to F073; the D83 laws gain the quantum as a third side.
+
 ## 0.9.2
 
 A patch: no outcome changes.
@@ -408,4 +414,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.2, content 7ff3b1af94df2eca -->
+<!-- reviewed at spec 0.9.3, content 235964d9cff71173 -->
