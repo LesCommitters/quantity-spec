@@ -38,4 +38,4 @@ Not usable: OpenStax textbooks forbid ingestion by language models in their term
 Electropedia and the Feynman Lectures refuse automated requests; impedance in series and parallel rests on
 Steinmetz, who introduced the complex method, and its algebra on DLMF §1.9.
 
-<!-- reviewed at spec 0.9.4, content 641df6f2ed72fa72 -->
+<!-- reviewed at spec 0.9.5, content 641df6f2ed72fa72 -->

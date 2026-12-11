@@ -32,4 +32,4 @@ through the layered suite, in TypeScript and Lean, under two profiles (`exact`, 
 a small fraction of the 6,748 flat cases. Capabilities then come one at a time, each with its tests, its cases and its
 levels.
 
-<!-- reviewed at spec 0.9.4, content 136eef766a7769f3 -->
+<!-- reviewed at spec 0.9.5, content 136eef766a7769f3 -->

@@ -877,7 +877,7 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
   let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll", "ratioRounded",
     "remainder", "divideAndRemainder", "isLessThan", "isLessThanOrEqualTo", "isGreaterThan", "isGreaterThanOrEqualTo",
-    "clamp", "between", "equalsWithin"]
+    "clamp", "between", "equalsWithin", "isMultipleOf"]
   if kindsDiffer && sameKind.contains op then return "refused"
   if usesLog then return ← evaluateLog voc level c
   if usesSym then
@@ -1057,6 +1057,11 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
     if x.1 != y.1 then return "refused"
     if y.2 ≤ 0 then return "out-of-domain"
     pure (valJson x.1 ((roundMode (x.2 / y.2) mode : Rat) * y.2))
+  | "isMultipleOf" =>
+    -- a multiple of a positive quantum: their ratio an integer (D85), zero of every one; checked as round is
+    if x.1 != y.1 then return "refused"
+    if y.2 ≤ 0 then return "out-of-domain"
+    pure (Json.bool ((x.2 / y.2).den == 1))
   | "roundMinor" =>
     -- to the currency's minor unit (ISO 4217)
     let some code := syms[0]?.join | return "refused"

@@ -73,4 +73,4 @@ Items 2 to 5 are tracked in [suite-plan.md](suite-plan.md), with coverage as the
 Added since: families by class (spec/seeds/families.json), laws with conditions (spec/laws.json), and model-based
 sequences for the state machines (spec/seeds/sequences.json).
 
-<!-- reviewed at spec 0.9.4, content 3e9603f61618454d -->
+<!-- reviewed at spec 0.9.5, content 3e9603f61618454d -->

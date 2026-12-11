@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:decimal-in-base:0.9.4",
-  "spec": "0.9.4",
+  "profile": "urn:quantity-spec:profile:decimal-in-base:0.9.5",
+  "spec": "0.9.5",
   "generation": {
     "seed": 1,
     "samples": 4
