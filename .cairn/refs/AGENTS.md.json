@@ -45,15 +45,15 @@
       "target": "spec/version.json"
     },
     {
-      "hash": "40167c57b18da6c47556e7a5cf3fc9f20f0d10854f36a04e10d1250344bd63de",
+      "hash": "d2e580c8144ad70cfa27902c63250469f5f3871f41950ff2dbe14701ef832c73",
       "target": "docs/decisions.md"
     },
     {
-      "hash": "edc3d76c42c08cdf3531b5abcfaa31a81870ec8718ab70a9546b7dea487535ac",
+      "hash": "3060c800102a7715348048a25cd7fd69e99f70123fe6b696be228b57a102439b",
       "target": "spec/properties.json"
     },
     {
-      "hash": "f0c96dcfaeb929564ac1814d74293b06bece5c6e94dc0b9905b1e2e045069410",
+      "hash": "b5ef2a027ddf006cde2e9c278a9c2ba1ed6f3516636bc5a711d123a0250da300",
       "target": "QuantitySpec/Properties.lean"
     },
     {
