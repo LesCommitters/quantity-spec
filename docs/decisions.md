@@ -957,4 +957,20 @@ another dimension refused, one not positive out-of-domain. A point has no multip
 origin (D84), and is refused. The multiples of a quantum are closed under sum and difference, and every rounding to a
 quantum, in every mode, is one: laws, stated on values (a multiple rounded again, `unnecessary`, is unchanged). Findings F075 to F085. No outcome changes.
 
+## D86. A codec writes no step: a value is rounded to its step, then written
+
+Cash rounding (0.05 CHF), a schedule's slots, a dose increment: should a codec's `write` take a quantum, as D84 gave
+the rounded operations one? The standards split the question in two. A rounding increment in a format (CLDR and UTS
+#35, ICU's `Precision.increment`, ECMA-402's `roundingIncrement`) is display only: it "does not affect parsing or
+change any numerical values". Cash rounding in law (Canada 2013, the Netherlands, Belgium 2019, Switzerland) changes
+the amount paid, of a cash total only, and an invoice keeps the exact total and the rounding as a line of its own (EN
+16931 BT-114). A codec quantum would be the first and be taken for the second: an amount written rounded to the step
+reads back as another value, and the difference, which the ledger must keep, is nowhere.
+
+So a codec's `write` stays a scale, significant digits or `fraction` (D77, D79). A value is rounded to its step by an
+operation, `round` or a rounded one with a `quantum` (D84), which gives a multiple of it (D85): a value, kept and
+subtracted from the exact one where the rounding is a line. It is then written exactly, a codec with
+`{ scale, mode: "unnecessary" }` refusing an amount off its decimals rather than rounding it. A library may mark the
+multiple in its types; nothing in a text records it. No case changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
