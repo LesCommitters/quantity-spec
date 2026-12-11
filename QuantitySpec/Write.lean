@@ -16,14 +16,20 @@ namespace Spec.Write
 open Spec.Read
 
 /-- A unit's writing (TW23): the symbol that writes it (D62), else its plainest composition, else, coherent, the
-normal form; none for a unit nothing writes. -/
-def unitName (voc : Voc) (d : Dim) (f : Rat) : Option String := Id.run do
+normal form; none for a unit nothing writes. Only texts of the value's kind, or of none, write it (D88). -/
+def unitName (voc : Voc) (d : Dim) (kind : Option String) (f : Rat) : Option String := Id.run do
+  let (admit, ofKind) := admitFor voc d kind
+  let names := namesFor voc admit ofKind
   if d.isEmpty && f == 1 then
-    if let some (s, _, _) := voc.names.find? (fun (_, de, fe) => de.isEmpty && fe == 1) then return some s
+    if let some (s, _, _) := names.find? (fun (_, de, fe) => de.isEmpty && fe == 1) then return some s
     return some ""
-  if let some (s, _, _) := voc.names.find? (fun (_, de, fe) => de == d && fe == f) then return some s
+  if let some (s, _, _) := names.find? (fun (_, de, fe) => de == d && fe == f) then return some s
+  -- D88: a kind no symbol names is written by a writing of its kind (`N·m`); a coherent unit otherwise in its
+  -- normal form (TW23)
+  let comps := compositions voc d admit
+  if f == 1 && ofKind then if let some (_, _, t) := comps.find? (·.1 == 1) then return some t
   if f == 1 then return some d.text
-  if let some (_, _, t) := (compositions voc d).find? (·.1 == f) then return some t
+  if let some (_, _, t) := comps.find? (·.1 == f) then return some t
   none
 
 /-- The precision a codec writes a dimension's amount `a` with (`precision`, one or per dimension): a scale, its mode,
@@ -127,35 +133,37 @@ def settle (c : Codec) (d : Dim) (pick : Rat → Rat × String) (v : Rat) : Rat 
 
 /-- A value written by a codec (TW1 to TW25): the text, or why there is none. The text depends on the value alone, never
 on how it was written or computed (D78). -/
-def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (reader : Option Voc := none) :
-    Except String String := do
+def encodeText (voc : Voc) (c : Codec) (o : Json) (d : Dim) (v : Rat) (reader : Option Voc := none)
+    (kind : Option String := none) : Except String String := do
+  -- D88: a unit the codec prefers is written only for a value of its kind, or a text naming none
+  let admits (t : String) : Bool := admitted voc kind t
   -- the unit (TW22): the base unit (the default), compact, or the one preferred for the dimension
   let unitJ := o.getObjValD "unit"
   let (f, name) ← (match unitJ with
-    | .str "base" => pure (1, unitName voc d 1)
+    | .str "base" => pure (1, unitName voc d kind 1)
     | .str "compact" =>
-      let (f, u) := settle c d (compactUnit voc d · (some c.maxExp)) v
+      let (f, u) := settle c d (compactUnit voc d kind · (some c.maxExp)) v
       pure (f, some u)
     | .obj kv => match kv.toList.find? (·.1 == d.text) with
       | some (_, .str t) => match unitOf voc.units t with
-        | .ok (_, f) => pure (f, some t)
-        | .error _ => pure (1, unitName voc d 1)
+        | .ok (_, f) => if admits t then pure (f, some t) else pure (1, unitName voc d kind 1)
+        | .error _ => pure (1, unitName voc d kind 1)
       | some (_, .arr ts) => do
         -- a ladder (D73), its symbols of the dimension
         let cands := ts.toList.filterMap fun j => match j with
           | .str t => match unitOf voc.units t with
-            | .ok (de, f) => if de == d then some (f, t) else none
+            | .ok (de, f) => if de == d && admits t then some (f, t) else none
             | .error _ => none
           | _ => none
-        if cands.isEmpty then pure (1, unitName voc d 1) else
+        if cands.isEmpty then pure (1, unitName voc d kind 1) else
         let (f, u) := settle c d (ladderUnit cands) v
         pure (f, some u)
-      | _ => pure (1, unitName voc d 1)
-    | _ => pure (1, unitName voc d 1) : Except String (Rat × Option String))
+      | _ => pure (1, unitName voc d kind 1)
+    | _ => pure (1, unitName voc d kind 1) : Except String (Rat × Option String))
   -- a unit nothing writes: the value in the base unit, written in its normal form (TW23)
   let (f, unit) := match name with
     | some u => (f, u)
-    | none => (1, (unitName voc d 1).getD d.text)
+    | none => (1, (unitName voc d kind 1).getD d.text)
   let a := v / f
   let amount ← amountText c d a
   -- a value rounded to zero has no sign
@@ -179,6 +187,15 @@ def valueRead (voc : Voc) (c : Codec) (t : String) : Except String (Dim × Rat) 
   match readText voc c t with
   | .ok v => pure v
   | .error e => throw s!"malformed: {t} is no quantity its codec reads ({e})"
+
+/-- The unit a text holds, as its codec lays it out (TW1, TW17 to TW19): before or after the amount, apart by the
+codec's space; its sign and parentheses aside. -/
+def unitWritten (c : Codec) (t : String) : String :=
+  let cs := ((t.toList.dropWhile (fun ch => ch == '(' || ch == '-' || ch == '−')).reverse.dropWhile (· == ')')).reverse
+  let amountChar (ch : Char) : Bool := ch.isDigit || ch == c.decimal || some ch == c.group || ch == '/'
+  String.ofList (match c.space with
+    | some sp => if c.before then cs.takeWhile (· != sp) else (cs.reverse.takeWhile (· != sp)).reverse
+    | none => if c.before then cs.takeWhile (!amountChar ·) else cs.dropWhile amountChar)
 
 /-- An `encode` case: the quantity, the codec named; the text written, or the reason there is none. The quantity is
 read by the plain codec, or by the codec `from` names (the property encodings-reread writes a text again); or it is
@@ -211,7 +228,11 @@ def encodeCase (voc : Voc) (codecs readings : Json) (c : Json) : Except String J
   let writer : Voc := { own with
     units := own.units.fold (fun (m : Units) t u => if readsAlike t u then m.insert t u else m) {}
     names := own.names.filter fun (t, d, f) => readsAlike t (d, f) }
-  match encodeText writer (codecOf readings opts) opts d v (some decoder) with
+  -- its kind (D87, D88): its unit's, as the vocabulary it is read with names it; an operation's outcome has none
+  let kind := match arg with
+    | .str t => textKind fromVoc (unitWritten (codecOf readings fromOpts) t)
+    | _ => kindOf fromVoc arg
+  match encodeText writer (codecOf readings opts) opts d v (some decoder) kind with
   | .ok text => pure (Json.mkObj [("text", Json.str text)])
   | .error e => pure (Json.str e)
 

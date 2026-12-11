@@ -986,4 +986,31 @@ planted error. Their checkers read dimensions from the units written, never comp
 past any memory). Products and quotients have no kind, nor does a conversion change one: no property claims more. No
 case changes.
 
+
+## D88. Writing keeps the kind: a value is written in a text of its kind, else of none
+
+A codec chose a value's text by its dimension: `1000 N·m` came out `1 kJ`, and `3000000 Bq` `3 MHz`, an energy and a
+frequency where a torque and an activity were read. The text is the kind's only record (D15, D21, D87): written in
+another kind's name, a value reads back as that kind, and a sum D87 refuses becomes one it allows. So a text is
+admitted for a value when it names the value's kind or names none. `compact` and `base` prefer the texts of the
+value's own kind where the vocabulary has any, else write in texts naming no kind, never in another's; a kind no
+symbol names at the base unit is written by an admitted composition (`N·m`), else in the normal form. A value of no
+kind is written in texts naming none (`1 s^-1`, not `1 Hz`; `kg·m^2·s^-2`, not `J`): naming a kind would add one,
+which reading back would not take away. An explicit preference or ladder naming another kind is not used: a codec
+falls back to its default choice, and an op writing in that text alone is refused. The property `level-direction`
+forbids a write that differs by level, so writing follows the theory at every level: the level `dimensions-only`
+keeps its arithmetic (kinds merged) but not its writes, and a library declaring it writes as this decision says.
+New families: kind pairs for `sumAll`, `round`, `clamp`, `allocate`; `kind-writing-compact`; `kind-encodes`, with
+the codecs `preferredKilohertz` and `frequencyLadder`; `kind-pairs-ratio-texts`. Outcomes change: a minor version.
+
+## D89. A declaration may name kinds; a merge refuses a text naming two
+
+A vocabulary's own symbols named no kind: a library declaring a road length (`km` of the road network) had no way
+to say so but outside the specification. A declared symbol may now name a kind, `[symbol, factor, kind]`; an empty
+kind is malformed. `declare` reports the kinds it read (`"kinds"`), a codec's own vocabulary may name kinds
+(`roadKinds`, `roadKindsCompact`), and D88 writes their values in them. A merge carries the union of the kinds, and
+refuses a text that the two vocabularies name with two kinds: one text, one meaning (D21). Seeds: declarations with
+and without kinds, the empty kind, merges in both orders (the property `merges-commute`), and encodes of road
+lengths.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

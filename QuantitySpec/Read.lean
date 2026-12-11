@@ -577,7 +577,9 @@ def codecVocabulary (o : Json) (k : String) (fallback : Voc) : Except String Voc
   | defn => match ← declared defn with
     | some (_, ts, ns) => pure {
         units := ts.foldl (fun (m : Units) (t, u) => m.insert t u) ((({} : Units).insert "" ([], 1)).insert "1" ([], 1))
-        names := ns.map fun (t, d, f) => (t, d, f) }
+        names := ns.map fun (t, d, f) => (t, d, f)
+        -- the kinds its symbols name (D89), which its values are written by (D88)
+        kinds := (declaredKinds defn).foldl (fun m (t, k) => m.insert t k) {} }
     | none => throw s!"malformed: a codec's {k} is malformed"
 
 /-- The vocabulary a codec reads with: its own, its decoder's for a pair (D74), else the specification's. -/

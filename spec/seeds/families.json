@@ -253,7 +253,11 @@
           "compactBigBounded",
           "centsExactly",
           "centsExactlyRounding",
-          "writeFallbackOnly"
+          "writeFallbackOnly",
+          "preferredKilohertz",
+          "frequencyLadder",
+          "roadKinds",
+          "roadKindsCompact"
         ]
       },
       "class": "round-trips",
@@ -449,6 +453,215 @@
           "Bq",
           "lm",
           "cd"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-sumAll",
+      "class": "kind-pairs",
+      "covers": "three values of one dimension summed, of different kinds or none (VIM 1.2, D87): one kind or none is summed, two are refused",
+      "op": "sumAll",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}",
+          "1 {c}"
+        ]
+      },
+      "about": "sum of 1 {a}, 1 {b}, 1 {c}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ],
+        "c": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-round",
+      "class": "kind-pairs",
+      "covers": "a value rounded to a quantum of another kind, or of none (D87)",
+      "op": "round",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ],
+        "mode": "half-even"
+      },
+      "about": "1 {a} rounded to 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-clamp",
+      "class": "kind-pairs",
+      "covers": "a value clamped by bounds of other kinds, or of none (D87)",
+      "op": "clamp",
+      "template": {
+        "args": [
+          "3 {a}",
+          "1 {b}",
+          "2 {c}"
+        ]
+      },
+      "about": "3 {a} clamped to [1 {b}, 2 {c}]",
+      "vary": {
+        "a": [
+          "Hz",
+          "Bq",
+          "s^-1"
+        ],
+        "b": [
+          "Hz",
+          "Bq",
+          "s^-1"
+        ],
+        "c": [
+          "Hz",
+          "Bq",
+          "s^-1"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-allocate",
+      "class": "kind-pairs",
+      "covers": "a value allocated in quanta of another kind, or of none (D87)",
+      "op": "allocate",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ],
+        "ratios": [
+          1,
+          1
+        ]
+      },
+      "about": "1 {a} allocated by [1, 1] in quanta of 1 {b}",
+      "vary": {
+        "a": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ],
+        "b": [
+          "Gy",
+          "Sv",
+          "m^2·s^-2"
+        ]
+      }
+    },
+    {
+      "name": "kind-writing-compact",
+      "class": "kind-writing",
+      "covers": "values of a kind, or of none, written compact: only in a text of their kind, else of none, never of another kind (D88; SI Brochure 2.3.4: Hz for periodic phenomena, Bq for activity)",
+      "op": "write",
+      "template": {
+        "args": [
+          "{x} {u}"
+        ],
+        "policy": "compact"
+      },
+      "about": "{x} {u} written compact",
+      "vary": {
+        "x": [
+          "1",
+          "1000",
+          "3000000"
+        ],
+        "u": [
+          "Sv",
+          "Gy",
+          "Bq",
+          "Hz",
+          "s^-1",
+          "N·m",
+          "J",
+          "kJ",
+          "m^2·s^-2"
+        ]
+      }
+    },
+    {
+      "name": "kind-encodes",
+      "class": "kind-writing",
+      "covers": "values of a kind, or of none, written by codecs choosing their unit, or preferring one: in a text of their kind, else of none (D88); a unit preferred, or a ladder, naming a kind is written only for values of that kind",
+      "op": "encode",
+      "template": {
+        "args": [
+          "{x}"
+        ],
+        "codec": "{c}",
+        "options": {
+          "write": "fraction"
+        }
+      },
+      "about": "encode \"{x}\" with {c}",
+      "vary": {
+        "x": [
+          "1 Sv",
+          "5000 Sv",
+          "3000000 Bq",
+          "5000 Hz",
+          "5 s^-1",
+          "1000 N·m",
+          "1 N·m",
+          "2 kJ",
+          "2 m/m"
+        ],
+        "c": [
+          "plain",
+          "base",
+          "compact",
+          "preferredKilohertz",
+          "frequencyLadder",
+          "before"
+        ]
+      }
+    },
+    {
+      "name": "kind-pairs-ratio-texts",
+      "class": "kind-pairs",
+      "covers": "units written as a ratio (D87): of one dimension (`m/m`, `km/m`), a ratio of it, one kind; of dimensionless symbols (`%/‰`), none, adopting any",
+      "op": "sum",
+      "template": {
+        "args": [
+          "1 {a}",
+          "1 {b}"
+        ]
+      },
+      "about": "1 {a} + 1 {b}",
+      "vary": {
+        "a": [
+          "m/m",
+          "km/m",
+          "%/‰"
+        ],
+        "b": [
+          "m/m",
+          "%/‰"
         ]
       }
     },

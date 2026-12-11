@@ -425,20 +425,30 @@ partial def symbolWritten (a : Json) : Option String :=
 
 def contains (s sub : String) : Bool := (s.splitOn sub).length > 1
 
-/-- An argument's kind (VIM 1.2): declared (`{value, kind}`), named by its symbol (spec/vocabulary/kinds.json), or,
+/-- A unit text's kind (VIM 1.2): declared (`{value, kind}`), named by its symbol (spec/vocabulary/kinds.json), or,
 for a unit written as a ratio of one dimension (`m/m`, `µm/m`), that dimension's ratio (SI Brochure, Table 4: angle
-is not the same kind as other length ratios); none otherwise, compatible with every kind of its dimension. -/
+is not the same kind as other length ratios); none otherwise, compatible with every kind of its dimension. An
+argument's kind: declared (`{value, kind}`), else its unit text's. -/
+def textKind (voc : Voc) (s : String) : Option String :=
+  match voc.kinds.get? s with
+  | some k => some k
+  | none => match s.splitOn "/" with
+    | [n, d] => match unitOf voc.units n, unitOf voc.units d with
+      | .ok (nd, _), .ok (dd, _) => if nd == dd && !nd.isEmpty then some s!"ratio of {nd.text}" else none
+      | _, _ => none
+    | _ => none
+
 def kindOf (voc : Voc) (a : Json) : Option String :=
   match str? a "kind" with
   | some k => some k
-  | none => (symbolWritten a).bind fun s =>
-    match voc.kinds.get? s with
-    | some k => some k
-    | none => match s.splitOn "/" with
-      | [n, d] => match unitOf voc.units n, unitOf voc.units d with
-        | .ok (nd, _), .ok (dd, _) => if nd == dd && !nd.isEmpty then some s!"ratio of {nd.text}" else none
-        | _, _ => none
-      | _ => none
+  | none => (symbolWritten a).bind (textKind voc)
+
+/-- D88: a text a value of kind `kind` (none: no kind) may be written in when a unit is named for it: one naming its
+kind, or naming none; never one naming another kind. -/
+def admitted (voc : Voc) (kind : Option String) (t : String) : Bool :=
+  match textKind voc t with
+  | some k => kind == some k
+  | none => true
 
 /-- Whether an argument, or one inside an expression, is written in a symbol satisfying `p`. -/
 partial def mentions (p : String → Bool) (a : Json) : Bool :=
@@ -533,8 +543,9 @@ power `a^i` (`2 ≤ i ≤ 3`) of a symbol of one base dimension, at a positive o
 of a dimension (at the first power when of several base dimensions), `b` of one base dimension at a positive power,
 another than `a`'s (`V/m`, `J/kg`, `mol/L`, `kW·m^3`; never `N/J`, `m/mL`, `kN^3/L`). The plainest: the fewest symbols
 that are not coherent (`kW·m^3`, not `MW·L`), then the smallest `i + |j|`, then no prefix in the denominator (NIST SP
-811 6.2.5: `MV/m`, not `V/µm`; `km/s`, not `m/ms`), then the most base units, then the first declared. -/
-def compositions (voc : Voc) (d : Dim) : List (Rat × (String × Int) × String) := Id.run do
+811 6.2.5: `MV/m`, not `V/µm`; `km/s`, not `m/ms`), then the most base units, then the first declared. Only writings `admit` admits compete (D88). -/
+def compositions (voc : Voc) (d : Dim) (admit : String → Bool := fun _ => true) :
+    List (Rat × (String × Int) × String) := Id.run do
   let isBase (x : String × Dim × Rat) : Bool := x.2.2 == 1 && x.2.1 == [(x.1, 1)]
   -- a symbol of one base dimension, at a positive power (`m`, `km`, `h`, `L`, `ha`, `mol`)
   let pure (e : Dim) : Bool := match e with | [(_, k)] => decide (k > 0) | _ => false
@@ -582,10 +593,31 @@ def compositions (voc : Voc) (d : Dim) : List (Rat × (String × Int) × String)
           let text := s!"{a}{pw i.toNat}" ++ (if j < 0 then s!"/{b}{pw j.natAbs}" else s!"·{b}{pw j.natAbs}")
           cands := cands.push (ratPow fa i * ratPow fb j, score, (a, i), text)
   for (f, score, num, text) in cands do
+    -- D88: a writing naming a kind the value is not of does not compete
+    if !admit text then continue
     match best.find? (·.1 == f) with
     | some (_, s', _) => if less score s' then best := best.map fun e => if e.1 == f then (f, score, num, text) else e
     | none => best := best ++ [(f, score, num, text)]
   best.map fun (f, _, num, t) => (f, num, t)
+
+/-- D88: the texts a writer chooses among for a value of dimension `d`, by what it sees of its kind: those naming the
+value's kind where the vocabulary writes the dimension in one (then `true`), else those naming no kind; every text
+when blind to kinds. A value is never written in a text naming another kind. -/
+def admitFor (voc : Voc) (d : Dim) (kind : Option String) : (String → Bool) × Bool :=
+  let ofKind (t : String) : Bool := kind.isSome && textKind voc t == kind
+  if kind.isSome && (voc.units.toList.any (fun (s, de, _) => de == d && ofKind s) ||
+      !(compositions voc d ofKind).isEmpty) then
+    (ofKind, true)
+  else (fun t => (textKind voc t).isNone, false)
+
+/-- The symbols a writer chooses among for a value of dimension `d`, `admit` admitting them (D88): those that write
+units (`Voc.names`, D62), and, of a kind, every symbol of it, though another writes its unit (`Sv`, `Bq`), in the
+specification's order of kinds (spec/vocabulary/kinds.json, by text). -/
+def namesFor (voc : Voc) (admit : String → Bool) (ofKind : Bool) : List (String × Dim × Rat) :=
+  let own := voc.names.filter fun (s, _, _) => admit s
+  if !ofKind then own else
+  let more := (voc.units.toList.filter fun (s, _, _) => admit s && !own.any (·.1 == s)).toArray.qsort (·.1 < ·.1)
+  own ++ more.toList.map fun (s, de, f) => (s, de, f)
 
 /-- A factor's power of ten: `k` with the factor `p/q × 10^k`, neither `p` nor `q` a multiple of ten (`km` 3, `mi`
 `1609.344` −3). -/
@@ -612,16 +644,23 @@ of ten, the largest keeping the amount at least one, else the base unit, and for
 symbols that write them (`Voc.names`, D62). A dimension with none: the base unit's plainest composition (TW23,
 `compositions`) takes one prefix, in its numerator, among the numerator's units (NIST SP 811 6.2.5), and the unit is
 written by its own plainest composition, as any writer writes it (`10 MV/m`, `1 km/s`). The base unit is its symbol
-where the vocabulary names it, else the dimension's normal form (TW23: a coherent unit is not composed). The choice
+where the vocabulary names it, else the dimension's normal form (TW23: a coherent unit is not composed). Only texts of the value's kind, or of none, are chosen (D88). The choice
 depends on the value only (D12), and writes only symbols the vocabulary reads (TW21). Returns the factor and the unit
 written. -/
-def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : Rat × String := Id.run do
-  let own : List (Rat × String) := voc.names.filterMap fun (sym, de, f) =>
+def compactUnit (voc : Voc) (d : Dim) (kind : Option String) (v : Rat) (bound : Option Nat := none) : Rat × String :=
+    Id.run do
+  let (admit, ofKind) := admitFor voc d kind
+  let own : List (Rat × String) := (namesFor voc admit ofKind).filterMap fun (sym, de, f) =>
     if de == d && (powerOfTen? f).isSome then some (f, sym) else none
-  let base := match own.find? (·.1 == 1) with | some (_, sym) => sym | none => if d.isEmpty then "" else d.text
+  let comps := compositions voc d admit
+  -- D88: the base unit of a kind no symbol names, by a writing of that kind (`N·m`); else its symbol or normal form
+  let base := match own.find? (·.1 == 1) with
+    | some (_, sym) => sym
+    | none => match (if ofKind then comps.find? (·.1 == 1) else none) with
+      | some (_, _, t) => t
+      | none => if d.isEmpty then "" else d.text
   let cands : List (Rat × String) := Id.run do
     if !own.isEmpty || d.isEmpty then return own
-    let comps := compositions voc d
     let some (_, (num, i), _) := comps.find? (·.1 == 1) | return []
     let some (_, dn, fn) := voc.names.find? (·.1 == num) | return []
     -- the numerator's units of a power of ten, each giving the composed unit a factor; written by its composition
@@ -644,11 +683,14 @@ def compactUnit (voc : Voc) (d : Dim) (v : Rat) (bound : Option Nat := none) : R
   | none => return (1, base)
 
 /-- A value written under a policy: `compact` (TW22, `compactUnit`), `as-given`, `left-operand` and `one-unit` (that
-symbol). An amount with no finite decimal is `non-terminating`, but with `fractions` (TW24). -/
-def writeText (voc : Voc) (policy : String) (sym : String) (v : Rat) : Except String Json := do
+symbol; one naming another kind than the value's is `refused`, D88). An amount with no finite decimal is
+`non-terminating`, but with `fractions` (TW24). -/
+def writeText (voc : Voc) (kind : Option String) (policy : String) (sym : String) (v : Rat) : Except String Json := do
   let (d, f) ← unitOf voc.units sym
+  -- D88: a unit named for the value is one of its kind or of none
+  if policy != "compact" && !admitted voc kind sym then return "refused"
   let (num, unit) ← match policy with
-    | "compact" => let (f', u) := compactUnit voc d v; pure (v / f', u)
+    | "compact" => let (f', u) := compactUnit voc d kind v; pure (v / f', u)
     | "as-given" | "left-operand" | "one-unit" | "fractions" => pure (v / f, sym)
     | _ => throw s!"malformed: no writing policy {policy}"
   let text (t : String) := if unit.isEmpty then t else s!"{t} {unit}"
@@ -700,6 +742,11 @@ def pointIn (voc : Voc) (sym : String) (x : Dim × Rat) : Except String (Dim × 
   match voc.lowests.get? sym with
   | some l => if x.2 < l then throw "reason:out-of-domain" else pure x
   | none => pure x
+
+/-- The operations of one kind (VIM 1.2): two kinds are refused, and an outcome of quantities keeps the kind. -/
+def kindKeeping : List String := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll",
+  "ratioRounded", "remainder", "divideAndRemainder", "isLessThan", "isLessThanOrEqualTo", "isGreaterThan",
+  "isGreaterThanOrEqualTo", "clamp", "between", "equalsWithin", "isMultipleOf"]
 
 mutual
 /-- An argument's value: a text `amount symbol`, or a date `YYYY-MM-DD` (a point, in seconds); `{of, in}`, that
@@ -789,7 +836,10 @@ partial def evaluate (voc : Voc) (level : Option String) (c : Json) : Except Str
   -- a value is written only in a unit of its own dimension
   let (ud, _) ← unitOf voc.units sym
   if ud.text != dt then return "refused"
-  writeText voc policy sym v
+  -- its kind (D87): the one its operands share where the operation keeps it, else none (a product, a quotient)
+  let op := (str? c "op").getD ""
+  let kind := if kindKeeping.contains op then (args.toList.filterMap (kindOf voc)).head? else none
+  writeText voc kind policy sym v
 
 partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except String Json := do
   let us := voc.units
@@ -864,20 +914,20 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
         let (d, v) ← value voc level a
         if d != ud then return "refused"
         -- a point is written by its coordinate on the scale: its value less the scale's origin
-        match ← writeText voc policy unit (v - (voc.origins.get? unit).getD 0) with
+        let kind := kindOf voc a
+        match ← writeText voc kind policy unit (v - (voc.origins.get? unit).getD 0) with
         | .str r => return Json.str r
         | j => texts := texts.push (j.getObjValD "text")
       return Json.mkObj [("texts", Json.arr texts)]
     let some x := args[0]? | throw "no argument"
     let (_, v) ← value voc level x
     let sym := (symbolWritten x).getD ""
-    return ← writeText voc policy sym (v - (voc.origins.get? sym).getD 0)
+    let kind := kindOf voc x
+    return ← writeText voc kind policy sym (v - (voc.origins.get? sym).getD 0)
   -- kinds: quantities of different kinds are not added, subtracted or compared, whatever their arithmetic
   let kinds := if level == some "dimensions-only" then [] else args.toList.map (kindOf voc)
   let kindsDiffer := match kinds.filterMap id with | k :: ks => ks.any (· != k) | [] => false
-  let sameKind := ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll", "ratioRounded",
-    "remainder", "divideAndRemainder", "isLessThan", "isLessThanOrEqualTo", "isGreaterThan", "isGreaterThanOrEqualTo",
-    "clamp", "between", "equalsWithin", "isMultipleOf"]
+  let sameKind := kindKeeping
   if kindsDiffer && sameKind.contains op then return "refused"
   if usesLog then return ← evaluateLog voc level c
   if usesSym then
@@ -1194,7 +1244,8 @@ partial def evaluateCore (voc : Voc) (level : Option String) (c : Json) : Except
   | "compact" =>
     -- the value written in the unit TW22 chooses: observed by its writing
     let some sym := syms[0]?.join | throw "malformed: compact needs a unit written"
-    writeText voc "compact" sym x.2
+    let kind := args[0]?.bind (kindOf voc)
+    writeText voc kind "compact" sym x.2
   | _ => throw s!"unknown operation {op}"
 
 /-- A case in ℚ(π) (capability symbolic-factors): exact; order decided by narrowing bounds of π. -/
@@ -1747,7 +1798,11 @@ def declared (defn : Json) :
     let .arr #[.str name, .arr syms] := d | return none
     let mut ss : List (String × Json) := []
     for e in syms do
-      let .arr #[.str sym, v] := e | return none
+      -- D89: a symbol may name a kind, `[symbol, factor, kind]`, a non-empty text
+      let (sym, v) ← match e with
+        | .arr #[.str sym, v] => pure (sym, v)
+        | .arr #[.str sym, v, .str k] => if k.isEmpty then return none else pure (sym, v)
+        | _ => return none
       if ss.any (·.1 == sym) then throw s!"malformed seed: {sym} twice in one dimension, which a record cannot hold"
       ss := ss ++ [(sym, v)]
     entries := entries ++ [(name, ss)]
@@ -1789,18 +1844,27 @@ def writesOf (names : List (String × (Dim × Rat))) : List (String × String) :
     if (powerOfTen? u.2).isSome && !writes.any (·.1 == unitText u.1 u.2) then writes := writes ++ [(unitText u.1 u.2, t)]
   writes
 
-def vocabularyJson (tokens names : List (String × (Dim × Rat))) : Json :=
-  Json.mkObj [("units", Json.mkObj (tokens.map fun (t, u) => (t, Json.str (unitText u.1 u.2)))),
-    ("writes", Json.mkObj ((writesOf names).map fun (u, t) => (u, Json.str t)))]
+/-- The kinds a definition's symbols name (D89): `[symbol, factor, kind]`, in declaration order. -/
+def declaredKinds (defn : Json) : List (String × String) :=
+  (defn.getArr?.toOption.getD #[]).toList.flatMap fun d => match d with
+    | .arr #[_, .arr syms] => syms.toList.filterMap fun e => match e with
+      | .arr #[.str sym, _, .str k] => some (sym, k)
+      | _ => none
+    | _ => []
+
+def vocabularyJson (tokens names : List (String × (Dim × Rat))) (kinds : List (String × String) := []) : Json :=
+  Json.mkObj ([("units", Json.mkObj (tokens.map fun (t, u) => (t, Json.str (unitText u.1 u.2)))),
+    ("writes", Json.mkObj ((writesOf names).map fun (u, t) => (u, Json.str t)))] ++
+    (if kinds.isEmpty then [] else [("kinds", Json.mkObj (kinds.map fun (t, k) => (t, Json.str k)))]))
 
 def declare (defn : Json) : Except String Json := do
   match ← declared defn with
-  | some (_, tokens, names) => pure (vocabularyJson tokens names)
+  | some (_, tokens, names) => pure (vocabularyJson tokens names (declaredKinds defn))
   | none => pure (Json.str "malformed")
 
 /-- Two vocabularies united (TV3): every symbol of both read, never resolving a conflict silently: `malformed` when a
-symbol names two units, when the two write one unit with different symbols, or when the union is no vocabulary (a
-symbol of one is a dimension's name in the other). The same in either order. -/
+symbol names two units, when the two write one unit with different symbols, when a symbol names two kinds (D89), or when
+the union is no vocabulary (a symbol of one is a dimension's name in the other). The same in either order. -/
 def mergeDeclared (a b : Json) : Except String Json := do
   let some (ea, ta, na) ← declared a | return Json.str "malformed"
   let some (eb, tb, nb) ← declared b | return Json.str "malformed"
@@ -1811,6 +1875,13 @@ def mergeDeclared (a b : Json) : Except String Json := do
   for (u, t) in writesOf nb do
     if let some (_, s) := wa.find? (·.1 == u) then
       if s != t then return Json.str "malformed"
+  -- D89: a symbol naming two kinds is a conflict, as one naming two units; a kind one names, the union names
+  let ka := declaredKinds a
+  let kb := declaredKinds b
+  for (t, k) in kb do
+    if let some (_, k') := ka.find? (·.1 == t) then
+      if k != k' then return Json.str "malformed"
+  let kindOf (s : String) : Option String := ((ka ++ kb).find? (·.1 == s)).map (·.2)
   -- the union: the first's dimensions, then the second's; a dimension of both, its symbols then the other's new ones
   let mut union : List (String × List (String × Json)) := ea
   for (d, syms) in eb do
@@ -1820,7 +1891,9 @@ def mergeDeclared (a b : Json) : Except String Json := do
       union := union.map fun (k, v) => if k == d then (k, v ++ more) else (k, v)
     | none => union := union ++ [(d, syms)]
   let unionJson := Json.arr (union.map fun (d, syms) =>
-    Json.arr #[Json.str d, Json.arr (syms.map fun (s, v) => Json.arr #[Json.str s, v]).toArray]).toArray
+    Json.arr #[Json.str d, Json.arr (syms.map fun (s, v) => match kindOf s with
+      | some k => Json.arr #[Json.str s, v, Json.str k]
+      | none => Json.arr #[Json.str s, v]).toArray]).toArray
   declare unionJson
 
 /-! ## Codec options (text.md, D64): what makes a codec, or why it is none -/

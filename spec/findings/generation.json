@@ -102,7 +102,7 @@
     },
     "kind-pairs": {
       "varies": "pairs of symbols sharing a dimension but not a kind (Gy and Sv, Hz and Bq, lm and cd), under the binary same-kind operations: sum, subtract, compare, min, max, ratio",
-      "generator": "families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio",
+      "generator": "families kind-pairs, kind-pairs-compared, kind-pairs-subtract, kind-pairs-min, kind-pairs-max, kind-pairs-ratio, kind-pairs-sumAll, kind-pairs-round, kind-pairs-clamp, kind-pairs-allocate, kind-pairs-ratio-texts",
       "every": [
         {
           "of": "op",
@@ -124,6 +124,10 @@
           ]
         }
       ]
+    },
+    "kind-writing": {
+      "varies": "values of a kind, of none, and of a ratio written by codecs that choose a unit (base, compact), prefer one or climb a ladder naming another kind, or write the unit first: written in a text of their kind, else of none, never of another's (D88)",
+      "generator": "families kind-writing-compact, kind-encodes"
     },
     "affine-combinations": {
       "varies": "point and difference in every position (point+difference, difference+point, point+point, difference+difference) of every binary operation where a position matters: sum, subtract, compare, min, max, multiply, and the order predicates; points of two scales and below absolute zero; temperature scales converted",
