@@ -939,6 +939,7 @@
       "properties": {
         "units": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each symbol read, as its unit's canonical text (unitText)." },
         "writes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Each unit's canonical text, with the symbol it is written with: the first declared for it (TV4)." },
+        "kinds": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "Each symbol that names a kind, with its kind; absent when none does (D89)." },
         "probe": { "type": "string", "description": "merge with codecs: -1234.5 of the union's first base dimension, written by the merged codec (D68)." },
         "reads": {
           "description": "merge with codecs: the merged codec's reading of 1e3 of that dimension, a value or a reason (D68).",

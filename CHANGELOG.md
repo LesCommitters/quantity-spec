@@ -3,6 +3,14 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.10.0
+
+A minor version: outcomes change. Writing keeps the kind (D88): a value is written in a text of its kind, else of
+none, never of another's (`1000 N·m` stays `1000 N·m`, not `1 kJ`; a value of no kind is `1 s^-1`, not `1 Hz`); an
+explicit preference or ladder naming another kind is not used. Writes follow the theory at every level: the profile
+quantity-ts no longer declares `dimensions-only`. A declaration may name kinds, and a merge refuses a text naming two
+(D89). New families and codecs hold both.
+
 ## 0.9.6
 
 A patch: no outcome changes. The profile quantity-ts selects `isMultipleOf` (D85), whose cases 0.9.5 added to the
@@ -431,4 +439,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.6, content c14f45ffd7d5e284 -->
+<!-- reviewed at spec 0.10.0, content 27b0a4fe8dad1377 -->

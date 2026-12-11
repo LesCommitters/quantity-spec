@@ -106,3 +106,11 @@
 {"about": "declare nothing: a vocabulary of pure numbers", "op": "declare", "args": [[]]}
 {"about": "declare a vocabulary whose km the host fails to read: the host's failure", "op": "declare", "args": [[["m", [["km", {"host": "fails"}]]]]]}
 {"about": "declare a vocabulary whose mm, after km, the host fails to read: the host's failure", "op": "declare", "args": [[["m", [["km", 3], ["mm", {"host": "fails"}]]]]]}
+{"about": "declare kinds of one derived dimension: Gy names absorbed dose, Sv dose equivalent (D89)", "op": "declare", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"], ["Sv", 0, "dose equivalent"]]]]]}
+{"about": "declare a symbol naming an empty kind: no kind has no name (D89)", "op": "declare", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, ""]]]]]}
+{"about": "merge two vocabularies naming one kind for Gy: the union names it (D89)", "op": "merge", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"]]]], [["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"], ["Sv", 0, "dose equivalent"]]]]]}
+{"about": "merge two vocabularies naming two kinds for Gy: a conflict, never resolved silently (D89, TV3)", "op": "merge", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"]]]], [["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "dose equivalent"]]]]]}
+{"about": "merge two vocabularies naming two kinds for Gy, the other way (D89, TV3)", "op": "merge", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "dose equivalent"]]]], [["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"]]]]]}
+{"about": "merge a vocabulary naming Gy's kind with one naming none: the union names it (D89)", "op": "merge", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0]]]], [["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"]]]]]}
+{"about": "merge a vocabulary naming Gy's kind with one naming none, the other way (D89)", "op": "merge", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"]]]], [["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0]]]]]}
+{"about": "merge two vocabularies naming one kind for Gy, the other way (D89)", "op": "merge", "args": [[["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"], ["Sv", 0, "dose equivalent"]]]], [["m", []], ["s", []], ["m^2·s^-2", [["Gy", 0, "absorbed dose"]]]]]}
