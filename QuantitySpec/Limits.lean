@@ -195,6 +195,28 @@ def normalForm (primes : List Nat) (exact : Json) : Except String Json :=
     | .num n => if n.exponent == 0 then pure (Json.str (toString n.mantissa)) else throw s!"a limit outcome {n} not an integer"
     | j => pure j
 
+/-- Whether a case is small enough for exact rationals: its powers of ten (in texts and in `{digits, exponent}`), power and
+scale within 10^4. -/
+partial def small (c : Json) : Bool :=
+  -- absent is small; present and not an integer is not (the oracle rejects it, so no exact outcome is compared)
+  let within (k : String) (j : Json) := match j.getObjVal? k with
+    | .error _ => true
+    | .ok v => match fromJson? v with | .ok (i : Int) => i.natAbs ≤ 10000 | .error _ => false
+  -- a text's amount, its power of ten written (`1e9990 m`): within 10^4 too
+  let writtenWithin (t : String) : Bool :=
+    let amount := (t.toList.dropWhile (· == ' ')).takeWhile (· != ' ')
+    match amount.dropWhile (· != 'e') with
+    | 'e' :: rest =>
+      let digits := match rest with | '+' :: r => r | r => r
+      match (String.ofList digits).toInt? with | some i => i.natAbs ≤ 10000 | none => true
+    | _ => true
+  let rec arg (a : Json) : Bool := match a with
+    | .obj _ => within "exponent" a && within "n" a && (match a.getObjVal? "of" with
+        | .ok o => arg o | .error _ => true) && ((a.getObjValD "args").getArr?.toOption.getD #[]).all arg
+    | .str t => writtenWithin t
+    | _ => true
+  within "n" c && within "scale" c && ((c.getObjValD "args").getArr?.toOption.getD #[]).all arg
+
 /-- The outcome of a limit case when it is a value; a reason when the case's outcome is one at every range. -/
 def limitOutcome (voc : Voc) (c : Json) : Except String Json := do
   let op := (str? c "op").getD ""
@@ -202,7 +224,13 @@ def limitOutcome (voc : Voc) (c : Json) : Except String Json := do
   let farJson := farJson primes
   let farOps := ["pow", "sum", "subtract", "compare", "divide", "multiply", "sumAll", "convertRounded", "divideRounded",
     "ratioRounded", "canonicalText"]
-  if !farOps.contains op then return ← normalForm primes (← evaluateCase voc none c)
+  -- an operation with no far form is evaluated exactly, on small values only: an exact amount past them may need more
+  -- memory than any machine has (a power of a huge amount), so such a seed stops the generation, named; the operations
+  -- on units, dimensions and scales hold integer exponents, no amount, and take any
+  let onExponents := ["dimension", "dimensionProduct", "scale", "unitPow", "unitMultiply", "unitDivide"]
+  if !farOps.contains op then
+    if !onExponents.contains op && !small c then throw s!"a limit case of {op} on values past small ones, which only far forms state: not stated"
+    return ← normalForm primes (← evaluateCase voc none c)
   let args ← (← c.getObjVal? "args").getArr?
   let xs ← args.toList.mapM (farArg voc)
   let some x := xs[0]? | throw "no argument"
@@ -252,17 +280,6 @@ def limitOutcome (voc : Voc) (c : Json) : Except String Json := do
     let some f ← (if op == "ratioRounded" then pure (some 1) else unitIn d) | return "refused"
     if y.2.q == 0 then return "division-by-zero"
     roundedFar primes d (x.2.mul ⟨y.2.q⁻¹, -y.2.e⟩) f s m
-
-/-- Whether a case is small enough for exact rationals: its written powers of ten, power and scale within 10^4. -/
-partial def small (c : Json) : Bool :=
-  -- absent is small; present and not an integer is not (the oracle rejects it, so no exact outcome is compared)
-  let within (k : String) (j : Json) := match j.getObjVal? k with
-    | .error _ => true
-    | .ok v => match fromJson? v with | .ok (i : Int) => i.natAbs ≤ 10000 | .error _ => false
-  let rec arg (a : Json) : Bool := match a with
-    | .obj _ => within "exponent" a && within "n" a && ((a.getObjValD "args").getArr?.toOption.getD #[]).all arg
-    | _ => true
-  within "n" c && within "scale" c && ((c.getObjValD "args").getArr?.toOption.getD #[]).all arg
 
 /-- The two representations agree: where a case is small, its exact outcome in ℚ, in the normal form, is the limit's. -/
 def agrees (voc : Voc) (c : Json) (limit : Json) : Except String Unit := do
