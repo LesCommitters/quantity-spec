@@ -720,7 +720,7 @@ def main (args : List String) : IO UInt32 := do
       return acc
   let baseNames ← walk "." 8
   let pathChar (c : Char) : Bool := c.isAlphanum || c == '_' || c == '.' || c == '/' || c == '-' || c == '*'
-  let mut texts : Array System.FilePath := #["README.md", "AGENTS.md", "CHANGELOG.md", "llms.txt", "docs/capabilities.md"]
+  let mut texts : Array System.FilePath := #["README.md", "AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", "llms.txt", "docs/capabilities.md"]
   for dir in ["docs", "schema", "spec", "spec/vocabulary", "spec/seeds", "profiles", "tools"] do
     for e in ← System.FilePath.readDir dir do
       let n := e.fileName

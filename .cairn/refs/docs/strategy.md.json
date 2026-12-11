@@ -1,0 +1,16 @@
+{
+  "refs": [
+    {
+      "hash": "e37f3b2b07cd8a47385e5c7b54527ae1f2ec1f0bbc585e6c018707ae1050552a",
+      "target": "decisions.md"
+    },
+    {
+      "hash": "a9d46c7e72a2824d8f5eeca521bfcbe88dfda6e22d0ddb493187bc4f62d8047f",
+      "target": "spike-mutation.md"
+    },
+    {
+      "hash": "465875716b9b3c9d33b229950ad7b2bc0f79016b5d92f51073ed1f3baab519a7",
+      "target": "../tools/check.sh"
+    }
+  ]
+}

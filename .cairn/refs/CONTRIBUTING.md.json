@@ -1,0 +1,36 @@
+{
+  "refs": [
+    {
+      "hash": "723ffdb06fd470c22a2fbb4465c999da9ee7d2b7170a5a3edbaa070ad6cd97e8",
+      "target": "AGENTS.md"
+    },
+    {
+      "hash": "e37f3b2b07cd8a47385e5c7b54527ae1f2ec1f0bbc585e6c018707ae1050552a",
+      "target": "docs/decisions.md"
+    },
+    {
+      "hash": "abbf2df1defe28437c385f433ac25457518bd73bdb16e613ec696131ee80c567",
+      "target": "QuantitySpec/Oracle.lean"
+    },
+    {
+      "hash": "866ccc05d1e842b605acdffd009b0f0680d98f48ab2e9fac2180be1048e17fe2",
+      "target": "QuantitySpec/Generate.lean"
+    },
+    {
+      "hash": "390d497cc1c333884174ed19af63e2bb970f0a71840d0bd52486a254bfce0086",
+      "target": "spec/groups.json"
+    },
+    {
+      "hash": "cc8a55968e16428b9b21abd207aee15c6d527317c7fa0029a32babab555046fe",
+      "target": "spec/version.json"
+    },
+    {
+      "hash": "8b2d0177676450fa51686625e0e29eec0d55fd5d79cb057955a31902e193cda7",
+      "target": "suites.lock"
+    },
+    {
+      "hash": "737a80793c5bff45165ffd8a0ceb1f9341fa0ae1920f448ce8492a80ee66f2f9",
+      "target": "CHANGELOG.md"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ claim, and the two libraries that pass the cases share a design.
 | 5 | Anchors: texts and readings quoted from the sources (NIST SP 811 examples, CLDR patterns) | to do | |
 | 6 | Triage: the units-golden text cases against the oracle; each disagreement settled by the description and its sources | decode done 2026-12-07 | 4,760 decode cases, 272 disagreements settled in D66; encode: D65 |
 | 7 | Fold: the text cases in the suites (0.8.0), refusal reasons named, levels for the optional readings | in progress | spec/seeds/reads.jsonl: the decode texts, reasons named (D66); spec/seeds/encodes.jsonl: the encode cases (D67) |
-| 8 | Libraries: both run the text cases from their profile suite and drop units-golden; units-golden archived | to do | |
+| 8 | Libraries: both run the text cases from their profile suite and drop units-golden; units-golden archived | done 2026-12-09 | units-golden archived; only the vendored copy (spec/vendored.json) remains |
 
 ## Sources read
 
@@ -159,4 +159,4 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 - 2026-12-09: D79, after two expert panels and an audit: a codec states its `write` (`fraction` or a precision), no
   default; `fractions` and `precision` withdrawn; rounding mode `unnecessary` with the reason `inexact`; the
   units-golden encode cases written `fraction` (274 refusals became fractions, 12 `out-of-range`).
-<!-- reviewed at spec 0.10.0, content 6856d99f4cb71d81 -->
+<!-- reviewed at spec 0.10.0, content c1ec38f4a13bfddd -->
