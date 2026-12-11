@@ -580,6 +580,81 @@ def affineMutant (env : Env) (suite : Array Json) : Option (Array Json) := Id.ru
       return some (suite.set! i (c.setObjVal! "expect" (Json.mkObj [("level", "27"), ("unit", "dBm")])))
   none
 
+/-! ## kinds: quantities of two kinds are not combined; a quantity of no kind takes any kind of its dimension -/
+
+/-- The operations only quantities of one kind combine in (VIM 1.2), as the oracle reads them. -/
+def sameKindOps : List String :=
+  ["sum", "subtract", "compare", "min", "max", "ratio", "round", "allocate", "sumAll", "ratioRounded", "remainder",
+   "divideAndRemainder", "isLessThan", "isLessThanOrEqualTo", "isGreaterThan", "isGreaterThanOrEqualTo", "clamp",
+   "between", "equalsWithin", "isMultipleOf"]
+
+/-- The operations a kind alone refuses among quantities of one dimension: no order or domain of their own. -/
+def kindOnlyOps : List String := ["sum", "subtract", "compare", "min", "max", "ratio"]
+
+/-- The kinds the arguments name, each once: a declared kind, a symbol's, or a ratio of one dimension's. -/
+def namedKinds (voc : Voc) (args : Array Json) : List String :=
+  args.toList.filterMap (kindOf voc) |>.eraseDups
+
+/-- An argument read first answers with its reason (a point below its scale's lowest, D52); only a point is read so,
+and its value is small: no other argument's value is computed (an exact value may be past any memory). -/
+def unread (voc : Voc) (args : Array Json) : Bool :=
+  args.any fun a => isPoint voc a && match value voc none a with | .error m => m.startsWith "reason:" | .ok _ => false
+
+/-- An argument's dimension, from the unit it is written in, its value never computed; none for an expression. -/
+def dimWritten (voc : Voc) (a : Json) : Option Dim :=
+  (symbolWritten a).bind fun u => (unitOf voc.units u).toOption.map (·.1)
+
+/-- The kinds of a case's arguments: two kinds refuse (`clash`), or one kind or none refuses nothing (`adopt`). -/
+def kindsBy (clash : Bool) (env : Env) (suite : Array Json) : Verdict := Id.run do
+  let mut r : Verdict := {}
+  for c in suite do
+    let some op := str? c "op" | continue
+    if !sameKindOps.contains op then continue
+    let .ok args := (c.getObjValD "args").getArr? | continue
+    let e := c.getObjValD "expect"
+    if e == Json.str "malformed" || unread env.voc args then continue
+    match namedKinds env.voc args with
+    | _ :: _ :: _ =>
+      -- two kinds: refused, whatever the arithmetic
+      if !clash then continue
+      r := { r with support := r.support + 1 }
+      if e != Json.str "refused" then
+        r := { r with violations := r.violations.push s!"{about c}: {op} of two kinds gives {e.compress}, not refused" }
+    | _ =>
+      -- one kind or none, one dimension, no point and no other refusal of the operation: the kind refuses nothing
+      -- a unit asked may refuse the result (a length asked in seconds): only a case asking none is examined
+      if clash || !kindOnlyOps.contains op || args.size != 2 || args.any (isPoint env.voc) ||
+          (c.getObjVal? "unit").isOk then continue
+      let some da := dimWritten env.voc args[0]! | continue
+      let some db := dimWritten env.voc args[1]! | continue
+      if da != db then continue
+      r := { r with support := r.support + 1 }
+      if e == Json.str "refused" then
+        r := { r with violations := r.violations.push s!"{about c}: {op} of one kind and dimension is refused" }
+  r
+
+def kinds := kindsBy true
+def kindsAdopt := kindsBy false
+
+/-- Two planted errors: a sum of two kinds given a value, and a sum within one kind refused. -/
+def kindsMutant (env : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    let .ok args := (c.getObjValD "args").getArr? | continue
+    if str? c "op" == some "sum" && c.getObjValD "expect" == Json.str "refused" &&
+        (namedKinds env.voc args).length > 1 then
+      return some (suite.set! i (c.setObjVal! "expect" (Json.str "2 Gy")))
+  none
+
+def kindsAdoptMutant (env : Env) (suite : Array Json) : Option (Array Json) := Id.run do
+  for i in [0:suite.size] do
+    let c := suite[i]!
+    let .ok args := (c.getObjValD "args").getArr? | continue
+    if str? c "op" == some "sum" && !isReason (c.getObjValD "expect") && args.size == 2 &&
+        (namedKinds env.voc args).length == 1 && !args.any (isPoint env.voc) then
+      return some (suite.set! i (c.setObjVal! "expect" (Json.str "refused")))
+  none
+
 /-! ## The registry -/
 
 /-- A property: its checker and its mutant (of the suite, or of the profile). -/
@@ -595,6 +670,8 @@ def registry : List (String × Property) :=
    ("profile-levels", { check := profileLevels, mutateProfile := some profileLevelsProfile }),
    ("unsupported-first", { check := unsupportedFirst, mutateSuite := unsupportedFirstMutant }),
    ("affine", { check := affine, mutateSuite := affineMutant }),
+   ("kinds", { check := kinds, mutateSuite := kindsMutant }),
+   ("kinds-adopt", { check := kindsAdopt, mutateSuite := kindsAdoptMutant }),
    ("observers", { check := observers, mutateSuite := observersMutant }),
    ("merges-commute", { check := mergesCommute, mutateSuite := mergesCommuteMutant }),
    ("texts-reread", { check := textsReread, mutateSuite := textsRereadMutant }),

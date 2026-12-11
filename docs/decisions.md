@@ -973,4 +973,17 @@ subtracted from the exact one where the rounding is a line. It is then written e
 `{ scale, mode: "unnecessary" }` refusing an amount off its decimals rather than rounding it. A library may mark the
 multiple in its types; nothing in a text records it. No case changes.
 
+## D87. Kinds, stated as properties: two kinds refused, no kind adopting one
+
+Kinds (D15, D21) were a rule of the oracle only: a suite carried their outcomes, and nothing held a suite to them. A
+library that gives kinds their own values (a net and a gross price, both euros) needs the algebra said once, and its
+property-testing interpreter needs it as propositions. Per dimension the kinds form a join-semilattice: no kind is
+its least element, taking any kind of its dimension (J/K is heat capacity or entropy), and two kinds have no join,
+refused. Two properties state it: `kinds`, an operation of one kind whose arguments name two kinds is refused,
+whatever their dimensions and values; `kinds-adopt`, a sum, difference, comparison, minimum, maximum or ratio of two
+quantities of one dimension, no point and no unit asked, naming one kind or none, is never refused. Each has its
+planted error. Their checkers read dimensions from the units written, never computing a value (an exact value may be
+past any memory). Products and quotients have no kind, nor does a conversion change one: no property claims more. No
+case changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
