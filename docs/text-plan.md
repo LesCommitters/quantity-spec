@@ -159,4 +159,4 @@ A reading is a set of flags (`lenient`, `strict`, or flags over `lenient`); a co
 - 2026-12-09: D79, after two expert panels and an audit: a codec states its `write` (`fraction` or a precision), no
   default; `fractions` and `precision` withdrawn; rounding mode `unnecessary` with the reason `inexact`; the
   units-golden encode cases written `fraction` (274 refusals became fractions, 12 `out-of-range`).
-<!-- reviewed at spec 0.9.5, content 6856d99f4cb71d81 -->
+<!-- reviewed at spec 0.9.6, content 6856d99f4cb71d81 -->

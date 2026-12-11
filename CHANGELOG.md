@@ -3,6 +3,11 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.6
+
+A patch: no outcome changes. The profile quantity-ts selects `isMultipleOf` (D85), whose cases 0.9.5 added to the
+profiles that select every operation but not to it.
+
 ## 0.9.5
 
 A patch: no outcome changes. A quantity is a multiple of a quantum when their ratio is an integer (D85): the new
@@ -426,4 +431,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.5, content b74f33e152ac1999 -->
+<!-- reviewed at spec 0.9.6, content c14f45ffd7d5e284 -->
