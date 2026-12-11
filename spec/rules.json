@@ -172,7 +172,7 @@
     "paths-exist": {
       "statement": "every repository path the prose, schemas, profiles and tools mention exists",
       "planted": {
-        "file": "README.md",
+        "file": "CONTRIBUTING.md",
         "old": "[`spec/groups.json`](spec/groups.json)",
         "new": "[`spec/groupz.json`](spec/groupz.json)"
       }

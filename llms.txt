@@ -3,11 +3,12 @@
 > A specification of exact quantities (values exact, equal values same outcome, nothing rounded unless asked, refusals named), configured by profiles, with a deterministic generator of the test suites libraries must pass.
 
 ## Start
-- [README](README.md): the strategy in one page
+- [README](README.md): what the suites give a library, the libraries held to them, a quick start
+- [Strategy](docs/strategy.md): how the specification is built, in one page
 - [AGENTS.md](AGENTS.md): guiding a developer to a profile; contributing breaking cases back
 - [Choosing](docs/choosing.md): precision (profile), representation (implementation), dimension
 - [Capabilities](docs/capabilities.md): every capability by domain (mathematics, physics, economics, computer science), its theory, sources, levels and tests
-- [Using the suites](README.md#using-the-suites): the case format (schema/case.schema.json), suites.lock, how a runner compares
+- [Running a suite](docs/runner.md): the case format (schema/case.schema.json), suites.lock, how a runner compares
 - [Changelog](CHANGELOG.md)
 
 ## Specification (canonical JSON)
@@ -17,4 +18,4 @@
 ## Background
 - [Failure classes](docs/failure-classes.md), [Decisions](docs/decisions.md), [Persistence](docs/persistence.md), [Sources](docs/sources.md), [Next specifications](docs/next-specs.md)
 
-<!-- reviewed at spec 0.10.0, content ffa840a7a8e7c3e5 -->
+<!-- reviewed at spec 0.10.0, content 996c835ccc93183e -->

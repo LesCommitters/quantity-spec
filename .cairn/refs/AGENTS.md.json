@@ -13,6 +13,10 @@
       "target": "spec/choices.json"
     },
     {
+      "hash": "844c0b247ef70ff1ec2a59f76b16125c51c4208b661280304f2a49edd7cbf227",
+      "target": "docs/runner.md"
+    },
+    {
       "hash": "db5422de0cce390221b7fe3a4c28f4880b1c6354b9e9d16af610b43554cb82e0",
       "target": "docs/persistence.md"
     },
@@ -57,7 +61,7 @@
       "target": "QuantitySpec/Properties.lean"
     },
     {
-      "hash": "de3a26bf1802ed5a84b2c9848a5948e2802b5ab22d9522b5ea84c29f48dc6c18",
+      "hash": "2fbc44429301ad05c83421319a2bac4ec15af216aec5d3fd4f4984db8c533d95",
       "target": "spec/rules.json"
     },
     {

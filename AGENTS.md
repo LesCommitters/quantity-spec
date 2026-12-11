@@ -13,7 +13,7 @@ library must pass. Read README.md first; the tables to choose from are in [docs/
    ([`spec/choices.json`](spec/choices.json)). Quote each choice's trade-off from [`spec/choices.json`](spec/choices.json). Never invent an alternative the specification
    does not list; if the developer needs one, say so and propose it as a contribution.
 3. Generate the suite: `lake build && tools/fetch-gda.sh && ./.lake/build/bin/generate profiles/<name>.json
-   out/<name>.jsonl` (the fetch once per clone), or take it from a release. The output is deterministic: its SHA-256 is in suites.lock. A runner follows README.md, Using the suites.
+   out/<name>.jsonl` (the fetch once per clone), or take it from a release. The output is deterministic: its SHA-256 is in suites.lock. A runner follows [docs/runner.md](docs/runner.md).
 4. Recommend a representation from [docs/choosing.md](docs/choosing.md), section 2: valid for the profile, then by cost. Say that the
    representation is free as long as the suite passes, and that it must also pass its own groups.
 5. For stored values, explain [docs/persistence.md](docs/persistence.md): the profile and required features travel with the data; readers
@@ -82,4 +82,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.10.0, content c6344e924ba88094 -->
+<!-- reviewed at spec 0.10.0, content ffe8e31a6ca2bfb2 -->
