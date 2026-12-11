@@ -3,6 +3,13 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.9.5
+
+A patch: no outcome changes. A quantity is a multiple of a quantum when their ratio is an integer (D85): the new
+operation `isMultipleOf`, checked as `round` is (a quantum of another dimension refused, one not positive
+out-of-domain, a point refused), and laws that every rounding to a quantum is a multiple of it and that multiples are
+closed under sum and difference (findings F075 to F085).
+
 ## 0.9.4
 
 A patch: no outcome changes. A conversion rounded to a quantum that is not positive is `out-of-domain` (D84), now held
@@ -419,4 +426,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.9.4, content ac33aa925aea74e4 -->
+<!-- reviewed at spec 0.9.5, content b74f33e152ac1999 -->

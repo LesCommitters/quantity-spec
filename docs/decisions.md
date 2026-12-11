@@ -946,4 +946,15 @@ of another dimension is refused and one not positive is `out-of-domain`, as for 
 and a quantum is malformed. A point is rounded to a scale only: its coordinate, not the point, has decimals. Findings
 F063 to F073; the laws of D83 gain the quantum as a third side. No outcome changes.
 
+## D85. A quantity is a multiple of a quantum, a fact about its value
+
+A rounding to a quantum (D83, D84) gives a multiple of it, but nothing said whether a value is one: a library that
+marks multiples in its types (an amount payable in cash, a slot of 5 minutes) checks values that come from outside,
+and states which operations keep a multiple one. `isMultipleOf` takes a quantity and a quantum, a positive quantity
+of its dimension: true when their ratio is an integer, whatever the units (`1 km` of `250 m`, `1 h` of `20 min`), so
+zero is a multiple of every quantum and a negative amount may be one. It is checked as `round` is: a quantum of
+another dimension refused, one not positive out-of-domain. A point has no multiples, its coordinate depending on the
+origin (D84), and is refused. The multiples of a quantum are closed under sum and difference, and every rounding to a
+quantum, in every mode, is one: laws, stated on values (a multiple rounded again, `unnecessary`, is unchanged). Findings F075 to F085. No outcome changes.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

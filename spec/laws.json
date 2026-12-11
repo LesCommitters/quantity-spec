@@ -2455,6 +2455,485 @@
           "quantum": "0.1"
         }
       ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, floor",
+      "about": "{x} rounded to {z}, floor, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "floor"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, ceil",
+      "about": "{x} rounded to {z}, ceil, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "ceil"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, to-zero",
+      "about": "{x} rounded to {z}, to-zero, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "to-zero"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, from-zero",
+      "about": "{x} rounded to {z}, from-zero, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "from-zero"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, half-floor",
+      "about": "{x} rounded to {z}, half-floor, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-floor"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-floor"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, half-ceil",
+      "about": "{x} rounded to {z}, half-ceil, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-ceil"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-ceil"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, half-to-zero",
+      "about": "{x} rounded to {z}, half-to-zero, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-to-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-to-zero"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, half-from-zero",
+      "about": "{x} rounded to {z}, half-from-zero, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-from-zero"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-from-zero"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, half-even",
+      "about": "{x} rounded to {z}, half-even, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-even"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-even"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "a rounding is a multiple of its quantum, half-odd",
+      "about": "{x} rounded to {z}, half-odd, is a multiple of {z}: rounded again, unnecessary, it is unchanged",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "round",
+          "args": [
+            "$x",
+            "$z"
+          ],
+          "mode": "half-odd"
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-odd"
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "multiples are closed under sum",
+      "about": "{x} rounded down to {z} plus {x} rounded up to {z} is a multiple of {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "sum",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "floor"
+            },
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "ceil"
+            }
+          ]
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "sum",
+              "args": [
+                {
+                  "op": "round",
+                  "args": [
+                    "$x",
+                    "$z"
+                  ],
+                  "mode": "floor"
+                },
+                {
+                  "op": "round",
+                  "args": [
+                    "$x",
+                    "$z"
+                  ],
+                  "mode": "ceil"
+                }
+              ]
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "multiples are closed under difference",
+      "about": "{x} rounded down to {z} minus {x} rounded half-even to {z} is a multiple of {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "floor"
+            },
+            {
+              "op": "round",
+              "args": [
+                "$x",
+                "$z"
+              ],
+              "mode": "half-even"
+            }
+          ]
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "round",
+                  "args": [
+                    "$x",
+                    "$z"
+                  ],
+                  "mode": "floor"
+                },
+                {
+                  "op": "round",
+                  "args": [
+                    "$x",
+                    "$z"
+                  ],
+                  "mode": "half-even"
+                }
+              ]
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
+    },
+    {
+      "name": "zero is a multiple of every quantum",
+      "about": "{x} minus {x} is a multiple of {z}",
+      "requires": [
+        "x~z",
+        "z>0"
+      ],
+      "sides": [
+        {
+          "op": "subtract",
+          "args": [
+            "$x",
+            "$x"
+          ]
+        },
+        {
+          "op": "round",
+          "args": [
+            {
+              "op": "subtract",
+              "args": [
+                "$x",
+                "$x"
+              ]
+            },
+            "$z"
+          ],
+          "mode": "unnecessary"
+        }
+      ]
     }
   ],
   "instances": [

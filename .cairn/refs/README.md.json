@@ -9,7 +9,7 @@
       "target": "tools/check.sh"
     },
     {
-      "hash": "bf417b9256fb2df60a90ba50a184008653b8dd852de3fe1838a7fa6f66d528c7",
+      "hash": "0684bed56acdb1ca412e921b380120f2d6ccb7db85cd38b23cc94a92df1a8cad",
       "target": "schema/case.schema.json"
     },
     {
@@ -17,72 +17,72 @@
       "target": "tools/release.sh"
     },
     {
-      "hash": "00d2af4c7f2868eebdc9d8b0ea010e209c51d8b037edb0167f64edacbc2f745a",
+      "hash": "3f8a2ad7e0ac8fe15d65fb03140910ff9d4904fded00293adb897d877e8544d6",
       "target": "suites.lock"
     },
     {
-      "hash": "6515a8b57e939a04d375df9749fb9fd86731f3acd825a0f79affb1bfde39eada",
+      "hash": "9214a4407a84c3b2f0490727d764ac9fe6624dbf0ca347fdeefa852196e68df4",
       "target": "docs/capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "6515a8b57e939a04d375df9749fb9fd86731f3acd825a0f79affb1bfde39eada",
+      "hash": "9214a4407a84c3b2f0490727d764ac9fe6624dbf0ca347fdeefa852196e68df4",
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "e3ec905a47b7a10092a2cc888e0b3fe8fa1755f8280605773231b3cb4cbe2916",
+      "hash": "e558aef89c25afbafd24bfa1f797f362ab6ef5b741c194641bfaf39e7f272341",
       "target": "CHANGELOG.md"
     },
     {
-      "hash": "2f40f0ca0187f3b3c507d4d53f99085d856797ed69a4acba9531a2aea6fdbe2c",
+      "hash": "26d2240fa0f9c2fe47a6e6628990c5e833b45aa237c58288bbf124027d07b7a4",
       "target": "docs/sources.md"
     },
     {
-      "hash": "0884899148b5b9669c38ae5e15375774fff917aed497b81eb767c48f5f185fb5",
+      "hash": "696d93b7ff7b51147f58931b27674f903814f060d7616173ba52b29a0ad56415",
       "target": "docs/next-specs.md"
     },
     {
-      "hash": "0a49f67ed54c4ea19dd74954541d725c6288200513116fd0d18e179b2bece818",
+      "hash": "7442e2564328921a46f044c1cf2c9899e7e8a79444b0b1e6c99d65a78432a986",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "c8af37d093119dcaad35f0c7831589cfd5d510d17744952d82547a995f20316b",
+      "hash": "9d6dbd04a080fbde17919086e4fc8470e0b075bc0f5e857977fd3b4e748f44fb",
       "target": "docs/architecture.md"
     },
     {
-      "hash": "e8f82b5c1b253ff22a568f54e79ae16e3c578abe6c750291b29e0ebf94e5e97a",
+      "hash": "d762b377258d7ba287b40a036628185b717061a65aee969527eac9a230602b78",
       "target": "docs/user-stories.md"
     },
     {
-      "hash": "a35a5ff1b0a5a922e75efd42cc5f347adf1245985032358edee724af22adf2a1",
+      "hash": "06878259b6797c02218f5a285a8ccd60596281986f287970cb6aeed5f39c5f44",
       "target": "docs/failure-classes.md"
     },
     {
-      "hash": "0a006dd5ab31c51f59cfb3079725756dfa36cde108f751ecd3a3530b8c3ad86b",
+      "hash": "a78d11d427413792213b7c62f5c0691caa539853777c04c187b7910ca3f50765",
       "target": "docs/scope.md"
     },
     {
-      "hash": "6b1a374af4ae8484dc84fdb2f49084bf9aea662b6465fe416ecd014df9f15d9d",
+      "hash": "4c8dd81a41e4eab160ba8f973e0309ddd13e7fa001a5496c65d746a4aa3ce49d",
       "target": "docs/persistence.md"
     },
     {
-      "hash": "004ee0b0aa46db7bf90343af6b45451ac37f04faf5fa63ff7282f4fa81dd1625",
+      "hash": "9fa0bb50fa223741b6ff7e8c04ee2f5ff32d41d63096702b5950e5ec9b96a156",
       "target": "docs/build-plan.md"
     },
     {
-      "hash": "8fa54b9428c3e26a6dc044a15ed452e0255da5ca696f00bbc8a02e140180291d",
+      "hash": "fabf07b8984b6dbc82e482cc15f78cbdb06ca2072bf8570ab15338949cabe752",
       "target": "docs/generators.md"
     },
     {
-      "hash": "ef86fa1708bb97045857d3637c82f1ba4c7fce2d474dfeade133e676cf4071a0",
+      "hash": "c5435321279fecdb0c816a7452c31f20348cd6c6481a6009c0f59a0a35ba9d46",
       "target": "docs/decisions.md"
     },
     {
-      "hash": "3722ca4804dd7d62c5f7832798af6dc4aecaf2301fa6208a0b339d1997ec9519",
+      "hash": "ce95a0780de4d1f9799978c95a0202ee08788528d849817e550d989abc67a478",
       "target": "docs/prior-work.md"
     },
     {
-      "hash": "0ea98892dba6d99a2df222d848006e9a76deb2dcd20991784059ad6fa79fe5d3",
+      "hash": "c791e5176f6a5dde1881424a546eb1c3a7a8c30232c0959e2ccef91823425011",
       "target": "QuantitySpec/Oracle.lean"
     },
     {
