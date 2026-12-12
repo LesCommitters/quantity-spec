@@ -280,4 +280,4 @@ base unit only where no symbol is declared for it (D62).
 **TV6. Symbols, not names.** A vocabulary holds unit symbols; symbols and names are not mixed. Source: NIST SP 811
 6.1.7, "Unit symbols and unit names are not used together".
 
-<!-- reviewed at spec 0.11.0, content 4754efb1c66002cd -->
+<!-- reviewed at spec 0.11.1, content 4754efb1c66002cd -->

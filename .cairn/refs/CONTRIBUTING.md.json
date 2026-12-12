@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "d2ec42981abd1b812ff71e2665fbff80c9c06fa9e0723bee3ba43ee8387edd26",
+      "hash": "845f883b0f3e00bdf30aafd4ec01c0701a90c27491a7ad5e13e9e590cdb2aa69",
       "target": "AGENTS.md"
     },
     {
-      "hash": "a7c9860d545c9235c5816433e83843011a021675911dd2832922a3c1e6a92aca",
+      "hash": "e17e621c1dde4226a65f0f25438acb90b08907428997e0b360520635de0148a6",
       "target": "docs/decisions.md"
     },
     {
@@ -13,7 +13,7 @@
       "target": "QuantitySpec/Oracle.lean"
     },
     {
-      "hash": "866ccc05d1e842b605acdffd009b0f0680d98f48ab2e9fac2180be1048e17fe2",
+      "hash": "268e0d4ad891d0fe4014e3cfccf01c1a90d94f1a77a6b3e2ff8ebe8a4ca61592",
       "target": "QuantitySpec/Generate.lean"
     },
     {
@@ -21,15 +21,15 @@
       "target": "spec/groups.json"
     },
     {
-      "hash": "249765652e3b366f555f55c449362707a0d4a8cf2c19da4dee4088b6210d7608",
+      "hash": "a92e17562d61dbf6f1dae943c25195e835ba4b70b7c8a2f2f314949a81a9e40d",
       "target": "spec/version.json"
     },
     {
-      "hash": "01089edb9af21e96e92fce108480ba8f472cd29cb8d446239885a4663152d013",
+      "hash": "411f0a3e161f0a162525603899ed8a7f3aa86f8631ae5a2fb2a8b8fd2f9aefd7",
       "target": "suites.lock"
     },
     {
-      "hash": "bc45ab92cc0b6037a8190503fc0128f5eaa0ff1a381d9e75386c7557564286e5",
+      "hash": "40151aa39964db130164a8aa9a58c91be2aa4c0649f9a18bd8c71e7b85e17d01",
       "target": "CHANGELOG.md"
     }
   ]

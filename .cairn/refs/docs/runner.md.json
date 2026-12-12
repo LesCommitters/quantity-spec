@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "f11a3ff59a674c746331e83f7aaff56588cf3ef91902f909e3669f51ba8194ee",
+      "hash": "5589a350283c6494f8f015db919d1a7c201a5cc0a3617fb06d38dc0d07d1b0d2",
       "target": "../schema/case.schema.json"
     },
     {
@@ -9,7 +9,7 @@
       "target": "../tools/release.sh"
     },
     {
-      "hash": "01089edb9af21e96e92fce108480ba8f472cd29cb8d446239885a4663152d013",
+      "hash": "411f0a3e161f0a162525603899ed8a7f3aa86f8631ae5a2fb2a8b8fd2f9aefd7",
       "target": "../suites.lock"
     },
     {
@@ -22,7 +22,7 @@
       "target": "capabilities.md"
     },
     {
-      "hash": "bc45ab92cc0b6037a8190503fc0128f5eaa0ff1a381d9e75386c7557564286e5",
+      "hash": "40151aa39964db130164a8aa9a58c91be2aa4c0649f9a18bd8c71e7b85e17d01",
       "target": "../CHANGELOG.md"
     }
   ]

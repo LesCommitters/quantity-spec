@@ -249,6 +249,13 @@
       "type": "boolean",
       "description": "roundTrip: an observer codec may refuse instead."
     },
+    "requires": {
+      "type": "array",
+      "items": { "enum": ["unbounded-duration"] },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Host capabilities the case's input needs (D91): a runner whose host cannot express the input, as a time type with no unbounded duration, skips the case and reports it under the capability's name; it skips no other case. The outcome is the theory's, at every level."
+    },
     "kind": {
       "type": "string",
       "description": "level and levelRounded: power or root-power, the quantity the level is of. A conversion between logarithmic units takes the kind from the unit (spec/vocabulary/levels.json) and reads no `kind`."
