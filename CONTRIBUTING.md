@@ -35,4 +35,4 @@ passed, with the assets of `tools/release.sh` attached: each profile's suite, gz
 [suites.lock](suites.lock). A minor version changes outcomes, a patch only adds cases or features
 ([CHANGELOG.md](CHANGELOG.md)).
 
-<!-- reviewed at spec 0.11.0, content da1e63bd6eff68d3 -->
+<!-- reviewed at spec 0.11.1, content da1e63bd6eff68d3 -->

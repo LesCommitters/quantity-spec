@@ -1,7 +1,7 @@
 {
   "refs": [
     {
-      "hash": "a7c9860d545c9235c5816433e83843011a021675911dd2832922a3c1e6a92aca",
+      "hash": "e17e621c1dde4226a65f0f25438acb90b08907428997e0b360520635de0148a6",
       "target": "docs/decisions.md"
     },
     {
@@ -13,7 +13,7 @@
       "target": "docs/capabilities.md"
     },
     {
-      "hash": "f11a3ff59a674c746331e83f7aaff56588cf3ef91902f909e3669f51ba8194ee",
+      "hash": "5589a350283c6494f8f015db919d1a7c201a5cc0a3617fb06d38dc0d07d1b0d2",
       "target": "schema/case.schema.json"
     },
     {

@@ -8,7 +8,9 @@ specification version and profile give the same bytes.
 A runner, in any language:
 
 1. **Runs the suite of its profile**, cut by the profile's operations, every case: a capability supported in part is
-   declared as a level (step 3), never by skipping cases ([capabilities.md](capabilities.md)). `features`
+   declared as a level (step 3), never by skipping cases ([capabilities.md](capabilities.md)), but one: a case whose
+   `requires` names a capability of the host its input needs (`unbounded-duration`, D91), which a host lacking it
+   skips and reports under that name. `features`
    say where a case comes from (`class:`, `boundary:`, `anchors`, and `capability:` on the captured tests, from the literature and from review), for
    reports.
 2. **Evaluates** `op` on `args` (writings such as `1.5 km`, or the argument forms of the schema) with the case's
@@ -31,4 +33,4 @@ Outcome forms (values, points, complex values, levels, dates, texts, reasons, co
 sequences) are defined in the schema and in [capabilities.md](capabilities.md#outcome-formats).
 [CHANGELOG.md](../CHANGELOG.md) lists what changed between versions.
 
-<!-- reviewed at spec 0.11.0, content addf338ea6b46a1b -->
+<!-- reviewed at spec 0.11.1, content d893a1ba08dbe5df -->

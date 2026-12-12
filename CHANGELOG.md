@@ -3,6 +3,11 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.11.1
+
+A patch: no outcome changes. A case names the host capability its input needs (`requires`, D91): the unbounded
+duration of `fromDuration` is `unbounded-duration`. A runner whose host lacks it skips that case, by name, and no other.
+
 ## 0.11.0
 
 A minor version: the quantity-lean suite's outcomes change, no theory outcome does. The profile quantity-lean selects
@@ -445,4 +450,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.11.0, content 4f9ebfbab0c71322 -->
+<!-- reviewed at spec 0.11.1, content 7784b75835cfbf64 -->

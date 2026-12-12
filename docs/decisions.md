@@ -1022,4 +1022,15 @@ duration its host's time type cannot hold. Its profile selects the same operatio
 quantity-ts: `dimensions-only` dropped, `no-logarithmic` declared. No theory outcome changes; the quantity-lean
 suite's do (its operations and its level), so the suites are relocked under a minor version.
 
+## D91. A case names the host capability its input needs; a runner skips only such cases, by name
+
+`fromDuration` of an unbounded duration has no value, `out-of-range` (D75): a fact of the theory. Effect's time type
+holds such a duration; Lean's `Std.Time`, Rust's, Go's and Java's do not, so their libraries can never be handed one.
+A level would say a library declines part of the theory, and it declines nothing; a runner's own "cannot express"
+would let any case be skipped unseen. So the case says what its input needs: `requires: ["unbounded-duration"]`, from
+a closed list in the schema, each entry justified here. A runner whose host lacks the capability skips the case and
+reports it under the capability's name; it skips no other case, and its outcome stays the theory's at every level. A
+marked case stays run by a library whose host has the capability (effect-quantity runs this one). No outcome
+changes: a patch.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->

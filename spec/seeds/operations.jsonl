@@ -626,7 +626,7 @@
 {"about": "a duration of 1 min, as a host's time type holds it", "op": "fromDuration", "args": ["1 min"]}
 {"about": "a duration of 9223372036.854775807 s, as a host's time type holds it", "op": "fromDuration", "args": ["9223372036.854775807 s"]}
 {"about": "a duration of -2.5 s, as a host's time type holds it", "op": "fromDuration", "args": ["-2.5 s"]}
-{"about": "a duration of unbounded length, as a host's time type may hold it: no value", "op": "fromDuration", "args": [{"duration": "unbounded"}]}
+{"about": "a duration of unbounded length, as a host's time type may hold it: no value", "op": "fromDuration", "args": [{"duration": "unbounded"}], "requires": ["unbounded-duration"]}
 {"about": "values generated: any quantity", "op": "generate", "args": [{}]}
 {"about": "values generated: from 1.5 m", "op": "generate", "args": [{"minimum": "1.5 m"}]}
 {"about": "values generated: below -2 m", "op": "generate", "args": [{"maximum": "-2 m", "exclusiveMaximum": true}]}

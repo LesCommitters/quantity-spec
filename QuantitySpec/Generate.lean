@@ -804,7 +804,7 @@ def main (args : List String) : IO UInt32 := do
   -- a case is its operation, arguments and parameters: its name, outcome and tags aside
   let caseKey (c : Json) : String := match c with
     | .obj kv => (Json.obj (["about", "expect", "features", "levels", "finding", "regression", "anchor", "group",
-        "orbit", "refusable"].foldl (fun m k => m.erase k) kv)).compress
+        "orbit", "refusable", "requires"].foldl (fun m k => m.erase k) kv)).compress
     | j => j.compress
   let mut plain : Std.HashSet String := {}
   let mut generatedIds : Std.HashSet String := {}
