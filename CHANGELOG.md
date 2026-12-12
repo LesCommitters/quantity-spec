@@ -3,6 +3,12 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.11.0
+
+A minor version: the quantity-lean suite's outcomes change, no theory outcome does. The profile quantity-lean selects
+every operation of quantity-ts, with its levels: kinds told apart (`dimensions-only` dropped), no logarithmic units
+(D90).
+
 ## 0.10.0
 
 A minor version: outcomes change. Writing keeps the kind (D88): a value is written in a text of its kind, else of
@@ -439,4 +445,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.10.0, content 27b0a4fe8dad1377 -->
+<!-- reviewed at spec 0.11.0, content 4f9ebfbab0c71322 -->

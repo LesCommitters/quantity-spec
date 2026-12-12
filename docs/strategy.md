@@ -39,4 +39,4 @@ The decisions that refined it are in [decisions.md](decisions.md).
 8. **An AI brief** (`AGENTS.md`, `llms.txt`) guides a developer from domain questions to a profile, the suite cut,
    a representation, the tests and persistence.
 
-<!-- reviewed at spec 0.10.0, content c3deba1523cdb626 -->
+<!-- reviewed at spec 0.11.0, content c3deba1523cdb626 -->

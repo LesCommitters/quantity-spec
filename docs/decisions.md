@@ -1013,4 +1013,13 @@ refuses a text that the two vocabularies name with two kinds: one text, one mean
 and without kinds, the empty kind, merges in both orders (the property `merges-commute`), and encodes of road
 lengths.
 
+## D90. The profile quantity-lean selects every operation of quantity-ts, kinds told apart
+
+The Lean library Quantity ran 17 operations under `dimensions-only`. It now reads and writes as this specification
+does (every parse with its flags, D66; the text from the value, D78; pairs and merges, D68, D74; kinds, D87 to D89;
+generated ranges, D75; durations) and agrees with the whole quantity-ts suite, every case but one an unbounded
+duration its host's time type cannot hold. Its profile selects the same operations, representation and levels as
+quantity-ts: `dimensions-only` dropped, `no-logarithmic` declared. No theory outcome changes; the quantity-lean
+suite's do (its operations and its level), so the suites are relocked under a minor version.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
