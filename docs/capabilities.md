@@ -140,7 +140,7 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 | `exact` | any | all | 109296 | none |
 | `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 59800 | `rational-only`: 944 (1.6%), unsupported 944 |
 | `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 30072 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
-| `quantity-lean` | amount-unit-factor (decimal, rational) | 17 | 56697 | `decimal-amounts`: 1253 (2.2%), non-terminating 1250, irrational 3<br>`dimensions-only`: 1362 (2.4%), a value 1155, 0 157, a sequence's outcomes 50<br>`integer-exponents`: 420 (0.7%), unsupported 420<br>`rational-only`: 944 (1.7%), unsupported 944<br>`no-complex`: 749 (1.3%), unsupported 749<br>`no-calendar`: 30 (0.1%), unsupported 30 |
+| `quantity-lean` | amount-unit-factor (decimal, rational) | 67 | 98610 | `decimal-amounts`: 1290 (1.3%), non-terminating 1285, a value 2, irrational 3<br>`integer-exponents`: 423 (0.4%), unsupported 423<br>`rational-only`: 944 (1.0%), unsupported 944<br>`no-complex`: 776 (0.8%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
 | `quantity-ts` | amount-unit-factor (decimal, rational) | 67 | 98610 | `decimal-amounts`: 1290 (1.3%), non-terminating 1285, a value 2, irrational 3<br>`integer-exponents`: 423 (0.4%), unsupported 423<br>`rational-only`: 944 (1.0%), unsupported 944<br>`no-complex`: 776 (0.8%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
 | `science-exact` | reduced-fraction (rational) | all | 109485 | `rational-only`: 959 (0.9%), unsupported 959 |
 

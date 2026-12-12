@@ -1,6 +1,6 @@
 {
-  "profile": "urn:quantity-spec:profile:quantity-ts:0.10.0",
-  "spec": "0.10.0",
+  "profile": "urn:quantity-spec:profile:quantity-ts:0.11.0",
+  "spec": "0.11.0",
   "about": "effect-quantity (@lescommitters/effect-quantity), exact quantities for Effect in TypeScript: exact decimal amounts (BigDecimal) in units with exact rational factors, dimensions in the type, partial operations returning a reason. Its amounts are decimals (decimal-amounts); kinds of quantity told apart (Gy and Sv, N·m and J, declared kinds); integer powers only (integer-exponents); no unit with a factor in π (rational-only); no complex values (no-complex); no dates (no-calendar); no logarithmic units, its points held (no-logarithmic).",
   "operations": [
     "sum",

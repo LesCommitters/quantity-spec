@@ -9,20 +9,20 @@
       "target": "../tools/release.sh"
     },
     {
-      "hash": "8b2d0177676450fa51686625e0e29eec0d55fd5d79cb057955a31902e193cda7",
+      "hash": "01089edb9af21e96e92fce108480ba8f472cd29cb8d446239885a4663152d013",
       "target": "../suites.lock"
     },
     {
-      "hash": "bf091fbec9277ed557e3b93ffa9e8a2eeb7e54fb2c91cdb8aff436ff2ba1fc5b",
+      "hash": "ba0d5ee58a7c463e8a3c1e32bfd582feac0524bce6b5610b1e7e7988faea315b",
       "target": "capabilities.md"
     },
     {
       "anchor": "outcome-formats",
-      "hash": "bf091fbec9277ed557e3b93ffa9e8a2eeb7e54fb2c91cdb8aff436ff2ba1fc5b",
+      "hash": "ba0d5ee58a7c463e8a3c1e32bfd582feac0524bce6b5610b1e7e7988faea315b",
       "target": "capabilities.md"
     },
     {
-      "hash": "737a80793c5bff45165ffd8a0ceb1f9341fa0ae1920f448ce8492a80ee66f2f9",
+      "hash": "bc45ab92cc0b6037a8190503fc0128f5eaa0ff1a381d9e75386c7557564286e5",
       "target": "../CHANGELOG.md"
     }
   ]
