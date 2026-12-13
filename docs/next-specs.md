@@ -19,7 +19,8 @@ sources quoted verbatim, levels, tests written first, generated families.
 | Notations from locale data | computer science | one reader and writer parameterised by a notation (decimal mark, group mark, grouping, minus, unit position, spacing), the notations taken from Unicode CLDR as data: a new language adds no parser | later |
 | Reading under several notations | computer science | a text whose notation is unknown read under each candidate, accepted only when every reading agrees (`1.5` once a group needs three digits; `1,234` refused): no ambiguity resolved by guessing | later |
 | Dated exchange rates and time zones | economics, calendars | data with validity intervals | later |
+| Exp-log constants | mathematics | factors such as ½ ln 10 (neper to bel) and e held exactly, not rounded and certified: equality and order of exp-log expressions are decidable if Schanuel's conjecture holds (Macintyre and Wilkie, 1996; Richardson's zero test). A proof was announced in December 2026 (OpenAI preprint, with a Lean statement), not yet verified; enters only once it is | later |
 
 Outside the theory, deliberately: measurement uncertainty and significant figures (values, not measurements).
 
-<!-- reviewed at spec 0.11.1, content 3453d73aa48616a6 -->
+<!-- reviewed at spec 0.11.1, content c5b8c32ffc9dd1cd -->
