@@ -5,16 +5,24 @@
       "target": "docs/choosing.md"
     },
     {
+      "hash": "2c7084e06399e584f89c7bcbed65cea423952558376c3383b78e4255ad174db0",
+      "target": "docs/runner.md"
+    },
+    {
+      "hash": "465875716b9b3c9d33b229950ad7b2bc0f79016b5d92f51073ed1f3baab519a7",
+      "target": "tools/check.sh"
+    },
+    {
+      "hash": "a58db98a2d8663839d6a67d717aecde68634afc555fb4b3e17e588b3dd1c7062",
+      "target": "CONTRIBUTING.md"
+    },
+    {
       "hash": "ba0d5ee58a7c463e8a3c1e32bfd582feac0524bce6b5610b1e7e7988faea315b",
       "target": "docs/capabilities.md"
     },
     {
       "hash": "384e0ab505cc06f9d9ad6ddfdd54ba85a9c00bcbfde24b34fdf8405afb96dbe6",
       "target": "spec/choices.json"
-    },
-    {
-      "hash": "2c7084e06399e584f89c7bcbed65cea423952558376c3383b78e4255ad174db0",
-      "target": "docs/runner.md"
     },
     {
       "hash": "d0680dac5095567441bea0c21c4b9c6248f7db3d9c7626c1e5b756cb637208fd",
@@ -27,10 +35,6 @@
     {
       "hash": "8650593719ea160e090656ae04acad5cdace89a0fdb3397f35da859d56d11244",
       "target": "docs/failure-classes.md"
-    },
-    {
-      "hash": "465875716b9b3c9d33b229950ad7b2bc0f79016b5d92f51073ed1f3baab519a7",
-      "target": "tools/check.sh"
     },
     {
       "hash": "390d497cc1c333884174ed19af63e2bb970f0a71840d0bd52486a254bfce0086",
