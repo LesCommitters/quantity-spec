@@ -3,6 +3,16 @@
 This repository specifies exact quantities (mathematics, physics, economics) and generates the test suites a
 library must pass. Read README.md first; the tables to choose from are in [docs/choosing.md](docs/choosing.md).
 
+## Ground rules
+
+- The specification follows the theory (mathematics, physics, economics, their standards), never an implementation:
+  fix it only where it contradicts itself or its sources, never to suit a library.
+- A runner skips no case. A capability supported in part is declared as a level, which may change an outcome; an input
+  a host cannot express at all is marked on the case, `requires` (D91), from a closed list in the schema, and only
+  those cases may be skipped, by name ([docs/runner.md](docs/runner.md)).
+- [`tools/check.sh`](tools/check.sh) is the gate: act on its own exit status, never through a pipe that hides it.
+  Releasing (versions, tags, assets) is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Helping a developer choose and configure
 
 1. Ask about their domain, not the mathematics: money or physics; several currencies; temperatures, dates, angles,
@@ -82,4 +92,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.11.1, content ffe8e31a6ca2bfb2 -->
+<!-- reviewed at spec 0.11.1, content 404a461b41f9e120 -->

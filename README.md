@@ -46,6 +46,7 @@ derived from the theory, so it also checks the ones nobody thought of.
 | Library | Language | Profile | Agreement |
 | --- | --- | --- | --- |
 | [effect-quantity](https://github.com/LesCommitters/effect-quantity) | TypeScript (Effect) | `quantity-ts` | every case of 0.10.0 (98,610) |
+| [quantity](https://github.com/LesCommitters/quantity) | Lean 4 | `quantity-lean` | every case of 0.11.1 but one host-marked (98,609) |
 
 Writing a quantity library? Choose or write a profile, run its suite, and open an issue or a pull request to be
 listed.
@@ -107,4 +108,4 @@ Apache License 2.0 ([LICENSE](LICENSE)) covers the specification, schemas, suite
 Decimal Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them,
 under their own terms.
 
-<!-- reviewed at spec 0.11.1, content 56156fe58c4f6aad -->
+<!-- reviewed at spec 0.11.1, content 1e841541886cae4c -->
