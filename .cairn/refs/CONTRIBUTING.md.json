@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "25fbdc54810ebb13f949ea596104ff7a998ca217a8a807a346a9df9048dffbde",
+      "hash": "0bd08afb23670b685eec3ad161832c91bfe51e3ee0d25793e6f2e9d9d7654358",
       "target": "AGENTS.md"
     },
     {
-      "hash": "e17e621c1dde4226a65f0f25438acb90b08907428997e0b360520635de0148a6",
+      "hash": "ef403131f699fda94ca1ab276772750ec5bb4604db52a7e3c5a716c234417312",
       "target": "docs/decisions.md"
     },
     {
@@ -21,15 +21,15 @@
       "target": "spec/groups.json"
     },
     {
-      "hash": "a92e17562d61dbf6f1dae943c25195e835ba4b70b7c8a2f2f314949a81a9e40d",
+      "hash": "3255a58dcaa560ceb4a8b42645c4eaf2f3417d7c5c0c0e9c79a86ddf8f5208c2",
       "target": "spec/version.json"
     },
     {
-      "hash": "411f0a3e161f0a162525603899ed8a7f3aa86f8631ae5a2fb2a8b8fd2f9aefd7",
+      "hash": "895034f75c57552910b2c7a5bec98b36b663b57f69ce508faedd322c8d4b489b",
       "target": "suites.lock"
     },
     {
-      "hash": "40151aa39964db130164a8aa9a58c91be2aa4c0649f9a18bd8c71e7b85e17d01",
+      "hash": "cab9500a8776846b65c6426268c32af86735c92118daefee02f237ab078e5f67",
       "target": "CHANGELOG.md"
     }
   ]

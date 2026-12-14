@@ -92,4 +92,4 @@ The oracle's expectations are only as good as the oracle. Anchors keep it honest
 Do not put the oracle's expected outcome in a regression: the generator computes it under each profile. Only a limit
 case carries `"expect": "value-or-out-of-range"`.
 
-<!-- reviewed at spec 0.11.1, content 404a461b41f9e120 -->
+<!-- reviewed at spec 0.11.2, content 404a461b41f9e120 -->

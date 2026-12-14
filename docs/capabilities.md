@@ -114,7 +114,7 @@ From `spec/findings/generation.json`: what each class varies and what generates 
 | `result-conversions` | results of products, quotients and powers converted into a unit given: of their dimension, the value kept; of another, refused | the tests F044, F045 | 2 | 0 |
 | `round-trips` | every valid codec writing a value and reading it back, the value unchanged; an observer codec may refuse | family round-trips | 1 | 13718 |
 | `rounding-symmetries` | the rounding laws by mode: translation by one and two quanta, reflection, idempotence (spec/laws.json) | spec/laws.json (rounding laws by mode, each tagged with this class) | 1 | 120 |
-| `rounding-ties` | values exactly on a half quantum, at even and odd neighbours, both signs, under every mode | families rounding-branches | 3 | 3201 |
+| `rounding-ties` | values exactly on a half quantum, at even and odd neighbours, both signs, under every mode | families rounding-branches, integer-quotients | 3 | 14531 |
 | `sequences` | random command sequences on the ledger and accumulator models (spec/seeds/sequences.json), balanced and unbalanced postings, allocations and roundings at declared points, a trial balance after every ledger step; and hand-written sequences, as they are | spec/seeds/sequences.json (model-based testing) | 8 | 60 |
 | `statistics` | the four statistics of three lengths | family statistics | 12 | 3278 |
 | `symbolic-arithmetic` | sums, differences, quotients and products in ℚ(π); cancellations of π; a zero divisor | families symbolic-arithmetic-sum, symbolic-arithmetic-subtract, symbolic-arithmetic-divide, symbolic-arithmetic-multiply | 9 | 271 |
@@ -136,13 +136,13 @@ From `profiles/` and each profile's suite (`out/<profile>.jsonl`): the represent
 
 | Profile | Representations (hold) | Operations | Cases | Level: cases replaced (share), outcomes there |
 | --- | --- | --- | --- | --- |
-| `decimal-in-base` | any | all | 109296 | `decimal-in-base`: 3532 (3.2%), non-terminating 3525, irrational 7 |
-| `exact` | any | all | 109296 | none |
-| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 59800 | `rational-only`: 944 (1.6%), unsupported 944 |
+| `decimal-in-base` | any | all | 120688 | `decimal-in-base`: 3532 (2.9%), non-terminating 3525, irrational 7 |
+| `exact` | any | all | 120688 | none |
+| `invoices-ts` | amount-unit-factor (decimal, rational), js-number-bigint (decimal, rational) | 18 | 71137 | `rational-only`: 944 (1.3%), unsupported 944 |
 | `ledger` | fixed-quantum (decimal), coefficient-exponent (decimal) | 11 | 30072 | `decimal-amounts`: 35 (0.1%), a sequence's outcomes 35<br>`rational-only`: 66 (0.2%), unsupported 66 |
-| `quantity-lean` | amount-unit-factor (decimal, rational) | 67 | 98610 | `decimal-amounts`: 1290 (1.3%), non-terminating 1285, a value 2, irrational 3<br>`integer-exponents`: 423 (0.4%), unsupported 423<br>`rational-only`: 944 (1.0%), unsupported 944<br>`no-complex`: 776 (0.8%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
-| `quantity-ts` | amount-unit-factor (decimal, rational) | 67 | 98610 | `decimal-amounts`: 1290 (1.3%), non-terminating 1285, a value 2, irrational 3<br>`integer-exponents`: 423 (0.4%), unsupported 423<br>`rational-only`: 944 (1.0%), unsupported 944<br>`no-complex`: 776 (0.8%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
-| `science-exact` | reduced-fraction (rational) | all | 109485 | `rational-only`: 959 (0.9%), unsupported 959 |
+| `quantity-lean` | amount-unit-factor (decimal, rational) | 67 | 109947 | `decimal-amounts`: 1290 (1.2%), non-terminating 1285, a value 2, irrational 3<br>`integer-exponents`: 423 (0.4%), unsupported 423<br>`rational-only`: 944 (0.9%), unsupported 944<br>`no-complex`: 776 (0.7%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
+| `quantity-ts` | amount-unit-factor (decimal, rational) | 67 | 109947 | `decimal-amounts`: 1290 (1.2%), non-terminating 1285, a value 2, irrational 3<br>`integer-exponents`: 423 (0.4%), unsupported 423<br>`rational-only`: 944 (0.9%), unsupported 944<br>`no-complex`: 776 (0.7%), unsupported 776<br>`no-calendar`: 31 (0.0%), unsupported 31<br>`no-logarithmic`: 31 (0.0%), unsupported 31 |
+| `science-exact` | reduced-fraction (rational) | all | 120862 | `rational-only`: 959 (0.8%), unsupported 959 |
 
 ## Outside the theory
 

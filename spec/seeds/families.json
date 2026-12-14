@@ -52,6 +52,62 @@
       ]
     },
     {
+      "name": "integer-quotients",
+      "class": "rounding-ties",
+      "covers": "an integer divided by an integer, rounded to a whole number by every mode: ties at ±½, a negative dividend, a negative divisor, an exact quotient, zero, and integers past 2^53 (D92)",
+      "op": "divideRounded",
+      "template": {
+        "args": [
+          "{x} m",
+          "{y} m"
+        ],
+        "unit": "",
+        "scale": 0,
+        "mode": "{mode}"
+      },
+      "about": "{x} m ÷ {y} m to a whole number, {mode}",
+      "vary": {
+        "mode": [
+          "ceil",
+          "floor",
+          "to-zero",
+          "from-zero",
+          "half-ceil",
+          "half-floor",
+          "half-to-zero",
+          "half-from-zero",
+          "half-even",
+          "half-odd",
+          "unnecessary"
+        ],
+        "x": [
+          "5",
+          "-5",
+          "7",
+          "-7",
+          "1",
+          "-1",
+          "8",
+          "6",
+          "0",
+          "9007199254740993",
+          "-9007199254740995",
+          "123456789012345678901234567891"
+        ],
+        "y": [
+          "2",
+          "-2",
+          "3"
+        ]
+      },
+      "every": [
+        {
+          "of": "mode",
+          "includes": "modes"
+        }
+      ]
+    },
+    {
       "name": "denominator-classes",
       "covers": "the classes of a quotient's denominator: 1, 2^a, 5^b, 2^a·5^b, coprime to 10, mixed; exact, and converted into a unit where only 2^a·5^b terminates",
       "op": "divide",

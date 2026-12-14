@@ -1033,4 +1033,14 @@ reports it under the capability's name; it skips no other case, and its outcome 
 marked case stays run by a library whose host has the capability (effect-quantity runs this one). No outcome
 changes: a patch.
 
+## D92. An integer quotient rounded to a whole number is a family of its own
+
+Generated code (a compiler's runtime) divides integers and rounds the quotient to a whole number: `divideRounded` of
+two values of one unit to 0 decimals of one, `round(x / y, mode)` over ℚ. The rounding families held the modes on
+amounts converted or divided by positive values; the integer family `integer-quotients` holds every mode on the
+quotient's sign from either operand (`7 ÷ -2` to-zero is -3, half-from-zero and floor -4), ties at ±½, an exact
+quotient and zero, and integers past 2^53 − 1, which a binary double does not hold: the quotient is the rational's,
+exactly. A zero divisor is `division-by-zero`, before the mode (`0 ÷ 0`, unnecessary, too). No outcome changes: a
+patch.
+
 <!-- dated record: true when written, amended by later entries, never rewritten -->
