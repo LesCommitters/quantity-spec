@@ -1,6 +1,11 @@
 {
   "refs": [
     {
+      "anchor": "d91-a-case-names-the-host-capability-its-input-needs-a-runner-skips-only-such-cases-by-name",
+      "hash": "ef403131f699fda94ca1ab276772750ec5bb4604db52a7e3c5a716c234417312",
+      "target": "docs/decisions.md"
+    },
+    {
       "hash": "db396d1964043201d727d061e1e07df25177f31596bdf94bcb9ed46fc29c1dc7",
       "target": "docs/runner.md"
     },
