@@ -3,6 +3,11 @@
 A minor version changes outcomes, a patch only adds cases or features; within a version, a suite's bytes are fixed (suites.lock). The decisions behind each
 change are in [docs/decisions.md](docs/decisions.md).
 
+## 0.11.2
+
+A patch: no outcome changes. The family `integer-quotients` (D92): an integer divided by an integer, rounded to a
+whole number by every mode, ties at ±½, a negative dividend or divisor, integers past 2^53; a zero divisor refused.
+
 ## 0.11.1
 
 A patch: no outcome changes. A case names the host capability its input needs (`requires`, D91): the unbounded
@@ -450,4 +455,4 @@ Contract:
 The first generation: the four arithmetic operations, conversion, comparison, rounding, allocation, round trips,
 consumed by the TypeScript and Lean libraries.
 
-<!-- reviewed at spec 0.11.1, content 7784b75835cfbf64 -->
+<!-- reviewed at spec 0.11.2, content 5d1b5300897a31ca -->

@@ -33,4 +33,4 @@ Outcome forms (values, points, complex values, levels, dates, texts, reasons, co
 sequences) are defined in the schema and in [capabilities.md](capabilities.md#outcome-formats).
 [CHANGELOG.md](../CHANGELOG.md) lists what changed between versions.
 
-<!-- reviewed at spec 0.11.1, content d893a1ba08dbe5df -->
+<!-- reviewed at spec 0.11.2, content d893a1ba08dbe5df -->

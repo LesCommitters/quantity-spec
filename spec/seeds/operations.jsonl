@@ -679,3 +679,5 @@
 {"about": "1 m / 4 m to 2 decimals, unnecessary: exact (D79)", "op": "ratioRounded", "args": ["1 m", "4 m"], "scale": 2, "mode": "unnecessary"}
 {"about": "30 m prorated 10/31 to 0.01 m, unnecessary: rounding needed (D79)", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 10, "whole": 31, "mode": "unnecessary"}
 {"about": "30 m prorated 1/4 to 0.01 m, unnecessary: exact (D79)", "op": "prorate", "args": ["30 m", "0.01 m"], "part": 1, "whole": 4, "mode": "unnecessary"}
+{"about": "7 m ÷ 0 m to a whole number, half-even", "op": "divideRounded", "args": ["7 m", "0 m"], "unit": "", "scale": 0, "mode": "half-even"}
+{"about": "0 m ÷ 0 m to a whole number, unnecessary", "op": "divideRounded", "args": ["0 m", "0 m"], "unit": "", "scale": 0, "mode": "unnecessary"}

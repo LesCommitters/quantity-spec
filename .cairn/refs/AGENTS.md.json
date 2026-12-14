@@ -1,11 +1,11 @@
 {
   "refs": [
     {
-      "hash": "021a3e5fcaf22bd2038d6891cb18043a5f173779e480689554086a0368571229",
+      "hash": "c91a7d9fef8a2ce36d14c755e35ee63de84ead57484d7b24a2093377d53e90f7",
       "target": "docs/choosing.md"
     },
     {
-      "hash": "2c7084e06399e584f89c7bcbed65cea423952558376c3383b78e4255ad174db0",
+      "hash": "db396d1964043201d727d061e1e07df25177f31596bdf94bcb9ed46fc29c1dc7",
       "target": "docs/runner.md"
     },
     {
@@ -13,11 +13,11 @@
       "target": "tools/check.sh"
     },
     {
-      "hash": "a58db98a2d8663839d6a67d717aecde68634afc555fb4b3e17e588b3dd1c7062",
+      "hash": "92fd3c7f8e7512d8cdf11c4687555e9db77572eeab828f9b8ff7283077b80a5b",
       "target": "CONTRIBUTING.md"
     },
     {
-      "hash": "ba0d5ee58a7c463e8a3c1e32bfd582feac0524bce6b5610b1e7e7988faea315b",
+      "hash": "31b88e39dd6f313c5e23f6e073e1d9441f4ad81398be9c59ce730cbd11fa78b9",
       "target": "docs/capabilities.md"
     },
     {
@@ -25,7 +25,7 @@
       "target": "spec/choices.json"
     },
     {
-      "hash": "d0680dac5095567441bea0c21c4b9c6248f7db3d9c7626c1e5b756cb637208fd",
+      "hash": "07e3fdaa8ee9708d88d6208b8620a829a40c620f60b73eb270c50d58b971a6b8",
       "target": "docs/persistence.md"
     },
     {
@@ -33,7 +33,7 @@
       "target": "spec/regressions/operations.jsonl"
     },
     {
-      "hash": "8650593719ea160e090656ae04acad5cdace89a0fdb3397f35da859d56d11244",
+      "hash": "9f6a5e46d7f875774f79e92f44d10456c84afe61a8d5247f6a59c83ec978574c",
       "target": "docs/failure-classes.md"
     },
     {
@@ -49,11 +49,11 @@
       "target": ".github/workflows/check.yml"
     },
     {
-      "hash": "a92e17562d61dbf6f1dae943c25195e835ba4b70b7c8a2f2f314949a81a9e40d",
+      "hash": "3255a58dcaa560ceb4a8b42645c4eaf2f3417d7c5c0c0e9c79a86ddf8f5208c2",
       "target": "spec/version.json"
     },
     {
-      "hash": "e17e621c1dde4226a65f0f25438acb90b08907428997e0b360520635de0148a6",
+      "hash": "ef403131f699fda94ca1ab276772750ec5bb4604db52a7e3c5a716c234417312",
       "target": "docs/decisions.md"
     },
     {
@@ -65,7 +65,7 @@
       "target": "QuantitySpec/Properties.lean"
     },
     {
-      "hash": "2fbc44429301ad05c83421319a2bac4ec15af216aec5d3fd4f4984db8c533d95",
+      "hash": "82dcc40ab139e895ceeb8c503352e0759b52d7c3f15f591a6f5a6d5df8aa6ba7",
       "target": "spec/rules.json"
     },
     {

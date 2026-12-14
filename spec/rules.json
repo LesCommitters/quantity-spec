@@ -149,8 +149,8 @@
       "statement": "a claim of a whole set states its axes and sets, its cases show them; a generator names families and tests of its class",
       "planted": {
         "file": "spec/findings/generation.json",
-        "old": "\"generator\": \"families rounding-branches\",",
-        "new": "\"generator\": \"families rounding-branchez\","
+        "old": "\"generator\": \"families rounding-branches, integer-quotients\",",
+        "new": "\"generator\": \"families rounding-branchez, integer-quotients\","
       }
     },
     "properties": {

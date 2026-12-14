@@ -56,7 +56,7 @@
     },
     "rounding-ties": {
       "varies": "values exactly on a half quantum, at even and odd neighbours, both signs, under every mode",
-      "generator": "families rounding-branches",
+      "generator": "families rounding-branches, integer-quotients",
       "every": [
         {
           "of": "mode",
