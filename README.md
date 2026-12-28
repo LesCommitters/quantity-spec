@@ -45,6 +45,7 @@ derived from the theory, so it also checks the ones nobody thought of.
 
 | Library | Language | Profile | Agreement |
 | --- | --- | --- | --- |
+| [blood-quantity](https://github.com/LesCommitters/blood-quantity) | Blood | `quantity-lean` | every case of 0.11.2 (109,947) |
 | [effect-quantity](https://github.com/LesCommitters/effect-quantity) | TypeScript (Effect) | `quantity-ts` | every case of 0.11.2 (109,947) |
 | [quantity](https://github.com/LesCommitters/quantity) | Lean 4 | `quantity-lean` | every case of 0.11.2 (109,946; the one unbounded-duration case is skipped, [D91](docs/decisions.md#d91-a-case-names-the-host-capability-its-input-needs-a-runner-skips-only-such-cases-by-name)) |
 
@@ -108,4 +109,4 @@ Apache License 2.0 ([LICENSE](LICENSE)) covers the specification, schemas, suite
 Decimal Arithmetic testcases are not part of this repository: [`tools/fetch-gda.sh`](tools/fetch-gda.sh) fetches them,
 under their own terms.
 
-<!-- reviewed at spec 0.11.2, content b9be2909a18227a0 -->
+<!-- reviewed at spec 0.11.2, content d9ead813c9a010fa -->
