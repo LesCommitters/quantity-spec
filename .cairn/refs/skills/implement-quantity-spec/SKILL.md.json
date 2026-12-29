@@ -1,0 +1,16 @@
+{
+  "refs": [
+    {
+      "hash": "b97fe5ca1ce777e41f4ab7e742d6cc1538bb218c35d89cf169f64529a884059e",
+      "target": "references/patterns.md"
+    },
+    {
+      "hash": "455930e8d8fde85ba274a849f3e8144f5e480d48f507ffaf37a4e123278d1a7c",
+      "target": "references/runtime-archetypes.md"
+    },
+    {
+      "hash": "e015856981ce5b916d6daa3532b4b10e2cb8f5724765a0b2f5fe17cb3007ae86",
+      "target": "references/bench-harness.md"
+    }
+  ]
+}

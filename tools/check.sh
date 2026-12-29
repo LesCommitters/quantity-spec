@@ -19,16 +19,37 @@ trap '[ -s out/memory.log ] && echo "the memory cap (out/memory.log):" && cat ou
 # the decimal arithmetic testcases (anchors), fetched once and pinned by checksum, never committed
 [ -f .cache/gda/anchors.jsonl ] || tools/fetch-gda.sh >/dev/null
 mkdir -p out
+# Per-profile input hash: skip regenerating unchanged suites locally (CI and CHECK_FORCE=1 always regenerate all).
+gen_base_hash=$(
+  { find QuantitySpec spec -type f | LC_ALL=C sort; printf '%s\n' .cache/gda/anchors.jsonl lakefile.toml lake-manifest.json lean-toolchain; } |
+  while IFS= read -r f; do [ -f "$f" ] && shasum -a 256 "$f"; done | shasum -a 256 | cut -d' ' -f1
+)
+default_jobs=4
+[ -n "${CI:-}" ] && default_jobs=0
+jobs="${CHECK_JOBS:-$default_jobs}"
+to_gen=""
 for p in profiles/*.json; do
   name=$(basename "$p" .json)
-  echo "$p out/$name.jsonl"
-  echo "$p out/$name.again.jsonl"
-done | xargs -P "${CHECK_JOBS:-0}" -n 2 sh -c '
-  ./.lake/build/bin/generate "$0" "$1" > "$1.log" 2>&1 || { echo "$0: generation failed ($1.log):"; tail -5 "$1.log"; exit 255; }'
+  ihash=$(printf '%s\n%s\n' "$gen_base_hash" "$(shasum -a 256 "$p" | cut -d' ' -f1)" | shasum -a 256 | cut -d' ' -f1)
+  if [ -z "${CI:-}" ] && [ -z "${CHECK_FORCE:-}" ] && [ -f "out/$name.jsonl" ] && [ "$(cat "out/$name.input.sha256" 2>/dev/null || true)" = "$ihash" ]; then
+    continue
+  fi
+  to_gen="${to_gen}${p} out/${name}.jsonl
+${p} out/${name}.again.jsonl
+"
+done
+if [ -n "$to_gen" ]; then
+  printf '%s' "$to_gen" | xargs -P "$jobs" -n 2 sh -c '
+    ./.lake/build/bin/generate "$0" "$1" > "$1.log" 2>&1 || { echo "$0: generation failed ($1.log):"; tail -5 "$1.log"; exit 255; }'
+fi
 for p in profiles/*.json; do
   name=$(basename "$p" .json)
-  cmp -s "out/$name.jsonl" "out/$name.again.jsonl" || { echo "$name: not deterministic"; exit 1; }
-  rm "out/$name.again.jsonl"
+  ihash=$(printf '%s\n%s\n' "$gen_base_hash" "$(shasum -a 256 "$p" | cut -d' ' -f1)" | shasum -a 256 | cut -d' ' -f1)
+  if [ -f "out/$name.again.jsonl" ]; then
+    cmp -s "out/$name.jsonl" "out/$name.again.jsonl" || { echo "$name: not deterministic"; exit 1; }
+    rm "out/$name.again.jsonl"
+    printf '%s\n' "$ihash" > "out/$name.input.sha256"
+  fi
   echo "$name $(wc -l < "out/$name.jsonl" | tr -d ' ') cases $(shasum -a 256 "out/$name.jsonl" | cut -d' ' -f1)"
 done
 # every suite against the published schema
